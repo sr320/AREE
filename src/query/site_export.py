@@ -146,9 +146,9 @@ def export_site_data(out_dir: Path = DEFAULT_OUT_DIR,
         candidates = candidates[[c for c in query.CANDIDATE_COLUMNS if c in candidates.columns]].copy()
         candidates["card_file"] = candidates["card_file"].map(
             lambda p: Path(p).name if isinstance(p, str) and p else None)
-        candidates = _normalize(_with_gene_names(candidates))
+        candidates = _add_species_accepted(_normalize(_with_gene_names(candidates)))
     else:
-        candidates = pd.DataFrame(columns=query.CANDIDATE_COLUMNS)
+        candidates = _add_species_accepted(pd.DataFrame(columns=query.CANDIDATE_COLUMNS))
 
     studies = _normalize(query.study_table(sources))
 
@@ -172,7 +172,7 @@ def export_site_data(out_dir: Path = DEFAULT_OUT_DIR,
             "evidence": _facets(evidence, ["phenotype", "stressor", "species_accepted", "species", "feature_type",
                                            "tissue", "life_stage", "mapping_confidence"]),
             "candidates": _facets(candidates, ["phenotype", "tier", "evidence_class", "contrast_type",
-                                               "feature_type"]),
+                                               "species_accepted", "feature_type"]),
         },
         "labels": {
             "phenotype": {tid: t.get("label", tid) for tid, t in load_vocab("phenotype_ontology").items()},

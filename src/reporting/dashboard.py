@@ -628,6 +628,80 @@ def _attach_ortholog_lookup(rows: list[dict], evidence: pd.DataFrame) -> None:
                           if o["species_taxid"] != own]
 
 
+_CARD_TOKEN_LABELS = {
+    "high_priority_cross_study": "High priority (cross-study)",
+    "multi_omics_convergence": "Multi-omics convergence",
+    "metabolite_linked_convergence": "Metabolite-linked convergence",
+    "emerging": "Emerging",
+    "cross_species_convergence": "Cross-species convergence",
+    "cross_species_emerging": "Cross-species emerging",
+    "cross_species_discordant": "Cross-species discordant",
+    "cross_species_unsupported": "Cross-species unsupported",
+    "resilience_associated": "Resilience-associated",
+    "disease_associated": "Disease-associated",
+    "stress_response": "Stress response",
+    "exposure_only": "Exposure-only",
+    "exposure_response": "Exposure response",
+    "baseline_phenotype_difference": "Baseline phenotype difference",
+    "phenotype_difference_under_exposure": "Phenotype difference under exposure",
+    "phenotype_by_exposure_interaction": "Phenotype × exposure interaction",
+    "single_study": "Single study",
+    "single_context": "Single context",
+    "multi_context": "Multiple contexts",
+    "single_copy_all": "Single-copy (all species)",
+    "single_copy": "Single-copy",
+    "multi_copy": "Multi-copy",
+    "demo_crosswalk": "Demo crosswalk",
+    "unpooled": "Unpooled",
+}
+
+
+def _humanize_pipe_tokens(raw: str) -> str:
+    return ", ".join(part.strip().replace("_", " ") for part in raw.split("|") if part.strip())
+
+
+def _format_card_for_web(body: str) -> str:
+    """Humanize internal pipeline tokens and CLI instructions for published web cards."""
+    text = re.sub(
+        r"`([a-z0-9_]+)`",
+        lambda m: _CARD_TOKEN_LABELS.get(m.group(1), m.group(0)),
+        body,
+    )
+    text = text.replace(
+        "is on its own card under `evidence_cards/cross_species/` (`aree build-cross-species-cards`).",
+        "is linked from [Across species](../../index.html#across-species) on the Progress page.",
+    )
+    text = re.sub(
+        r"(Stressor\(s\) behind the pooled estimate:\s*)`([^`]+)`\.",
+        lambda m: f"{m.group(1)}{_humanize_pipe_tokens(m.group(2))}.",
+        text,
+    )
+    text = re.sub(
+        r"^(- Quality flags[^:\n]*:\s*)(.+)$",
+        lambda m: m.group(1) + (
+            m.group(2) if m.group(2).strip() == "none recorded"
+            else _humanize_pipe_tokens(m.group(2))
+        ),
+        text,
+        flags=re.MULTILINE,
+    )
+    text = re.sub(
+        r"^(- Independent studies supporting:\s*\d+\s*\()([^)\n]+)(\))",
+        lambda m: f"{m.group(1)}{', '.join(s.strip() for s in m.group(2).split('|'))}{m.group(3)}",
+        text,
+        flags=re.MULTILINE,
+    )
+    text = re.sub(
+        r"^(- Studies per species:\s*)([^\n.]+)",
+        lambda m: f"{m.group(1)}{', '.join(s.strip() for s in m.group(2).split('|'))}",
+        text,
+        flags=re.MULTILINE,
+    )
+    # Ensure a blank line precedes pipe tables so Pandoc renders <table> rather than <p>.
+    text = re.sub(r"([^\n])\n(\|[^\n]+\|\n\|[-| :]+\|)", r"\1\n\n\2", text)
+    return text
+
+
 def _publish_card(card_file, cards_dir: Path | None) -> str | None:
     """Copy one evidence card next to the dashboard so the site can link to it.
 
@@ -652,9 +726,17 @@ def _publish_card(card_file, cards_dir: Path | None) -> str | None:
     else:
         title = src.stem
         body = "\n".join(lines)
+    nav = (
+        "::: {.card-nav}\n"
+        "[← Back to Progress & findings](../../index.html) · "
+        "[Explore in browser](../../explore.html)\n"
+        ":::"
+    )
     # Cards are reached from the home page, which has no sidebar; match it.
     dest.write_text(
-        f'---\ntitle: "{title}"\nsidebar: false\nbread-crumbs: false\n---\n\n{body}\n'
+        f'---\ntitle: "{title}"\nsidebar: false\nbread-crumbs: false\n'
+        f'page-layout: full\ncode-copy: false\nbody-classes: aree-card\n---\n\n'
+        f'{nav}\n\n{_format_card_for_web(body)}\n'
     )
     return f"{cards_dir.parent.name}/{cards_dir.name}/{src.stem}.html"
 

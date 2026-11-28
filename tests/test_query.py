@@ -297,6 +297,9 @@ def test_species_synonyms_match_across_evidence_and_overview(tmp_path):
 
     rep_sources = query.Sources(reports_dir=reports)
     export_site_data(tmp_path / "site", sources=rep_sources, include_simulated=False)
+    site_meta = json.loads((tmp_path / "site" / "meta.json").read_text())
+    assert "species_accepted" in site_meta["tables"]["candidates"]["columns"]
+    assert site_meta["facets"]["candidates"]["species_accepted"] == ["Magallana gigas"]
     site_sources = query.Sources.from_site_data(tmp_path / "site")
 
     for src in (rep_sources, site_sources):

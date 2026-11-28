@@ -231,3 +231,37 @@ def test_gff_route_crosswalk_populates_gene_annotations(tmp_path, monkeypatch):
     ann = dashboard._gene_annotations(["MGAL_101"])
     assert ann["MGAL_101"]["gene_symbol"] == "hsp70"
     assert ann["MGAL_101"]["gene_description"] == "Heat shock protein 70"
+
+
+def test_publish_card_adds_nav_and_humanizes_tokens(tmp_path):
+    raw = tmp_path / "src_card.md"
+    raw.write_text(
+        "# Evidence card: 105318598 — Toxicant tolerance\n\n"
+        "**Tier:** `high_priority_cross_study`  **Score:** 54.67 / 100\n"
+        "**Evidence class:** `stress_response`  **Contrast type:** `exposure_response`\n\n"
+        "Stressor(s) behind the pooled estimate: `harmful_algal_bloom|pollutant_exposure`.\n"
+        "- Ortholog context: orthogroup `OG1` is on its own card under "
+        "`evidence_cards/cross_species/` (`aree build-cross-species-cards`).\n"
+        "- Independent studies supporting: 2 (STUDY_A|STUDY_B)\n"
+        "- Quality flags present across contributing evidence: low_replication|raw_data_available\n\n"
+        "Other molecular layers:\n"
+        "| study | layer |\n"
+        "|---|---|\n"
+        "| S1 | methylation |\n"
+    )
+    cards_dir = tmp_path / "dashboard" / "cards"
+    page = dashboard._publish_card(raw, cards_dir)
+    assert page == "dashboard/cards/src_card.html"
+    published = (cards_dir / "src_card.md").read_text()
+    assert "\nsidebar: false\n" in published
+    assert "\ncode-copy: false\n" in published
+    assert "\npage-layout: full\n" in published
+    assert "[← Back to Progress & findings](../../index.html)" in published
+    assert "High priority (cross-study)" in published
+    assert "Stress response" in published
+    assert "Exposure response" in published
+    assert "harmful algal bloom, pollutant exposure." in published
+    assert "STUDY_A, STUDY_B" in published
+    assert "low replication, raw data available" in published
+    assert "aree build-cross-species-cards" not in published
+    assert "Other molecular layers:\n\n| study | layer |" in published

@@ -119,6 +119,8 @@ website:
 format:
   html:
     theme: cosmo
+    css: styles.css
     toc: true
     code-copy: true
     code-overflow: wrap
+    include-after-body: nav-active.html
