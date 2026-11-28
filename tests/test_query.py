@@ -254,3 +254,60 @@ def test_opposing_methylation_directions_count_as_conflicting():
     assert query._conflicting({"hyper": 3, "hypo": 1})
     assert query._conflicting({"up": 1, "down": 1})
     assert not query._conflicting({"up": 2, "hyper": 1})
+
+
+def test_species_synonyms_match_across_evidence_and_overview(tmp_path):
+    pytest.importorskip("pyarrow")
+    from query.site_export import export_site_data
+
+    reports = tmp_path / "reports"
+    ev_path = reports / "evidence" / "evidence_table.tsv"
+    ev_path.parent.mkdir(parents=True)
+    base = {
+        "comparison_id": "c1", "contrast_type": "exposure_response", "simulated": False,
+        "feature_id_standardized": "105333935", "feature_type": "gene", "orthogroup_id": None,
+        "mapping_confidence": "exact", "molecular_direction": "up", "effect_size": 1.5,
+        "effect_size_type": "log2FoldChange", "standard_error": 0.2, "ci_lower": 1.1, "ci_upper": 1.9,
+        "p_value": 1e-5, "adjusted_p_value": 1e-4, "sample_size": 12, "tissue": "gill",
+        "life_stage": "adult", "stressor": "temperature", "phenotype": "thermal_tolerance",
+        "phenotype_direction": "increase", "resilience_classification": "resilience",
+        "analysis_method": "DESeq2", "quality_flags": "[]", "genome_assembly": "GCF_963853765.1",
+        "annotation_version": "RS_2024", "source_file": "r.tsv", "workflow_version": "0.1.0",
+        "date_generated": "2026-01-01",
+    }
+    pd.DataFrame([
+        base | {"evidence_id": "e1", "study_id": "STUDY_CRAS", "species": "Crassostrea gigas",
+                "species_taxid": 29159, "feature_id_original": "105333935"},
+        base | {"evidence_id": "e2", "study_id": "STUDY_MAG", "species": "Magallana gigas",
+                "species_taxid": 29159, "feature_id_original": "LOC105333935"},
+    ]).to_csv(ev_path, sep="\t", index=False)
+
+    cand_path = reports / "evidence_cards" / "candidates.tsv"
+    cand_path.parent.mkdir(parents=True)
+    pd.DataFrame([{
+        "feature_id_standardized": "105333935", "feature_type": "gene", "phenotype": "thermal_tolerance",
+        "simulated": False, "species_taxid": 29159, "tier": "high_priority_cross_study",
+        "evidence_class": "resilience_associated", "contrast_type": "exposure_response",
+        "is_predictive_baseline": False, "context_replication": "single_context",
+        "score": 60.0, "k_studies": 2, "n_supporting_layers": 1, "direction_consistency": 1.0,
+        "pooled_effect": 1.5, "i_squared": 0.0, "adjusted_p_value": 1e-4,
+        "studies": "STUDY_CRAS|STUDY_MAG", "card_file": "",
+        "gene_symbol": "hsp70", "gene_description": "heat shock 70 kDa protein",
+    }]).to_csv(cand_path, sep="\t", index=False)
+
+    rep_sources = query.Sources(reports_dir=reports)
+    export_site_data(tmp_path / "site", sources=rep_sources, include_simulated=False)
+    site_sources = query.Sources.from_site_data(tmp_path / "site")
+
+    for src in (rep_sources, site_sources):
+        assert query.overview(src, include_simulated=False)["species_with_evidence"] == ["Magallana gigas"]
+        for sp_query in ("Magallana gigas", "Crassostrea gigas"):
+            ev = query.get_evidence(species=sp_query, include_simulated=False, sources=src)
+            assert ev["n_records"] == 2
+            rep = query.find_replicated_features(species=sp_query, include_simulated=False, sources=src)
+            assert rep["n_features"] == 1 and rep["features"][0]["n_studies"] == 2
+        by_symbol = query.list_candidates(feature="hsp70", include_simulated=False, sources=src)
+        assert by_symbol["n_candidates"] == 1
+        assert by_symbol["candidates"][0]["gene_symbol"] == "hsp70"
+        by_desc = query.list_candidates(feature="heat shock", include_simulated=False, sources=src)
+        assert by_desc["n_candidates"] == 1

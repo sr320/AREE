@@ -119,7 +119,10 @@ def load_candidates(phenotype: str | None = None, include_simulated: bool = Fals
     ev_mtime = file_mtime(EVIDENCE_TABLE_PATH)
     cand_mtime = file_mtime(cpath)
     if cand_mtime is not None and (ev_mtime is None or cand_mtime >= ev_mtime):
-        df = pd.read_csv(cpath, sep="\t", low_memory=False)
+        df = pd.read_csv(
+            cpath, sep="\t", low_memory=False,
+            dtype={"feature_id_standardized": str, "orthogroup_id": str},
+        )
         if phenotype and "phenotype" in df.columns:
             df = df[df["phenotype"] == phenotype]
         return _without_simulated(sort_candidates(df), include_simulated)

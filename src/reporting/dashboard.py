@@ -141,7 +141,21 @@ def _short_citation(citation: str | None) -> str:
         return ""
     # "Author A, Author B (2026). Title..." -> "Author A, Author B (2026)"
     m = re.match(r"^(.*?\(\d{4}[a-z]?\))", citation)
-    return m.group(1) if m else citation[:80]
+    if m:
+        matched = m.group(1)
+        if len(matched) <= 80:
+            return matched
+        year_match = re.search(r"\(\d{4}[a-z]?\)$", matched)
+        if year_match and "," in matched[:year_match.start()]:
+            first_author = matched.split(",", 1)[0].strip()
+            return f"{first_author} et al. {year_match.group(0)}"
+        return matched[:79].rstrip(",;: ") + "…"
+    if len(citation) <= 80:
+        return citation
+    trimmed = citation[:79]
+    if " " in trimmed:
+        trimmed = trimmed.rsplit(" ", 1)[0]
+    return trimmed.rstrip(",;: ") + "…"
 
 
 def _study_taxid(study: dict):
@@ -249,10 +263,20 @@ def _study_rows(studies: list[dict], evidence: pd.DataFrame) -> tuple[list[dict]
 # --------------------------------------------------------------------------- #
 
 
+_ID_DTYPES = {
+    "evidence_id": str,
+    "study_id": str,
+    "comparison_id": str,
+    "feature_id_original": str,
+    "feature_id_standardized": str,
+    "orthogroup_id": str,
+}
+
+
 def _load_evidence(include_simulated: bool = False) -> pd.DataFrame:
     if not EVIDENCE_TABLE.exists():
         return pd.DataFrame()
-    df = pd.read_csv(EVIDENCE_TABLE, sep="\t", low_memory=False)
+    df = pd.read_csv(EVIDENCE_TABLE, sep="\t", low_memory=False, dtype=_ID_DTYPES)
     return _drop_simulated(df, include_simulated)
 
 
@@ -286,25 +310,32 @@ def _evidence_summary(evidence: pd.DataFrame) -> dict:
 
 
 def gene_annotation_frame() -> pd.DataFrame:
-    """ncbi_gene_id, gene_symbol, gene_description for every gene in the built
-    crosswalks, one row per GeneID. Empty when no crosswalk is built (e.g. CI
+    """feature_id, ncbi_gene_id, gene_symbol, gene_description for every gene in the built
+    crosswalks, one row per gene. Empty when no crosswalk is built (e.g. CI
     without the reference download)."""
-    frames = [
-        pd.read_csv(cw, sep="\t", comment="#", dtype=str,
-                    usecols=["ncbi_gene_id", "gene_symbol", "gene_description"])
-        for cw in _built_crosswalks()
-    ]
+    frames = []
+    for cw in _built_crosswalks():
+        df = pd.read_csv(
+            cw,
+            sep="\t",
+            comment="#",
+            dtype=str,
+            usecols=lambda c: c in {"gene_id", "ncbi_gene_id", "gene_symbol", "gene_description"},
+        )
+        anchor = "gene_id" if "gene_id" in df.columns else "ncbi_gene_id"
+        df["feature_id"] = df[anchor]
+        if "ncbi_gene_id" not in df.columns:
+            df["ncbi_gene_id"] = ""
+        frames.append(df[["feature_id", "ncbi_gene_id", "gene_symbol", "gene_description"]])
     if not frames:
-        return pd.DataFrame(columns=["ncbi_gene_id", "gene_symbol", "gene_description"])
-    return pd.concat(frames, ignore_index=True).dropna(subset=["ncbi_gene_id"]).drop_duplicates("ncbi_gene_id")
+        return pd.DataFrame(columns=["feature_id", "ncbi_gene_id", "gene_symbol", "gene_description"])
+    combined = pd.concat(frames, ignore_index=True).dropna(subset=["feature_id"])
+    combined = combined[combined["feature_id"].str.strip() != ""]
+    return combined.drop_duplicates("feature_id")
 
 
 def _gene_annotations(gene_ids: list[str]) -> dict[str, dict]:
-    """Symbol and description for real NCBI GeneIDs, from the committed crosswalks.
-
-    NCBI GeneIDs are unique across all taxa, so the crosswalks of every
-    registered species can be searched together without ambiguity.
-    """
+    """Symbol and description for standardized gene IDs, from the committed crosswalks."""
     crosswalks = _built_crosswalks()
     if not crosswalks or not gene_ids:
         return {}
@@ -313,9 +344,10 @@ def _gene_annotations(gene_ids: list[str]) -> dict[str, dict]:
     for crosswalk in crosswalks:
         for chunk in pd.read_csv(crosswalk, sep="\t", comment="#", dtype=str,
                                  chunksize=20000):
-            hit = chunk[chunk["ncbi_gene_id"].isin(wanted)]
+            anchor = "gene_id" if "gene_id" in chunk.columns else "ncbi_gene_id"
+            hit = chunk[chunk[anchor].isin(wanted)]
             for _, row in hit.iterrows():
-                out[row["ncbi_gene_id"]] = {
+                out[row[anchor]] = {
                     "gene_symbol": row.get("gene_symbol") or "",
                     "gene_description": row.get("gene_description") or "",
                     "gene_type": row.get("gene_type") or "",
@@ -332,7 +364,12 @@ def _candidate_summary(phenotype_labels: dict, cards_dir: Path | None = None,
              "n_real": 0, "n_simulated": 0, "predictive_baseline": _empty_predictive_baseline()}
     if not CANDIDATES_TABLE.exists():
         return empty
-    df = pd.read_csv(CANDIDATES_TABLE, sep="\t", low_memory=False)
+    df = pd.read_csv(
+        CANDIDATES_TABLE,
+        sep="\t",
+        low_memory=False,
+        dtype={"feature_id_standardized": str, "orthogroup_id": str},
+    )
     df = _drop_simulated(df, include_simulated)
     if not len(df):
         return empty
@@ -442,31 +479,44 @@ def _species_label(taxid) -> str:
 
 
 def cross_species_gate(pools: list[dict]) -> list[dict]:
-    """The WP6 dashboard gate, one row per phenotype and origin studied in two or more species.
+    """The WP6 dashboard gate, one row per phenotype, origin and contrast type
+    studied in two or more species.
 
     docs/mussel_clam_integration_plan.md, WP6: no cross-species pooling is shown
     until at least two species each have a within-species group with k >= 2 on
-    the same phenotype. Before that, the orthogroup view is a lookup ("where is
-    this oyster candidate's ortholog in mussels, and was it tested?"), not a
-    meta-analysis. Only gene-level pools count; a species' pool reaches k >= 2
-    when any of its genes was measured in two studies.
+    the same phenotype and contrast type. Before that, the orthogroup view is a
+    lookup ("where is this oyster candidate's ortholog in mussels, and was it
+    tested?"), not a meta-analysis. Only gene-level pools count; a species' pool
+    reaches k >= 2 when any of its genes was measured in two studies.
     """
-    by_phenotype: dict[tuple, list[dict]] = {}
+    by_group: dict[tuple, list[dict]] = {}
     for p in pools:
         if p["feature_type"] == "gene" and p.get("species_taxid") is not None:
-            by_phenotype.setdefault((p["phenotype"], p["simulated"]), []).append(p)
+            contrast = p.get("contrast_type") or DEFAULT_CONTRAST_TYPE
+            by_group.setdefault((p["phenotype"], p["simulated"], contrast), []).append(p)
     gate = []
-    for (phen, sim), ps in sorted(by_phenotype.items()):
-        if len({p["species_taxid"] for p in ps}) < 2:
+    for (phen, sim, contrast), ps in sorted(by_group.items()):
+        by_taxid: dict[int, dict] = {}
+        for p in ps:
+            tid = p["species_taxid"]
+            existing = by_taxid.get(tid)
+            if existing is None:
+                by_taxid[tid] = {
+                    "species_taxid": tid,
+                    "species": p["species"],
+                    "max_k": p["max_k"],
+                    "studies": list(p["studies"]),
+                }
+            else:
+                existing["max_k"] = max(existing["max_k"], p["max_k"])
+                existing["studies"] = sorted(set(existing["studies"]) | set(p["studies"]))
+        if len(by_taxid) < 2:
             continue
-        species = sorted(
-            ({"species_taxid": p["species_taxid"], "species": p["species"], "max_k": p["max_k"],
-              "studies": p["studies"]} for p in ps),
-            key=lambda d: (-d["max_k"], d["species"]))
+        species = sorted(by_taxid.values(), key=lambda d: (-d["max_k"], d["species"]))
         n_k2 = sum(1 for d in species if d["max_k"] >= 2)
         is_open = n_k2 >= GATE_MIN_SPECIES_K2
         gate.append({
-            "phenotype": phen, "simulated": bool(sim), "species": species,
+            "phenotype": phen, "simulated": bool(sim), "contrast_type": contrast, "species": species,
             "n_species": len(species), "n_species_k2": n_k2, "open": is_open,
             "reason": (f"{n_k2} species each have a within-species pool with k >= 2"
                        if is_open else
@@ -477,7 +527,7 @@ def cross_species_gate(pools: list[dict]) -> list[dict]:
 
 
 CROSS_SPECIES_COLUMNS = [
-    "orthogroup_id", "phenotype", "feature_type", "copy_class", "tier", "evidence_class", "score",
+    "orthogroup_id", "phenotype", "feature_type", "contrast_type", "copy_class", "tier", "evidence_class", "score",
     "species_taxids", "genes", "k_studies_by_species", "pooled_effect", "ci_lower", "ci_upper",
     "adjusted_p_value", "i_squared_between_species", "direction_consistency_species",
     "meets_replication_gate", "gates_failed", "simulated", "card_file",
@@ -501,8 +551,14 @@ def _cross_species_summary(gate: list[dict], phenotype_labels: dict, cards_dir: 
     df = _drop_simulated(df, include_simulated)
     if not len(df):
         return empty
-    open_keys = {(g["phenotype"], g["simulated"]) for g in gate if g["open"]}
-    keys = list(zip(df["phenotype"], df["simulated"]))
+    if "contrast_type" not in df.columns:
+        df["contrast_type"] = DEFAULT_CONTRAST_TYPE
+    df["contrast_type"] = df["contrast_type"].fillna(DEFAULT_CONTRAST_TYPE)
+    open_keys = {
+        (g["phenotype"], g["simulated"], g.get("contrast_type") or DEFAULT_CONTRAST_TYPE)
+        for g in gate if g["open"]
+    }
+    keys = list(zip(df["phenotype"], df["simulated"], df["contrast_type"]))
     shown_mask = pd.Series([k in open_keys for k in keys], index=df.index)
     shown, held = df[shown_mask], df[~shown_mask]
 

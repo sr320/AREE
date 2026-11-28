@@ -262,7 +262,7 @@ baseline contrasts with a resilience outcome (`is_predictive_baseline`). See
 viewof evFilters = Inputs.form({
   phenotype: Inputs.select(meta.facets.evidence.phenotype ?? [], {label: "Phenotype", multiple: true, format: phenoLabel}),
   stressor: Inputs.select(meta.facets.evidence.stressor ?? [], {label: "Stressor", multiple: true, format: stressorLabel}),
-  species: Inputs.select(meta.facets.evidence.species ?? [], {label: "Species", multiple: true}),
+  species: Inputs.select(meta.facets.evidence.species_accepted ?? meta.facets.evidence.species ?? [], {label: "Species", multiple: true}),
   feature_type: Inputs.select(meta.facets.evidence.feature_type ?? [], {label: "Feature type", multiple: true}),
   tissue: Inputs.select(meta.facets.evidence.tissue ?? [], {label: "Tissue", multiple: true}),
   maxP: Inputs.select([0.001, 0.01, 0.05, 0.1, 1], {label: "Adjusted p ≤", value: 0.05}),
@@ -283,7 +283,7 @@ evResult = {
   if (evApplied === null) return null;
   const f = evApplied;
   const where = `WHERE TRUE ${inList("phenotype", f.phenotype)} ${inList("stressor", f.stressor)}
-    ${inList("species", f.species)} ${inList("feature_type", f.feature_type)}
+    ${inList(meta.tables.evidence.columns.includes("species_accepted") ? "species_accepted" : "species", f.species)} ${inList("feature_type", f.feature_type)}
     ${inList("tissue", f.tissue)} ${simClause(f.includeSim)}
     ${f.maxP < 1 ? `AND adjusted_p_value <= ${f.maxP}` : ""}`;
   const [count] = await sql(`SELECT count(*) AS n, count(DISTINCT study_id) AS studies,

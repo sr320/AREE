@@ -31,7 +31,10 @@ def load_candidates(path: Path = DEFAULT_CANDIDATES_PATH) -> pd.DataFrame:
         raise FileNotFoundError(
             f"{path} not found. Run `aree build-evidence-cards` first to rank candidates."
         )
-    return pd.read_csv(path, sep="\t")
+    return pd.read_csv(
+        path, sep="\t", low_memory=False,
+        dtype={"feature_id_standardized": str, "orthogroup_id": str},
+    )
 
 
 def _with_contrast_columns(candidates: pd.DataFrame) -> pd.DataFrame:

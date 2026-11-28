@@ -142,16 +142,35 @@ with tab_evidence:
             if selected:
                 view = view[view[col].isin(selected)]
 
+        MAX_EVIDENCE_DISPLAY = 10_000
         display_cols = [
             "study_id", "simulated", "species_accepted", "feature_id_standardized", "feature_type",
             "molecular_direction",
             "effect_size", "adjusted_p_value", "tissue", "life_stage", "stressor",
             "phenotype", "mapping_confidence",
         ]
-        st.dataframe(view[display_cols], use_container_width=True, hide_index=True)
-        st.caption(f"{len(view)} of {len(evidence)} evidence records shown.")
-        st.download_button("Download filtered evidence (TSV)", view.to_csv(sep="\t", index=False),
-                           file_name="aree_evidence_filtered.tsv", mime="text/tab-separated-values")
+        shown_view = view.head(MAX_EVIDENCE_DISPLAY)
+        st.dataframe(shown_view[display_cols], use_container_width=True, hide_index=True)
+        if len(view) > MAX_EVIDENCE_DISPLAY:
+            st.caption(f"Showing first {MAX_EVIDENCE_DISPLAY:,} of {len(view):,} matching evidence records "
+                       f"({len(evidence)} total).")
+        else:
+            st.caption(f"{len(view)} of {len(evidence)} evidence records shown.")
+        if len(view) > 25_000:
+            if st.button("Prepare filtered TSV download", key="prepare_evidence_download"):
+                st.download_button(
+                    "Download filtered evidence (TSV)",
+                    view.to_csv(sep="\t", index=False),
+                    file_name="aree_evidence_filtered.tsv",
+                    mime="text/tab-separated-values",
+                )
+        else:
+            st.download_button(
+                "Download filtered evidence (TSV)",
+                view.to_csv(sep="\t", index=False),
+                file_name="aree_evidence_filtered.tsv",
+                mime="text/tab-separated-values",
+            )
 
 
 # --------------------------------------------------------------------------- Candidates
@@ -173,63 +192,63 @@ with tab_candidates:
             # evidence table harmonized by older code); say why instead of crashing.
             st.error(f"Candidates could not be computed from the current evidence table: {exc}\n\n"
                      "Re-harmonize (`make demo`, or `aree harmonize` per study) and reload.")
-            st.stop()
-        if candidates.empty:
-            st.info("No candidates for this filter.")
         else:
-            candidates = candidates.assign(species=candidates["species_taxid"].map(da.species_label))
-            species_c = st.multiselect("Species", sorted(candidates["species"].unique()), key="candidates_species",
-                                       help="Candidates never pool across species; each is ranked within "
-                                            "its own. Cross-species results are in "
-                                            "reports/evidence_cards/cross_species/ (aree build-cross-species-cards).")
-            tier_f = st.multiselect("Tier", sorted(candidates["tier"].unique()),
-                                    default=sorted(candidates["tier"].unique()))
-            view = candidates[candidates["tier"].isin(tier_f)] if tier_f else candidates
-            if species_c:
-                view = view[view["species"].isin(species_c)]
-            if "evidence_class" in view.columns:
-                class_f = st.multiselect(
-                    "Evidence class", sorted(view["evidence_class"].dropna().unique()),
-                    default=sorted(view["evidence_class"].dropna().unique()),
+            if candidates.empty:
+                st.info("No candidates for this filter.")
+            else:
+                candidates = candidates.assign(species=candidates["species_taxid"].map(da.species_label))
+                species_c = st.multiselect("Species", sorted(candidates["species"].unique()), key="candidates_species",
+                                           help="Candidates never pool across species; each is ranked within "
+                                                "its own. Cross-species results are in "
+                                                "reports/evidence_cards/cross_species/ (aree build-cross-species-cards).")
+                tier_f = st.multiselect("Tier", sorted(candidates["tier"].unique()),
+                                        default=sorted(candidates["tier"].unique()))
+                view = candidates[candidates["tier"].isin(tier_f)] if tier_f else candidates
+                if species_c:
+                    view = view[view["species"].isin(species_c)]
+                if "evidence_class" in view.columns:
+                    class_f = st.multiselect(
+                        "Evidence class", sorted(view["evidence_class"].dropna().unique()),
+                        default=sorted(view["evidence_class"].dropna().unique()),
+                    )
+                    if class_f:
+                        view = view[view["evidence_class"].isin(class_f)]
+                show_cols = [
+                    "feature_id_standardized", "phenotype", "feature_type", "simulated",
+                    "species", "tier", "evidence_class", "context_replication", "score",
+                    "k_studies", "n_supporting_layers", "direction_consistency", "i_squared", "pooled_effect",
+                    "adjusted_p_value",
+                ]
+                # A candidates.tsv written before evidence_class existed still loads.
+                st.dataframe(view[[c for c in show_cols if c in view.columns]],
+                             use_container_width=True, hide_index=True)
+                st.download_button("Download candidates (CSV)", view.to_csv(index=False),
+                                   file_name="aree_candidates.csv", mime="text/csv")
+
+                st.subheader("Tier legend")
+                st.markdown(
+                    "- **high_priority_cross_study** — ≥2 independent studies, interpretable phenotype, "
+                    "direction consistency ≥ 0.7, acceptable quality, and BH-adjusted pooled p ≤ 0.05.\n"
+                    "- **multi_omics_convergence** — ≥2 molecular layers (e.g. transcriptomics + DNA methylation) "
+                    "each with a significant record for the same standardized feature under the **same phenotype**, "
+                    "including the candidate's own layer.\n"
+                    "- **metabolite_linked_convergence** — the candidate's own layer is significant and a "
+                    "metabolite and a gene are linked only through KEGG reaction annotation "
+                    "(metabolite → reaction → KO → gene), under the same phenotype. Weaker than shared gene "
+                    "identity, ranked below it, and not counted in the score "
+                    "(see docs/metabolite_gene_links.md).\n"
+                    "- **emerging** — single-study or otherwise unconfirmed; **requires replication**."
                 )
-                if class_f:
-                    view = view[view["evidence_class"].isin(class_f)]
-            show_cols = [
-                "feature_id_standardized", "phenotype", "feature_type", "simulated",
-                "species", "tier", "evidence_class", "context_replication", "score",
-                "k_studies", "n_supporting_layers", "direction_consistency", "i_squared", "pooled_effect",
-                "adjusted_p_value",
-            ]
-            # A candidates.tsv written before evidence_class existed still loads.
-            st.dataframe(view[[c for c in show_cols if c in view.columns]],
-                         use_container_width=True, hide_index=True)
-            st.download_button("Download candidates (CSV)", view.to_csv(index=False),
-                               file_name="aree_candidates.csv", mime="text/csv")
 
-            st.subheader("Tier legend")
-            st.markdown(
-                "- **high_priority_cross_study** — ≥2 independent studies, interpretable phenotype, "
-                "direction consistency ≥ 0.7, acceptable quality, and BH-adjusted pooled p ≤ 0.05.\n"
-                "- **multi_omics_convergence** — ≥2 molecular layers (e.g. transcriptomics + DNA methylation) "
-                "each with a significant record for the same standardized feature under the **same phenotype**, "
-                "including the candidate's own layer.\n"
-                "- **metabolite_linked_convergence** — the candidate's own layer is significant and a "
-                "metabolite and a gene are linked only through KEGG reaction annotation "
-                "(metabolite → reaction → KO → gene), under the same phenotype. Weaker than shared gene "
-                "identity, ranked below it, and not counted in the score "
-                "(see docs/metabolite_gene_links.md).\n"
-                "- **emerging** — single-study or otherwise unconfirmed; **requires replication**."
-            )
-
-            st.subheader("Evidence class")
-            st.markdown(
-                "The tier says how well replicated a signal is; `evidence_class` says what it is "
-                "evidence **of**, taken from the phenotype the contributing studies actually "
-                "measured. Only `resilience_associated` candidates rest on a measured resilience "
-                "outcome. A `disease_associated` or `stress_response` candidate in the top tier is "
-                "well-replicated evidence of a *response*, not evidence that the feature marks a "
-                "resilient animal — see the card's \"What this evidence does and does not show\"."
-            )
+                st.subheader("Evidence class")
+                st.markdown(
+                    "The tier says how well replicated a signal is; `evidence_class` says what it is "
+                    "evidence **of**, taken from the phenotype the contributing studies actually "
+                    "measured. Only `resilience_associated` candidates rest on a measured resilience "
+                    "outcome. A `disease_associated` or `stress_response` candidate in the top tier is "
+                    "well-replicated evidence of a *response*, not evidence that the feature marks a "
+                    "resilient animal — see the card's \"What this evidence does and does not show\"."
+                )
 
 
 # --------------------------------------------------------------------------- Search

@@ -114,6 +114,11 @@
   }
 
   function renderMarkdown(target, markdown) {
+    if (!window.DOMPurify || !window.marked) {
+      target.textContent = markdown;
+      linkStudies(target);
+      return;
+    }
     // Claude's text is untrusted: parse, then sanitize before it reaches the page.
     target.innerHTML = window.DOMPurify.sanitize(window.marked.parse(markdown));
     target.querySelectorAll("table").forEach(t => t.classList.add("table", "table-sm"));
@@ -213,7 +218,7 @@
     for (;;) {
       const { value, done } = await reader.read();
       if (done) break;
-      buffer += decoder.decode(value, { stream: true });
+      buffer += decoder.decode(value, { stream: true }).replace(/\r\n/g, "\n");
       let end;
       while ((end = buffer.indexOf("\n\n")) >= 0) {
         const block = buffer.slice(0, end);
@@ -244,12 +249,13 @@
     }
   }
 
-  async function ask(question) {
+  async function ask(question, { fromInput = false } = {}) {
     if (busy || !available) return;
     if (turnstileRequired && !turnstileToken) {
       setStatus("The verification check is still loading. Try again in a moment.", "warning");
       return;
     }
+    if (fromInput) input.value = "";
     setBusy(true);
     addMessage("user").textContent = question;
     const state = newAnswer();
@@ -331,8 +337,7 @@
     e.preventDefault();
     const question = input.value.trim();
     if (!question) return;
-    input.value = "";
-    ask(question);
+    ask(question, { fromInput: true });
   });
   input.addEventListener("keydown", e => {
     if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); }

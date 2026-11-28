@@ -40,6 +40,8 @@ PHENOTYPE_RELEVANCE_SCORE = {
     "exposure_only": 0.1,
 }
 
+NON_PENALTY_QUALITY_FLAGS = frozenset({"raw_data_available"})
+
 MAPPING_CONFIDENCE_SCORE = {
     "exact": 1.0,
     "one_to_one_ortholog": 0.9,
@@ -131,8 +133,32 @@ def conservative_relevance(phenotype: str, classifications) -> str:
     return min(classes, key=PHENOTYPE_RELEVANCE_SCORE.__getitem__)
 
 
+def penalty_quality_flags(quality_flags) -> list[str]:
+    """Return deduplicated quality flags that represent study/data caveats rather than positive metadata."""
+    return sorted({str(f) for f in quality_flags if f and str(f) not in NON_PENALTY_QUALITY_FLAGS})
+
+
+def quality_score_from_flags(quality_flags, per_record_quality_flags=None) -> float:
+    """Quality score in [0, 1], ignoring non-penalty flags such as raw_data_available.
+
+    When per-record flags are given, quality is evaluated per contributing record
+    (so the weakest study decides) rather than penalizing the cross-study union.
+    """
+    if per_record_quality_flags:
+        return min(
+            (_clip01(1 - len(penalty_quality_flags(flags)) / 5.0) for flags in per_record_quality_flags),
+            default=1.0,
+        )
+    return _clip01(1 - len(penalty_quality_flags(quality_flags)) / 5.0)
+
+
 def compute_components(
-    meta_row: dict, mapping_confidences: list, quality_flags: list, relevance: str | None = None
+    meta_row: dict,
+    mapping_confidences: list,
+    quality_flags: list,
+    relevance: str | None = None,
+    *,
+    per_record_quality_flags=None,
 ) -> dict:
     """Compute the 0-1 component scores for one candidate (one meta-analysis row).
 
@@ -170,7 +196,7 @@ def compute_components(
         "direction_consistency_score": _clip01(meta_row["direction_consistency"]),
         "phenotype_relevance_score": PHENOTYPE_RELEVANCE_SCORE.get(relevance, 0.1),
         "mapping_confidence_score": worst_mapping,
-        "quality_score": _clip01(1 - len(quality_flags) / 5.0),
+        "quality_score": quality_score_from_flags(quality_flags, per_record_quality_flags),
         "heterogeneity_penalty": _clip01(
             (meta_row.get("i_squared") if meta_row.get("i_squared") is not None and meta_row.get("i_squared") == meta_row.get("i_squared") else 0.0) / 100.0
         ),

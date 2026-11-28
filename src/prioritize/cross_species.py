@@ -44,6 +44,7 @@ from .scoring import (
     _clip01,
     _saturating,
     conservative_relevance,
+    penalty_quality_flags,
     significance_p_value,
 )
 
@@ -141,7 +142,7 @@ def compute_components(row: dict, species: pd.DataFrame, relevance: str) -> dict
     # Quality is judged per species, on that species' own gene-level flags: a
     # union across species grows with every study added and would fail the
     # gate however good each species' evidence was. The weakest species decides.
-    per_species_flags = [len(set(_split(v))) for v in species.get("quality_flags_union", [])]
+    per_species_flags = [len(penalty_quality_flags(_split(v))) for v in species.get("quality_flags_union", [])]
     n = pd.to_numeric(species.get("total_sample_size", pd.Series(dtype=float)), errors="coerce").fillna(0)
     i2 = row.get("i_squared_between_species")
     return {

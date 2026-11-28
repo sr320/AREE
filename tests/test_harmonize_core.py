@@ -75,3 +75,12 @@ def test_statistical_guards_and_deterministic_sort():
         "feature_id_standardized": ["G3", "G2", "G1"],
     })
     assert sort_candidates(df)["feature_id_standardized"].tolist() == ["G1", "G2", "G3"]
+
+
+def test_source_file_ref_is_repo_relative_inside_repo():
+    from harmonize.schema import source_file_ref
+
+    ref = source_file_ref(REPO_ROOT / "README.md")
+    path_part, checksum = ref.split("#sha256:", 1)
+    assert path_part == "README.md"
+    assert len(checksum) == 64

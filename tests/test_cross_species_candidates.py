@@ -241,3 +241,30 @@ def test_quality_is_judged_per_species_not_on_the_union():
     row = ranked.iloc[0]
     assert row["component_quality_score"] == pytest.approx(0.6)
     assert row["tier"] == "cross_species_convergence"
+
+
+def test_raw_data_available_does_not_penalize_cross_species_quality():
+    a = _gene("101", OYSTER, 1.2, 0.2, k=2, p=1e-4) | {
+        "quality_flags_union": "raw_data_available|low_replication|single_timepoint|tank_level_replication"
+    }
+    b = _gene("201", MUSSEL, 0.9, 0.25, k=2, p=1e-3) | {"quality_flags_union": "raw_data_available"}
+    ranked, _, _ = _rank(a, b)
+    row = ranked.iloc[0]
+    assert row["component_quality_score"] == pytest.approx(0.4)
+    assert row["tier"] == "cross_species_convergence"
+
+
+def test_emerging_card_with_met_replication_gate_does_not_claim_single_study():
+    a = _gene("101", OYSTER, 1.2, 0.2, k=3, p=1e-4, classification="exposure_only") | {
+        "quality_flags_union": "low_replication|single_timepoint|tank_level_replication|unbalanced_design"
+    }
+    b = _gene("201", MUSSEL, 0.9, 0.25, k=2, p=1e-3, classification="exposure_only")
+    ranked, species, evidence = _rank(a, b)
+    row = ranked.iloc[0].to_dict()
+    assert row["tier"] == "cross_species_emerging"
+    assert bool(row["meets_replication_gate"]) is True
+    assert row["gates_failed"] == "phenotype_relevance|quality"
+    text = card_markdown(row, species_rows_for_card(row, species, evidence), "Thermal tolerance",
+                         {"run": "orthofinder_testrun"})
+    assert "rests on a single study" not in text
+    assert "quality caveats" in text
