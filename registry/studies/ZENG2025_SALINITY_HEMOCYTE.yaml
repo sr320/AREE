@@ -1,71 +1,160 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# THIRD REAL HARD CLAM (Mercenaria mercenaria) STUDY, claimed 2026-11-28 on
+# Pori from the WP5 backlog (docs/candidate_studies_mussels_clams.md, Tier 1 B:
+# hard clam salinity, PRJNA1288005). It is the last of the three hard clam
+# salinity studies listed there, after ZHOU2023_SALINITY_GILL and
+# ZENG2024_SALINITY_GILL. Same University of Florida group as ZENG2024 but a
+# separate acute experiment, and hemocytes rather than gill, so it pools with
+# the two gill studies only across tissue.
+#
+# PUBLICATION: Zeng Y, Zeng X, Yee JC, Yang H (2025) Fish Shellfish Immunol
+# 166:110609, doi 10.1016/j.fsi.2025.110609 (PubMed 40752840). Only the
+# abstract was read. Adult northern quahogs were challenged at 5, 15, 25
+# (control), 35 and 45 ppt; hemocyte RNA-seq was done after 72 h. No clam died
+# at 5-35 ppt; all died by day 7 at 45 ppt.
+#
+# DESIGN AS DEPOSITED (BioSamples and run report, checked 2026-11-28).
+# Hemocytes, collected 2023-09; origin not collected. Five groups, three
+# libraries each, one BioSample per library. The sample aliases and isolates
+# number replicates 1, 3, 5 (e.g. 45-1, 45-3, 45-5) while the library names
+# number them 1/2, 2/3, 4 (S45_1, S45_2, S45_4), and the submitted file names
+# follow neither (two S45 files are named 45-1). The salinity always agrees,
+# so group membership is not in doubt; only replicate numbering is. The sample
+# sheet keys on library_name (sample_id S25_1 etc., condition S5 ... S45).
+#
+# TWO COMPARISONS, PRESPECIFIED 2026-11-28, BEFORE ANY DATA WERE DOWNLOADED.
+#   hyposal_15_vs_25ppt_72h (S15 vs S25) is meta_analysis_primary: 15 vs 25
+#   ppt matches ZENG2024_SALINITY_GILL's primary step, as the backlog plans.
+#   hyposal_5_vs_25ppt_72h (S5 vs S25) is secondary, the severe step.
+# The 35 and 45 ppt groups (6 runs) are registered in the sample sheet but
+# not downloaded. 45 ppt is a lethal exposure (100% mortality by day 7), so
+# its 72 h transcriptomes are of animals that went on to die.
+# ---------------------------------------------------------------------------
 
 study_id: ZENG2025_SALINITY_HEMOCYTE
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.1016/j.fsi.2025.110609"
   bioproject: "PRJNA1288005"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR34408593-SRR34408607 (15 RNA-seq runs; 9 used: 5, 15 and 25 ppt)"
+  ena: "PRJNA1288005"
   proteomexchange: null
-  other: null
+  other: "BioSamples SAMN49741807-SAMN49741835 (one per library, odd numbers). PubMed 40752840."
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
-species: "Crassostrea gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+citation: "Zeng Y, Zeng X, Yee JC, Yang H (2025). Immune function and transcriptome of hemocytes in northern quahogs Mercenaria mercenaria in response to acute salinity challenges. Fish & Shellfish Immunology 166:110609. https://doi.org/10.1016/j.fsi.2025.110609"
+
+species: "Mercenaria mercenaria"
+strain_or_population: "Adult northern quahogs held by the University of Florida group (Gainesville, per the paper's affiliation); source population, broodstock line and sex not collected in the BioSamples."
+
+genome_assembly: "MADL_Memer_1"
+annotation_version: "GCF_021730395.1-RS_2023_01"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq 6000, paired-end; 102.1 GB FASTQ reported by ENA for all 15 runs, 34.2-53.3 M read pairs per run."
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 15 libraries are public in ENA/SRA under PRJNA1288005. No processed results are deposited with the BioProject. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
+qc_status: "in_progress"
+analysis_status: "in_progress"
 
 comparisons:
-  - comparison_id: "comp1"
-    tissue: "gill"
+  - comparison_id: "hyposal_15_vs_25ppt_72h"
+    tissue: "hemocytes"
     life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
-    stressor_standardized: "temperature"
-    exposure_intensity: null
-    exposure_duration: null
+    stressor_original: "Acute salinity challenge at 15 ppt vs 25 ppt control, hemocyte RNA-seq after 72 h (paper abstract); aliases 15-1/3/5 vs 25-1/3/5, libraries S15_* vs S25_*."
+    stressor_standardized: "salinity"
+    exposure_intensity: "15 ppt vs 25 ppt"
+    exposure_duration: "72 h"
     exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
-    phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
+    control_condition: "Hemocytes of adult clams held 72 h at 25 ppt (S25_1, S25_2, S25_4), one clam per library."
+    treatment_condition: "Hemocytes of adult clams 72 h after transfer to 15 ppt (S15_1, S15_3, S15_4), one clam per library. Transfer rate not read."
+    phenotype: "salinity_tolerance"
+    phenotype_direction: "not_applicable"
     phenotype_unit: null
-    resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
+    resilience_classification: "exposure_only"
     contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+    meta_analysis_primary: true
+  - comparison_id: "hyposal_5_vs_25ppt_72h"
+    tissue: "hemocytes"
+    life_stage: "adult"
+    stressor_original: "Acute salinity challenge at 5 ppt vs 25 ppt control, hemocyte RNA-seq after 72 h (paper abstract); aliases 5-1/3/5 vs 25-1/3/5, libraries S5_* vs S25_*."
+    stressor_standardized: "salinity"
+    exposure_intensity: "5 ppt vs 25 ppt"
+    exposure_duration: "72 h"
+    exposure_timing: null
+    control_condition: "Hemocytes of adult clams held 72 h at 25 ppt (S25_1, S25_2, S25_4), one clam per library."
+    treatment_condition: "Hemocytes of adult clams 72 h after transfer to 5 ppt (S5_2, S5_3, S5_4), one clam per library."
+    phenotype: "salinity_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
     results_file: null
 
-quality_flags: []
-limitations: null
+quality_flags:
+  - raw_data_available
+  - low_replication
+  - single_timepoint
+  - ambiguous_phenotype_definition
+
+limitations: >
+  (1) Exposure only. No clam died at 5-35 ppt, and the hemocyte assays were
+  group-level, not tied to the sequenced animals, so the comparisons are
+  salinity responses, not tolerance.
+  (2) Replicate numbering is inconsistent across the deposit (aliases 1/3/5,
+  library names 1/2/4, file names neither). Group membership agrees
+  everywhere; individual replicate identity cannot be matched to the
+  paper's animal numbers.
+  (3) Hemocytes, not gill: pooling with ZHOU2023_SALINITY_GILL and
+  ZENG2024_SALINITY_GILL crosses tissue.
+  (4) Only the abstract was read. Transfer rate, acclimation and housing are
+  not recorded; if each salinity was one tank, group is confounded with tank
+  (add tank_level_replication if the methods show this).
+  (5) n = 3 clams per group. The two comparisons share the S25 control
+  libraries, so they are not independent of each other.
+  (6) The 35 and 45 ppt groups are registered in the sample sheet but not
+  analysed.
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-11-28"
-  curation_notes: null
-  source_links: []
+  curation_notes: >
+    Claimed on Pori with `aree start-study --accession PRJNA1288005 --study-id
+    ZENG2025_SALINITY_HEMOCYTE` (draft PR #135). Sample sheet and FASTQ
+    manifest generated with `aree fetch-samplesheet --bioproject PRJNA1288005
+    --study ZENG2025_SALINITY_HEMOCYTE --label-field library_name
+    --label-pattern '^(?P<group>S(?:5|15|25|35|45))_(?P<rep>[0-9])$'
+    --condition-attribute group --attribute isolate --attribute tissue
+    --attribute collection_date --library-strategy RNA-Seq`. library_name
+    was used rather than sample_alias so condition levels do not start with
+    a digit.
+    LABEL CHECK: every library's salinity agrees with its sample alias and
+    isolate; replicate numbers differ (see header). 15 distinct BioSamples,
+    3 per group, all tissue hemocyte, collected 2023-09. Run
+    scripts/check_replicate_dispersion.py after quantification to rule out
+    duplicated libraries.
+    MAPPING: life_stage adult (paper). phenotype salinity_tolerance is the
+    axis term for salinity; exposure_only because no outcome separated the
+    sequenced animals. 5 ppt is reduced salinity, not freshwater, so the
+    stressor is salinity. exposure_duration from the abstract.
+    PRIMARY COMPARISON prespecified on 2026-11-28 before any data were
+    downloaded (see header).
+    STORAGE (Pori): raw FASTQ, Nextflow work and stage are on
+    /Volumes/ST5/aree. The GCF_021730395.1 reference bundle and Salmon index
+    there were built for ZHOU2023_SALINITY_GILL and are reused.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1288005"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1288005"
+    - "https://doi.org/10.1016/j.fsi.2025.110609"
+    - "https://pubmed.ncbi.nlm.nih.gov/40752840/"
