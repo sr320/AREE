@@ -31,6 +31,7 @@ import shutil
 import socket
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass
@@ -165,8 +166,19 @@ def plan(files: list[ManifestFile], dest: Path) -> dict:
 
 
 def _http_fetch(url: str, part: Path, offset: int) -> None:
-    """Append url's bytes from `offset` to `part`."""
-    req = urllib.request.Request(url, headers={"Range": f"bytes={offset}-"} if offset else {})
+    """Append url's bytes from `offset` to `part`.
+
+    A file:// URL (a mirror on a locally mounted disk) is copied directly:
+    urllib's file handler looks up the machine's own hostname, which fails
+    intermittently on a Mac whose name is not in DNS ([Errno 8]).
+    """
+    if url.startswith("file://"):
+        src = Path(urllib.request.url2pathname(urllib.parse.urlparse(url).path))
+        with open(src, "rb") as inp, open(part, "ab" if offset else "wb") as out:
+            inp.seek(offset)
+            shutil.copyfileobj(inp, out, length=CHUNK)
+        return
+    req =urllib.request.Request(url, headers={"Range": f"bytes={offset}-"} if offset else {})
     with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:  # noqa: S310 - manifest / data host URLs
         if offset and resp.status != 206:
             # Server ignored the range: start over rather than append a second copy.
