@@ -1,71 +1,310 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# Eastern oyster (Crassostrea virginica) mantle after Perkinsus marinus
+# (Dermo) injection, in two full-sib families with divergent Dermo resistance:
+# ABC/VIMS 2014 families 242 and 266. Proestou & Sullivan 2020, Fish &
+# Shellfish Immunology 96:141-151 (USDA ARS, Kingston RI). BioProject
+# PRJNA590205, public 2020-01-15. Listed in docs/candidate_studies.md
+# (2026-11-27 update) as the first public Dermo-resistance contrast for AREE.
+#
+# DESIGN, all from the deposit. Each BioSample's title gives treatment, family
+# and time point ("Control group biological replicate for breed 266 at time
+# point 36 hours"); its attributes give breed (ABC_VIMS_Family_2014_242/266),
+# Treament (sic), Batch (2015/2017), collection_date and Replicate. design.tsv
+# cross-checks all of them: collection dates 2015-06-26, 07-01 and 07-22 match
+# 36 h, 7 d and 28 d; aliases DA* are family 242 and LB* family 266.
+# 2 families x 2 treatments (control, injected) x 3 time points, 5-6 oysters
+# per cell, one library per oyster (62 BioSamples, 62 runs), mantle,
+# 1-year-old oysters, Virginia.
+#
+# SEQUENCING BATCH. Libraries were sequenced in 2015 and 2017. Every
+# family x treatment x time cell has libraries from both batches (2-3 each),
+# so batch is not confounded with any factor and is fitted as a covariate in
+# every comparison.
+#
+# RESISTANCE LABEL. The deposit does not say which family is resistant. Per the
+# paper (curator's reading, 2026-11-28), family 266 is Dermo-resistant and
+# family 242 susceptible. The family contrasts were fixed as F266 vs F242
+# before the label was known; only phenotype_direction (increase) and the
+# exposure_response primary (the susceptible family, F242) depend on it.
+qc_status: "not_started"
+analysis_status: "in_progress"
 
 study_id: PROESTOU2020_DERMO_FAM
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.1016/j.fsi.2019.12.001"
   bioproject: "PRJNA590205"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR10482811-SRR10482880 (62 runs)"
+  ena: "PRJNA590205"
   proteomexchange: null
-  other: null
+  other: "PMID 31809834; 62 BioSamples SAMN13321252-SAMN13321313 (design in sample title and attributes)"
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
-species: "Crassostrea gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+citation: "Proestou DA, Sullivan ME (2020). Variation in global transcriptomic response to Perkinsus marinus infection among eastern oyster families highlights potential mechanisms of disease resistance. Fish & Shellfish Immunology 96:141-151. https://doi.org/10.1016/j.fsi.2019.12.001"
+
+species: "Crassostrea virginica"
+strain_or_population: "Two full-sib families from the ABC/VIMS (Aquaculture Breeding Technology Center, Virginia Institute of Marine Science) 2014 breeding program: 266 (Dermo-resistant) and 242 (susceptible), per the paper; 1-year-old oysters."
+
+genome_assembly: "GCF_053477285.1"
+annotation_version: "GCF_053477285.1-RS_2025_12"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "Illumina HiSeq 2500, paired-end 125 bp, poly(A) selected, 6.3-10 M read pairs per library, 87 GB FASTQ for 62 runs; sequenced in two batches (2015, 2017)"
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 62 runs are public in ENA/SRA under PRJNA590205. The paper's DE tables are behind the publisher's paywall and were not used. design.tsv parses family, treatment and time point from the BioSample titles and checks them against the attributes. Sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
-
+# ---------------------------------------------------------------------------
+# Comparisons, prespecified 2026-11-28 before any read was downloaded.
+#
+# condition = family_treatment_timepoint (e.g. F242_injected_d07). Arms that
+# span time points pool the three levels and fit ~ batch + timepoint +
+# condition; single-time-point arms fit ~ batch + condition.
+#
+# Exposure responses (injected vs control, within a family), pooled over the
+# 28-day course and at each time point. meta_analysis_primary for
+# exposure_response is the SUSCEPTIBLE family's pooled response (the rule is
+# fixed now; it is the family whose disease outcome the challenge produces).
+# Per-time-point comparisons are kept for the time course.
+#
+# Family contrasts (F266 as treatment arm, F242 as control arm), pooled over
+# time, among controls (baseline_phenotype_difference) and among injected
+# oysters (phenotype_difference_under_exposure). Each is the primary of its
+# contrast type. Family is one full-sib family per arm, so family carries
+# every genetic and rearing difference besides resistance.
+# ---------------------------------------------------------------------------
 comparisons:
-  - comparison_id: "comp1"
-    tissue: "gill"
-    life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
-    stressor_standardized: "temperature"
+  - comparison_id: "f242_injected_vs_control"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "Perkinsus marinus injection vs control, family 242, sampled 36 h, 7 d and 28 d after injection (BioSample title and Treament attribute)"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "36 h to 28 d after a single injection"
+    exposure_timing: "pooled over 36 h, 7 d and 28 d post-injection; time point and batch fitted as covariates"
+    control_condition: "Family 242, control, 5-6 per time point (16)"
+    treatment_condition: "Family 242, P. marinus injected, 5 per time point (15)"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: null
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 31
+    biological_replicates: 15
+    meta_analysis_primary: true   # susceptible family's pooled response
+    results_file: "data/studies/PROESTOU2020_DERMO_FAM/PROESTOU2020_DERMO_FAM_f242_injected_vs_control_dge_standardized.tsv"
+
+  - comparison_id: "f266_injected_vs_control"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "Perkinsus marinus injection vs control, family 266, sampled 36 h, 7 d and 28 d after injection (BioSample title and Treament attribute)"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "36 h to 28 d after a single injection"
+    exposure_timing: "pooled over 36 h, 7 d and 28 d post-injection; time point and batch fitted as covariates"
+    control_condition: "Family 266, control, 5 per time point (15)"
+    treatment_condition: "Family 266, P. marinus injected, 5 per time point (15)"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: null
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 30
+    biological_replicates: 15
+    results_file: "data/studies/PROESTOU2020_DERMO_FAM/PROESTOU2020_DERMO_FAM_f266_injected_vs_control_dge_standardized.tsv"
+
+  - comparison_id: "f242_injected_vs_control_h36"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "Perkinsus marinus injection vs control, family 242, 36 h after injection"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "36 h"
+    exposure_timing: "36 h post-injection (collected 2015-06-26)"
+    control_condition: "Family 242, control, 36 h (5)"
+    treatment_condition: "Family 242, P. marinus injected, 36 h (5)"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: null
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 10
+    biological_replicates: 5
+    results_file: "data/studies/PROESTOU2020_DERMO_FAM/PROESTOU2020_DERMO_FAM_f242_injected_vs_control_h36_dge_standardized.tsv"
+
+  - comparison_id: "f242_injected_vs_control_d07"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "Perkinsus marinus injection vs control, family 242, 7 d after injection"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "7 d"
+    exposure_timing: "7 d post-injection (collected 2015-07-01)"
+    control_condition: "Family 242, control, 7 d (6)"
+    treatment_condition: "Family 242, P. marinus injected, 7 d (5)"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: null
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 11
+    biological_replicates: 5
+    results_file: "data/studies/PROESTOU2020_DERMO_FAM/PROESTOU2020_DERMO_FAM_f242_injected_vs_control_d07_dge_standardized.tsv"
+
+  - comparison_id: "f242_injected_vs_control_d28"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "Perkinsus marinus injection vs control, family 242, 28 d after injection"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "28 d"
+    exposure_timing: "28 d post-injection (collected 2015-07-22)"
+    control_condition: "Family 242, control, 28 d (6)"
+    treatment_condition: "Family 242, P. marinus injected, 28 d (5)"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: null
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 11
+    biological_replicates: 5
+    results_file: "data/studies/PROESTOU2020_DERMO_FAM/PROESTOU2020_DERMO_FAM_f242_injected_vs_control_d28_dge_standardized.tsv"
+
+  - comparison_id: "f266_injected_vs_control_h36"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "Perkinsus marinus injection vs control, family 266, 36 h after injection"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "36 h"
+    exposure_timing: "36 h post-injection (collected 2015-06-26)"
+    control_condition: "Family 266, control, 36 h (5)"
+    treatment_condition: "Family 266, P. marinus injected, 36 h (5)"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: null
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 10
+    biological_replicates: 5
+    results_file: "data/studies/PROESTOU2020_DERMO_FAM/PROESTOU2020_DERMO_FAM_f266_injected_vs_control_h36_dge_standardized.tsv"
+
+  - comparison_id: "f266_injected_vs_control_d07"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "Perkinsus marinus injection vs control, family 266, 7 d after injection"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "7 d"
+    exposure_timing: "7 d post-injection (collected 2015-07-01)"
+    control_condition: "Family 266, control, 7 d (5)"
+    treatment_condition: "Family 266, P. marinus injected, 7 d (5)"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: null
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 10
+    biological_replicates: 5
+    results_file: "data/studies/PROESTOU2020_DERMO_FAM/PROESTOU2020_DERMO_FAM_f266_injected_vs_control_d07_dge_standardized.tsv"
+
+  - comparison_id: "f266_injected_vs_control_d28"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "Perkinsus marinus injection vs control, family 266, 28 d after injection"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "28 d"
+    exposure_timing: "28 d post-injection (collected 2015-07-22)"
+    control_condition: "Family 266, control, 28 d (5)"
+    treatment_condition: "Family 266, P. marinus injected, 28 d (5)"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: null
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 10
+    biological_replicates: 5
+    results_file: "data/studies/PROESTOU2020_DERMO_FAM/PROESTOU2020_DERMO_FAM_f266_injected_vs_control_d28_dge_standardized.tsv"
+
+  - comparison_id: "f266_vs_f242_control"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "Family contrast without the parasite: ABC/VIMS 2014 family 266 vs family 242, control oysters at 36 h, 7 d and 28 d (BioSample breed attribute)"
+    stressor_standardized: "pathogen_challenge"
     exposure_intensity: null
     exposure_duration: null
-    exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
-    phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
-    phenotype_unit: null
+    exposure_timing: "baseline (control arm of the challenge); time point and batch fitted as covariates"
+    control_condition: "Family 242, control, all time points (16)"
+    treatment_condition: "Family 266, control, all time points (15)"
+    phenotype: "disease_resistance"
+    phenotype_direction: "increase"  # F266 (treatment arm) is the resistant family
+    phenotype_unit: "family Dermo-resistance phenotype as stated in the paper"
     resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
-    contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
-    results_file: null
+    contrast_type: "baseline_phenotype_difference"
+    sample_size: 31
+    biological_replicates: 15
+    meta_analysis_primary: true
+    results_file: "data/studies/PROESTOU2020_DERMO_FAM/PROESTOU2020_DERMO_FAM_f266_vs_f242_control_dge_standardized.tsv"
 
-quality_flags: []
-limitations: null
+  - comparison_id: "f266_vs_f242_injected"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "Family contrast under challenge: ABC/VIMS 2014 family 266 vs family 242, P. marinus-injected oysters at 36 h, 7 d and 28 d (BioSample breed attribute)"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "36 h to 28 d after a single injection"
+    exposure_timing: "pooled over 36 h, 7 d and 28 d post-injection; time point and batch fitted as covariates"
+    control_condition: "Family 242, P. marinus injected, all time points (15)"
+    treatment_condition: "Family 266, P. marinus injected, all time points (15)"
+    phenotype: "disease_resistance"
+    phenotype_direction: "increase"  # F266 (treatment arm) is the resistant family
+    phenotype_unit: "family Dermo-resistance phenotype as stated in the paper"
+    resilience_classification: "resilience"
+    contrast_type: "phenotype_difference_under_exposure"
+    sample_size: 30
+    biological_replicates: 15
+    meta_analysis_primary: true
+    results_file: "data/studies/PROESTOU2020_DERMO_FAM/PROESTOU2020_DERMO_FAM_f266_vs_f242_injected_dge_standardized.tsv"
+
+quality_flags:
+  - raw_data_available
+  - family_level_replication   # family contrasts: one full-sib family per arm
+
+limitations: >
+  (1) The family contrasts compare one full-sib family with one other: every
+  genetic and rearing difference between the two families is confounded with
+  Dermo resistance, so they are family-level associations, not mechanisms.
+  (2) Libraries were sequenced in two batches (2015, 2017); batch is balanced
+  across every cell and fitted as a covariate, but cannot be fully removed.
+  (3) The P. marinus dose, tank layout and temperature are in the paper's
+  methods, not the deposit, and are not recorded here until read from the
+  paper. (4) Parasite load of the sequenced oysters is not in the deposit, so
+  infection success per animal cannot be checked. (5) Per-time-point
+  comparisons have 5 vs 5-6 oysters.
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-11-28"
-  curation_notes: null
-  source_links: []
+  curation_notes: >
+    Claimed on Hete with `aree start-study --accession PRJNA590205 --study-id
+    PROESTOU2020_DERMO_FAM` (draft PR sr320/AREE#134). Sample sheet and FASTQ
+    manifest from live ENA metadata with `aree fetch-samplesheet`, joining
+    design.tsv on the BioSample alias: 62 runs, 62 samples, 5-6 per family x
+    treatment x time point. The publisher page could not be read from this
+    machine (ScienceDirect HTTP 403); the resistance label (266 resistant,
+    242 susceptible) comes from the curator's reading of the paper on
+    2026-11-28. The open-access follow-up (Proestou et al. 2023, Front Genet
+    14:1054558, doi 10.3389/fgene.2023.1054558) uses a different 2018 cohort
+    and does not number these families. Comparisons, the primary rule and
+    the batch and time covariates were fixed before any FASTQ was
+    downloaded.
+  source_links:
+    - "https://doi.org/10.1016/j.fsi.2019.12.001"
+    - "https://pubmed.ncbi.nlm.nih.gov/31809834"
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA590205"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA590205"
