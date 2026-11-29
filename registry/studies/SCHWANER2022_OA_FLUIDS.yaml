@@ -29,10 +29,10 @@
 #   oa_vs_ambient_hemolymph_1yr (Hemo_OA vs Hemo_Control) is
 #   meta_analysis_primary: hemolymph cells are the compartment shared with
 #   the other hard clam hemocyte study (ZENG2025_SALINITY_HEMOCYTE).
-#   oa_vs_ambient_epf_1yr (EPF_OA vs EPF_Control) is secondary. It needs the
-#   tissue term extrapallial_fluid_cells (vocabulary PR #139) and is added to
-#   `comparisons` at curation once that term is on main. Both fluids are
-#   downloaded and run now.
+#   oa_vs_ambient_epf_1yr (EPF_OA vs EPF_Control) is secondary. Its tissue
+#   term extrapallial_fluid_cells was added in vocabulary PR #139 (merged
+#   2026-11-29, before any data were downloaded). Both fluids are downloaded
+#   and run.
 # ---------------------------------------------------------------------------
 
 study_id: SCHWANER2022_OA_FLUIDS
@@ -88,6 +88,24 @@ comparisons:
     biological_replicates: 8
     results_file: null
     meta_analysis_primary: true
+  - comparison_id: "oa_vs_ambient_epf_1yr"
+    tissue: "extrapallial_fluid_cells"
+    life_stage: "adult"
+    stressor_original: "Continuous exposure for one year to acidified seawater (mean pH ~7.27, pCO2 ~2700 ppm) vs ambient (mean pH ~8.01, pCO2 ~600 ppm) in an open flow-through system with natural diel and seasonal fluctuation; cells pelleted from extrapallial fluid. Aliases EPF_OA_1-8 vs EPF_Control_1-8."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH ~7.27 vs ~8.01 (pCO2 ~2700 vs ~600 ppm), annual means"
+    exposure_duration: "one year"
+    exposure_timing: null
+    control_condition: "Extrapallial fluid cells of adult clams held one year in ambient flow-through seawater (4 tanks), EPF_Control_1-8, one clam per library; same clams as Hemo_Control_1-8 per the paper."
+    treatment_condition: "Extrapallial fluid cells of adult clams held one year in acidified flow-through seawater (4 tanks), EPF_OA_1-8, one clam per library; same clams as Hemo_OA_1-8 per the paper."
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 16
+    biological_replicates: 8
+    results_file: null
 
 quality_flags:
   - raw_data_available
