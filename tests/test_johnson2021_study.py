@@ -82,7 +82,7 @@ def test_design_matches_the_biosamples(samplesheet):
 
 
 def test_four_oysters_per_cell(samplesheet):
-    assert Counter(r["condition"] for r in samplesheet) == {g: 4 for g in GROUPS}
+    assert Counter(r["condition"] for r in samplesheet) == dict.fromkeys(GROUPS, 4)
 
 
 def test_comparisons_classes_and_primary(study):
