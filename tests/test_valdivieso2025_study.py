@@ -3,10 +3,11 @@
 EM-seq of gill and mantle biopsies taken from the same 10 oysters before (T0)
 and after (T1) an experimental POMS challenge, each oyster classed resistant or
 susceptible by its own outcome (ENA PRJEB81880; Valdivieso et al. 2025).
-Registered before any reanalysis. These tests pin the deposited design and the
-curation decisions that are easy to erode later: individuals (not families) as
-replicates, one resistant and one susceptible animal per population, the
-contrast type of each comparison, and gill as the primary within each type.
+These tests pin the deposited design and the curation decisions that are easy
+to erode later: individuals (not families) as replicates, one resistant and one
+susceptible animal per population, the contrast type of each comparison, gill
+as the primary within each type, population blocking as the pairing, and the
+archived reanalysis (a null in all eight comparisons).
 """
 from __future__ import annotations
 
@@ -120,7 +121,8 @@ def test_comparisons_contrast_types_and_primaries(study):
         assert c["stressor_standardized"] == "pathogen_challenge"
         # Individuals are the replicates: 5 per arm, 10 libraries per comparison.
         assert c["sample_size"] == 10 and c["biological_replicates"] == 5
-        assert c["results_file"] is None
+        assert c["results_file"] == (
+            f"data/studies/{STUDY_ID}/{STUDY_ID}_{cid}_dmr_standardized.tsv.gz")
     # Exactly one primary per contrast type, and it is the gill comparison.
     primaries = Counter(c["contrast_type"] for c in comps.values() if c.get("meta_analysis_primary"))
     assert primaries == Counter({t: 1 for t, _ in EXPECTED_CONTRASTS.values()})
@@ -142,21 +144,48 @@ def test_phenotype_and_classification_by_contrast(study):
             assert "susceptible" in c["control_condition"]
 
 
-def test_reanalysis_claimed_qc_pending(study):
+def test_reanalysis_harmonized_with_warnings(study):
     assert study["analysis_mode"] == "raw_reanalysis"
-    assert study["analysis_status"] == "in_progress"
-    assert study["qc_status"] == "not_started"
+    assert study["analysis_status"] == "harmonized"
+    # Warnings: the code-21 genotype-concordance check has not been run.
+    assert study["qc_status"] == "passed_with_warnings"
+    assert "low_replication" in study["quality_flags"]
     assert study["accessions"]["doi"] == "10.1016/j.scitotenv.2025.178385"
     # The phenotype is individual, not family-level.
     assert "family_level_replication" not in study["quality_flags"]
 
 
-def test_individuals_are_replicates_no_replicate_unit():
+def test_individuals_are_replicates_paired_by_population():
     config = (REPO_ROOT / "config" / f"{STUDY_ID}.config").read_text()
     params = config.split("params {", 1)[1].split("process {", 1)[0]
     assert "replicate_unit" not in params
-    assert "design_sheet" not in params
+    assert "block_by     = 'population'" in params
+    assert "dmr_engine        = 'limma'" in params
     assert "resistant_vs_susceptible_gill_t0" in params
+
+
+@pytest.mark.parametrize("cid", sorted(EXPECTED_CONTRASTS))
+def test_archived_results_are_blocked_limma_nulls(study, cid):
+    import gzip
+
+    comp = next(c for c in study["comparisons"] if c["comparison_id"] == cid)
+    with gzip.open(REPO_ROOT / comp["results_file"], "rt") as fh:
+        rows = list(csv.DictReader(fh, delimiter="\t"))
+    assert len(rows) > 80000
+    genes = [r for r in rows if r["region_id"].startswith("GENE_")]
+    assert len(genes) > 27000 and len({r["gene_id"] for r in genes}) == len(genes)
+    assert {r["analysis_method"] for r in rows} == {"limma_blocked_pooled_genes"}
+    # Poolable: every unit has a standard error and an unadjusted p-value.
+    assert all(r["se_meth_diff_percent"] not in ("", "NA") for r in rows)
+    assert all(r["pvalue"] not in ("", "NA") for r in rows)
+    assert min(float(r["qvalue"]) for r in rows) > 0.05
+    with open(STUDY_DIR / f"{STUDY_ID}_{cid}_dmr_qc.tsv") as fh:
+        qc = next(csv.DictReader(fh, delimiter="\t"))
+    assert qc["block_by"] == "population" and qc["n_blocks"] == "5"
+    assert qc["n_samples"] == "10" and qc["n_significant_regions"] == "0"
+    manifest = json.loads((STUDY_DIR / f"{STUDY_ID}_{cid}_workflow_manifest.json").read_text())
+    assert manifest["warnings"] == []
+    assert manifest["parameters"]["comparison_id"] == cid
 
 
 def test_fastq_manifest_covers_every_run_paired_with_md5s(samplesheet):

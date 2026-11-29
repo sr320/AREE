@@ -13,8 +13,11 @@
 #
 # Registered from the deposited ENA metadata (PRJEB81880) and the published
 # paper (HAL hal-04901984, CC BY 4.0, which states the PRJEB81880 accession;
-# methods read 2026-10-18). NOT YET RUN: 40 paired-end libraries, 624.9 GB of
-# FASTQ; see config/VALDIVIESO2025_POMS_RS_EMSEQ.config.
+# methods read 2026-10-18). Reanalyzed on Klone 2026-11-27..28 (40 paired-end
+# libraries, 624.9 GB of FASTQ; settings in
+# config/VALDIVIESO2025_POMS_RS_EMSEQ.config and run/klone.config). RESULT: a
+# null. No gene or 1 kb tile reaches q < 0.05 in any of the eight comparisons
+# (smallest q 0.24), with population blocked; see curation_notes.
 
 study_id: VALDIVIESO2025_POMS_RS_EMSEQ
 simulated: false
@@ -49,8 +52,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 40 runs are public in ENA under PRJEB81880 (first public 2024-11-06), all with ENA-generated FASTQ and MD5s. The paper's supplementary tables (S5-S18) list DSS DMRs and genes per comparison; they were not retrieved or inspected for this registration. They are significance-filtered DMR calls on cgigas_uk_roslin_v1 coordinates, so this study is registered for raw reanalysis. Sample sheet, methylKit sample sheet and FASTQ manifest were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "in_progress"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 # ---------------------------------------------------------------------------
 # DESIGN AS DEPOSITED AND PUBLISHED. 40 libraries, parsed from
@@ -77,9 +80,10 @@ analysis_status: "in_progress"
 # REPLICATION. Replicates are individual oysters: 5 per phenotype class. The
 # design is paired twice over: R and S are matched by population (the paper's
 # PCA clusters samples by population of origin), and T1 is paired with T0
-# within each animal. The registered DMR engines fit an unpaired two-group
-# contrast with no blocking term, so a run as configured would ignore both
-# pairings. See limitations (1).
+# within each animal. Both pairings are modeled by one blocking term: limma
+# fits ~ population + treatment. In R vs S each population holds one R and
+# one S animal; in T1 vs T0 the phenotype class is fixed, so each population
+# holds exactly one animal, sampled twice. See limitations (1).
 #
 # PRIMARY COMPARISONS (chosen before any AREE result; see curation_notes):
 # gill within each contrast type, and the susceptible arm for the response.
@@ -103,7 +107,7 @@ comparisons:
     contrast_type: "baseline_phenotype_difference"
     sample_size: 10
     biological_replicates: 5
-    results_file: null
+    results_file: "data/studies/VALDIVIESO2025_POMS_RS_EMSEQ/VALDIVIESO2025_POMS_RS_EMSEQ_resistant_vs_susceptible_gill_t0_dmr_standardized.tsv.gz"
     meta_analysis_primary: true
 
   - comparison_id: "resistant_vs_susceptible_mantle_t0"
@@ -123,7 +127,7 @@ comparisons:
     contrast_type: "baseline_phenotype_difference"
     sample_size: 10
     biological_replicates: 5
-    results_file: null
+    results_file: "data/studies/VALDIVIESO2025_POMS_RS_EMSEQ/VALDIVIESO2025_POMS_RS_EMSEQ_resistant_vs_susceptible_mantle_t0_dmr_standardized.tsv.gz"
     meta_analysis_primary: false
 
   # --- phenotype_difference_under_exposure: resistant vs susceptible at T1 --
@@ -144,7 +148,7 @@ comparisons:
     contrast_type: "phenotype_difference_under_exposure"
     sample_size: 10
     biological_replicates: 5
-    results_file: null
+    results_file: "data/studies/VALDIVIESO2025_POMS_RS_EMSEQ/VALDIVIESO2025_POMS_RS_EMSEQ_resistant_vs_susceptible_gill_t1_dmr_standardized.tsv.gz"
     meta_analysis_primary: true
 
   - comparison_id: "resistant_vs_susceptible_mantle_t1"
@@ -164,7 +168,7 @@ comparisons:
     contrast_type: "phenotype_difference_under_exposure"
     sample_size: 10
     biological_replicates: 5
-    results_file: null
+    results_file: "data/studies/VALDIVIESO2025_POMS_RS_EMSEQ/VALDIVIESO2025_POMS_RS_EMSEQ_resistant_vs_susceptible_mantle_t1_dmr_standardized.tsv.gz"
     meta_analysis_primary: false
 
   # --- exposure_response: T1 vs T0 within each phenotype and tissue ---------
@@ -186,7 +190,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 10
     biological_replicates: 5
-    results_file: null
+    results_file: "data/studies/VALDIVIESO2025_POMS_RS_EMSEQ/VALDIVIESO2025_POMS_RS_EMSEQ_susceptible_t1_vs_t0_gill_dmr_standardized.tsv.gz"
     meta_analysis_primary: true
 
   - comparison_id: "resistant_t1_vs_t0_gill"
@@ -206,7 +210,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 10
     biological_replicates: 5
-    results_file: null
+    results_file: "data/studies/VALDIVIESO2025_POMS_RS_EMSEQ/VALDIVIESO2025_POMS_RS_EMSEQ_resistant_t1_vs_t0_gill_dmr_standardized.tsv.gz"
     meta_analysis_primary: false
 
   - comparison_id: "susceptible_t1_vs_t0_mantle"
@@ -226,7 +230,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 10
     biological_replicates: 5
-    results_file: null
+    results_file: "data/studies/VALDIVIESO2025_POMS_RS_EMSEQ/VALDIVIESO2025_POMS_RS_EMSEQ_susceptible_t1_vs_t0_mantle_dmr_standardized.tsv.gz"
     meta_analysis_primary: false
 
   - comparison_id: "resistant_t1_vs_t0_mantle"
@@ -246,20 +250,24 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 10
     biological_replicates: 5
-    results_file: null
+    results_file: "data/studies/VALDIVIESO2025_POMS_RS_EMSEQ/VALDIVIESO2025_POMS_RS_EMSEQ_resistant_t1_vs_t0_mantle_dmr_standardized.tsv.gz"
     meta_analysis_primary: false
 
 quality_flags:
   - raw_data_available
+  - low_replication
 
 limitations: >
-  (1) Pairing not modeled. R and S are matched one-to-one by population, and
-  T1 is a repeat biopsy of the same animal as T0. The registered DMR engines
-  (methylKit, limma, DSS pooled tiles) fit an unpaired two-group contrast with
-  no blocking term. For R vs S this leaves population (which dominates the
-  paper's PCA) as unmodeled variance; for T1 vs T0 it discards the
-  within-animal pairing. A population-blocked / animal-paired design needs a
-  workflow change (a separate code PR) before results are treated as final.
+  (1) Pairing is modeled through population. R and S are matched one-to-one
+  by population, and T1 is a repeat biopsy of the same animal as T0. The
+  reanalysis fits limma ~ population + treatment on gene and 1 kb tile
+  M-values, which pairs R with S within population and, in the T1-vs-T0
+  comparisons, pairs each animal with itself (one animal per population per
+  phenotype class). This rests on the population labels parsed from the
+  deposited titles; it would break if the code-21 duplication in (6) hides a
+  swapped label. With 5 blocks and 10 libraries the residual df is 4, so the
+  tests have very little power: the eight nulls rule out only large,
+  consistent differences.
   (2) Small n: 5 animals per class, one per population, each population
   contributing exactly one R and one S. Effective n is 5 individuals per
   class, not 5 families: R/S is an individual outcome, and populations are
@@ -281,7 +289,7 @@ limitations: >
   the move to the challenge tanks. There is no uninfected control kept
   through the same period, so these are not clean infection responses. For
   the resistant arm the disease phenotype direction is recorded as
-  not_applicable because those animals survived. (6) Identifier anomaly:
+  not_applicable because those animals survived. (6) Identifier anomaly (not checked by the reanalysis):
   oyster code 21 appears for both the resistant (GT4_21_*_R) and the
   susceptible (GT4_21_*_S) population-4 oyster. Codes are otherwise distinct
   within a population, and an oyster cannot be both, so either codes are not
@@ -365,6 +373,28 @@ provenance:
     recorded. The re-run uses the same settings, now committed under
     data/studies/VALDIVIESO2025_POMS_RS_EMSEQ/run/, and copies each
     comparison's outputs off scrubbed as soon as it finishes (harvest.sh).
+    RE-RUN AND RESULT (Klone head job 43576641, 2026-11-27..28, all 80
+    FASTQ MD5-verified from ENA): Bismark 0.24.2, --score_min L,0,-0.6,
+    chunked alignment; extractor_args '--ignore 2 --ignore_r2 20
+    --ignore_3prime 1 --ignore_3prime_r2 1' from M-bias on a 400k-pair test
+    of ERR13913462; strands merged; limma on gene units (gene body plus 1.5
+    kb promoter) and 1 kb intergenic tiles, >= 10 CpGs and coverage >= 10 per
+    unit, ~ population + treatment, BH. 84,039-92,194 units per comparison
+    (27,492-28,243 genes). Significant units at q < 0.05: 0 in all eight.
+    Smallest q: susceptible_t1_vs_t0_gill 0.24, resistant_vs_susceptible
+    gill_t1 0.32, resistant_t1_vs_t0_gill 0.55, resistant_vs_susceptible
+    mantle_t1 0.74, susceptible_t1_vs_t0_mantle 0.75, resistant_t1_vs_t0
+    mantle 0.94, resistant_vs_susceptible_gill_t0 0.96,
+    resistant_vs_susceptible_mantle_t0 0.96. In every comparison fewer units
+    have p < 0.01 than the 1% expected under the null (591-862 vs 836-922),
+    so the p-value distributions give no hint of signal held back by the
+    multiple-testing correction. The paper reports DSS DMR calls for these
+    contrasts on cgigas_uk_roslin_v1 (supplementary tables S5-S18, not
+    inspected); this gene- and tile-level, population-blocked reanalysis is
+    not a like-for-like test of those calls and does not refute them. No workflow
+    warnings. Every unit carries a standard error and an unadjusted p, so
+    the null effects can be pooled. qc_status is passed_with_warnings
+    because the genotype-concordance check in limitation (6) was not run.
   source_links:
     - "https://www.ebi.ac.uk/ena/browser/view/PRJEB81880"
     - "https://doi.org/10.1016/j.scitotenv.2025.178385"
