@@ -1,0 +1,2 @@
+study_id	comparison_id	source_mode	n_input_rows	n_output_rows	n_dropped_missing_coordinates	n_intergenic_regions_kept	n_hyper	n_hypo
+VALDIVIESO2025_POMS_RS_EMSEQ	resistant_vs_susceptible_mantle_t0	raw_reanalysis	89116	89116	0	61170	43099	46017
