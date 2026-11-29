@@ -242,6 +242,7 @@ def assembly_without_crosswalk(monkeypatch):
         ("tissue_types", "byssal_gland"),
         ("tissue_types", "siphon"),
         ("tissue_types", "eggs"),
+        ("tissue_types", "extrapallial_fluid_cells"),
         ("stressor_ontology", "emersion_desiccation"),
         ("phenotype_ontology", "byssal_attachment"),
         ("phenotype_ontology", "burrowing_performance"),
