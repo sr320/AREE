@@ -1,71 +1,323 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# Eastern oyster (Crassostrea virginica) gill RNA-seq from Sister Lake, LA (a
+# historically low-salinity site), held 4 weeks at 20 or 30 C crossed with
+# 25, 15 or 7 PSU. Jones, Johnson & Kelly 2019, Integr Comp Biol 59:306-319
+# (LSU, the same lab as JOHNSON2021_TEMP_POP). BioProject PRJNA508205.
+# Listed in docs/candidate_studies.md (2026-11-27 update) as PRJNA508205.
+#
+# DESIGN. The BioSamples carry only species, site and tissue; the design is
+# in the sample aliases (oysterN_{W,C}_{H,M,L}). The paper (Methods) gives the
+# coding: W = 30 C, C = 20 C; H/M/L = 25/15/7 PSU; and 4 oysters per cell
+# (n = 24). design.tsv parses the alias.
+#
+# THREE PROBLEMS, from the paper and the deposit.
+#   Label error: the deposit has 5 WH and 3 WM aliases. The paper has 4 per
+#   cell, so one WH-labelled library is a WM oyster. Neither the BioSamples
+#   nor the authors' code (github.com/hrjones10/jones_edgeR, sample table
+#   removed) say which. Comparisons that split warm oysters by salinity carry
+#   this; the pooled heat comparison does not (both are warm).
+#   Cohort: the 15 and 25 PSU oysters were collected in August 2015, held 3
+#   months at Grand Isle, ~70 mm, sequenced paired-end 100 bp; the 7 PSU
+#   oysters were collected in April 2017, taken straight to LSU, ~98 mm,
+#   sequenced single-end 100 bp. Every 7 PSU vs 15/25 PSU comparison is
+#   confounded with collection year, cohort, size, holding and read layout
+#   (batch_confounded) and opts out of pooling.
+#   Contamination: the paper drops one WH library (25.9% mapping, rRNA).
+#   Prespecified rule: any library under 50% Salmon mapping is excluded from
+#   every comparison (exclude_samples), and named in the results.
+#
+# PHENOTYPE. No tolerance was measured on these oysters: every comparison is
+# exposure_only. Temperature comparisons are recorded under thermal_tolerance
+# and salinity comparisons under salinity_tolerance, not_applicable direction,
+# as for the other exposure-only salinity studies (ZENG2024, ZHOU2023).
+qc_status: "not_started"
+analysis_status: "in_progress"
 
 study_id: JONES2019_TEMP_SALINITY
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.1093/icb/icz035"
   bioproject: "PRJNA508205"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR8274872-SRR8274895 (24 runs)"
+  ena: "PRJNA508205"
   proteomexchange: null
-  other: null
+  other: "PMID 31076748; 24 BioSamples SAMN10518362-SAMN10518385 (design in sample alias only)"
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
-species: "Crassostrea gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+citation: "Jones HR, Johnson KM, Kelly MW (2019). Synergistic effects of temperature and salinity on the gene expression and physiology of Crassostrea virginica. Integrative and Comparative Biology 59(2):306-319. https://doi.org/10.1093/icb/icz035"
+
+species: "Crassostrea virginica"
+strain_or_population: "Wild oysters dredged from Sister Lake, Louisiana (historically low salinity, 2006-2016 mean 12.2 PSU): ~1.5-year-old oysters collected 2015-08 (15 and 25 PSU arms) and a second collection 2017-04 (7 PSU arms)."
+
+genome_assembly: "GCF_053477285.1"
+annotation_version: "GCF_053477285.1-RS_2025_12"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "Illumina HiSeq 3000, Iowa State; 2015 oysters (15, 25 PSU) paired-end 100 bp (14-89 M pairs), 2017 oysters (7 PSU) single-end 100 bp (24-57 M reads); 105.4 GB FASTQ for 24 runs"
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw FASTQ for all 24 runs are public in ENA/SRA under PRJNA508205. The paper's edgeR tables (Supplementary Table S2, against the older GCF_002022765.2 transcriptome) were not used. Sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
-
+# ---------------------------------------------------------------------------
+# Comparisons, prespecified 2026-11-29 before any read was downloaded.
+#
+# condition = temperature_salinity (e.g. t30_s15).
+#
+# Two quantifications, because of the layout split:
+#   PAIRED (16 libraries, 15 and 25 PSU, 2015 cohort): the heat comparisons
+#     at 15 and 25 PSU and the 15 vs 25 PSU contrasts.
+#   R1 (all 24 libraries, read 1 only, single-end mode): every comparison
+#     that involves 7 PSU.
+#
+# heat_30c_vs_20c is meta_analysis_primary: 30 vs 20 C at 15 and 25 PSU,
+# ~ salinity + condition. It is within one cohort and one layout, and the
+# WH/WM label error moves a warm oyster between salinity levels, not between
+# temperatures. It is the comparison that pools with JOHNSON2021_TEMP_POP's
+# heat_30c_vs_20c (gill, 30 vs 20 C). heat_30c_vs_20c_s07 is within the 2017
+# cohort and also clean, but secondary.
+# ---------------------------------------------------------------------------
 comparisons:
-  - comparison_id: "comp1"
+  - comparison_id: "heat_30c_vs_20c"
     tissue: "gill"
     life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
+    stressor_original: "30 C vs 20 C at 15 and 25 PSU, 4 weeks (W vs C in the sample aliases)"
     stressor_standardized: "temperature"
-    exposure_intensity: null
-    exposure_duration: null
-    exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
+    exposure_intensity: "30 C vs 20 C"
+    exposure_duration: "4 weeks at treatment after a 3-unit-per-2-day ramp"
+    exposure_timing: "salinity (15, 25 PSU) fitted as a covariate"
+    control_condition: "20 C at 15 and 25 PSU (8)"
+    treatment_condition: "30 C at 15 and 25 PSU (8 deposited; one WH library expected to fail the mapping rule)"
     phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
+    phenotype_direction: "not_applicable"
     phenotype_unit: null
-    resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
+    resilience_classification: "exposure_only"
     contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
-    results_file: null
+    sample_size: 16
+    biological_replicates: 8
+    meta_analysis_primary: true   # 2015 cohort, paired-end, robust to the WH/WM label error
+    results_file: "data/studies/JONES2019_TEMP_SALINITY/JONES2019_TEMP_SALINITY_heat_30c_vs_20c_dge_standardized.tsv"
 
-quality_flags: []
-limitations: null
+  - comparison_id: "heat_30c_vs_20c_s25"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "30 C vs 20 C at 25 PSU (WH vs CH)"
+    stressor_standardized: "temperature"
+    exposure_intensity: "30 C vs 20 C at 25 PSU"
+    exposure_duration: "4 weeks at treatment after a 3-unit-per-2-day ramp"
+    exposure_timing: "one WH-labelled library is a 15 PSU oyster (label error, unresolved)"
+    control_condition: "20 C, 25 PSU (4)"
+    treatment_condition: "30 C, 25 PSU (5 deposited aliases)"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 9
+    biological_replicates: 4
+    results_file: "data/studies/JONES2019_TEMP_SALINITY/JONES2019_TEMP_SALINITY_heat_30c_vs_20c_s25_dge_standardized.tsv"
+
+  - comparison_id: "heat_30c_vs_20c_s15"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "30 C vs 20 C at 15 PSU (WM vs CM)"
+    stressor_standardized: "temperature"
+    exposure_intensity: "30 C vs 20 C at 15 PSU"
+    exposure_duration: "4 weeks at treatment after a 3-unit-per-2-day ramp"
+    exposure_timing: "the fourth WM oyster is deposited under a WH alias"
+    control_condition: "20 C, 15 PSU (4)"
+    treatment_condition: "30 C, 15 PSU (3 deposited aliases)"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 7
+    biological_replicates: 3
+    results_file: "data/studies/JONES2019_TEMP_SALINITY/JONES2019_TEMP_SALINITY_heat_30c_vs_20c_s15_dge_standardized.tsv"
+
+  - comparison_id: "heat_30c_vs_20c_s07"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "30 C vs 20 C at 7 PSU (WL vs CL), 2017 collection"
+    stressor_standardized: "temperature"
+    exposure_intensity: "30 C vs 20 C at 7 PSU"
+    exposure_duration: "4 weeks at treatment after a 3-unit-per-2-day ramp"
+    exposure_timing: "both arms 2017 cohort, single-end"
+    control_condition: "20 C, 7 PSU (4)"
+    treatment_condition: "30 C, 7 PSU (4)"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: "data/studies/JONES2019_TEMP_SALINITY/JONES2019_TEMP_SALINITY_heat_30c_vs_20c_s07_dge_standardized.tsv"
+
+  - comparison_id: "sal_15_vs_25_20c"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "15 PSU vs 25 PSU at 20 C (CM vs CH)"
+    stressor_standardized: "salinity"
+    exposure_intensity: "15 PSU vs 25 PSU"
+    exposure_duration: "4 weeks at treatment after a 3-unit-per-2-day ramp"
+    exposure_timing: "20 C; both arms 2015 cohort, paired-end"
+    control_condition: "25 PSU, 20 C (4)"
+    treatment_condition: "15 PSU, 20 C (4)"
+    phenotype: "salinity_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: "data/studies/JONES2019_TEMP_SALINITY/JONES2019_TEMP_SALINITY_sal_15_vs_25_20c_dge_standardized.tsv"
+
+  - comparison_id: "sal_15_vs_25_30c"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "15 PSU vs 25 PSU at 30 C (WM vs WH)"
+    stressor_standardized: "salinity"
+    exposure_intensity: "15 PSU vs 25 PSU"
+    exposure_duration: "4 weeks at treatment after a 3-unit-per-2-day ramp"
+    exposure_timing: "30 C; one WH-labelled library is a 15 PSU oyster (label error, unresolved)"
+    control_condition: "25 PSU, 30 C (5 deposited aliases)"
+    treatment_condition: "15 PSU, 30 C (3 deposited aliases)"
+    phenotype: "salinity_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 3
+    results_file: "data/studies/JONES2019_TEMP_SALINITY/JONES2019_TEMP_SALINITY_sal_15_vs_25_30c_dge_standardized.tsv"
+
+  - comparison_id: "sal_7_vs_25_20c"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "7 PSU vs 25 PSU at 20 C (CL vs CH); 2017 vs 2015 collection"
+    stressor_standardized: "salinity"
+    exposure_intensity: "7 PSU vs 25 PSU"
+    exposure_duration: "4 weeks at treatment after a 3-unit-per-2-day ramp"
+    exposure_timing: "20 C; confounded with collection year, cohort and read layout"
+    control_condition: "25 PSU, 20 C, 2015 cohort (4), read 1 only"
+    treatment_condition: "7 PSU, 20 C, 2017 cohort (4)"
+    phenotype: "salinity_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    exclude_from_meta_analysis:
+      reason: "Low-salinity oysters are a separate 2017 collection (larger, held differently, single-end) from the 2015 oysters, so salinity is confounded with cohort and run."
+    results_file: "data/studies/JONES2019_TEMP_SALINITY/JONES2019_TEMP_SALINITY_sal_7_vs_25_20c_dge_standardized.tsv"
+
+  - comparison_id: "sal_7_vs_15_20c"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "7 PSU vs 15 PSU at 20 C (CL vs CM); 2017 vs 2015 collection"
+    stressor_standardized: "salinity"
+    exposure_intensity: "7 PSU vs 15 PSU"
+    exposure_duration: "4 weeks at treatment after a 3-unit-per-2-day ramp"
+    exposure_timing: "20 C; confounded with collection year, cohort and read layout"
+    control_condition: "15 PSU, 20 C, 2015 cohort (4), read 1 only"
+    treatment_condition: "7 PSU, 20 C, 2017 cohort (4)"
+    phenotype: "salinity_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    exclude_from_meta_analysis:
+      reason: "Low-salinity oysters are a separate 2017 collection (larger, held differently, single-end) from the 2015 oysters, so salinity is confounded with cohort and run."
+    results_file: "data/studies/JONES2019_TEMP_SALINITY/JONES2019_TEMP_SALINITY_sal_7_vs_15_20c_dge_standardized.tsv"
+
+  - comparison_id: "sal_7_vs_25_30c"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "7 PSU vs 25 PSU at 30 C (WL vs WH); 2017 vs 2015 collection"
+    stressor_standardized: "salinity"
+    exposure_intensity: "7 PSU vs 25 PSU"
+    exposure_duration: "4 weeks at treatment after a 3-unit-per-2-day ramp"
+    exposure_timing: "30 C; confounded with collection year, cohort and read layout"
+    control_condition: "25 PSU, 30 C, 2015 cohort (5 deposited aliases), read 1 only"
+    treatment_condition: "7 PSU, 30 C, 2017 cohort (4)"
+    phenotype: "salinity_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 9
+    biological_replicates: 4
+    exclude_from_meta_analysis:
+      reason: "Low-salinity oysters are a separate 2017 collection (larger, held differently, single-end) from the 2015 oysters, so salinity is confounded with cohort and run."
+    results_file: "data/studies/JONES2019_TEMP_SALINITY/JONES2019_TEMP_SALINITY_sal_7_vs_25_30c_dge_standardized.tsv"
+
+  - comparison_id: "sal_7_vs_15_30c"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "7 PSU vs 15 PSU at 30 C (WL vs WM); 2017 vs 2015 collection"
+    stressor_standardized: "salinity"
+    exposure_intensity: "7 PSU vs 15 PSU"
+    exposure_duration: "4 weeks at treatment after a 3-unit-per-2-day ramp"
+    exposure_timing: "30 C; confounded with collection year, cohort and read layout"
+    control_condition: "15 PSU, 30 C, 2015 cohort (3 deposited aliases), read 1 only"
+    treatment_condition: "7 PSU, 30 C, 2017 cohort (4)"
+    phenotype: "salinity_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 7
+    biological_replicates: 3
+    exclude_from_meta_analysis:
+      reason: "Low-salinity oysters are a separate 2017 collection (larger, held differently, single-end) from the 2015 oysters, so salinity is confounded with cohort and run."
+    results_file: "data/studies/JONES2019_TEMP_SALINITY/JONES2019_TEMP_SALINITY_sal_7_vs_15_30c_dge_standardized.tsv"
+
+quality_flags:
+  - raw_data_available
+  - batch_confounded            # study-level; applies to the 7 PSU vs 15/25 PSU comparisons (cohort and layout)
+  - unbalanced_design           # 5 WH and 3 WM aliases deposited for 4 + 4 oysters
+
+limitations: >
+  (1) The 7 PSU oysters are a separate 2017 collection: different year,
+  size (~98 vs ~70 mm), holding history and read layout (single-end) from
+  the 2015 oysters at 15 and 25 PSU. Every 7 PSU vs 15/25 PSU comparison is
+  confounded with all of these (batch_confounded), uses read 1 only and
+  stays out of pooling. (2) One deposited WH alias is a WM oyster (paper: 4
+  per cell; deposit: 5 WH, 3 WM), and which one is not recorded. The pooled
+  heat comparison is unaffected; per-salinity heat comparisons at 15 and 25
+  PSU and the 15 vs 25 PSU contrast at 30 C carry it. (3) One WH library is
+  rRNA-contaminated (paper: 25.9% mapping) and is excluded by a prespecified
+  mapping-rate rule. (4) Oysters were held in 700-L recirculating tanks; the
+  number of tanks per treatment is in the supplement, not the deposit, so
+  tank effects cannot be separated from treatment here. (5) No tolerance
+  phenotype was measured on the sequenced oysters: all comparisons are
+  exposure_only. (6) 4 oysters per cell (3 after exclusion in WH).
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-11-29"
-  curation_notes: null
-  source_links: []
+  curation_notes: >
+    Claimed on Hete with `aree start-study --accession PRJNA508205 --study-id
+    JONES2019_TEMP_SALINITY` (draft PR sr320/AREE#141). Publication matched
+    through PubMed (PMID 31076748; the BioProject has no PubMed link) by
+    title, identical to the BioProject title; design, cohorts, sequencing and
+    the rRNA-contaminated library read from the paper PDF supplied by the
+    curator (the publisher page is behind a bot check). Sample sheet and FASTQ
+    manifest from live ENA metadata with `aree fetch-samplesheet`, joining
+    design.tsv on the sample alias: 24 runs, 24 samples. The comparisons,
+    the primary, the exclusion rule and the two quantification tracks were
+    fixed before any FASTQ was downloaded.
+  source_links:
+    - "https://doi.org/10.1093/icb/icz035"
+    - "https://pubmed.ncbi.nlm.nih.gov/31076748"
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA508205"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA508205"
+    - "https://github.com/hrjones10/jones_edgeR"
