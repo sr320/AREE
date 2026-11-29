@@ -1,0 +1,5 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+LA_t20	4	LA_20_1,LA_20_2,LA_20_3,LA_20_4	9647	0.06326	True
+LA_t30	4	LA_30_1,LA_30_2,LA_30_3,LA_30_4	7955	0.31347	True
+NB_t20	4	NB_20_1,NB_20_2,NB_20_3,NB_20_4	9468	0.06716	True
+NB_t30	4	NB_30_1,NB_30_2,NB_30_3,NB_30_4	9358	0.06203	True
