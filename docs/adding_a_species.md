@@ -140,11 +140,12 @@ Both are explained, with the validation rules and how the dashboard shows them, 
 
 ## Worked example: the Manila clam
 
-The integration plan proposed the first mussel as the worked example. No real
-mussel study has been harmonized yet (the only mussel study is the simulated
-`MYTGAL_HEAT01`), so this follows the Manila clam, *Ruditapes philippinarum*,
-the first species other than the oyster to go through every step on real
-data. Dates are when each step happened.
+The integration plan proposed the first mussel as the worked example. When
+this walkthrough was written, no real mussel study had been harmonized yet
+(`ZJOU2023_HEAT`, *M. galloprovincialis*, has since been harmonized), so this
+follows the Manila clam, *Ruditapes philippinarum*, the first species other
+than the Pacific oyster to go through every step on real data. Dates are when
+each step happened.
 
 1. **Vocabulary term (2026-10-11).** `ruditapes_philippinarum`, taxid 129788,
    with seven accepted synonyms from NCBI Taxonomy, among them *Venerupis

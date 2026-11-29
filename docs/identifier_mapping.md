@@ -32,6 +32,7 @@ never merges any of them.
 | `data/mappings/gene_id_crosswalk.tsv` | 21 synthetic genes backing `data/demo/*` | Every study with `simulated: true`. Keeps `make demo` and the test suite self-contained. |
 | `data/reference/crosswalk/mgigas_gene_id_crosswalk.tsv` | 33,356 real *Magallana gigas* genes from NCBI Gene + UniProtKB | Real studies on either oyster assembly. |
 | `data/reference/crosswalk/{mgall,medul,mtros,mcali,mmerc,rphil}_gene_id_crosswalk.tsv` | Real genes for six mussel and clam species, same sources and builder (see below) | Real studies on that species' assemblies. |
+| `data/reference/crosswalk/mcoru_gene_id_crosswalk.tsv` | 58,540 *Mytilus coruscus* genes built via the GFF + DIAMOND route (see below) | Real studies on MCOR1.1 (`GCA_011752425.2`). |
 | `data/reference/crosswalk/cvirg_gene_id_crosswalk.tsv` | 35,740 real *Crassostrea virginica* genes, same sources and builder (see below) | Real studies on either eastern oyster assembly. |
 
 **The study decides, through its genome assembly.** Each entry in
@@ -509,7 +510,8 @@ annotations.
 ## Why this matters for scoring and meta-analysis
 
 - Meta-analysis groups evidence by `(feature_id_standardized, phenotype,
-  feature_type)` — a `many_to_one_ortholog` or `one_to_many_ortholog` mapping
+  feature_type, simulated, species_taxid, contrast_type)` — a
+  `many_to_one_ortholog` or `one_to_many_ortholog` mapping
   means two source symbols may end up pooled as "the same" feature. This is
   the deliberate trade-off documented above, and it is visible in the
   candidate's `mapping_confidences` field, not hidden.
