@@ -16,6 +16,8 @@
 # Sister project of PRJNA678408 (diploid/triploid desiccation + heat, same
 # submitter, same tissue), which is not registered.
 #
+# RUN STARTED ON KLONE 2026-11-28 (run/ scripts: fetch, chunked alignment,
+# two comparisons harvested off scrubbed).
 # REGISTERED 2026-11-23, NOT YET RUN. Planned for Klone (see
 # docs/running_on_klone.md); the local Chlo run was dropped on 2026-11-23
 # after the subset check (data/studies/UW2020_OA_PLOIDY_WGBS/
