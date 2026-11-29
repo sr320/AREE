@@ -38,6 +38,10 @@ jar=$(ls "$CONDA_PREFIX"/share/nextflow/dist/*/nextflow-*-one.jar 2>/dev/null | 
 export NXF_HOME="$ROOT/nxf-home" NXF_TEMP="$ROOT/tmp"
 unset TMPDIR
 export AREE_SLURM_ACCOUNT="${AREE_SLURM_ACCOUNT:-srlab}"
+# Conda env for the chunk tasks on group storage: scrubbed's 21-day purge
+# empties an env but leaves its folders, and Nextflow then reuses the husk
+# ("trim_galore: command not found", VALDIVIESO2025 job 43548501).
+export AREE_CONDA_CACHEDIR="${AREE_CONDA_CACHEDIR:-/gscratch/srlab/$USER/aree/conda-cache}"
 mkdir -p "$NXF_HOME" "$NXF_TEMP" "$OUT" "$CFGDIR"
 
 mapfile -t rows < <(tail -n +2 "$RUNDIR/comparisons.tsv")
