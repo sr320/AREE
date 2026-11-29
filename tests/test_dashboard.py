@@ -192,14 +192,33 @@ def test_predictive_baseline_section_lists_significant_baseline_candidates(tmp_p
     assert pb["top"][0]["is_predictive_baseline"] is True
     assert pb["top"][0]["contrast_type"] == "baseline_phenotype_difference"
     assert pb["studies"] == ["BASE_STUDY"] and pb["phenotypes"] == ["thermal_tolerance"]
+    assert pb["studies_significant"] == ["BASE_STUDY"]
     json.dumps(pb)  # serializable as data.json
+
+
+def test_predictive_baseline_null_study_is_not_named_as_a_significant_source(tmp_path, monkeypatch):
+    import pandas as pd
+
+    sig = _candidate_row("111", "baseline_phenotype_difference", 1e-6)
+    null = {**_candidate_row("222", "baseline_phenotype_difference", 0.96), "studies": "NULL_STUDY"}
+    pooled = {**_candidate_row("333", "baseline_phenotype_difference", 0.01, k=2),
+              "studies": "BASE_STUDY|OTHER_STUDY"}
+    table = tmp_path / "candidates.tsv"
+    pd.DataFrame([sig, null, pooled]).to_csv(table, sep="\t", index=False)
+    monkeypatch.setattr(dashboard, "CANDIDATES_TABLE", table)
+
+    pb = dashboard._candidate_summary({"thermal_tolerance": "Thermal tolerance"})["predictive_baseline"]
+    assert pb["studies"] == ["BASE_STUDY", "NULL_STUDY", "OTHER_STUDY"]
+    assert pb["studies_significant"] == ["BASE_STUDY", "OTHER_STUDY"]
+    assert pb["n_significant"] == 2 and pb["n_significant_replicated"] == 1
 
 
 def test_predictive_baseline_section_is_present_when_there_is_none(tmp_path, monkeypatch):
     _point_at_reports(monkeypatch, tmp_path / "empty_reports")
     data = build_dashboard_data(tmp_path / "data.json")
     assert data["candidates"]["predictive_baseline"] == {
-        "n": 0, "n_significant": 0, "n_significant_replicated": 0, "studies": [], "phenotypes": [], "top": []}
+        "n": 0, "n_significant": 0, "n_significant_replicated": 0, "studies": [],
+        "studies_significant": [], "phenotypes": [], "top": []}
 
 
 def test_load_evidence_keeps_numeric_gene_ids_as_strings_without_dot_zero(tmp_path, monkeypatch):
