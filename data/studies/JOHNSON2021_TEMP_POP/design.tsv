@@ -1,0 +1,25 @@
+_alias	population	temperature	replicate	age	layout	sample_title
+LA_10_1	LA	t10	1	1.5 year	SINGLE	Louisiana_10C_rep1
+LA_10_2	LA	t10	2	1.5 year	SINGLE	Louisiana_10C_rep2
+LA_10_3	LA	t10	3	1.5 year	SINGLE	Louisiana_10C_rep3
+LA_10_4	LA	t10	4	1.5 year	SINGLE	Louisiana_10C_rep4
+LA_20_1	LA	t20	1	1.5 year	PAIRED	Louisiana_20C_rep1
+LA_20_2	LA	t20	2	1.5 year	PAIRED	Louisiana_20C_rep2
+LA_20_3	LA	t20	3	1.5 year	PAIRED	Louisiana_20C_rep3
+LA_20_4	LA	t20	4	1.5 year	PAIRED	Louisiana_20C_rep4
+LA_30_1	LA	t30	1	1.5 year	PAIRED	Louisiana_30C_rep1
+LA_30_2	LA	t30	2	1.5 year	PAIRED	Louisiana_30C_rep2
+LA_30_3	LA	t30	3	1.5 year	PAIRED	Louisiana_30C_rep3
+LA_30_4	LA	t30	4	1.5 year	PAIRED	Louisiana_30C_rep4
+NB_10_1	NB	t10	1	6 year	SINGLE	NewBrunswick_10C_rep1
+NB_10_2	NB	t10	2	6 year	SINGLE	NewBrunswick_10C_rep2
+NB_10_3	NB	t10	3	6 year	SINGLE	NewBrunswick_10C_rep3
+NB_10_4	NB	t10	4	6 year	SINGLE	NewBrunswick_10C_rep4
+NB_20_1	NB	t20	1	6 year	PAIRED	NewBrunswick_20C_rep1
+NB_20_2	NB	t20	2	6 year	PAIRED	NewBrunswick_20C_rep2
+NB_20_3	NB	t20	3	6 year	PAIRED	NewBrunswick_20C_rep3
+NB_20_4	NB	t20	4	6 year	PAIRED	NewBrunswick_20C_rep4
+NB_30_1	NB	t30	1	6 year	PAIRED	NewBrunswick_30C_rep1
+NB_30_2	NB	t30	2	6 year	PAIRED	NewBrunswick_30C_rep2
+NB_30_3	NB	t30	3	6 year	PAIRED	NewBrunswick_30C_rep3
+NB_30_4	NB	t30	4	6 year	PAIRED	NewBrunswick_30C_rep4

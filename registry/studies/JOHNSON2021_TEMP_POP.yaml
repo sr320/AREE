@@ -1,71 +1,295 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# Eastern oyster (Crassostrea virginica) gill RNA-seq from two populations at
+# opposite ends of the species' range, New Brunswick (NB, Canada) and
+# Louisiana (LA, USA), each acclimated at 10, 20 and 30 C. Johnson, Jones,
+# Casas, La Peyre & Kelly 2021, J Evol Biol 34:1212-1224 (LSU). BioProject
+# PRJNA719567, public 2021-04. Listed in docs/candidate_studies.md
+# (2026-11-27 update) as the cleanest eastern oyster thermal design for Hete.
+#
+# DESIGN, all from the deposit. Sample alias (LA_10_4), BioSample title
+# (Louisiana_10C_rep4) and attributes (isolation source, temp, age, tissue,
+# collection date 2015-10) agree for all 24 BioSamples: 2 populations x 3
+# temperatures x 4 oysters, one gill library per oyster. design.tsv parses
+# the alias and checks it against the title.
+#
+# TWO CONFOUNDS VISIBLE IN THE DEPOSIT.
+#   Layout follows temperature: all eight 10 C libraries are single-end 98 bp;
+#   all sixteen 20 and 30 C libraries are paired-end ~148 bp. So 10 C was
+#   sequenced separately, and any 10 C vs 20/30 C contrast is confounded with
+#   sequencing run and read layout (batch_confounded). Population contrasts
+#   within a temperature are not: both populations share layout there.
+#   Age follows population: every NB oyster is recorded as 6 years old, every
+#   LA oyster 1.5 years. Population contrasts carry age, origin, genetics and
+#   history together.
+#
+# PHENOTYPE. The paper reports no population difference in physiological
+# response to temperature, so the populations are not resilient vs
+# susceptible lines. Every comparison is exposure_only, and the population
+# contrasts are kept out of meta-analysis (exclude_from_meta_analysis).
+qc_status: "not_started"
+analysis_status: "in_progress"
 
 study_id: JOHNSON2021_TEMP_POP
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.1111/jeb.13789"
   bioproject: "PRJNA719567"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR14150597-SRR14150620 (24 runs)"
+  ena: "PRJNA719567"
   proteomexchange: null
-  other: null
+  other: "PMID 33837581; 24 BioSamples SAMN18613245-SAMN18613268 (design in alias, title and attributes)"
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
-species: "Crassostrea gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+citation: "Johnson KM, Jones HR, Casas SM, La Peyre JF, Kelly MW (2021). Transcriptomic signatures of temperature adaptation in the eastern oyster Crassostrea virginica. Journal of Evolutionary Biology 34(8):1212-1224. https://doi.org/10.1111/jeb.13789"
+
+species: "Crassostrea virginica"
+strain_or_population: "Two wild populations from opposite ends of the range: New Brunswick, Canada (NB; recorded age 6 years) and Louisiana, USA (LA; 1.5 years). Collected 2015-10."
+
+genome_assembly: "GCF_053477285.1"
+annotation_version: "GCF_053477285.1-RS_2025_12"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "Illumina HiSeq 2500, poly(A) selected; 10 C libraries single-end 98 bp (13-22 M reads), 20 and 30 C libraries paired-end ~148 bp (16-89 M pairs); 96.8 GB FASTQ for 24 runs"
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw FASTQ for all 24 runs are public in ENA/SRA under PRJNA719567. design.tsv parses population, temperature and replicate from the sample aliases and checks them against the BioSample titles. The paper's DE tables were not used. Sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
-
+# ---------------------------------------------------------------------------
+# Comparisons, prespecified 2026-11-28 before any read was downloaded.
+#
+# condition = population_temperature (e.g. LA_t30).
+#
+# Two quantifications, because of the layout split:
+#   PAIRED (16 libraries, 20 and 30 C): heat comparisons and the population
+#     contrasts at 20 and 30 C, quantified paired-end.
+#   R1 (all 24 libraries, read 1 only, single-end mode): every comparison
+#     that involves 10 C. Read 1 of the paired libraries is ~148 bp against
+#     98 bp at 10 C.
+#
+# heat_30c_vs_20c is meta_analysis_primary for exposure_response: 30 vs 20 C
+# in both populations, ~ population + condition (8 vs 8). It is the one
+# temperature contrast free of the layout confound. Per-population heat and
+# cold comparisons are kept for the population-specific responses the paper
+# reports. Population contrasts (LA as treatment arm) are exposure_only and
+# opt out of pooling.
+# ---------------------------------------------------------------------------
 comparisons:
-  - comparison_id: "comp1"
+  - comparison_id: "heat_30c_vs_20c"
     tissue: "gill"
     life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
+    stressor_original: "Acclimation at 30 C vs 20 C, New Brunswick and Louisiana oysters (BioSample temp attribute)"
+    stressor_standardized: "temperature"
+    exposure_intensity: "30 C vs 20 C"
+    exposure_duration: null
+    exposure_timing: "acclimation; population fitted as a covariate"
+    control_condition: "20 C, NB and LA, 4 each (8)"
+    treatment_condition: "30 C, NB and LA, 4 each (8)"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 16
+    biological_replicates: 8
+    meta_analysis_primary: true   # both populations, no layout confound
+    results_file: "data/studies/JOHNSON2021_TEMP_POP/JOHNSON2021_TEMP_POP_heat_30c_vs_20c_dge_standardized.tsv"
+
+  - comparison_id: "la_heat_30c_vs_20c"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Acclimation at 30 C vs 20 C, Louisiana oysters"
+    stressor_standardized: "temperature"
+    exposure_intensity: "30 C vs 20 C"
+    exposure_duration: null
+    exposure_timing: "acclimation"
+    control_condition: "Louisiana, 20 C (4)"
+    treatment_condition: "Louisiana, 30 C (4)"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: "data/studies/JOHNSON2021_TEMP_POP/JOHNSON2021_TEMP_POP_la_heat_30c_vs_20c_dge_standardized.tsv"
+
+  - comparison_id: "nb_heat_30c_vs_20c"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Acclimation at 30 C vs 20 C, New Brunswick oysters"
+    stressor_standardized: "temperature"
+    exposure_intensity: "30 C vs 20 C"
+    exposure_duration: null
+    exposure_timing: "acclimation"
+    control_condition: "New Brunswick, 20 C (4)"
+    treatment_condition: "New Brunswick, 30 C (4)"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: "data/studies/JOHNSON2021_TEMP_POP/JOHNSON2021_TEMP_POP_nb_heat_30c_vs_20c_dge_standardized.tsv"
+
+  - comparison_id: "cold_10c_vs_20c"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Acclimation at 10 C vs 20 C, New Brunswick and Louisiana oysters; 10 C libraries single-end, 20 C paired-end (read 1 used)"
+    stressor_standardized: "temperature"
+    exposure_intensity: "10 C vs 20 C"
+    exposure_duration: null
+    exposure_timing: "acclimation; population fitted as a covariate; confounded with sequencing run and layout"
+    control_condition: "20 C, NB and LA, 4 each (8), read 1 only"
+    treatment_condition: "10 C, NB and LA, 4 each (8)"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 16
+    biological_replicates: 8
+    results_file: "data/studies/JOHNSON2021_TEMP_POP/JOHNSON2021_TEMP_POP_cold_10c_vs_20c_dge_standardized.tsv"
+
+  - comparison_id: "la_cold_10c_vs_20c"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Acclimation at 10 C vs 20 C, Louisiana oysters; confounded with sequencing run and layout"
+    stressor_standardized: "temperature"
+    exposure_intensity: "10 C vs 20 C"
+    exposure_duration: null
+    exposure_timing: "acclimation; confounded with sequencing run and layout"
+    control_condition: "Louisiana, 20 C (4), read 1 only"
+    treatment_condition: "Louisiana, 10 C (4)"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: "data/studies/JOHNSON2021_TEMP_POP/JOHNSON2021_TEMP_POP_la_cold_10c_vs_20c_dge_standardized.tsv"
+
+  - comparison_id: "nb_cold_10c_vs_20c"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Acclimation at 10 C vs 20 C, New Brunswick oysters; confounded with sequencing run and layout"
+    stressor_standardized: "temperature"
+    exposure_intensity: "10 C vs 20 C"
+    exposure_duration: null
+    exposure_timing: "acclimation; confounded with sequencing run and layout"
+    control_condition: "New Brunswick, 20 C (4), read 1 only"
+    treatment_condition: "New Brunswick, 10 C (4)"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: "data/studies/JOHNSON2021_TEMP_POP/JOHNSON2021_TEMP_POP_nb_cold_10c_vs_20c_dge_standardized.tsv"
+
+  - comparison_id: "la_vs_nb_20c"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Population contrast at 20 C: Louisiana vs New Brunswick (isolation source; ages 1.5 vs 6 years)"
     stressor_standardized: "temperature"
     exposure_intensity: null
     exposure_duration: null
-    exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
+    exposure_timing: "common 20 C acclimation"
+    control_condition: "New Brunswick, 20 C (4)"
+    treatment_condition: "Louisiana, 20 C (4)"
     phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
-    phenotype_unit: null
-    resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
-    contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
-    results_file: null
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "no measured tolerance difference between the populations (paper)"
+    resilience_classification: "exposure_only"
+    contrast_type: "baseline_phenotype_difference"
+    sample_size: 8
+    biological_replicates: 4
+    exclude_from_meta_analysis:
+      reason: "Population contrast confounded with origin, age (6 vs 1.5 years) and genetics, between populations the paper finds physiologically alike."
+    results_file: "data/studies/JOHNSON2021_TEMP_POP/JOHNSON2021_TEMP_POP_la_vs_nb_20c_dge_standardized.tsv"
 
-quality_flags: []
-limitations: null
+  - comparison_id: "la_vs_nb_30c"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Population contrast at 30 C: Louisiana vs New Brunswick (isolation source; ages 1.5 vs 6 years)"
+    stressor_standardized: "temperature"
+    exposure_intensity: "30 C"
+    exposure_duration: null
+    exposure_timing: "30 C acclimation"
+    control_condition: "New Brunswick, 30 C (4)"
+    treatment_condition: "Louisiana, 30 C (4)"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "no measured tolerance difference between the populations (paper)"
+    resilience_classification: "exposure_only"
+    contrast_type: "phenotype_difference_under_exposure"
+    sample_size: 8
+    biological_replicates: 4
+    exclude_from_meta_analysis:
+      reason: "Population contrast confounded with origin, age (6 vs 1.5 years) and genetics, between populations the paper finds physiologically alike."
+    results_file: "data/studies/JOHNSON2021_TEMP_POP/JOHNSON2021_TEMP_POP_la_vs_nb_30c_dge_standardized.tsv"
+
+  - comparison_id: "la_vs_nb_10c"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Population contrast at 10 C: Louisiana vs New Brunswick (isolation source; ages 1.5 vs 6 years); both single-end"
+    stressor_standardized: "temperature"
+    exposure_intensity: "10 C"
+    exposure_duration: null
+    exposure_timing: "10 C acclimation"
+    control_condition: "New Brunswick, 10 C (4)"
+    treatment_condition: "Louisiana, 10 C (4)"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "no measured tolerance difference between the populations (paper)"
+    resilience_classification: "exposure_only"
+    contrast_type: "phenotype_difference_under_exposure"
+    sample_size: 8
+    biological_replicates: 4
+    exclude_from_meta_analysis:
+      reason: "Population contrast confounded with origin, age (6 vs 1.5 years) and genetics, between populations the paper finds physiologically alike."
+    results_file: "data/studies/JOHNSON2021_TEMP_POP/JOHNSON2021_TEMP_POP_la_vs_nb_10c_dge_standardized.tsv"
+
+quality_flags:
+  - raw_data_available
+  - batch_confounded            # 10 C comparisons only: sequencing run and layout
+  - ambiguous_phenotype_definition
+
+limitations: >
+  (1) The 10 C libraries are single-end 98 bp and the 20 and 30 C libraries
+  paired-end ~148 bp, so every 10 C vs 20 C comparison is confounded with
+  sequencing run, layout and read length (batch_confounded); they use read 1
+  only and stay out of pooling. The 30 vs 20 C and population comparisons are
+  not affected. (2) Population is confounded with age (NB 6 years, LA 1.5
+  years), origin, genetics and history; population contrasts are
+  associations and opt out of meta-analysis. (3) The paper reports no
+  population difference in physiological response to temperature, so no
+  comparison is a tolerance contrast: all are exposure_only. (4) Acclimation
+  duration, ramp rate and tank layout are in the paper's methods, not the
+  deposit, and are not recorded here. (5) 4 oysters per population x
+  temperature.
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-11-28"
-  curation_notes: null
-  source_links: []
+  curation_notes: >
+    Claimed on Hete with `aree start-study --accession PRJNA719567 --study-id
+    JOHNSON2021_TEMP_POP` (draft PR sr320/AREE#137). Publication matched
+    through PubMed (PMID 33837581; the BioProject has no PubMed link) by
+    title, which is identical to the BioProject title. Sample sheet and FASTQ
+    manifest from live ENA metadata with `aree fetch-samplesheet`, joining
+    design.tsv on the sample alias: 24 runs, 24 samples, 4 per population x
+    temperature. The layout split, the age split, the comparisons, the
+    primary and the two quantification tracks were fixed before any FASTQ
+    was downloaded.
+  source_links:
+    - "https://doi.org/10.1111/jeb.13789"
+    - "https://pubmed.ncbi.nlm.nih.gov/33837581"
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA719567"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA719567"
