@@ -1,0 +1,4 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+S15	3	S15_1,S15_3,S15_4	6686	0.05029	True
+S25	3	S25_1,S25_2,S25_4	7308	0.04648	True
+S5	3	S5_2,S5_3,S5_4	7052	0.05005	True
