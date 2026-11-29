@@ -33,7 +33,7 @@ from pathlib import Path
 import pandas as pd
 
 import query
-from common import REPO_ROOT, load_vocab
+from common import REPO_ROOT, load_vocab, resolve_species, species_term_for_taxid
 
 DEFAULT_OUT_DIR = REPO_ROOT / "docs" / "explore" / "data"
 
@@ -63,17 +63,22 @@ def _normalize(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _with_gene_names(candidates: pd.DataFrame) -> pd.DataFrame:
-    """Add gene_symbol and gene_description for gene candidates whose ID is an NCBI
-    GeneID in a built crosswalk; blank otherwise (demo IDs, proteins, metabolites)."""
+    """Add gene_symbol and gene_description for gene candidates whose ID is in a built
+    crosswalk (NCBI GeneID or GFF-route gene_id); blank otherwise (demo IDs, proteins, metabolites)."""
     from reporting.dashboard import gene_annotation_frame
 
     names = gene_annotation_frame()
     ids = candidates["feature_id_standardized"].astype(str)
     is_gene = candidates["feature_type"].astype(str) == "gene"
-    by_id = names.set_index("ncbi_gene_id")
+    by_id = names.set_index("feature_id")
     out = candidates.copy()
     for col in ("gene_symbol", "gene_description"):
-        out[col] = ids.map(by_id[col]).where(is_gene) if len(by_id) else None
+        mapped = ids.map(by_id[col]).where(is_gene) if len(by_id) else None
+        if col in out.columns and mapped is not None:
+            has_val = out[col].notna() & (out[col].astype(str).str.strip() != "")
+            out[col] = out[col].where(has_val, mapped)
+        elif col not in out.columns:
+            out[col] = mapped
     return out
 
 
@@ -89,6 +94,30 @@ def _split(df: pd.DataFrame) -> dict:
         return {"total": len(df), "real": 0, "simulated": 0}
     sim = df["simulated"].astype(bool)
     return {"total": len(df), "real": int((~sim).sum()), "simulated": int(sim.sum())}
+
+
+def _add_species_accepted(df: pd.DataFrame) -> pd.DataFrame:
+    if df.empty:
+        return df.assign(species_accepted=pd.Series(dtype=object))
+    out = df.copy()
+    accepted = pd.Series(None, index=out.index, dtype=object)
+    if "species_taxid" in out.columns:
+        taxid_map = {
+            t: term["scientific_name"]
+            for t in out["species_taxid"].dropna().unique()
+            if (term := species_term_for_taxid(t)) is not None
+        }
+        accepted = out["species_taxid"].map(taxid_map)
+    if "species" in out.columns:
+        missing = accepted.isna()
+        if missing.any():
+            sp_map = {
+                s: (r.scientific_name if (r := resolve_species(s)) is not None else s)
+                for s in out.loc[missing, "species"].dropna().unique()
+            }
+            accepted = accepted.where(~missing, out["species"].map(sp_map))
+    out["species_accepted"] = accepted
+    return out
 
 
 def export_site_data(out_dir: Path = DEFAULT_OUT_DIR,
@@ -107,19 +136,19 @@ def export_site_data(out_dir: Path = DEFAULT_OUT_DIR,
         evidence = evidence[[c for c in query.EVIDENCE_COLUMNS if c in evidence.columns]]
         # Sorted by standardized id, then original id (which orders the unresolved
         # rows at the end), so exact-id lookups prune to a few row groups.
-        evidence = _normalize(evidence).sort_values(
+        evidence = _add_species_accepted(_normalize(evidence)).sort_values(
             ["feature_id_standardized", "feature_id_original", "study_id"], na_position="last")
     else:
-        evidence = pd.DataFrame(columns=query.EVIDENCE_COLUMNS)
+        evidence = _add_species_accepted(pd.DataFrame(columns=query.EVIDENCE_COLUMNS))
 
     candidates = sources.candidates()
     if not candidates.empty:
         candidates = candidates[[c for c in query.CANDIDATE_COLUMNS if c in candidates.columns]].copy()
         candidates["card_file"] = candidates["card_file"].map(
             lambda p: Path(p).name if isinstance(p, str) and p else None)
-        candidates = _normalize(_with_gene_names(candidates))
+        candidates = _add_species_accepted(_normalize(_with_gene_names(candidates)))
     else:
-        candidates = pd.DataFrame(columns=query.CANDIDATE_COLUMNS)
+        candidates = _add_species_accepted(pd.DataFrame(columns=query.CANDIDATE_COLUMNS))
 
     studies = _normalize(query.study_table(sources))
 
@@ -140,10 +169,10 @@ def export_site_data(out_dir: Path = DEFAULT_OUT_DIR,
                    for name, df in tables.items()},
         "cards": {"file": "cards.parquet", "total": len(cards)},
         "facets": {
-            "evidence": _facets(evidence, ["phenotype", "stressor", "species", "feature_type", "tissue",
-                                           "life_stage", "mapping_confidence"]),
+            "evidence": _facets(evidence, ["phenotype", "stressor", "species_accepted", "species", "feature_type",
+                                           "tissue", "life_stage", "mapping_confidence"]),
             "candidates": _facets(candidates, ["phenotype", "tier", "evidence_class", "contrast_type",
-                                               "feature_type"]),
+                                               "species_accepted", "feature_type"]),
         },
         "labels": {
             "phenotype": {tid: t.get("label", tid) for tid, t in load_vocab("phenotype_ontology").items()},

@@ -117,7 +117,8 @@ TOOLS = [
         "name": "list_candidates",
         "description": "Ranked candidate biomarkers with transparent score components (k_studies, "
                        "direction consistency, I-squared, pooled effect, adjusted p), in AREE's ranking "
-                       "(tier order, then score); n_candidates and tier_counts cover the whole query. tier: "
+                       "(tier order, then score); n_candidates and tier_counts cover the whole query. "
+                       "feature matches standardized ID, gene symbol, or gene description. tier: "
                        "high_priority_cross_study, multi_omics_convergence, metabolite_linked_convergence, "
                        "emerging. evidence_class: resilience_associated, stress_response, "
                        "disease_associated, exposure_only. contrast_type: baseline_phenotype_difference "
@@ -171,7 +172,7 @@ def _study(sources, study_id):
 
 
 _HANDLERS = {
-    "aree_overview": lambda sources: query.overview(sources),
+    "aree_overview": lambda sources: query.overview(sources, include_simulated=False),
     "list_vocabulary": lambda sources, name: query.list_vocabulary(name),
     "list_studies": lambda sources, **args: query.list_studies(**args, include_simulated=False, sources=sources),
     "get_study": _study,

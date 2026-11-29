@@ -1,0 +1,33 @@
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const curPath = window.location.pathname;
+  const page = curPath.endsWith("/") ? "index.html" : curPath.split("/").pop();
+  const isCard = curPath.includes("/dashboard/cards/");
+  const target = isCard || page === "" || page === "index.html"
+    ? "index.html"
+    : ["explore.html", "ask.html", "about.html"].includes(page)
+      ? page
+      : "installation.html";
+  document.querySelectorAll(".navbar-nav .nav-link[href]").forEach((el) => {
+    const raw = el.getAttribute("data-original-href") || el.getAttribute("href") || "";
+    let resolved;
+    try {
+      resolved = new URL(raw, window.location.href);
+    } catch {
+      return;
+    }
+    if (resolved.origin !== window.location.origin) {
+      el.classList.remove("active");
+      el.removeAttribute("aria-current");
+      return;
+    }
+    const hrefPage = resolved.pathname.endsWith("/")
+      ? "index.html"
+      : resolved.pathname.split("/").pop();
+    const isMatch = hrefPage === target;
+    el.classList.toggle("active", isMatch);
+    if (isMatch) el.setAttribute("aria-current", "page");
+    else el.removeAttribute("aria-current");
+  });
+});
+</script>

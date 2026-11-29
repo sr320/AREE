@@ -4,6 +4,8 @@ toc: false
 sidebar: false
 bread-crumbs: false
 code-copy: false
+page-layout: full
+body-classes: aree-dashboard
 execute:
   echo: false
 ---
@@ -27,6 +29,7 @@ fmtP = (p) => (p == null ? "—" : p < 1e-3 ? p.toExponential(1) : p.toFixed(3))
 phen = (id) => data.vocab.phenotype_labels[id] ?? id
 stress = (id) => data.vocab.stressor_labels[id] ?? id
 TIER = new Map([["high_priority_cross_study", "High priority"], ["multi_omics_convergence", "Multi-omics"], ["metabolite_linked_convergence", "Metabolite-linked"], ["emerging", "Emerging"]])
+CONTRAST = new Map([["exposure_response", "Exposure"], ["baseline_phenotype_difference", "Baseline"], ["phenotype_difference_under_exposure", "Under exposure"], ["phenotype_by_exposure_interaction", "Interaction"]])
 clip = (v, n) => (v && v.length > n ? htl.html`<span title="${v}">${v.slice(0, n - 1).trimEnd()}…</span>` : v ?? "")
 // "Calla B, Thompson NF, Burge CA (2026)" -> "Calla et al. (2026)"
 shortCite = (c) => {
@@ -122,9 +125,10 @@ html`<div class="kpi-grid">
   const poolBlock = cross.length
     ? html`<p>Cross-study pools, where the same gene can be compared between independent studies:</p><ul>${poolItems}</ul>`
     : html`<p>No cross-study pool has formed yet; every phenotype is supported by a single study.</p>`;
+  const singleStudies = [...new Set(single.flatMap(p => p.studies))];
   const singleText = single.length
     ? html`<p>${list(single.map((p, i) => `${i ? lc(phen(p.phenotype)) : phen(p.phenotype)} (${contrast(p.contrast_type)}) in ${p.species}`))} ${single.length === 1 ? "has" : "have"} evidence from one
-      study only (${list(single.flatMap(p => p.studies))}), so ${single.length === 1 ? "its" : "their"} genes stay
+      study per pool (${list(singleStudies)}), so ${single.length === 1 ? "its" : "their"} genes stay
       <em>emerging</em> until a second study replicates them.</p>`
     : "";
 
@@ -150,8 +154,17 @@ html`<div class="kpi-grid">
     next.push(`harmonize the registered ${list([...new Set(awaiting.flatMap(s => s.assay_types)
       .filter(a => !assaysWithEvidence.has(a)))].map(assay))} studies (${awaiting.map(s => s.study_id).join(", ")})
       to open the multi-omics tier`);
-  if (single.length)
-    next.push(`find a second study for ${list(single.map(p => `${lc(phen(p.phenotype))} in ${p.species}`))}`);
+  if (single.length) {
+    const singleGroups = [...single.reduce((m, p) => {
+      const key = `${p.phenotype}|${p.species}`;
+      const grp = m.get(key) ?? {phenotype: p.phenotype, species: p.species, contrasts: new Set()};
+      if (p.contrast_type) grp.contrasts.add(contrast(p.contrast_type));
+      return m.set(key, grp);
+    }, new Map()).values()];
+    next.push(`find a second study for ${list(singleGroups.map(g =>
+      `${lc(phen(g.phenotype))} in ${g.species}${g.contrasts.size > 1 ? ` (${g.contrasts.size} contrast types)` : ""}`
+    ))}`);
+  }
   if (failed.length)
     next.push(`resolve the QC failures in ${failed.map(s => s.study_id).join(", ")}`);
 
@@ -178,20 +191,28 @@ html`<p>Ranked by tier, then score${topPhen ? html`, all for <em>${topPhen}</em>
 ```
 
 ```{ojs}
-candidateTable = (rows, {showPhenotype = false, maxRows = 15} = {}) => Inputs.table(rows, {
-  columns: ["feature_id_standardized", "gene_description", ...(showPhenotype ? ["phenotype_label"] : []),
-            "tier", "k_studies", "pooled_effect", "adjusted_p_value"],
-  header: {feature_id_standardized: "Gene", gene_description: "Description", phenotype_label: "Phenotype",
-           tier: "Tier", k_studies: "Studies", pooled_effect: "log2FC", adjusted_p_value: "Adj. p"},
-  format: {
-    feature_id_standardized: (v, i, rows) => rows[i].card_page ? htl.html`<a href="${rows[i].card_page}">${v}</a>` : v,
-    gene_description: v => clip(v, 38),
-    tier: (v, i, rows) => (TIER.get(v) ?? v) + (rows[i].pooling_status === "unpooled" ? " (unpooled)" : ""),
-    pooled_effect: v => (v == null ? "—" : v.toFixed(2)),
-    adjusted_p_value: fmtP
-  },
-  rows: maxRows, layout: "auto"
-})
+candidateTable = (rows, {showPhenotype = false, showSpecies = true, showContrast = null, maxRows = 15} = {}) => {
+  const multiContrast = showContrast ?? new Set(rows.map(r => r.contrast_type).filter(Boolean)).size > 1;
+  return Inputs.table(rows, {
+    select: false,
+    columns: ["feature_id_standardized", ...(showSpecies ? ["species"] : []), "gene_description",
+              ...(showPhenotype ? ["phenotype_label"] : []), ...(multiContrast ? ["contrast_type"] : []),
+              "tier", "k_studies", "pooled_effect", "adjusted_p_value"],
+    header: {feature_id_standardized: "Gene", species: "Species", gene_description: "Description",
+             phenotype_label: "Phenotype", contrast_type: "Contrast", tier: "Tier",
+             k_studies: "Studies", pooled_effect: "log2FC", adjusted_p_value: "Adj. p"},
+    format: {
+      feature_id_standardized: (v, i, rs) => rs[i].card_page ? htl.html`<a href="${rs[i].card_page}">${v}</a>` : v,
+      species: v => v ? htl.html`<em>${spShort(v)}</em>` : "—",
+      gene_description: v => clip(v, 38),
+      contrast_type: v => CONTRAST.get(v) ?? v ?? "—",
+      tier: (v, i, rs) => (TIER.get(v) ?? v) + (rs[i].pooling_status === "unpooled" ? " (unpooled)" : ""),
+      pooled_effect: v => (v == null ? "—" : v.toFixed(2)),
+      adjusted_p_value: fmtP
+    },
+    rows: maxRows, layout: "auto"
+  });
+}
 ```
 
 ```{ojs}
@@ -209,11 +230,13 @@ candidateTable(data.candidates.top_real, {showPhenotype: !topPhen})
   const byKey = new Map();
   for (const p of data.pools.filter(p => !p.simulated && p.feature_type === "gene" && p.max_k >= 2
                                          && byPhen[p.phenotype]?.length)) {
-    const m = byKey.get(p.phenotype) ?? {phenotype: p.phenotype, studies: [], species: []};
-    m.studies.push(...p.studies); m.species.push(p.species);
+    const m = byKey.get(p.phenotype) ?? {phenotype: p.phenotype, studies: new Set(), species: new Set()};
+    for (const s of p.studies) m.studies.add(s);
+    m.species.add(p.species);
     byKey.set(p.phenotype, m);
   }
   const pools = [...byKey.values()]
+    .map(m => ({phenotype: m.phenotype, studies: [...m.studies], species: [...m.species]}))
     .sort((a, b) => b.studies.length - a.studies.length || a.phenotype.localeCompare(b.phenotype));
   if (!pools.length) return html`<p>No cross-study pool has ranked candidates yet.</p>`;
   // A pool whose list is exactly the head of the overall table gets a pointer, not a repeat.
@@ -250,8 +273,8 @@ candidateTable(data.candidates.top_real, {showPhenotype: !topPhen})
     an independent resistant-vs-susceptible pair, and ideally pre-challenge sampling of individuals whose
     survival is then recorded, before it is more than a lead` : ""}.
     ${pb.top.length < pb.n_significant ? `Top ${pb.top.length} shown, by tier then score; ` : ""}click a gene
-    for its evidence card. log2FC compares each study's registered treatment arm with its control arm
-    (for LI2018, intertidal relative to subtidal); the card's comparison column names both.</p>`;
+    for its evidence card. log2FC compares each study's registered treatment arm against its control arm;
+    the card's comparison column names both arms.</p>`;
   return html`${why}${meta}${pb.top.length
     ? candidateTable(pb.top, {showPhenotype: pb.phenotypes.length > 1, maxRows: pb.top.length})
     : html`<p>None is significant yet.</p>`}`;
@@ -270,7 +293,8 @@ candidateTable(data.candidates.top_real, {showPhenotype: !topPhen})
   const sp = (s) => { const [g, ...rest] = s.split(" "); return rest.length ? `${g[0]}. ${rest.join(" ")}` : s; };
   if (!gate.length) return html`<p>No phenotype has real evidence from more than one species yet, so nothing
     can be compared across species. The lookup below shows where each top candidate's ortholog sits.</p>`;
-  const items = gate.map(g => html`<li><strong>${phen(g.phenotype)}</strong>:
+  const contrastLabel = (id) => id ? ` (${id.replace(/_/g, " ")})` : "";
+  const items = gate.map(g => html`<li><strong>${phen(g.phenotype)}</strong>${contrastLabel(g.contrast_type)}:
     ${g.species.map((s, i) => html`${i ? ", " : ""}<em>${sp(s.species)}</em> k = ${s.max_k}`)}.
     ${g.open ? html`Gate open: cross-species estimates shown below.`
              : html`Gate closed (${g.reason}): lookup only, no pooled estimate.`}</li>`);
@@ -303,6 +327,7 @@ crossRows = data.cross_species?.top_real ?? []
 
 ```{ojs}
 crossRows.length ? Inputs.table(crossRows, {
+  select: false,
   columns: ["orthogroup_id", "species_genes", "phenotype_label", "tier", "pooled_effect", "adjusted_p_value",
             "i_squared_between_species"],
   header: {orthogroup_id: "Orthogroup", species_genes: "Genes (studies)", phenotype_label: "Phenotype",
@@ -329,13 +354,14 @@ crossRows.length ? Inputs.table(crossRows, {
   return html`<p>Where each top candidate's ortholog sits in other species, and whether that species tested it.
     ${withOrtho} of ${rows.length} have an ortholog with evidence in another species. This is a lookup, not a pooled estimate.</p>
     ${Inputs.table(rows, {
+      select: false,
       columns: ["feature_id_standardized", "species", "orthogroup_id", "orthologs"],
       header: {feature_id_standardized: "Gene", species: "Species", orthogroup_id: "Orthogroup", orthologs: "Tested in other species"},
       format: {
         feature_id_standardized: (v, i, rs) => rs[i].card_page ? htl.html`<a href="${rs[i].card_page}">${v}</a>` : v,
         species: v => htl.html`<em>${spShort(v)}</em>`,
         orthologs: v => v?.length
-          ? htl.html`${v.map((o, i) => htl.html`${i ? "; " : ""}<em>${spShort(o.species)}</em> ${o.genes.join(", ")}: ${o.phenotypes.map(phen).join(", ")} (${o.studies.length} ${o.studies.length === 1 ? "study" : "studies"}, ${o.n_significant_records} significant)`)}`
+          ? htl.html`${v.map(o => htl.html`<div class="ortho-item"><em>${spShort(o.species)}</em> ${o.genes.join(", ")}: ${o.phenotypes.map(phen).join(", ")} (${o.studies.length} ${o.studies.length === 1 ? "study" : "studies"}, ${o.n_significant_records} significant)</div>`)}`
           : "not tested"
       },
       rows: 15, layout: "auto"
@@ -359,6 +385,7 @@ html`<p>${speciesRows.filter(s => s.n_evidence_records_real).length} of ${specie
 
 ```{ojs}
 Inputs.table(speciesRows, {
+  select: false,
   columns: ["species", "label", "crosswalk_route", "crosswalk_genes", "n_studies_real",
             "n_studies_real_harmonized", "n_evidence_records_real", "n_studies_simulated"],
   header: {species: "Species", label: "Common name", crosswalk_route: "Gene IDs from",
@@ -394,6 +421,7 @@ html`<p>${shownStudies.length} real ${shownStudies.length === 1 ? "study" : "stu
 
 ```{ojs}
 Inputs.table(shownStudies, {
+  select: false,
   columns: ["study_id", "citation", "species_canonical", ...(showIdentity ? ["species_identity_basis"] : []),
             ...(studyStress ? [] : ["stressors"]), "phenotypes",
             "n_comparisons_harmonized", "n_evidence_records"],
