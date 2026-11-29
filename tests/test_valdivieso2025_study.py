@@ -147,7 +147,8 @@ def test_phenotype_and_classification_by_contrast(study):
 def test_reanalysis_harmonized_with_warnings(study):
     assert study["analysis_mode"] == "raw_reanalysis"
     assert study["analysis_status"] == "harmonized"
-    # Warnings: the code-21 genotype-concordance check has not been run.
+    # Warnings: the genotype check found two libraries that do not fit their
+    # labels (GT5_17 T0 vs T1, GT3_16_T0_M_R).
     assert study["qc_status"] == "passed_with_warnings"
     assert "low_replication" in study["quality_flags"]
     assert study["accessions"]["doi"] == "10.1016/j.scitotenv.2025.178385"
@@ -196,3 +197,43 @@ def test_fastq_manifest_covers_every_run_paired_with_md5s(samplesheet):
     assert set(per_run.values()) == {2}
     assert all(len(r["md5"]) == 32 and int(r["bytes"]) > 0 for r in rows)
     assert {r["source"] for r in rows} == {"fastq_ftp"}
+
+
+def _genotype_rates():
+    path = STUDY_DIR / "genotype_check" / "pairwise_mismatch.tsv"
+    with path.open() as fh:
+        rows = list(csv.DictReader(fh, delimiter="\t"))
+    assert len(rows) == 40 * 39 // 2
+    return {frozenset((r["library_a"], r["library_b"])): float(r["mismatch_rate"]) for r in rows}
+
+
+def _animal(lib):
+    pop, code, _t, _tissue, cls = lib.split("_")
+    return f"{pop}_{code}_{cls}"
+
+
+def test_genotype_check_code21_animals_distinct_and_two_discordant_libraries():
+    rates = _genotype_rates()
+    libs = sorted({lib for pair in rates for lib in pair})
+    # Libraries known not to fit their animal label.
+    odd = {"GT3_16_T0_M_R"}
+    gt5_17_t0 = {"GT5_17_T0_G_S", "GT5_17_T0_M_S"}
+    gt5_17_t1 = {"GT5_17_T1_G_S", "GT5_17_T1_M_S"}
+    for pair, rate in rates.items():
+        a, b = sorted(pair)
+        same = _animal(a) == _animal(b)
+        if same and not (pair & odd) and not ({a, b} & gt5_17_t0 and {a, b} & gt5_17_t1):
+            assert rate < 0.14, (a, b, rate)  # one animal
+        else:
+            assert rate > 0.16, (a, b, rate)  # different animals
+    # Code 21: the resistant and the susceptible population-4 animals differ.
+    r21 = [lib for lib in libs if _animal(lib) == "GT4_21_R"]
+    s21 = [lib for lib in libs if _animal(lib) == "GT4_21_S"]
+    assert len(r21) == len(s21) == 4
+    assert min(rates[frozenset((a, b))] for a in r21 for b in s21) > 0.25
+
+
+def test_genotype_discordance_recorded_in_limitations(study):
+    text = study["limitations"]
+    for token in ("GT5_17", "GT3_16_T0_M_R", "duplicate tag, not a mislabel", "genotype_check"):
+        assert token in text

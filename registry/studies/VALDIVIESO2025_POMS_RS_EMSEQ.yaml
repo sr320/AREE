@@ -17,7 +17,9 @@
 # libraries, 624.9 GB of FASTQ; settings in
 # config/VALDIVIESO2025_POMS_RS_EMSEQ.config and run/klone.config). RESULT: a
 # null. No gene or 1 kb tile reaches q < 0.05 in any of the eight comparisons
-# (smallest q 0.24), with population blocked; see curation_notes.
+# (smallest q 0.24), with population blocked; see curation_notes. A genotype
+# check (2026-11-29) found the code-21 animals distinct but two libraries that
+# do not fit their labels; see limitation (6).
 
 study_id: VALDIVIESO2025_POMS_RS_EMSEQ
 simulated: false
@@ -289,13 +291,32 @@ limitations: >
   the move to the challenge tanks. There is no uninfected control kept
   through the same period, so these are not clean infection responses. For
   the resistant arm the disease phenotype direction is recorded as
-  not_applicable because those animals survived. (6) Identifier anomaly (not checked by the reanalysis):
-  oyster code 21 appears for both the resistant (GT4_21_*_R) and the
-  susceptible (GT4_21_*_S) population-4 oyster. Codes are otherwise distinct
-  within a population, and an oyster cannot be both, so either codes are not
-  unique tags or a label is wrong. The four libraries per animal should be
-  checked for genotype concordance (C/T-neutral SNPs) before running, which
-  also confirms T0/T1 and gill/mantle pairing for all ten animals. BioSample
+  not_applicable because those animals survived. (6) Sample identity, checked by genotype on 2026-11-29 (scripts and
+  pairwise_mismatch.tsv in data/studies/VALDIVIESO2025_POMS_RS_EMSEQ/
+  genotype_check/): 10M read pairs per library re-aligned with Bismark,
+  alleles counted only where bisulfite conversion cannot change them (A/G on
+  original-top reads, C/T on original-bottom reads), 8.06M candidate SNPs,
+  about 3.5M shared per library pair. Libraries from one animal mismatch at
+  0.12-0.13; unrelated animals at 0.25-0.28. Oyster code 21 is used for both
+  the resistant and the susceptible population-4 animal; they are distinct
+  animals (0.269-0.270) and each one's four libraries agree (0.127-0.129), so
+  the shared code is a duplicate tag, not a mislabel. Two other libraries do
+  not fit their labels. (a) GT5_17 (susceptible, population 5): the two T0
+  libraries agree (0.127) and the two T1 libraries agree (0.124), but T0 and
+  T1 differ (0.194), so the T1 biopsy is not from the T0 animal. Both are
+  closer to GT5_06 (0.173 and 0.194) than unrelated animals are, consistent
+  with relatives. (b) GT3_16_T0_M_R matches no other library: 0.243 to the
+  other three GT3_16 libraries, which agree with each other (0.120-0.121),
+  and 0.210 to GT3_14. It comes from an animal not otherwise sampled, whose
+  outcome is unknown. Affected comparisons: susceptible_t1_vs_t0 gill and
+  mantle (population 5 is not a repeat biopsy of one animal), and
+  resistant_t1_vs_t0_mantle and resistant_vs_susceptible_mantle_t0 (one
+  resistant library of unknown identity and outcome). Blocking is by
+  population, not individual, so these fits remain population-matched
+  comparisons, but they are not fully individual-paired, and in the two
+  mantle comparisons one 'resistant' value may not be from a resistant
+  animal. All eight are null either way; the archived results were not
+  re-run without these libraries. BioSample
   sample_description says 'susceptible (R)' for all ten susceptible mantle
   libraries; the phenotype attribute and titles say susceptible, and are used.
   (7) Sources conflict on details: recovery after biopsy is 30 days in the
@@ -394,7 +415,9 @@ provenance:
     not a like-for-like test of those calls and does not refute them. No workflow
     warnings. Every unit carries a standard error and an unadjusted p, so
     the null effects can be pooled. qc_status is passed_with_warnings
-    because the genotype-concordance check in limitation (6) was not run.
+    because the genotype check in limitation (6) found two libraries that do
+    not fit their labels (GT5_17 T0 vs T1; GT3_16_T0_M_R). The code-21
+    animals are distinct and correctly labelled.
   source_links:
     - "https://www.ebi.ac.uk/ena/browser/view/PRJEB81880"
     - "https://doi.org/10.1016/j.scitotenv.2025.178385"
