@@ -28,6 +28,26 @@
 # The 35 and 45 ppt groups (6 runs) are registered in the sample sheet but
 # not downloaded. 45 ppt is a lethal exposure (100% mortality by day 7), so
 # its 72 h transcriptomes are of animals that went on to die.
+# RESULTS (reanalysed on Pori 2026-11-29, DESeq2 ~condition, 3 vs 3 clams):
+#   hyposal_15_vs_25ppt_72h: 634 of 22,459 tested genes at padj < 0.05
+#   (363 up at 15 ppt).
+#   hyposal_5_vs_25ppt_72h: 768 of 24,778 (448 up at 5 ppt).
+#   219 genes are significant in both, all in the same direction; the two
+#   comparisons share the S25 controls, so this agreement is inflated.
+#   Group separation is clearer than in ZENG2024_SALINITY_GILL: PC1 (22%)
+#   puts all three S25 clams at one end (-25 to -37) and 4 of 6 low-salinity
+#   clams at the other, with S15_1 and S5_2 near zero. S15 and S5 do not
+#   separate from each other. Within-group correlation of log CPM (mean
+#   0.888) is barely above between-group (0.879).
+#   On/off genes: 142 and 176 significant genes have |log2FC| > 5, and every
+#   one has zero reads in one group of the comparison (limitation 7).
+#   Against the gill primaries (cross-tissue): ZHOU2023_SALINITY_GILL 10 vs
+#   30 psu, 143 (15 ppt) and 160 (5 ppt) genes significant in both, 90% same
+#   direction, genome-wide r = 0.12 and 0.09; ZENG2024_SALINITY_GILL 15 vs
+#   25 ppt, 43 and 29 significant in both, 70% and 38% same direction,
+#   r = 0.04 and 0.02.
+#   Salmon mapping 70.5-76.3%; replicate dispersion passes in all three
+#   groups.
 # ---------------------------------------------------------------------------
 
 study_id: ZENG2025_SALINITY_HEMOCYTE
@@ -60,8 +80,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 15 libraries are public in ENA/SRA under PRJNA1288005. No processed results are deposited with the BioProject. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "in_progress"
-analysis_status: "in_progress"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 comparisons:
   - comparison_id: "hyposal_15_vs_25ppt_72h"
@@ -81,7 +101,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/ZENG2025_SALINITY_HEMOCYTE/ZENG2025_SALINITY_HEMOCYTE_hyposal_15_vs_25ppt_72h_dge_standardized.tsv"
     meta_analysis_primary: true
   - comparison_id: "hyposal_5_vs_25ppt_72h"
     tissue: "hemocytes"
@@ -100,7 +120,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/ZENG2025_SALINITY_HEMOCYTE/ZENG2025_SALINITY_HEMOCYTE_hyposal_5_vs_25ppt_72h_dge_standardized.tsv"
 
 quality_flags:
   - raw_data_available
@@ -125,6 +145,17 @@ limitations: >
   libraries, so they are not independent of each other.
   (6) The 35 and 45 ppt groups are registered in the sample sheet but not
   analysed.
+  (7) On/off genes. 142 (15 ppt) and 176 (5 ppt) significant genes have
+  |log2FC| > 5 and every one has zero reads in all three clams of one
+  group. With n = 3 individuals, presence/absence variation among clams
+  can produce these calls; treat them as candidates for genotyping, not
+  regulated genes, and prefer moderate-effect genes for pooling.
+  (8) Modest separation. PC1 separates the controls from most low-salinity
+  clams, but S15_1 and S5_2 sit near zero and S15 and S5 do not separate,
+  so padj-ranked lists are sensitive to single animals.
+  (9) The control is 25 ppt; ZHOU2023_SALINITY_GILL used 30 psu, so pooled
+  hyposalinity contrasts differ in baseline, step size, duration (72 h vs
+  chronic) and tissue.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -153,6 +184,30 @@ provenance:
     STORAGE (Pori): raw FASTQ, Nextflow work and stage are on
     /Volumes/ST5/aree. The GCF_021730395.1 reference bundle and Salmon index
     there were built for ZHOU2023_SALINITY_GILL and are reused.
+    DOWNLOAD (Pori, 2026-11-28 to 29): the 9 S5, S15 and S25 runs (18
+    files) came from NCBI SRA with fastq-dump 3.4.1 --split-files
+    --skip-technical --gzip in two streams balanced by read count, each run
+    accepted only when both mates matched ENA's read count (34.2-51.4 M
+    pairs per run, all on the first attempt); SHA-256 of every file is in
+    fastq_ncbi_provenance.tsv. ENA was skipped because its HTTPS downloads
+    ran at about 59 KB/s in late November 2026, so the read-count check
+    replaces the ENA MD5 check. Took 13.7 h (12:28 to 02:07).
+    REANALYSIS (Pori, 2026-11-29): -profile local,workstation with the Pori
+    8 GB resource override; work directory on /Volumes/ST5; the existing
+    GCF_021730395.1 Salmon index was reused. hyposal_15_vs_25ppt_72h (23
+    tasks, 105 min) and hyposal_5_vs_25ppt_72h (23 tasks, 109 min), no
+    failures. Salmon 2.8.0, fastp 1.4.0, FastQC 0.12.1, DESeq2 1.50.2 /
+    tximport 1.38.2 on R 4.5.3, MultiQC 1.35, Python 3.11.17 / pandas
+    3.0.6. Both manifests record design ~condition, 6 libraries, residual
+    df 4 and no warnings.
+    QC: Salmon mapping 70.5% (S25_1, SRR34408596, lowest) to 76.3% (S25_2).
+    Replicate dispersion (scripts/check_replicate_dispersion.py,
+    replicate_dispersion_qc.tsv) passes: median 0.046 (S25), 0.050 (S15)
+    and 0.050 (S5) on 6,700-7,300 genes per group, so no library is a
+    duplicate of another. Inter-library correlation of log CPM 0.84-0.91.
+    HARMONIZED against mmerc_gene_id_crosswalk.tsv: all 30,227 (15 ppt) and
+    30,897 (5 ppt) records resolve exact; 26,602 and 27,186 carry an
+    orthogroup.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1288005"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1288005"
