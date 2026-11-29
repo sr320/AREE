@@ -95,7 +95,7 @@ def https_url(url: str) -> str:
     """ENA's ftp:// FASTQ URLs are served over HTTPS too, which allows resuming with Range."""
     if url.startswith("ftp://"):
         return "https://" + url[len("ftp://"):]
-    if url.startswith(("https://", "http://", "file://")):
+    if url.startswith(("https://", "http://")):
         return url
     return "https://" + url
 

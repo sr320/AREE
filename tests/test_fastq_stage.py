@@ -114,23 +114,6 @@ def test_resume_from_partial(server, tmp_path):
     assert (tmp_path / f.file).read_bytes() == PAYLOAD[f.file]
 
 
-def test_file_url_copies_and_resumes_without_urllib(tmp_path, monkeypatch):
-    """A local mirror (file://) is read directly, so no hostname lookup can fail it."""
-    src_dir, dest = tmp_path / "mirror", tmp_path / "dest"
-    src_dir.mkdir()
-    dest.mkdir()
-    for name, data in PAYLOAD.items():
-        (src_dir / name).write_bytes(data)
-    monkeypatch.setattr(fq.urllib.request, "urlopen",
-                        lambda *a, **k: (_ for _ in ()).throw(urllib.error.URLError("no DNS")))
-    files = _files(src_dir.as_uri())
-    (dest / f"{files[0].file}.part").write_bytes(PAYLOAD[files[0].file][:1000])
-    (dest / f"{files[0].file}.part.src").write_text(files[0].https_url + "\n")
-    assert fetch_all(files, dest, jobs=2) == {"downloaded": 2, "skipped": 0, "failed": {}}
-    for name, data in PAYLOAD.items():
-        assert (dest / name).read_bytes() == data
-
-
 def test_server_ignoring_range_restarts_cleanly(server, tmp_path):
     base, handler = server
     handler.ignore_range = True
