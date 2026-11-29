@@ -434,7 +434,11 @@ def _candidate_summary(phenotype_labels: dict, cards_dir: Path | None = None,
         "n": int(len(baseline)),
         "n_significant": int(len(significant)),
         "n_significant_replicated": int((pd.to_numeric(significant["k_studies"], errors="coerce") >= 2).sum()),
-        "studies": sorted({s for v in baseline["studies"].dropna() for s in str(v).split("|") if s}),
+        # Every study contributing a baseline candidate, and separately the
+        # studies behind the significant ones: a study whose baseline contrast is
+        # null contributes candidates but no significant candidate.
+        "studies": _split_studies(baseline["studies"]),
+        "studies_significant": _split_studies(significant["studies"]),
         "phenotypes": sorted(baseline["phenotype"].dropna().unique().tolist()),
         "top": top_baseline,
     }
@@ -463,7 +467,13 @@ def _candidate_summary(phenotype_labels: dict, cards_dir: Path | None = None,
 
 
 def _empty_predictive_baseline() -> dict:
-    return {"n": 0, "n_significant": 0, "n_significant_replicated": 0, "studies": [], "phenotypes": [], "top": []}
+    return {"n": 0, "n_significant": 0, "n_significant_replicated": 0, "studies": [],
+            "studies_significant": [], "phenotypes": [], "top": []}
+
+
+def _split_studies(values) -> list[str]:
+    """Sorted unique study ids from pipe-joined ``studies`` cells."""
+    return sorted({s for v in values.dropna() for s in str(v).split("|") if s})
 
 
 def _taxid(value):
