@@ -1,0 +1,6 @@
+study_id	comparison_id	annotation_context	n_regions
+VALDIVIESO2025_POMS_RS_EMSEQ	resistant_t1_vs_t0_mantle	promoter	0
+VALDIVIESO2025_POMS_RS_EMSEQ	resistant_t1_vs_t0_mantle	exon	0
+VALDIVIESO2025_POMS_RS_EMSEQ	resistant_t1_vs_t0_mantle	intron	0
+VALDIVIESO2025_POMS_RS_EMSEQ	resistant_t1_vs_t0_mantle	gene_body	28237
+VALDIVIESO2025_POMS_RS_EMSEQ	resistant_t1_vs_t0_mantle	intergenic	63957
