@@ -17,7 +17,7 @@ import json
 import pytest
 import yaml
 
-from common import DATA_DIR, STUDIES_DIR
+from common import DATA_DIR, REPO_ROOT, STUDIES_DIR
 
 STUDY_PATH = STUDIES_DIR / "WANG2020_TIDAL_HEAT_WGBS.yaml"
 STUDY_DIR = DATA_DIR / "studies" / "WANG2020_TIDAL_HEAT_WGBS"
@@ -145,11 +145,24 @@ def test_one_primary_per_shared_contrast_type(comparisons):
     assert primaries == {"heat_35c_6h_vs_0h_subtidal"}
 
 
-def test_registered_with_run_pending(study, comparisons):
+def test_baseline_comparison_run_others_pending(study, comparisons):
     assert study["analysis_mode"] == "raw_reanalysis"
-    assert study["analysis_status"] == "not_started"
-    assert study["qc_status"] == "not_started"
-    assert all(c["results_file"] is None for c in comparisons.values())
+    # Three comparisons are still unrun, so the study is not yet harmonized.
+    assert study["analysis_status"] == "in_progress"
+    assert study["qc_status"] == "passed_with_warnings"
+    done = {cid for cid, c in comparisons.items() if c["results_file"]}
+    assert done == {"intertidal_vs_subtidal_0h"}
+    for cid in done:
+        assert (REPO_ROOT / comparisons[cid]["results_file"]).exists()
+
+
+def test_library_qc_covers_every_run(samplesheet):
+    with open(STUDY_DIR / "library_qc.tsv") as fh:
+        qc = list(csv.DictReader(fh, delimiter="\t"))
+    assert {r["run_accession"] for r in qc} == {r["run_accession"] for r in samplesheet}
+    for r in qc:
+        assert 40 < float(r["unique_mapping_pct"]) < 70
+        assert float(r["chh_methylation_pct"]) < 1.0
 
 
 def test_not_independent_of_li2018_is_recorded(study):
