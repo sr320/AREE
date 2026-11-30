@@ -33,6 +33,27 @@
 #   term extrapallial_fluid_cells was added in vocabulary PR #139 (merged
 #   2026-11-29, before any data were downloaded). Both fluids are downloaded
 #   and run.
+# RESULTS (reanalysed on Pori 2026-11-30, DESeq2 ~condition, 8 vs 8 clams
+# per fluid):
+#   oa_vs_ambient_hemolymph_1yr: 45 of 22,772 tested genes at padj < 0.05
+#   (26 up under OA; 32 with |log2FC| > 2).
+#   oa_vs_ambient_epf_1yr: 104 of 22,804 (63 up; 63 with |log2FC| > 2).
+#   Treatment separation is weak in both fluids. PC1 (17% hemolymph, 12%
+#   EPF) does not split OA from ambient, and within-group correlation of
+#   log CPM equals between-group (0.875 vs 0.875; 0.886 vs 0.885).
+#   CLAM PAIRING: the alias number identifies the clam across fluids. After
+#   centring each gene within fluid x treatment, every Hemo_<trt>_<i> library
+#   correlates best with EPF_<trt>_<i> (r 0.57-0.90 ambient, 0.45-0.91 OA;
+#   every other pairing -0.27 to 0.06). So the two comparisons share animals
+#   and much of their noise: 28 genes are significant in both, all in the
+#   same direction, and genome-wide log2FC correlation is r = 0.74.
+#   Against ZENG2025_SALINITY_HEMOCYTE's primary (15 vs 25 ppt, a different
+#   stressor): 2 (hemolymph) and 3 (EPF) genes significant in both;
+#   genome-wide r = -0.09 and 0.01.
+#   No significant gene is an on/off gene: 12 (hemolymph) and 20 (EPF) have
+#   |log2FC| > 5 but none has zero reads in a whole group.
+#   Salmon mapping 72.9-79.6%; replicate dispersion passes in all four
+#   groups.
 # ---------------------------------------------------------------------------
 
 study_id: SCHWANER2022_OA_FLUIDS
@@ -65,8 +86,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 32 libraries are public in ENA/SRA under PRJNA900255. The paper's DE tables are in its supplement, not with the BioProject. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "in_progress"
-analysis_status: "in_progress"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 comparisons:
   - comparison_id: "oa_vs_ambient_hemolymph_1yr"
@@ -86,7 +107,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 16
     biological_replicates: 8
-    results_file: null
+    results_file: "data/studies/SCHWANER2022_OA_FLUIDS/SCHWANER2022_OA_FLUIDS_oa_vs_ambient_hemolymph_1yr_dge_standardized.tsv"
     meta_analysis_primary: true
   - comparison_id: "oa_vs_ambient_epf_1yr"
     tissue: "extrapallial_fluid_cells"
@@ -105,7 +126,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 16
     biological_replicates: 8
-    results_file: null
+    results_file: "data/studies/SCHWANER2022_OA_FLUIDS/SCHWANER2022_OA_FLUIDS_oa_vs_ambient_epf_1yr_dge_standardized.tsv"
 
 quality_flags:
   - raw_data_available
@@ -123,14 +144,26 @@ limitations: >
   sequenced clams per arm come from those 4 tanks, but tank membership is
   not deposited, so DESeq2 treats clams as independent and significance is
   an upper bound.
-  (3) EPF and hemolymph libraries come from the same clams (paper), but the
-  deposit does not link them, so the two fluids are analysed separately and
-  the two comparisons are not independent of each other.
+  (3) EPF and hemolymph libraries come from the same 16 clams. The deposit
+  does not say so, but expression shows that the alias number is the clam
+  (Hemo_OA_3 and EPF_OA_3 are one animal; see header). The two comparisons
+  are therefore not independent: their log2FC correlate at r = 0.74
+  genome-wide, and agreement between fluids is not replication. Only the
+  hemolymph comparison is meta_analysis_primary.
   (4) The flow-through seawater fluctuated daily and seasonally; the pH and
   pCO2 values are annual means, and the acidified arm is more extreme than
   open-ocean end-of-century projections.
   (5) Sampled once, after one year; the 10-month sampling in the paper was
   pH only.
+  (6) Weak separation. Few genes reach padj < 0.05 (45 hemolymph, 104 EPF)
+  and PCA does not split OA from ambient in either fluid, consistent with
+  long-term acclimation, but with 8 clams from 4 tanks per arm, tank
+  effects and individual variation (Hemo_OA_5 alone at one end of
+  hemolymph PC1; clam Control_1 alone on PC2 in both fluids) can drive
+  individual calls. Treat single-gene calls as weak evidence.
+  (7) The paper's DE used CLC mapping to the gene models with |log2FC| > 2;
+  this reanalysis (Salmon, DESeq2, padj only) is not expected to reproduce
+  its gene lists.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -160,6 +193,33 @@ provenance:
     STORAGE (Pori): raw FASTQ, Nextflow work and stage are on
     /Volumes/ST5/aree. The GCF_021730395.1 reference bundle and Salmon index
     there were built for ZHOU2023_SALINITY_GILL and are reused.
+    DOWNLOAD (Pori, 2026-11-29 to 30): all 32 runs (64 files) came from NCBI
+    SRA with fastq-dump 3.4.1 --split-files --skip-technical --gzip in two
+    streams (A hemolymph, B EPF), each run accepted only when both mates
+    matched ENA's read count (19.8-26.1 M pairs per run, all on the first
+    attempt); SHA-256 of every file is in fastq_ncbi_provenance.tsv. ENA was
+    skipped as for the other ST5 studies (slow HTTPS in November 2026).
+    Took 18.1 h (11:25 to 05:34).
+    REANALYSIS (Pori, 2026-11-30): -profile local,workstation with the Pori
+    8 GB resource override; work directory on /Volumes/ST5; the existing
+    GCF_021730395.1 Salmon index was reused. oa_vs_ambient_hemolymph_1yr
+    (53 tasks, 152 min) and oa_vs_ambient_epf_1yr (53 tasks, 154 min), no
+    failures. Salmon 2.8.0, fastp 1.4.0, FastQC 0.12.1, DESeq2 1.50.2 /
+    tximport 1.38.2 on R 4.5.3, MultiQC 1.35, Python 3.11.17 / pandas
+    3.0.6. Both manifests record design ~condition, 16 libraries, residual
+    df 14 and no warnings.
+    QC: Salmon mapping 72.9% (Hemo_OA_8, SRR22560390, lowest) to 79.6%
+    (Hemo_Control_3 and EPF_Control_2). Replicate dispersion
+    (scripts/check_replicate_dispersion.py, replicate_dispersion_qc.tsv)
+    passes: median 0.154 (Hemo_Control), 0.132 (Hemo_OA), 0.075
+    (EPF_Control) and 0.066 (EPF_OA) on 3,500-4,300 genes per group, so no
+    library is a duplicate of another within a group. PAIRING CHECK (see
+    header): within fluid x treatment, each hemolymph library's centred log
+    CPM (16,587 genes with >= 10 reads in 16 libraries) correlates best with
+    the EPF library of the same alias number, in all 16 cases.
+    HARMONIZED against mmerc_gene_id_crosswalk.tsv: all 29,249 (hemolymph)
+    and 27,821 (EPF) records resolve exact; 25,512 and 24,132 carry an
+    orthogroup.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA900255"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA900255"
