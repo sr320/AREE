@@ -29,11 +29,14 @@
 #
 # RUN ON CHLO 2026-11-23..27 (PR #122). All 12 libraries aligned and extracted
 # (Bismark 0.24.2, --score_min L,0,-0.6, 46.9-59.8% unique mapping; CHH
-# 0.2%). ONE OF FOUR COMPARISONS DONE: intertidal_vs_subtidal_0h (3 SubC vs 3
-# InC pools; limma on 28,623 gene units + 59,269 intergenic 1 kb tiles):
-# nothing significant (smallest q 0.090). The other three comparisons need a
-# re-run of DMR onwards with the matching methylkit sheet (the Bismark outputs
-# are cached on OWC-Express), so analysis_status stays in_progress.
+# 0.2%). All four comparisons run (3 v 3 pools each; limma on ~28,600 gene
+# units + ~59,000 intergenic 1 kb tiles). Units at q < 0.05:
+#   intertidal_vs_subtidal_0h        0  (smallest q 0.090)
+#   intertidal_vs_subtidal_6h_heat  17  (16 intergenic tiles, 1 gene)
+#   heat_35c_6h_vs_0h_subtidal       0  (smallest q 0.082)  [primary]
+#   heat_35c_6h_vs_0h_intertidal     0  (smallest q 0.142)
+# The 0h comparison ran in the full run; the other three re-ran DMR onwards
+# on 2026-11-30 from the cached alignments, each with its own methylkit sheet.
 
 study_id: WANG2020_TIDAL_HEAT_WGBS
 simulated: false
@@ -68,7 +71,7 @@ data_availability:
   access_notes: "Raw paired-end FASTQ for all 12 runs are public in ENA/SRA under PRJNA562805 (first public 2020-05-30). No methylation calls or DMR tables are deposited; supplementary tables were not checked for gene-level DMR results. All 12 libraries share one BioSample (SAMN12651045, whose attributes describe the whole project: isolation source 'intertidal and subtidal area', isolate 'under heat shock and control conditions'), so the design comes from the run library_name (InC_1 ... SubH_3), which uses the paper's own group codes. Sequence data are not committed."
 
 qc_status: "passed_with_warnings"
-analysis_status: "in_progress"
+analysis_status: "harmonized"
 
 # ---------------------------------------------------------------------------
 # Comparisons, prespecified 2026-10-18 before any AREE result was computed.
@@ -134,7 +137,7 @@ comparisons:
     contrast_type: "phenotype_difference_under_exposure"
     sample_size: 6
     biological_replicates: 1
-    results_file: null
+    results_file: "data/studies/WANG2020_TIDAL_HEAT_WGBS/WANG2020_TIDAL_HEAT_WGBS_intertidal_vs_subtidal_6h_heat_dmr_standardized.tsv.gz"
 
   - comparison_id: "heat_35c_6h_vs_0h_subtidal"
     tissue: "gill"
@@ -154,7 +157,7 @@ comparisons:
     sample_size: 6
     biological_replicates: 3
     meta_analysis_primary: true
-    results_file: null
+    results_file: "data/studies/WANG2020_TIDAL_HEAT_WGBS/WANG2020_TIDAL_HEAT_WGBS_heat_35c_6h_vs_0h_subtidal_dmr_standardized.tsv.gz"
 
   - comparison_id: "heat_35c_6h_vs_0h_intertidal"
     tissue: "gill"
@@ -173,7 +176,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/WANG2020_TIDAL_HEAT_WGBS/WANG2020_TIDAL_HEAT_WGBS_heat_35c_6h_vs_0h_intertidal_dmr_standardized.tsv.gz"
 
 quality_flags:
   - raw_data_available
@@ -263,8 +266,24 @@ provenance:
     7,865 (8.9%) at unadjusted p < 0.05, none at q < 0.05 (smallest q
     0.090). Read as a null at 3 v 3 pools of one population each, not as
     evidence of no difference. QC passed_with_warnings for the 1 v 1
-    population design and pooled DNA (see limitations). The three other
-    comparisons are not yet run.
+    population design and pooled DNA (see limitations). THE OTHER THREE
+    COMPARISONS (2026-11-30): DMR onwards re-run with -resume from the same
+    work directory, so all 73 alignment/extraction tasks came from cache;
+    methylKit sheets written from samplesheet.tsv with
+    intake.ena_samplesheet.write_methylkit_samplesheet
+    (methylkit_samplesheet_<comparison_id>.csv). intertidal_vs_subtidal_6h_heat
+    (SubH vs InH): 86,655 units, 9.8% at p < 0.05, 17 at q < 0.05 (16
+    intergenic tiles, one gene body, LOC117693093; 7 differ by >= 10
+    points; 4 hyper, 13 hypo in intertidal). Under heat the two populations
+    differ in a handful of intergenic regions; with one population per class
+    this describes these two populations, not tidal origin.
+    heat_35c_6h_vs_0h_subtidal (primary): 89,047 units, 7.0% at p < 0.05,
+    none at q < 0.05 (smallest q 0.082). heat_35c_6h_vs_0h_intertidal:
+    88,001 units, 6.5% at p < 0.05, none at q < 0.05 (smallest q 0.142).
+    So 6 h at 35 C left no detectable gene-level methylation change at 3 v 3
+    pools in either population. The authors reported more methylation
+    plasticity in intertidal oysters; this reanalysis does not reproduce a
+    significant heat response in either group.
   source_links:
     - "https://doi.org/10.1038/s41437-020-0351-7"
     - "https://pmc.ncbi.nlm.nih.gov/articles/PMC7852555/"

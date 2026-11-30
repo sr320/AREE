@@ -145,15 +145,31 @@ def test_one_primary_per_shared_contrast_type(comparisons):
     assert primaries == {"heat_35c_6h_vs_0h_subtidal"}
 
 
-def test_baseline_comparison_run_others_pending(study, comparisons):
+def test_all_comparisons_run_and_harmonized(study, comparisons):
     assert study["analysis_mode"] == "raw_reanalysis"
-    # Three comparisons are still unrun, so the study is not yet harmonized.
-    assert study["analysis_status"] == "in_progress"
+    assert study["analysis_status"] == "harmonized"
     assert study["qc_status"] == "passed_with_warnings"
-    done = {cid for cid, c in comparisons.items() if c["results_file"]}
-    assert done == {"intertidal_vs_subtidal_0h"}
-    for cid in done:
-        assert (REPO_ROOT / comparisons[cid]["results_file"]).exists()
+    for cid, comp in comparisons.items():
+        assert comp["results_file"], cid
+        assert (REPO_ROOT / comp["results_file"]).exists()
+        assert (STUDY_DIR / f"WANG2020_TIDAL_HEAT_WGBS_{cid}_workflow_manifest.json").exists()
+
+
+def test_methylkit_sheets_code_the_registered_arms(samplesheet):
+    """Each comparison's sheet codes exactly its two groups, reference = 0."""
+    arms = {
+        "": ("Sub_C", "In_C"),
+        "_intertidal_vs_subtidal_6h_heat": ("Sub_H", "In_H"),
+        "_heat_35c_6h_vs_0h_subtidal": ("Sub_C", "Sub_H"),
+        "_heat_35c_6h_vs_0h_intertidal": ("In_C", "In_H"),
+    }
+    condition = {r["run_accession"]: r["condition"] for r in samplesheet}
+    for suffix, (ref, trt) in arms.items():
+        with open(STUDY_DIR / f"methylkit_samplesheet{suffix}.csv") as fh:
+            rows = list(csv.DictReader(fh))
+        assert len(rows) == 6
+        for r in rows:
+            assert condition[r["sample_id"]] == (trt if r["treatment"] == "1" else ref)
 
 
 def test_library_qc_covers_every_run(samplesheet):
