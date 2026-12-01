@@ -1,0 +1,63 @@
+_alias	family	treatment	timepoint	batch	replicate	sample_title
+DA159	F242	control	d07	b2017	1	Control group biological replicate for breed 242 at time point 7 day
+DA170	F242	control	d07	b2017	2	Control group biological replicate for breed 242 at time point 7 day
+DA179	F242	control	d07	b2017	3	Control group biological replicate for breed 242 at time point 7 day
+DA139	F242	control	d07	b2015	4	Control group biological replicate for breed 242 at time point 7 day
+DA147	F242	control	d07	b2015	5	Control group biological replicate for breed 242 at time point 7 day
+DA153	F242	control	d07	b2015	6	Control group biological replicate for breed 242 at time point 7 day
+DA155	F242	control	d28	b2017	1	Control group biological replicate for breed 242 at time point 28 day
+DA157	F242	control	d28	b2017	2	Control group biological replicate for breed 242 at time point 28 day
+DA174	F242	control	d28	b2017	3	Control group biological replicate for breed 242 at time point 28 day
+DA135	F242	control	d28	b2015	4	Control group biological replicate for breed 242 at time point 28 day
+DA137	F242	control	d28	b2015	5	Control group biological replicate for breed 242 at time point 28 day
+DA149	F242	control	d28	b2015	6	Control group biological replicate for breed 242 at time point 28 day
+DA176	F242	control	h36	b2017	1	Control group biological replicate for breed 242 at time point 36 hours
+DA180	F242	control	h36	b2017	2	Control group biological replicate for breed 242 at time point 36 hours
+DA129	F242	control	h36	b2015	3	Control group biological replicate for breed 242 at time point 36 hours
+DA143	F242	control	h36	b2015	4	Control group biological replicate for breed 242 at time point 36 hours
+DA152	F242	control	h36	b2015	5	Control group biological replicate for breed 242 at time point 36 hours
+DA53	F242	injected	d07	b2017	1	Injected with Perkinsus marinus group biological replicate for breed 242 at time point 7 day
+DA62	F242	injected	d07	b2017	2	Injected with Perkinsus marinus group biological replicate for breed 242 at time point 7 day
+DA28	F242	injected	d07	b2015	3	Injected with Perkinsus marinus group biological replicate for breed 242 at time point 7 day
+DA41	F242	injected	d07	b2015	4	Injected with Perkinsus marinus group biological replicate for breed 242 at time point 7 day
+DA51	F242	injected	d07	b2015	5	Injected with Perkinsus marinus group biological replicate for breed 242 at time point 7 day
+DA49	F242	injected	d28	b2017	1	Injected with Perkinsus marinus group biological replicate for breed 242 at time point 28 day
+DA60	F242	injected	d28	b2017	2	Injected with Perkinsus marinus group biological replicate for breed 242 at time point 28 day
+DA17	F242	injected	d28	b2015	3	Injected with Perkinsus marinus group biological replicate for breed 242 at time point 28 day
+DA25	F242	injected	d28	b2015	4	Injected with Perkinsus marinus group biological replicate for breed 242 at time point 28 day
+DA37	F242	injected	d28	b2015	5	Injected with Perkinsus marinus group biological replicate for breed 242 at time point 28 day
+DA56	F242	injected	h36	b2017	1	Injected with Perkinsus marinus group biological replicate for breed 242 at time point 36 hours
+DA59	F242	injected	h36	b2017	2	Injected with Perkinsus marinus group biological replicate for breed 242 at time point 36 hours
+DA69	F242	injected	h36	b2017	3	Injected with Perkinsus marinus group biological replicate for breed 242 at time point 36 hours
+DA21	F242	injected	h36	b2015	4	Injected with Perkinsus marinus group biological replicate for breed 242 at time point 36 hours
+DA43	F242	injected	h36	b2015	5	Injected with Perkinsus marinus group biological replicate for breed 242 at time point 36 hours
+LB129	F266	control	d07	b2015	1	Control group biological replicate for breed 266 at time point 7 day
+LB154	F266	control	d07	b2015	2	Control group biological replicate for breed 266 at time point 7 day
+LB160	F266	control	d07	b2015	3	Control group biological replicate for breed 266 at time point 7 day
+LB165	F266	control	d07	b2017	4	Control group biological replicate for breed 266 at time point 7 day
+LB180	F266	control	d07	b2017	5	Control group biological replicate for breed 266 at time point 7 day
+LB131	F266	control	d28	b2015	1	Control group biological replicate for breed 266 at time point 28 day
+LB140	F266	control	d28	b2015	2	Control group biological replicate for breed 266 at time point 28 day
+LB149	F266	control	d28	b2015	3	Control group biological replicate for breed 266 at time point 28 day
+LB168	F266	control	d28	b2017	4	Control group biological replicate for breed 266 at time point 28 day
+LB177	F266	control	d28	b2017	5	Control group biological replicate for breed 266 at time point 28 day
+LB136	F266	control	h36	b2015	1	Control group biological replicate for breed 266 at time point 36 hours
+LB143	F266	control	h36	b2015	2	Control group biological replicate for breed 266 at time point 36 hours
+LB156	F266	control	h36	b2015	3	Control group biological replicate for breed 266 at time point 36 hours
+LB173	F266	control	h36	b2017	4	Control group biological replicate for breed 266 at time point 36 hours
+LB179	F266	control	h36	b2017	5	Control group biological replicate for breed 266 at time point 36 hours
+LB21	F266	injected	d07	b2015	1	Injected with Perkinsus marinus group biological replicate for breed 266 at time point 7 day
+LB26	F266	injected	d07	b2015	2	Injected with Perkinsus marinus group biological replicate for breed 266 at time point 7 day
+LB39	F266	injected	d07	b2015	3	Injected with Perkinsus marinus group biological replicate for breed 266 at time point 7 day
+LB62	F266	injected	d07	b2017	4	Injected with Perkinsus marinus group biological replicate for breed 266 at time point 7 day
+LB67	F266	injected	d07	b2017	5	Injected with Perkinsus marinus group biological replicate for breed 266 at time point 7 day
+LB19	F266	injected	d28	b2015	1	Injected with Perkinsus marinus group biological replicate for breed 266 at time point 28 day
+LB32	F266	injected	d28	b2015	2	Injected with Perkinsus marinus group biological replicate for breed 266 at time point 28 day
+LB51	F266	injected	d28	b2015	3	Injected with Perkinsus marinus group biological replicate for breed 266 at time point 28 day
+LB64	F266	injected	d28	b2017	4	Injected with Perkinsus marinus group biological replicate for breed 266 at time point 28 day
+LB70	F266	injected	d28	b2017	5	Injected with Perkinsus marinus group biological replicate for breed 266 at time point 28 day
+LB20	F266	injected	h36	b2015	1	Injected with Perkinsus marinus group biological replicate for breed 266 at time point 36 hours
+LB36	F266	injected	h36	b2015	2	Injected with Perkinsus marinus group biological replicate for breed 266 at time point 36 hours
+LB43	F266	injected	h36	b2015	3	Injected with Perkinsus marinus group biological replicate for breed 266 at time point 36 hours
+LB46	F266	injected	h36	b2017	4	Injected with Perkinsus marinus group biological replicate for breed 266 at time point 36 hours
+LB69	F266	injected	h36	b2017	5	Injected with Perkinsus marinus group biological replicate for breed 266 at time point 36 hours

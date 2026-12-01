@@ -1,0 +1,84 @@
+{
+  "study_id": "SCHWANER2022_OA_FLUIDS",
+  "bioproject": "PRJNA900255",
+  "date_generated": "2026-11-29",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA900255&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "fluid",
+    "treatment"
+  ],
+  "n_runs": 32,
+  "n_samples": 32,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "EPF_Control": 8,
+    "EPF_OA": 8,
+    "Hemo_Control": 8,
+    "Hemo_OA": 8
+  },
+  "min_group_size": 8,
+  "total_fastq_bytes": 73383582430,
+  "fastq_sources": {
+    "fastq_ftp": 32,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/SCHWANER2022_OA_FLUIDS/samplesheet.tsv": "2ee64b9479b210ab159405c09a71ecb1b677bdb7e1fd72ce15351761c6ee9b87",
+    "data/studies/SCHWANER2022_OA_FLUIDS/fastq_manifest.tsv": "7b63c463fd3eb8a49a9f73a5c672821c30d86799a7783cb130e1a1fb04e7eb4a"
+  },
+  "run_labels": {
+    "field": "sample_alias",
+    "pattern": "^(?P<fluid>EPF|Hemo)_(?P<treatment>Control|OA)_(?P<clam>[1-8])$",
+    "labels": {
+      "SRR22560384": "EPF_OA_2",
+      "SRR22560385": "EPF_OA_1",
+      "SRR22560386": "EPF_Control_8",
+      "SRR22560387": "EPF_Control_7",
+      "SRR22560388": "EPF_Control_6",
+      "SRR22560389": "EPF_Control_5",
+      "SRR22560390": "Hemo_OA_8",
+      "SRR22560391": "Hemo_OA_7",
+      "SRR22560392": "EPF_Control_4",
+      "SRR22560393": "Hemo_OA_6",
+      "SRR22560394": "Hemo_OA_5",
+      "SRR22560395": "Hemo_OA_4",
+      "SRR22560396": "Hemo_OA_3",
+      "SRR22560397": "Hemo_OA_2",
+      "SRR22560398": "Hemo_OA_1",
+      "SRR22560399": "Hemo_Control_8",
+      "SRR22560400": "Hemo_Control_7",
+      "SRR22560401": "Hemo_Control_6",
+      "SRR22560402": "Hemo_Control_5",
+      "SRR22560403": "EPF_Control_3",
+      "SRR22560404": "Hemo_Control_4",
+      "SRR22560405": "Hemo_Control_3",
+      "SRR22560406": "Hemo_Control_2",
+      "SRR22560407": "Hemo_Control_1",
+      "SRR22560408": "EPF_OA_8",
+      "SRR22560409": "EPF_OA_7",
+      "SRR22560410": "EPF_OA_6",
+      "SRR22560411": "EPF_OA_5",
+      "SRR22560412": "EPF_OA_4",
+      "SRR22560413": "EPF_OA_3",
+      "SRR22560414": "EPF_Control_2",
+      "SRR22560415": "EPF_Control_1"
+    }
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "RNA-Seq"
+    ],
+    "runs_by_strategy_before_filter": {
+      "RNA-Seq": 32
+    }
+  }
+}

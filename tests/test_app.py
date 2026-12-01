@@ -66,6 +66,9 @@ def test_app_on_the_demo_filters_by_species(app_on):
     shown = [d.value for d in at.dataframe
              if {"species_accepted", "feature_id_standardized"} <= set(d.value.columns)]
     assert shown and set(shown[0]["species_accepted"]) == {"Mytilus galloprovincialis"}
+    # Regex metacharacters in feature search must be treated as literal text, not crash.
+    at.text_input[0].set_value("LOC1053(1[").run()
+    assert not at.exception, at.exception
 
 
 def test_candidate_loader_orders_stronger_tiers_before_emerging(app_on, monkeypatch):
@@ -83,3 +86,39 @@ def test_candidate_loader_orders_stronger_tiers_before_emerging(app_on, monkeypa
     assert data_access.load_candidates()["tier"].tolist() == [
         "high_priority_cross_study", "multi_omics_convergence", "emerging",
     ]
+
+
+def test_candidate_loader_reads_precomputed_candidates_tsv_when_fresh(app_on, monkeypatch):
+    import data_access
+    import pandas as pd
+
+    cpath = data_access.candidates_table_path()
+    cpath.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame({
+        "feature_id_standardized": ["G1", "G2"],
+        "phenotype": ["thermal_tolerance", "survival"],
+        "tier": ["emerging", "high_priority_cross_study"],
+        "score": [10.0, 80.0],
+        "simulated": [False, False],
+    }).to_csv(cpath, sep="\t", index=False)
+
+    # Should read candidates.tsv directly without invoking run_meta_analysis.
+    monkeypatch.setattr(data_access, "run_meta_analysis", lambda **kwargs: (_ for _ in ()).throw(AssertionError("should not recompute")))
+    out = data_access.load_candidates(phenotype="survival")
+    assert out["feature_id_standardized"].tolist() == ["G2"]
+
+
+def test_candidate_loader_preserves_numeric_gene_ids_as_strings(app_on):
+    import data_access
+    import pandas as pd
+
+    cpath = data_access.candidates_table_path()
+    cpath.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame([
+        {"feature_id_standardized": "105333935", "phenotype": "survival",
+         "tier": "emerging", "score": 50.0, "simulated": False},
+        {"feature_id_standardized": float("nan"), "phenotype": "survival",
+         "tier": "emerging", "score": 10.0, "simulated": False},
+    ]).to_csv(cpath, sep="\t", index=False)
+    out = data_access.load_candidates(phenotype="survival")
+    assert out["feature_id_standardized"].iloc[0] == "105333935"
