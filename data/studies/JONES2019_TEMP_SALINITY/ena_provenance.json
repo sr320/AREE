@@ -1,0 +1,47 @@
+{
+  "study_id": "JONES2019_TEMP_SALINITY",
+  "bioproject": "PRJNA508205",
+  "date_generated": "2026-11-29",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA508205&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "temperature",
+    "salinity"
+  ],
+  "n_runs": 24,
+  "n_samples": 24,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED",
+    "SINGLE"
+  ],
+  "group_sizes": {
+    "t20_s07": 4,
+    "t20_s15": 4,
+    "t20_s25": 4,
+    "t30_s07": 4,
+    "t30_s15": 3,
+    "t30_s25": 5
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 105406670411,
+  "fastq_sources": {
+    "fastq_ftp": 24,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/JONES2019_TEMP_SALINITY/samplesheet.tsv": "4eaa9ba85c5388c0ab2130cd2d1bf4d92014c7f70be02765888105cbe795e313",
+    "data/studies/JONES2019_TEMP_SALINITY/fastq_manifest.tsv": "1b0429ad36fdd98d0132e7e9b67d622735703fb601305cf5c25974bcfcc313c8"
+  },
+  "design_table": {
+    "path": "data/studies/JONES2019_TEMP_SALINITY/design.tsv",
+    "sha256": "a2fdc3bee259926aff9d98519505d749896e8ecd87d6ed5f08f44cfd652eb0b7",
+    "join_attribute": "_alias",
+    "source": "Parsed from the ENA sample aliases (oysterN_{W,C}_{H,M,L}); coding W=30 C, C=20 C, H/M/L=25/15/7 PSU and the 2015/2017 cohorts from Jones, Johnson & Kelly 2019 Integr Comp Biol 59:306 (doi 10.1093/icb/icz035), Methods. The deposit has 5 WH and 3 WM aliases; the paper has 4 per group, so one WH alias is a WM oyster (unresolved)."
+  }
+}
