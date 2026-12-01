@@ -1,0 +1,123 @@
+{
+  "workflow_name": "aree-rnaseq",
+  "workflow_version": "0.1.0-scaffold",
+  "mode": "raw_reanalysis",
+  "study_id": "BARRETT2022_HEAT_SALINITY",
+  "comparison_id": "heat_33c_vs_control",
+  "input_files": [
+    {
+      "name": "BARRETT2022_HEAT_SALINITY_heat_33c_vs_control_dge_standardized.tsv",
+      "sha256": "fec08362895347226a27e8141f4d478fb29f396743b64c1969fa30faca4802d0"
+    }
+  ],
+  "parameters": {
+    "mode": "raw_reanalysis",
+    "study_id": "BARRETT2022_HEAT_SALINITY",
+    "comparison_id": "heat_33c_vs_control",
+    "outdir": "/gscratch/scrubbed/sr320/aree/results/BARRETT2022_HEAT_SALINITY",
+    "exclude_samples": [],
+    "control_levels": [
+      "23_percent_salinity_5"
+    ],
+    "treatment_levels": [
+      "23_percent_salinity_33"
+    ],
+    "replicate_unit": null,
+    "covariates": [],
+    "single_end": false,
+    "se_adapter": null,
+    "tag_seq": false,
+    "viral_reference": null,
+    "exclude_genes": null
+  },
+  "deseq2_design": {
+    "design": "~condition",
+    "covariates_requested": [],
+    "covariates_used": [],
+    "covariates_dropped_constant": [],
+    "tag_seq": false,
+    "length_model": "tximport average transcript length offsets",
+    "exclude_genes": null,
+    "n_libraries_or_units": 10,
+    "residual_df": 8
+  },
+  "software_versions": {
+    "DIFFERENTIAL_EXPRESSION_DESEQ2": {
+      "bioconductor-deseq2": "1.50.2",
+      "bioconductor-tximport": "1.38.2",
+      "r-base": "4.5.3"
+    },
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "SALMON_INDEX": {
+      "salmon": "1.10.3"
+    },
+    "SALMON_QUANT": {
+      "salmon": "1.10.3"
+    },
+    "SAMPLE_QC": {
+      "multiqc": "1.21"
+    },
+    "STANDARDIZE_OUTPUT": {
+      "pandas": "2.3.1",
+      "python": "3.12.3"
+    },
+    "TRIM_FASTP": {
+      "fastp": "0.23.4"
+    },
+    "EMIT_MANIFEST": {
+      "python": "3.12.12"
+    }
+  },
+  "software_versions_not_captured": {
+    "RENDER_REPORT": "renders this manifest, so it runs afterwards; its versions.yml is published to rnaseq/reports/"
+  },
+  "container_engine": "apptainer",
+  "reference": {
+    "genome_assembly": "GCF_963676685.1",
+    "annotation_version": "GCF_963676685.1-RS_2025_02",
+    "transcript_fasta": "/gscratch/srlab/sr320/aree/reference/GCF_963676685.1/rna.fna",
+    "gtf": "/gscratch/srlab/sr320/aree/reference/GCF_963676685.1/genomic.no_gene_lines.gtf",
+    "tx2gene": "/gscratch/srlab/sr320/aree/reference/GCF_963676685.1/tx2gene.tsv",
+    "salmon_index": null,
+    "files": [
+      {
+        "name": "genomic.no_gene_lines.gtf",
+        "sha256": "521c085d00af4b13f7ff1d4b45541e2b37bfb07ca5a74702a64465cc4510b10e"
+      },
+      {
+        "name": "reference_provenance.json",
+        "sha256": "bd3c4708e1014a922485bce56c8ba7b1b0441e09946743aebff6bd1b24b714d4"
+      },
+      {
+        "name": "rna.fna",
+        "sha256": "2771e322ef401c96b512a26328bce81eae994003821efea66025c6b2972dfcb7",
+        "matches_bundle_provenance": true
+      },
+      {
+        "name": "tx2gene.tsv",
+        "sha256": "f843c1cfecc42130095f1faeefd74abe65d090298c0bc492e5ef4d480b115df0",
+        "matches_bundle_provenance": true
+      }
+    ],
+    "bundle": {
+      "bundle": "GCF_963676685.1",
+      "assembly_id": "xbMytEdul2.2",
+      "ncbi_assembly_accession": "GCF_963676685.1",
+      "annotation_source": "NCBI RefSeq GCF_963676685.1-RS_2025_02",
+      "annotation_release_matches_registry": true,
+      "date_generated": "2026-11-30",
+      "bundler_version": "1.0.0"
+    }
+  },
+  "workflow_start": "2026-12-01T08:16:38.235537173-08:00",
+  "qc_metrics": {
+    "mean_reads_per_sample": null,
+    "mean_mapping_rate_percent": null,
+    "n_samples": null,
+    "note": "QC metrics are not populated in processed_results_harmonization mode or in this unexecuted scaffold run."
+  },
+  "viral_load": null,
+  "warnings": []
+}
