@@ -1,12 +1,33 @@
 # SECOND REAL MUSSEL STUDY, claimed 2026-10-17 from the WP5 backlog
 # (docs/candidate_studies_mussels_clams.md, pool C: Mytilus edulis heat). With
 # CLARK2021_HEAT_GREENLAND it forms the first within-species mussel pool
-# (k = 2) on thermal_tolerance. NOT YET RUN.
+# (k = 2) on thermal_tolerance. Reanalysed on Klone 2026-12-01.
 #
 # RUN CLAIMED 2026-11-30 on Klone (UW Hyak), taken over from the Pori claim of
 # 2026-10-17, which had not started a run. Run scripts and settings are in
 # data/studies/BARRETT2022_HEAT_SALINITY/run/. Only the 25 libraries of the
 # four registered comparisons are fetched (50 files, 75.7 GB).
+#
+# RESULTS (Klone, head job 43674594, 2026-12-01; DESeq2 ~condition, 5 vs 5
+# gill libraries and 8 residual df in every comparison; no library excluded):
+#   heat_33c_vs_control:            3,811 of 22,985 tested genes at padj < 0.05
+#                                   (2,049 up at 33 C); thermal primary.
+#   heat_30c_vs_control:            923 of 21,053 (497 up at 30 C).
+#   low_salinity_15_vs_control:     209 of 22,443 (139 up at 15 per mille);
+#                                   salinity primary.
+#   very_low_salinity_5_vs_control: 2,881 of 25,064 (1,500 up at 5 per mille).
+#   These are responses of exposed vs unexposed animals in one study. They are
+#   not evidence that any gene confers tolerance.
+# QC. Salmon mapped 23.2-55.1% of trimmed read pairs (salmon_mapping_qc.tsv),
+#   and the rate differs by group: control 25.2-31.7%, 33 C 23.2-46.6%, 30 C
+#   28.6-46.8%, 15 per mille 25.3-47.9%, 5 per mille 43.6-55.1%. rRNA is not
+#   the cause: 0.4-1.6% of quantified reads sit on the 1,639 rRNA transcripts
+#   (rrna_fraction_qc.tsv). What the unmapped reads are was not determined
+#   (limitation 8). Replicate dispersion 0.045-0.126 per group, every group
+#   passes (replicate_dispersion_qc.tsv), so the libraries behave like
+#   separate animals and not like one pool sequenced five times (limitation
+#   3). No outlier library in a PCA of the 25; the 33 C group separates on
+#   PC1 (18% of variance).
 #
 # Registered from deposited metadata and the publication, which is CONFIRMED:
 # Barrett et al. 2022, Genes 13:155, open access (PMC8774603). Its methods
@@ -86,8 +107,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 35 libraries are public in ENA under PRJEB48959 (first public 2021-12-04), brokered from ArrayExpress E-MTAB-11178, whose BioSample attributes ('environmental stress', 'temperature') carry the design. Only the libraries in registered comparisons need staging. The authors' FPKM tables from a de novo assembly are not reused. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "in_progress"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 comparisons:
   - comparison_id: "heat_33c_vs_control"
@@ -194,6 +215,16 @@ limitations: >
   timepoint, one population, the same research group as its pool partner.
   (7) Reference: the RefSeq M. edulis annotation (GCF_963676685.1); Greenland
   animals, or any M. trossulus ancestry in them, will map less completely.
+  (8) Low and uneven mapping. Only 23-55% of trimmed read pairs mapped to the
+  RefSeq transcriptome, and the control group mapped least (25-32%) while the
+  5 per mille group mapped most (44-55%). rRNA accounts for under 2% of
+  quantified reads. The unmapped reads were not characterized: divergence of
+  these Greenland animals from the reference, unannotated transcripts and
+  non-mussel RNA in gill are all possible and none was tested. DESeq2 size
+  factors correct for depth, not for a difference in what was sequenced, so
+  contrasts against the control group, above all very_low_salinity_5_vs_control,
+  could carry a composition artifact. Per-library mapping and quality reports
+  beyond salmon_mapping_qc.tsv were not archived.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -212,6 +243,32 @@ provenance:
     Run scripts/check_replicate_dispersion.py after quantification.
     PUBLICATION: Barrett et al. 2022, read in full from Europe PMC
     (PMC8774603).
+    REANALYSIS (Klone, UW Hyak, 2026-11-30 to 2026-12-01): FASTQ for the 25
+    libraries fetched from ENA and verified against ENA MD5s (50 of 50 files,
+    job 43656601); reference bundle from `aree fetch-reference --assembly
+    xbMytEdul2.2` (77,736 transcripts, 48,455 genes, all in the crosswalk).
+    `nextflow run workflows/rnaseq -profile apptainer,klone` through
+    data/studies/BARRETT2022_HEAT_SALINITY/run/run_comparisons.sbatch; head
+    job 43674594 completed all four comparisons, the last three reusing the
+    first one's trimming and quantification. Salmon 1.10.3, fastp 0.23.4,
+    FastQC 0.12.1, MultiQC 1.21, DESeq2 1.50.2 / tximport 1.38.2 on R 4.5.3.
+    TWO WORKAROUNDS, both in run/klone.config, neither changing the model.
+    (a) Salmon was given genomic.no_gene_lines.gtf, the bundle's genomic.gtf
+    without its 49,209 `gene` feature lines: Salmon 1.10.3 exits 1 in
+    --geneMap on their empty transcript_id (head job 43656602). The manifests
+    record that file and its SHA-256. Gene-level counts come from tximport
+    with the bundle's unchanged tx2gene.tsv, not from Salmon's gene summary.
+    (b) The images the modules pin for DESeq2, standardizing, the manifest and
+    the report lack tximport/DESeq2, pandas, ps and R, so DESeq2 ran from a
+    pinned conda environment and the other three steps from replacement
+    images (head jobs 43673402 and 43674293 failed before this). The
+    manifests record the versions that ran.
+    QC AFTER THE RUN (job 43675504, 2026-12-01): salmon_mapping_qc.tsv read
+    from each library's Salmon meta_info.json; rrna_fraction_qc.tsv, reads on
+    transcripts the GTF marks rRNA; scripts/check_replicate_dispersion.py on
+    the 25 quantified libraries (replicate_dispersion_qc.tsv, all pass).
+    HARMONIZED (2026-12-01): `aree harmonize --study BARRETT2022_HEAT_SALINITY`
+    over the four comparisons.
   source_links:
     - "https://www.ebi.ac.uk/ena/browser/view/PRJEB48959"
     - "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-11178"
