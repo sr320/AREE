@@ -1,10 +1,13 @@
 # FOURTH REAL HARD CLAM (Mercenaria mercenaria) STUDY and the first hard clam
 # acidification study, claimed 2026-11-29 on Pori from the WP5 backlog
-# (docs/candidate_studies_mussels_clams.md, "Same program, not independent:
-# hard clam acidification"). PRJNA887747 (larvae to 10 months) and
-# PRJNA909768 (mantle at 22 months) come from the same Stony Brook long-term
-# acidification program; per the backlog they are not separate studies. If
-# they are added, add them here as further comparisons, not as new studies.
+# (docs/candidate_studies_mussels_clams.md, "Hard clam acidification, Stony
+# Brook"). The backlog grouped PRJNA887747 (larvae to 10 months) and
+# PRJNA909768 (mantle at 22 months) with this project as one rearing
+# experiment. The deposits show otherwise (checked 2026-11-30): this project's
+# clams were bought as adults and sampled 2018-01; PRJNA887747's cohort was
+# spawned and sampled 2018-06 to 2019-03 (Schwaner et al. 2023, Mar
+# Biotechnol); PRJNA909768's clams were sampled 2016-06. They are separate
+# experiments from the same lab and are registered as separate studies.
 #
 # PUBLICATION: Schwaner C, Farhat S, Haley J, Pales Espinosa E, Allam B (2022)
 # Int J Mol Sci 23:16066, doi 10.3390/ijms232416066 (PubMed 36555707, PMC
@@ -66,7 +69,7 @@ accessions:
   sra: "SRR22560384-SRR22560415 (32 RNA-seq runs: 8 clams x 2 treatments x 2 fluids)"
   ena: "PRJNA900255"
   proteomexchange: null
-  other: "BioSamples SAMN31684258-SAMN31684289 (one per library). PubMed 36555707, PMC9781830. Same Stony Brook acidification program as PRJNA887747 and PRJNA909768."
+  other: "BioSamples SAMN31684258-SAMN31684289 (one per library). PubMed 36555707, PMC9781830. Same Stony Brook lab as the separate acidification projects listed in the header."
 
 citation: "Schwaner C, Farhat S, Haley J, Pales Espinosa E, Allam B (2022). Proteomic and transcriptomic responses enable clams to correct the pH of calcifying fluids and sustain biomineralization in acidified environments. International Journal of Molecular Sciences 23(24):16066. https://doi.org/10.3390/ijms232416066"
 
