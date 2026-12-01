@@ -7,10 +7,11 @@
 # p-value, so the study can contribute to inverse-variance-weighted pooling —
 # which HESSER2024_VCOR cannot. See docs/candidate_studies.md.
 #
-# Three of the six comparisons have been run at full depth and harmonized; the
-# other three have not been run (42 paired-end NovaSeq libraries, 226 GB in
-# total). analysis_status is in_progress accordingly. Only the comparison
-# marked meta_analysis_primary enters cross-study pools. See
+# All six comparisons have been run at full depth and harmonized (42
+# paired-end NovaSeq libraries, 226 GB in total; the last three on Chlo,
+# 2026-11-30). qc_status is passed_with_warnings because of the per-sample
+# viral read QC (see limitations (7)). Only the comparison marked
+# meta_analysis_primary enters cross-study pools. See
 # docs/first_raw_reanalysis.md for per-comparison status.
 
 study_id: CALLA2026_OSHV
@@ -49,8 +50,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 42 runs are public in SRA/ENA under PRJNA1329250 (226.4 GB). No count matrix or differential-expression table was deposited, and the publication is not open access, so no processed results are available to harmonize directly. FASTQ URLs with ENA MD5 checksums are recorded in data/studies/CALLA2026_OSHV/fastq_manifest.tsv."
 
-qc_status: "in_progress"
-analysis_status: "in_progress"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 # ---------------------------------------------------------------------------
 # Comparisons: 2 populations x 3 OsHV-1 microvariant isolates, each against
@@ -138,7 +139,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 10
     biological_replicates: 5
-    results_file: null
+    results_file: "data/studies/CALLA2026_OSHV/CALLA2026_OSHV_midori_oshv1_usa_vs_control_dge_standardized.tsv"
     excluded_samples:
       - sample_id: "DO_CT_4"
         reason: "Unchallenged Midori control carrying OsHV-1 at infected-animal levels, so not a valid control."
@@ -161,7 +162,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 11
     biological_replicates: 5
-    results_file: null
+    results_file: "data/studies/CALLA2026_OSHV/CALLA2026_OSHV_miyagi_oshv1_australia_vs_control_dge_standardized.tsv"
 
   - comparison_id: "miyagi_oshv1_france_vs_control"
     tissue: "whole_animal"
@@ -180,7 +181,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 11
     biological_replicates: 5
-    results_file: null
+    results_file: "data/studies/CALLA2026_OSHV/CALLA2026_OSHV_miyagi_oshv1_france_vs_control_dge_standardized.tsv"
 
   - comparison_id: "miyagi_oshv1_usa_vs_control"
     tissue: "whole_animal"
@@ -223,13 +224,10 @@ limitations: >
   conclusion and not something AREE should assume. (5) AREE reanalyzes against
   the current NCBI reference annotation, which may differ from the authors' own
   transcriptome-assembly-based analysis; results are not expected to reproduce
-  the paper's figures exactly and are not a replication of it. (6) The
-  Miyagi USA-vs-control, Midori Australia-vs-control, and Midori
-  France-vs-control comparisons have been run at full read depth and
-  harmonized; the remaining three registered comparisons are still pending.
-  The completed comparisons pair different populations with different
-  isolates, so they do not by themselves give a like-for-like Midori-vs-Miyagi
-  contrast. Only the Miyagi USA-vs-control
+  the paper's figures exactly and are not a replication of it. (6) All six
+  registered comparisons have been run at full read depth and harmonized, so
+  each isolate can be compared across the two populations; that within-study
+  population contrast has not been formally tested. Only the Miyagi USA-vs-control
   comparison is marked `meta_analysis_primary`, so it alone enters
   cross-study pools; the other comparisons stay in the evidence table but do
   not count as replication. For the Miyagi USA run, the workflow
@@ -244,8 +242,11 @@ limitations: >
   uninfected animals after seeing the data would change the question from
   "response to challenge" to "response to infection". Whether the other three
   resisted infection or were never effectively exposed cannot be told from
-  these data. All five Midori Australia and all five Miyagi USA animals carry
-  the virus, and every other control is negative.
+  these data. The same pattern, 3 of 5 infected, holds for Midori USA
+  (DO_SD_3 and DO_SD_4 negative) and Miyagi France (YA_FR_1 and YA_FR_3
+  negative), and those animals are kept on the same rule. All five animals in
+  Midori Australia, Miyagi Australia, and Miyagi USA carry the virus, and
+  every other control is negative.
 
 provenance:
   registered_by: sr320
