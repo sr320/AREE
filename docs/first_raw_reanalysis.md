@@ -5,21 +5,22 @@ registered in AREE and the first in `raw_reanalysis` mode. This page records
 what was curated, the judgement calls made, and — plainly — what has not been
 run.
 
-**Status: three of six comparisons run at full depth and harmonized; one pools.**
-`qc_status` and `analysis_status` are both `in_progress`.
+**Status: all six comparisons run at full depth and harmonized; one pools.**
+`analysis_status` is `harmonized`; `qc_status` is `passed_with_warnings`
+because of the viral read QC below.
 
 | Comparison | State | Evidence records | In meta-analysis |
 |---|---|---|---|
 | `miyagi_oshv1_usa_vs_control` | full depth, harmonized | 30,625 | **yes** — the prespecified `meta_analysis_primary` comparison |
 | `midori_oshv1_australia_vs_control` | full depth, harmonized, DO_CT_4 excluded (10 samples) | 30,482 | no — within-study, not primary |
 | `midori_oshv1_france_vs_control` | full depth, harmonized, DO_CT_4 excluded (10 samples); only 2 of 5 challenged animals infected | 30,541 | no — within-study, not primary |
-| `midori_oshv1_usa_vs_control` | not run; DO_CT_4 exclusion already registered | 0 | no |
-| `miyagi_oshv1_australia_vs_control` | not run | 0 | no |
-| `miyagi_oshv1_france_vs_control` | not run | 0 | no |
+| `midori_oshv1_usa_vs_control` | full depth, harmonized, DO_CT_4 excluded (10 samples); only 3 of 5 challenged animals infected | 30,557 | no — within-study, not primary |
+| `miyagi_oshv1_australia_vs_control` | full depth, harmonized | 30,483 | no — within-study, not primary |
+| `miyagi_oshv1_france_vs_control` | full depth, harmonized; only 3 of 5 challenged animals infected | 30,592 | no — within-study, not primary |
 
 The Miyagi USA comparison pools with `DELISLE2020_OSHV_TEMP` (`PRJNA593309`)
 across 23,094 shared genes — see [Full-depth runs](#full-depth-runs). Per-sample
-viral read QC found an infected control and three uninfected challenged
+viral read QC found an infected control and seven uninfected challenged
 animals — see [Viral read QC](#viral-read-qc-and-the-do_ct_4-exclusion). The
 pipeline was first proven on a subsampled slice; that history is kept in
 [What the pilot found](#what-the-pilot-found).
@@ -193,11 +194,13 @@ treated as independent and `lfcSE` is too small. Record the design with the
 
 Harmonize one comparison at a time with `--comparison`, as above. Plain
 `aree harmonize --study CALLA2026_OSHV` stops at the first comparison whose
-`results_file` is still null, and three are.
+`results_file` is still null; all six are now set.
 
 ### Running the remaining comparisons
 
-The three unrun comparisons need 27 of the 42 libraries (about 142 GB):
+This was done on Chlo on 2026-11-30 (see [The last three
+comparisons](#the-last-three-comparisons)); the procedure is kept for re-runs.
+The three comparisons need 27 of the 42 libraries (about 142 GB):
 Midori control and USA, and Miyagi control, Australia and France. Those
 reads live only on Chlo, so that is where to run them. On Chlo, check out the
 `study/PRJNA1329250/CALLA2026_OSHV` branch, make sure `data/raw` and
@@ -224,10 +227,9 @@ Then, before committing: read each viral-load table (a virus-positive control
 or an uninfected challenged animal needs the same scrutiny DO_CT_4 got), update
 the status table at the top of this page and in
 [implementation_status.md](implementation_status.md), and update
-`test_analysis_status_reflects_partial_full_depth_reanalysis` in
-`tests/test_calla2026_study.py`, which lists the comparisons with results. If
-all six now have results, `analysis_status` can move to `harmonized`; set
-`qc_status` only after the viral-load review.
+`test_all_comparisons_run_at_full_depth_and_harmonized` in
+`tests/test_calla2026_study.py`. Set `qc_status` only after the viral-load
+review.
 
 ## What the pilot found
 
@@ -354,7 +356,7 @@ Workflow manifests written before the rename still record
 
 ## Full-depth runs
 
-Three comparisons have been run on all reads and committed, 11 libraries each
+The first three comparisons were run on all reads and committed, 11 libraries each
 (6 control, 5 challenged), with the same `-profile local` toolchain as the
 pilot, against `GCF_963853765.1` / `RS_2024_06`. Each committed workflow
 manifest records the input checksum and parameters. In these committed
@@ -413,6 +415,33 @@ depth, mapping rate): the workflow does not yet carry Salmon and MultiQC figures
 into the manifest, so per-library QC lives only in the MultiQC output, which is
 not committed.
 
+### The last three comparisons
+
+`midori_oshv1_usa_vs_control` (DO_CT_4 excluded),
+`miyagi_oshv1_australia_vs_control` and `miyagi_oshv1_france_vs_control` were
+run on Chlo on 2026-11-30 with `scripts/run_calla2026_remaining.sh`: work
+directory and outputs on the OWC-Express SSD, reads and reference on
+blue-block, every FASTQ size- and MD5-checked first. All three finished with
+Nextflow status `OK`, including `RENDER_REPORT`. The first built the Salmon
+quantifications for all 42 libraries; the other two re-used them and re-ran
+only DESeq2 onwards. Their manifests report the tools that ran (the
+`versions.yml` mechanism above).
+
+| | Midori × USA | Miyagi × Australia | Miyagi × France |
+|---|---|---|---|
+| Samples (control + challenged) | 5 + 5 | 6 + 5 | 6 + 5 |
+| Genes in the standardized table | 30,557 | 30,483 | 30,592 |
+| With `lfcSE` | 30,557 | 30,483 | 30,592 |
+| With an unadjusted p-value | 30,441 | 30,401 | 30,463 |
+| Unadjusted `p < 0.05` | 6,186 | 6,239 | 3,681 |
+| DESeq2 `padj < 0.05` (up / down) | 2,194 (1,385 / 809) | 2,769 (1,935 / 834) | 898 (563 / 335) |
+| Median \|log2FC\| | 0.33 | 0.29 | 0.23 |
+| Identifier mapping | 100% `exact` | 100% `exact` | 100% `exact` |
+
+As in Midori, the France isolate gives the weakest response in Miyagi, and
+again only 3 of 5 challenged animals carry the virus. These are within-study
+comparisons and do not enter the pools.
+
 ### Viral read QC and the DO_CT_4 exclusion
 
 The deposited metadata record no viral load, so AREE measures it: the RNA-seq
@@ -432,6 +461,13 @@ by hand on 2M-pair subsamples (2026-09-24), then on all reads by the workflow
 | Midori × Australia (5 of 5), all reads | 14,269–80,784 |
 | Midori × France FR_2, FR_3, all reads | 11,096 and 57,978 |
 | Midori × France FR_1, FR_4, FR_5, all reads | 0, 38.6, 0.3 |
+| Midori × USA SD_1, SD_2, SD_5, all reads (2026-11-30) | 7,790–47,379 |
+| **Midori × USA SD_3, SD_4, all reads** | **0.03, 0.58** |
+| Miyagi controls (6), all reads | 0–1.3 |
+| Miyagi × USA (5 of 5), all reads | 8,609–23,200 |
+| Miyagi × Australia (5 of 5), all reads | 2,968–37,544 |
+| Miyagi × France FR_2, FR_4, FR_5, all reads | 3,905–17,608 |
+| **Miyagi × France FR_1, FR_3, all reads** | **0.19, 0.73** |
 
 Two findings follow, and they agree with the host transcriptome: the same
 animals separate on the first principal component, and ADAR (`LOC105341503`),
@@ -456,6 +492,13 @@ Dropping uninfected animals after seeing the data would turn "response to
 challenge" into "response to infection" — a different comparison, which could
 be registered separately if wanted. Whether FR_1, FR_4, and FR_5 resisted
 infection or were never effectively exposed cannot be told from reads alone.
+
+**Midori × USA and Miyagi × France: 3 of 5 infected each.** DO_SD_3, DO_SD_4,
+YA_FR_1 and YA_FR_3 carry no virus. They are kept on the same rule, and each
+run manifest carries a `no_viral_reads_in_challenged_sample` warning for them.
+Seven of the 30 challenged animals are virus-negative, five of them in the two
+France arms. Within-study comparisons that drop them, or that use viral load
+as a covariate, could be registered separately; none is yet.
 
 The viral count is QC, not a titre: it scales with depth, and the reference is
 the original OsHV-1 genome rather than the microvariants used here, which
