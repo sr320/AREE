@@ -1,0 +1,231 @@
+# FOURTH REAL HARD CLAM (Mercenaria mercenaria) STUDY and the first hard clam
+# acidification study, claimed 2026-11-29 on Pori from the WP5 backlog
+# (docs/candidate_studies_mussels_clams.md, "Hard clam acidification, Stony
+# Brook"). The backlog grouped PRJNA887747 (larvae to 10 months) and
+# PRJNA909768 (mantle at 22 months) with this project as one rearing
+# experiment. The deposits show otherwise (checked 2026-11-30): this project's
+# clams were bought as adults and sampled 2018-01; PRJNA887747's cohort was
+# spawned and sampled 2018-06 to 2019-03 (Schwaner et al. 2023, Mar
+# Biotechnol); PRJNA909768's clams were sampled 2016-06. They are separate
+# experiments from the same lab and are registered as separate studies.
+#
+# PUBLICATION: Schwaner C, Farhat S, Haley J, Pales Espinosa E, Allam B (2022)
+# Int J Mol Sci 23:16066, doi 10.3390/ijms232416066 (PubMed 36555707, PMC
+# full text, methods read). 200 adult clams (50-70 mm) from a commercial
+# grower (Frank M. Flowers & Sons, Oyster Bay, NY) were split over 8 tanks,
+# 4 per treatment, 25 clams per tank, in an open flow-through system with
+# natural diel and seasonal fluctuation. Acidified: mean pH ~7.27, pCO2 ~2700
+# ppm; ambient: mean pH ~8.01, pCO2 ~600 ppm. After one year, EPF and
+# hemolymph were drawn from 5 clams per tank (20 per treatment); cells were
+# pelleted from each fluid. RNA from EPF and hemolymph of "the same eight
+# clams" per treatment was sequenced (NEBNext Ultra, NovaSeq 6000, 2 x 150).
+# The paper treats tank as the experimental unit (n = 4). Paper's DE: CLC
+# mapping to the gene models, DESeq2 per fluid, padj < 0.05 and |log2FC| > 2.
+#
+# DESIGN AS DEPOSITED (ENA run report and BioSamples, checked 2026-11-29).
+# 32 BioSamples, one per library, aliases <fluid>_<treatment>_<1-8>, isolates
+# 1-32, collection_date 2018-01-09. The deposit does not say which EPF and
+# hemolymph libraries come from the same clam (the paper says they do) or
+# which tank each clam came from.
+#
+# TWO COMPARISONS, PRESPECIFIED 2026-11-29, BEFORE ANY DATA WERE DOWNLOADED.
+#   oa_vs_ambient_hemolymph_1yr (Hemo_OA vs Hemo_Control) is
+#   meta_analysis_primary: hemolymph cells are the compartment shared with
+#   the other hard clam hemocyte study (ZENG2025_SALINITY_HEMOCYTE).
+#   oa_vs_ambient_epf_1yr (EPF_OA vs EPF_Control) is secondary. Its tissue
+#   term extrapallial_fluid_cells was added in vocabulary PR #139 (merged
+#   2026-11-29, before any data were downloaded). Both fluids are downloaded
+#   and run.
+# RESULTS (reanalysed on Pori 2026-11-30, DESeq2 ~condition, 8 vs 8 clams
+# per fluid):
+#   oa_vs_ambient_hemolymph_1yr: 45 of 22,772 tested genes at padj < 0.05
+#   (26 up under OA; 32 with |log2FC| > 2).
+#   oa_vs_ambient_epf_1yr: 104 of 22,804 (63 up; 63 with |log2FC| > 2).
+#   Treatment separation is weak in both fluids. PC1 (17% hemolymph, 12%
+#   EPF) does not split OA from ambient, and within-group correlation of
+#   log CPM equals between-group (0.875 vs 0.875; 0.886 vs 0.885).
+#   CLAM PAIRING: the alias number identifies the clam across fluids. After
+#   centring each gene within fluid x treatment, every Hemo_<trt>_<i> library
+#   correlates best with EPF_<trt>_<i> (r 0.57-0.90 ambient, 0.45-0.91 OA;
+#   every other pairing -0.27 to 0.06). So the two comparisons share animals
+#   and much of their noise: 28 genes are significant in both, all in the
+#   same direction, and genome-wide log2FC correlation is r = 0.74.
+#   Against ZENG2025_SALINITY_HEMOCYTE's primary (15 vs 25 ppt, a different
+#   stressor): 2 (hemolymph) and 3 (EPF) genes significant in both;
+#   genome-wide r = -0.09 and 0.01.
+#   No significant gene is an on/off gene: 12 (hemolymph) and 20 (EPF) have
+#   |log2FC| > 5 but none has zero reads in a whole group.
+#   Salmon mapping 72.9-79.6%; replicate dispersion passes in all four
+#   groups.
+# ---------------------------------------------------------------------------
+
+study_id: SCHWANER2022_OA_FLUIDS
+simulated: false
+
+accessions:
+  doi: "10.3390/ijms232416066"
+  bioproject: "PRJNA900255"
+  geo: null
+  sra: "SRR22560384-SRR22560415 (32 RNA-seq runs: 8 clams x 2 treatments x 2 fluids)"
+  ena: "PRJNA900255"
+  proteomexchange: null
+  other: "BioSamples SAMN31684258-SAMN31684289 (one per library). PubMed 36555707, PMC9781830. Same Stony Brook lab as the separate acidification projects listed in the header."
+
+citation: "Schwaner C, Farhat S, Haley J, Pales Espinosa E, Allam B (2022). Proteomic and transcriptomic responses enable clams to correct the pH of calcifying fluids and sustain biomineralization in acidified environments. International Journal of Molecular Sciences 23(24):16066. https://doi.org/10.3390/ijms232416066"
+
+species: "Mercenaria mercenaria"
+strain_or_population: "Adult hard clams (50-70 mm) bought from a commercial grower (Frank M. Flowers & Sons, Oyster Bay, NY); broodstock line and sex not reported."
+
+genome_assembly: "MADL_Memer_1"
+annotation_version: "GCF_021730395.1-RS_2023_01"
+
+assay_type: ["rnaseq"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq 6000, paired-end 2 x 150 (Novogene); 73.4 GB FASTQ reported by ENA for all 32 runs, 19.8-26.1 M read pairs per run."
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 32 libraries are public in ENA/SRA under PRJNA900255. The paper's DE tables are in its supplement, not with the BioProject. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
+
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
+
+comparisons:
+  - comparison_id: "oa_vs_ambient_hemolymph_1yr"
+    tissue: "hemocytes"
+    life_stage: "adult"
+    stressor_original: "Continuous exposure for one year to acidified seawater (mean pH ~7.27, pCO2 ~2700 ppm) vs ambient (mean pH ~8.01, pCO2 ~600 ppm) in an open flow-through system with natural diel and seasonal fluctuation; cells pelleted from hemolymph. Aliases Hemo_OA_1-8 vs Hemo_Control_1-8."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH ~7.27 vs ~8.01 (pCO2 ~2700 vs ~600 ppm), annual means"
+    exposure_duration: "one year"
+    exposure_timing: null
+    control_condition: "Hemolymph cells of adult clams held one year in ambient flow-through seawater (4 tanks), Hemo_Control_1-8, one clam per library."
+    treatment_condition: "Hemolymph cells of adult clams held one year in acidified flow-through seawater (4 tanks), Hemo_OA_1-8, one clam per library."
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 16
+    biological_replicates: 8
+    results_file: "data/studies/SCHWANER2022_OA_FLUIDS/SCHWANER2022_OA_FLUIDS_oa_vs_ambient_hemolymph_1yr_dge_standardized.tsv"
+    meta_analysis_primary: true
+  - comparison_id: "oa_vs_ambient_epf_1yr"
+    tissue: "extrapallial_fluid_cells"
+    life_stage: "adult"
+    stressor_original: "Continuous exposure for one year to acidified seawater (mean pH ~7.27, pCO2 ~2700 ppm) vs ambient (mean pH ~8.01, pCO2 ~600 ppm) in an open flow-through system with natural diel and seasonal fluctuation; cells pelleted from extrapallial fluid. Aliases EPF_OA_1-8 vs EPF_Control_1-8."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH ~7.27 vs ~8.01 (pCO2 ~2700 vs ~600 ppm), annual means"
+    exposure_duration: "one year"
+    exposure_timing: null
+    control_condition: "Extrapallial fluid cells of adult clams held one year in ambient flow-through seawater (4 tanks), EPF_Control_1-8, one clam per library; same clams as Hemo_Control_1-8 per the paper."
+    treatment_condition: "Extrapallial fluid cells of adult clams held one year in acidified flow-through seawater (4 tanks), EPF_OA_1-8, one clam per library; same clams as Hemo_OA_1-8 per the paper."
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 16
+    biological_replicates: 8
+    results_file: "data/studies/SCHWANER2022_OA_FLUIDS/SCHWANER2022_OA_FLUIDS_oa_vs_ambient_epf_1yr_dge_standardized.tsv"
+
+quality_flags:
+  - raw_data_available
+  - tank_level_replication
+  - single_timepoint
+  - ambiguous_phenotype_definition
+
+limitations: >
+  (1) Exposure only. The paper measured fluid pH, intracellular pH and
+  calcium, and no clam died, but these outcomes are not tied to the
+  sequenced libraries in the deposit, so the comparisons are acidification
+  responses, not tolerance.
+  (2) Tank-level replication. Treatment was applied per tank (4 tanks per
+  arm), and the paper treats tank as the experimental unit (n = 4). The 8
+  sequenced clams per arm come from those 4 tanks, but tank membership is
+  not deposited, so DESeq2 treats clams as independent and significance is
+  an upper bound.
+  (3) EPF and hemolymph libraries come from the same 16 clams. The deposit
+  does not say so, but expression shows that the alias number is the clam
+  (Hemo_OA_3 and EPF_OA_3 are one animal; see header). The two comparisons
+  are therefore not independent: their log2FC correlate at r = 0.74
+  genome-wide, and agreement between fluids is not replication. Only the
+  hemolymph comparison is meta_analysis_primary.
+  (4) The flow-through seawater fluctuated daily and seasonally; the pH and
+  pCO2 values are annual means, and the acidified arm is more extreme than
+  open-ocean end-of-century projections.
+  (5) Sampled once, after one year; the 10-month sampling in the paper was
+  pH only.
+  (6) Weak separation. Few genes reach padj < 0.05 (45 hemolymph, 104 EPF)
+  and PCA does not split OA from ambient in either fluid, consistent with
+  long-term acclimation, but with 8 clams from 4 tanks per arm, tank
+  effects and individual variation (Hemo_OA_5 alone at one end of
+  hemolymph PC1; clam Control_1 alone on PC2 in both fluids) can drive
+  individual calls. Treat single-gene calls as weak evidence.
+  (7) The paper's DE used CLC mapping to the gene models with |log2FC| > 2;
+  this reanalysis (Salmon, DESeq2, padj only) is not expected to reproduce
+  its gene lists.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-11-29"
+  curation_notes: >
+    Claimed on Pori with `aree start-study --accession PRJNA900255 --study-id
+    SCHWANER2022_OA_FLUIDS` (draft PR #140). Sample sheet and FASTQ manifest
+    generated with `aree fetch-samplesheet --bioproject PRJNA900255 --study
+    SCHWANER2022_OA_FLUIDS --label-field sample_alias --label-pattern
+    '^(?P<fluid>EPF|Hemo)_(?P<treatment>Control|OA)_(?P<clam>[1-8])$'
+    --condition-attribute fluid --condition-attribute treatment --attribute
+    isolate --attribute tissue --attribute collection_date --library-strategy
+    RNA-Seq`.
+    LABEL CHECK: every alias's fluid agrees with its BioSample tissue
+    (Extrapallial fluid / Hemolymph). 32 distinct BioSamples and isolates
+    (1-32), 8 per fluid x treatment. Run scripts/check_replicate_dispersion.py
+    after quantification to rule out duplicated libraries.
+    MAPPING: tissue hemocytes for hemolymph because the libraries are from
+    pelleted hemolymph cells (methods 4.4). EPF cells get their own term,
+    extrapallial_fluid_cells (PR #139), so the two compartments are not
+    pooled as one tissue. life_stage adult (50-70 mm clams). phenotype
+    acidification_tolerance is the axis term for acidification;
+    exposure_only because no outcome separated the sequenced animals.
+    tank_level_replication from the methods (4 tanks per arm).
+    PRIMARY COMPARISON prespecified on 2026-11-29 before any data were
+    downloaded (see header).
+    STORAGE (Pori): raw FASTQ, Nextflow work and stage are on
+    /Volumes/ST5/aree. The GCF_021730395.1 reference bundle and Salmon index
+    there were built for ZHOU2023_SALINITY_GILL and are reused.
+    DOWNLOAD (Pori, 2026-11-29 to 30): all 32 runs (64 files) came from NCBI
+    SRA with fastq-dump 3.4.1 --split-files --skip-technical --gzip in two
+    streams (A hemolymph, B EPF), each run accepted only when both mates
+    matched ENA's read count (19.8-26.1 M pairs per run, all on the first
+    attempt); SHA-256 of every file is in fastq_ncbi_provenance.tsv. ENA was
+    skipped as for the other ST5 studies (slow HTTPS in November 2026).
+    Took 18.1 h (11:25 to 05:34).
+    REANALYSIS (Pori, 2026-11-30): -profile local,workstation with the Pori
+    8 GB resource override; work directory on /Volumes/ST5; the existing
+    GCF_021730395.1 Salmon index was reused. oa_vs_ambient_hemolymph_1yr
+    (53 tasks, 152 min) and oa_vs_ambient_epf_1yr (53 tasks, 154 min), no
+    failures. Salmon 2.8.0, fastp 1.4.0, FastQC 0.12.1, DESeq2 1.50.2 /
+    tximport 1.38.2 on R 4.5.3, MultiQC 1.35, Python 3.11.17 / pandas
+    3.0.6. Both manifests record design ~condition, 16 libraries, residual
+    df 14 and no warnings.
+    QC: Salmon mapping 72.9% (Hemo_OA_8, SRR22560390, lowest) to 79.6%
+    (Hemo_Control_3 and EPF_Control_2). Replicate dispersion
+    (scripts/check_replicate_dispersion.py, replicate_dispersion_qc.tsv)
+    passes: median 0.154 (Hemo_Control), 0.132 (Hemo_OA), 0.075
+    (EPF_Control) and 0.066 (EPF_OA) on 3,500-4,300 genes per group, so no
+    library is a duplicate of another within a group. PAIRING CHECK (see
+    header): within fluid x treatment, each hemolymph library's centred log
+    CPM (16,587 genes with >= 10 reads in 16 libraries) correlates best with
+    the EPF library of the same alias number, in all 16 cases.
+    HARMONIZED against mmerc_gene_id_crosswalk.tsv: all 29,249 (hemolymph)
+    and 27,821 (EPF) records resolve exact; 25,512 and 24,132 carry an
+    orthogroup.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA900255"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA900255"
+    - "https://doi.org/10.3390/ijms232416066"
+    - "https://pubmed.ncbi.nlm.nih.gov/36555707/"
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC9781830/"

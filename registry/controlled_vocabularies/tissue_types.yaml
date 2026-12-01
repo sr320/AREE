@@ -1,4 +1,4 @@
-version: "0.3.0"
+version: "0.4.0"
 terms:
   - id: gill
     label: Gill
@@ -32,3 +32,10 @@ terms:
   # after spawning; pair with life_stage gamete.
   - id: eggs
     label: Eggs (spawned, unfertilized oocytes)
+  # Added 2026-11-29 for bivalve studies that sequence cells pelleted from
+  # extrapallial fluid, the calcifying fluid between mantle and shell
+  # (SCHWANER2022_OA_FLUIDS, PRJNA900255). Not hemocytes: those are pelleted
+  # from hemolymph, and EPF cells are a separate compartment even when taken
+  # from the same animal.
+  - id: extrapallial_fluid_cells
+    label: Extrapallial fluid cells (cells pelleted from extrapallial fluid)

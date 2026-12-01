@@ -1,0 +1,4 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+control	3	control_1,control_2,control_3	10393	0.03423	True
+hypersalinity	3	hypersalinity_1,hypersalinity_2,hypersalinity_3	10303	0.03508	True
+hyposalinity	3	hyposalinity_1,hyposalinity_2,hyposalinity_3	10134	0.03435	True

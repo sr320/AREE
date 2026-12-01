@@ -1,0 +1,53 @@
+{
+  "study_id": "PROESTOU2020_DERMO_FAM",
+  "bioproject": "PRJNA590205",
+  "date_generated": "2026-11-28",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA590205&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "family",
+    "treatment",
+    "timepoint"
+  ],
+  "n_runs": 62,
+  "n_samples": 62,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "F242_control_d07": 6,
+    "F242_control_d28": 6,
+    "F242_control_h36": 5,
+    "F242_injected_d07": 5,
+    "F242_injected_d28": 5,
+    "F242_injected_h36": 5,
+    "F266_control_d07": 5,
+    "F266_control_d28": 5,
+    "F266_control_h36": 5,
+    "F266_injected_d07": 5,
+    "F266_injected_d28": 5,
+    "F266_injected_h36": 5
+  },
+  "min_group_size": 5,
+  "total_fastq_bytes": 87011993265,
+  "fastq_sources": {
+    "fastq_ftp": 62,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/PROESTOU2020_DERMO_FAM/samplesheet.tsv": "2af34b8eefa76f73447b93e91f81669fd2311027d2bbdc4e92e28e6e665570c6",
+    "data/studies/PROESTOU2020_DERMO_FAM/fastq_manifest.tsv": "ba393e825b7aaed14343b172364ae70f611bbeed02886c219fa2881e9b358355"
+  },
+  "design_table": {
+    "path": "data/studies/PROESTOU2020_DERMO_FAM/design.tsv",
+    "sha256": "5f878e8227eab5df93a854fd8687f531fc514a4494386f79fa8d880ad395ed83",
+    "join_attribute": "_alias",
+    "source": "Parsed from each BioSample's title (family, treatment, time point) and its breed, Treament, Batch, collection_date and Replicate attributes (ENA, 2026-11-28); cross-checked against each other"
+  }
+}
