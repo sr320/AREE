@@ -197,17 +197,24 @@ screened on deposited metadata only. **No publications were checked.**
 | `PRJNA955399` | *M. coruscus* | 6, 39 GB | Heat-hardened vs wild, 3 vs 3 | Thermal tolerance | Small; same species caveat. May come from the same group as `PRJNA1510489`, so check before counting both. |
 | `PRJNA1190343` | Manila clam | 6, 47 GB | Northern vs southern population under high temperature, 3 vs 3, gill | Heat, population contrast | No unheated control in the deposit. |
 
-## Same program, not independent: hard clam acidification
+## Hard clam acidification, Stony Brook: three separate experiments
 
-`PRJNA887747` (larvae to 10 months, acidified vs normal seawater, n = 4 per age),
-`PRJNA900255` (extrapallial fluid and hemolymph after one year, n = 8 per tissue;
-Schwaner et al. 2022, *Int J Mol Sci* 23:16066,
-[10.3390/ijms232416066](https://doi.org/10.3390/ijms232416066)) and
-`PRJNA909768` (mantle at 22 months, varying pCO2) all come from the Stony Brook
-long-term acidification program. They look like three sampling points of one
-rearing experiment, not three studies. Register them as **one** study with a
-prespecified primary comparison, not as k = 3, unless the methods show separate
-cohorts.
+An earlier version of this list treated these three projects as sampling
+points of one rearing experiment. The deposits show three separate
+experiments from one lab (checked 2026-11-30), so each is its own study:
+
+- `PRJNA900255`: adults bought from a grower, held one year, hemolymph and
+  extrapallial fluid cells, sampled 2018-01 (Schwaner et al. 2022, *Int J Mol
+  Sci* 23:16066, [10.3390/ijms232416066](https://doi.org/10.3390/ijms232416066)).
+  Done as `SCHWANER2022_OA_FLUIDS` (PR #140).
+- `PRJNA887747`: a cohort reared from fertilization at pH ~7.5 vs ~7.9,
+  whole animals at 2 days, 32 days, 5 and 10 months, n = 4 per age, sampled
+  2018-06 to 2019-03 (Schwaner et al. 2023, *Mar Biotechnol* 25:83-99,
+  [10.1007/s10126-022-10183-3](https://doi.org/10.1007/s10126-022-10183-3)).
+- `PRJNA909768`: mantle of 22-month clams under varying pCO2, sampled
+  2016-06, 12 runs. Two runs share BioSample SAMN32093344 (alias C22moA2a)
+  and SAMN32093345 has no run, so one library's identity must be resolved
+  before use. No publication found yet.
 
 ## Rejected, and why
 
