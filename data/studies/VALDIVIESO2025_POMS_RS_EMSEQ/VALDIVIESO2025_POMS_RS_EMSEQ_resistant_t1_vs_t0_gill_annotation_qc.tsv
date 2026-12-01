@@ -1,0 +1,6 @@
+study_id	comparison_id	annotation_context	n_regions
+VALDIVIESO2025_POMS_RS_EMSEQ	resistant_t1_vs_t0_gill	promoter	0
+VALDIVIESO2025_POMS_RS_EMSEQ	resistant_t1_vs_t0_gill	exon	0
+VALDIVIESO2025_POMS_RS_EMSEQ	resistant_t1_vs_t0_gill	intron	0
+VALDIVIESO2025_POMS_RS_EMSEQ	resistant_t1_vs_t0_gill	gene_body	28134
+VALDIVIESO2025_POMS_RS_EMSEQ	resistant_t1_vs_t0_gill	intergenic	62330

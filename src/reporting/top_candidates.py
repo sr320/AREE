@@ -31,7 +31,10 @@ def load_candidates(path: Path = DEFAULT_CANDIDATES_PATH) -> pd.DataFrame:
         raise FileNotFoundError(
             f"{path} not found. Run `aree build-evidence-cards` first to rank candidates."
         )
-    return pd.read_csv(path, sep="\t")
+    return pd.read_csv(
+        path, sep="\t", low_memory=False,
+        dtype={"feature_id_standardized": str, "orthogroup_id": str},
+    )
 
 
 def _with_contrast_columns(candidates: pd.DataFrame) -> pd.DataFrame:
@@ -186,9 +189,10 @@ def build_top_candidates_summary(
 def _summary_table(group: pd.DataFrame, with_phenotype: bool = False) -> str:
     table = group.copy()
     table.insert(0, "rank", range(1, len(table) + 1))
-    table["card_file"] = table["card_file"].fillna("").apply(
-        lambda p: Path(p).name if p else "(no significant signal — not rendered)"
-    )
+    table["card_file"] = [
+        Path(p).name if isinstance(p, str) and p else "(no significant signal — not rendered)"
+        for p in table["card_file"]
+    ]
     # One phenotype can hold candidates from several species, and the same
     # feature ID may appear once per species; name the species on every row.
     table["species"] = table["species_taxid"].map(_species_name)

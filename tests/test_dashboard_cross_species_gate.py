@@ -17,8 +17,9 @@ from reporting.dashboard import build_dashboard_data, cross_species_gate
 OYSTER, MUSSEL, CLAM = 29159, 29158, 129788
 
 
-def _pool(phenotype, taxid, max_k, simulated=False, feature_type="gene"):
+def _pool(phenotype, taxid, max_k, simulated=False, feature_type="gene", contrast_type="exposure_response"):
     return {"phenotype": phenotype, "feature_type": feature_type, "simulated": simulated,
+            "contrast_type": contrast_type,
             "species_taxid": taxid, "species": dashboard._species_label(taxid), "max_k": max_k,
             "studies": [f"S{taxid}_{i}" for i in range(max_k)]}
 
@@ -43,6 +44,51 @@ def test_gate_is_per_phenotype_and_per_origin():
     ])
     assert {(g["phenotype"], g["simulated"]): g["open"] for g in gate} == {
         ("thermal_tolerance", False): True, ("larval_viability", True): False}
+
+
+def test_gate_is_per_contrast_type_and_does_not_duplicate_species():
+    # One species with k >= 2 across two contrast types + a second species with k=1
+    # must stay closed and list each species once.
+    closed = cross_species_gate([
+        _pool("thermal_tolerance", OYSTER, 3, contrast_type="exposure_response"),
+        _pool("thermal_tolerance", OYSTER, 2, contrast_type="baseline_phenotype_difference"),
+        _pool("thermal_tolerance", CLAM, 1, contrast_type="exposure_response"),
+    ])
+    assert len(closed) == 1
+    assert closed[0]["open"] is False
+    assert closed[0]["n_species"] == 2
+    assert [s["species_taxid"] for s in closed[0]["species"]] == [OYSTER, CLAM]
+
+    # Two species with k >= 2 in *different* contrast types cannot open a gate.
+    mismatched = cross_species_gate([
+        _pool("thermal_tolerance", OYSTER, 2, contrast_type="exposure_response"),
+        _pool("thermal_tolerance", CLAM, 2, contrast_type="baseline_phenotype_difference"),
+    ])
+    assert mismatched == []
+
+
+def test_summary_gates_rows_by_contrast_type(tmp_path, monkeypatch):
+    table = tmp_path / "cross_species" / "candidates.tsv"
+    base = {"feature_type": "gene", "copy_class": "single_copy_all", "evidence_class": "exposure_only",
+            "species_taxids": f"{OYSTER}|{CLAM}", "genes": f"{OYSTER}:1|{CLAM}:2",
+            "k_studies_by_species": f"{OYSTER}:3|{CLAM}:2", "pooled_effect": 0.5, "adjusted_p_value": 0.01,
+            "i_squared_between_species": 0.0, "simulated": False, "card_file": ""}
+    _write_cross_table(table, [
+        base | {"orthogroup_id": "OG_EXP", "phenotype": "thermal_tolerance",
+                "contrast_type": "exposure_response", "tier": "cross_species_emerging", "score": 50},
+        base | {"orthogroup_id": "OG_BASE", "phenotype": "thermal_tolerance",
+                "contrast_type": "baseline_phenotype_difference", "tier": "cross_species_emerging", "score": 60},
+    ])
+    monkeypatch.setattr(dashboard, "CROSS_SPECIES_TABLE", table)
+    gate = cross_species_gate([
+        _pool("thermal_tolerance", OYSTER, 3, contrast_type="exposure_response"),
+        _pool("thermal_tolerance", CLAM, 2, contrast_type="exposure_response"),
+        _pool("thermal_tolerance", OYSTER, 2, contrast_type="baseline_phenotype_difference"),
+        _pool("thermal_tolerance", CLAM, 1, contrast_type="baseline_phenotype_difference"),
+    ])
+    summary = dashboard._cross_species_summary(gate, {})
+    assert [r["orthogroup_id"] for r in summary["top_real"]] == ["OG_EXP"]
+    assert summary["n_withheld"] == 1
 
 
 def _write_cross_table(path, rows):

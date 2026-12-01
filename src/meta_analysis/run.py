@@ -7,7 +7,11 @@ remain visible in the evidence table, while repeated within-study contrasts
 fail closed because AREE does not yet model their covariance. A study with
 several comparisons can mark one as `meta_analysis_primary` in its registry
 YAML, within each contrast type; its other comparisons of that type are then
-left out of the pool and counted in `n_excluded_non_primary`.
+left out of the pool and counted in `n_excluded_non_primary`. A comparison can
+also opt out of pooling altogether with `exclude_from_meta_analysis` (and a
+reason), for contrasts that should never pool, such as a confounded field
+comparison; it is counted in `n_excluded_opted_out`. Opted-out and
+non-primary comparisons stay in the evidence table and on evidence cards.
 
 Every pooled p-value is then adjusted for multiple testing (Benjamini-Hochberg)
 within its test family — the set of features pooled for one phenotype, feature
@@ -21,7 +25,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm
 
-from common import EVIDENCE_TABLE_PATH, REPORTS_DIR, load_yaml, study_files
+from common import EVIDENCE_TABLE_PATH, REPORTS_DIR, load_yaml, parse_flags, study_files
 
 from .effect_sizes import MIN_P
 from .pooling import benjamini_hochberg, dersimonian_laird
@@ -72,7 +76,7 @@ RESULT_COLUMNS = [
     "feature_id_standardized", "phenotype", "feature_type", "simulated", "species_taxid",
     "contrast_type", "k_studies", "studies", "n_evidence_records", "n_available_records",
     "n_excluded_unpoolable", "n_excluded_duplicate_mappings", "n_excluded_non_primary",
-    "excluded_studies",
+    "n_excluded_opted_out", "excluded_studies",
     "contributing_evidence_ids", "total_sample_size",
     "pooled_effect", "pooled_se", "ci_lower", "ci_upper", "z",
     "p_value", "adjusted_p_value", "n_tests_in_family",
@@ -185,28 +189,45 @@ def _direction_consistency(effects: np.ndarray) -> float:
     return float(max((nonzero > 0).sum(), (nonzero < 0).sum()) / len(nonzero))
 
 
-def _non_primary_comparisons() -> set[tuple[str, str]]:
-    """(study_id, comparison_id) pairs a study has prespecified out of pooling.
+def _study_pooling_rules() -> tuple[set[tuple[str, str]], set[tuple[str, str]]]:
+    """Return (non_primary, opted_out) (study_id, comparison_id) sets in one pass over study YAMLs.
 
     The primary comparison is chosen within each contrast type: comparisons of
     different types never share a pool, so flagging a primary exposure response
     says nothing about the study's baseline contrast. A contrast type with no
     flagged comparison restricts nothing, so the within-study guard still sees
     every comparison of that type.
+
+    `exclude_from_meta_analysis` keeps a comparison out of every pool, whatever
+    the study's other comparisons do.
     """
-    excluded = set()
+    non_primary: set[tuple[str, str]] = set()
+    opted_out: set[tuple[str, str]] = set()
     for path in study_files():
         study = load_yaml(path)
+        sid = study["study_id"]
         by_type: dict[str, list] = {}
         for c in study.get("comparisons") or []:
             by_type.setdefault(c.get("contrast_type"), []).append(c)
+            if c.get("exclude_from_meta_analysis"):
+                opted_out.add((sid, c["comparison_id"]))
         for comparisons in by_type.values():
             if any(c.get("meta_analysis_primary") for c in comparisons):
-                excluded |= {
-                    (study["study_id"], c["comparison_id"])
+                non_primary |= {
+                    (sid, c["comparison_id"])
                     for c in comparisons if not c.get("meta_analysis_primary")
                 }
-    return excluded
+    return non_primary, opted_out
+
+
+def _non_primary_comparisons() -> set[tuple[str, str]]:
+    """(study_id, comparison_id) pairs a study has prespecified out of pooling."""
+    return _study_pooling_rules()[0]
+
+
+def _opted_out_comparisons() -> set[tuple[str, str]]:
+    """(study_id, comparison_id) pairs a curator has kept out of every pool."""
+    return _study_pooling_rules()[1]
 
 
 def require_contrast_type(evidence: pd.DataFrame) -> pd.DataFrame:
@@ -259,12 +280,25 @@ def adjust_within_families(result_df: pd.DataFrame) -> pd.DataFrame:
     return result_df
 
 
-def run_meta_analysis(phenotype: str | None = None, feature_type: str | None = None) -> pd.DataFrame:
-    if not EVIDENCE_TABLE_PATH.exists():
-        raise FileNotFoundError(
-            f"No evidence table at {EVIDENCE_TABLE_PATH}. Run `aree harmonize` for each study first."
-        )
-    df = _load_evidence_for_pooling()
+def run_meta_analysis(
+    phenotype: str | None = None,
+    feature_type: str | None = None,
+    evidence_df: pd.DataFrame | None = None,
+) -> pd.DataFrame:
+    if evidence_df is None:
+        if not EVIDENCE_TABLE_PATH.exists():
+            raise FileNotFoundError(
+                f"No evidence table at {EVIDENCE_TABLE_PATH}. Run `aree harmonize` for each study first."
+            )
+        df = _load_evidence_for_pooling()
+    else:
+        df = require_contrast_type(evidence_df).copy()
+        if "simulated" in df.columns and not pd.api.types.is_bool_dtype(df["simulated"]):
+            df["simulated"] = df["simulated"].astype(str).str.strip().str.lower().isin({"true", "1", "yes"})
+        if "species_taxid" in df.columns and not pd.api.types.is_integer_dtype(df["species_taxid"]):
+            taxid = pd.to_numeric(df["species_taxid"], errors="coerce")
+            if taxid.notna().all():
+                df["species_taxid"] = taxid.astype(int)
     df = df[df["mapping_confidence"] != "unresolved"]
     df = df[df["feature_id_standardized"].notna() & df["effect_size"].notna()]
 
@@ -281,9 +315,12 @@ def run_meta_analysis(phenotype: str | None = None, feature_type: str | None = N
     # milliseconds, and there are tens of thousands of groups.
     effect = pd.to_numeric(df["effect_size"], errors="coerce").to_numpy(dtype=float)
     se = effective_standard_errors(df)
-    non_primary = _non_primary_comparisons()
+    non_primary, opted_out = _study_pooling_rules()
     primary_mask = np.array(
         [(s, c) not in non_primary for s, c in zip(df["study_id"], df["comparison_id"])], dtype=bool
+    )
+    opted_out_mask = np.array(
+        [(s, c) in opted_out for s, c in zip(df["study_id"], df["comparison_id"])], dtype=bool
     )
     poolable_mask = np.isfinite(se) & (se > 0)
     sample_size = pd.to_numeric(df["sample_size"], errors="coerce").fillna(0).to_numpy()
@@ -295,7 +332,7 @@ def run_meta_analysis(phenotype: str | None = None, feature_type: str | None = N
     }
     flag_cache: dict = {}
     flags = np.array(
-        [tuple(flag_cache.setdefault(v, _parse_flags(v)) if isinstance(v, str) else _parse_flags(v))
+        [tuple(flag_cache.setdefault(v, parse_flags(v)) if isinstance(v, str) else parse_flags(v))
          for v in df["quality_flags"].tolist()],
         dtype=object,
     )
@@ -303,8 +340,10 @@ def run_meta_analysis(phenotype: str | None = None, feature_type: str | None = N
     results = []
     for keys, positions in df.groupby(GROUP_KEYS, dropna=False, sort=True).indices.items():
         positions = np.asarray(positions)
-        eligible = positions[primary_mask[positions]]
-        n_non_primary = len(positions) - len(eligible)
+        is_opted_out = opted_out_mask[positions]
+        n_opted_out = int(is_opted_out.sum())
+        n_non_primary = int((~primary_mask[positions] & ~is_opted_out).sum())
+        eligible = positions[primary_mask[positions] & ~is_opted_out]
         pool_pos = eligible[poolable_mask[eligible]]
         if len(pool_pos) == 0:
             continue
@@ -334,6 +373,7 @@ def run_meta_analysis(phenotype: str | None = None, feature_type: str | None = N
             "n_excluded_unpoolable": len(unpool_pos),
             "n_excluded_duplicate_mappings": n_duplicate_mappings,
             "n_excluded_non_primary": n_non_primary,
+            "n_excluded_opted_out": n_opted_out,
             "excluded_studies": _joined(cols["study_id"][unpool_pos]),
             "contributing_evidence_ids": _joined(cols["evidence_id"][pool_pos]),
             "total_sample_size": int(sample_size[pool_pos].sum()),
@@ -362,15 +402,6 @@ def run_meta_analysis(phenotype: str | None = None, feature_type: str | None = N
     return result_df
 
 
-def _parse_flags(value) -> list[str]:
-    if isinstance(value, list):
-        return value
-    if isinstance(value, str) and value.startswith("["):
-        import ast
-        return ast.literal_eval(value)
-    return []
-
-
 def write_orthogroup_meta_analysis(phenotype: str | None, feature_type: str | None,
                                    include_multi_copy: bool = False):
     """Cross-species meta-analysis through orthogroups (see meta_analysis/orthogroups.py).
@@ -384,8 +415,8 @@ def write_orthogroup_meta_analysis(phenotype: str | None, feature_type: str | No
 
     from .orthogroups import run_orthogroup_meta_analysis
 
-    gene_results = run_meta_analysis(phenotype, feature_type)
     evidence = _load_evidence_for_pooling()
+    gene_results = run_meta_analysis(phenotype, feature_type, evidence_df=evidence)
     result, species, summary = run_orthogroup_meta_analysis(
         gene_results, evidence, active_copy_classes(), include_multi_copy=include_multi_copy)
     META_ANALYSIS_DIR.mkdir(parents=True, exist_ok=True)
