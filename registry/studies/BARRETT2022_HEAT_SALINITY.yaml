@@ -3,6 +3,11 @@
 # CLARK2021_HEAT_GREENLAND it forms the first within-species mussel pool
 # (k = 2) on thermal_tolerance. NOT YET RUN.
 #
+# RUN CLAIMED 2026-11-30 on Klone (UW Hyak), taken over from the Pori claim of
+# 2026-10-17, which had not started a run. Run scripts and settings are in
+# data/studies/BARRETT2022_HEAT_SALINITY/run/. Only the 25 libraries of the
+# four registered comparisons are fetched (50 files, 75.7 GB).
+#
 # Registered from deposited metadata and the publication, which is CONFIRMED:
 # Barrett et al. 2022, Genes 13:155, open access (PMC8774603). Its methods
 # (35 individual gill samples, seven treatments of n = 5, Illumina PE150 at
@@ -82,7 +87,7 @@ data_availability:
   access_notes: "Raw paired-end FASTQ for all 35 libraries are public in ENA under PRJEB48959 (first public 2021-12-04), brokered from ArrayExpress E-MTAB-11178, whose BioSample attributes ('environmental stress', 'temperature') carry the design. Only the libraries in registered comparisons need staging. The authors' FPKM tables from a de novo assembly are not reused. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
 qc_status: "not_started"
-analysis_status: "not_started"
+analysis_status: "in_progress"
 
 comparisons:
   - comparison_id: "heat_33c_vs_control"
