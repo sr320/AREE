@@ -139,8 +139,10 @@ nextflow run workflows/proteomics -profile local \
 
 ## What has and has not been run
 
-- **Run in CI:** processed mode on the demo table; raw mode on the simulated
-  spectral-count fixture, natively (`-profile local`), including limma and the
-  Quarto report.
+- **Run in CI and on real data:** processed mode on the demo table; raw mode on
+  the simulated spectral-count fixture in CI (natively via `-profile local`,
+  including limma and the Quarto report), and on the real quantified NSAF matrix
+  of `TIMMINS2014_OA_GILL` (1,896 harmonized evidence records across three
+  comparisons).
 - **Not run:** any container image; spectral search from .raw files (out of
   scope); an intensity-scale (`input_scale log2`) real study.

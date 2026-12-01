@@ -1,0 +1,5 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+EPF_Control	8	EPF_Control_1,EPF_Control_2,EPF_Control_3,EPF_Control_4,EPF_Control_5,EPF_Control_6,EPF_Control_7,EPF_Control_8	4049	0.07529	True
+EPF_OA	8	EPF_OA_1,EPF_OA_2,EPF_OA_3,EPF_OA_4,EPF_OA_5,EPF_OA_6,EPF_OA_7,EPF_OA_8	4280	0.06589	True
+Hemo_Control	8	Hemo_Control_1,Hemo_Control_2,Hemo_Control_3,Hemo_Control_4,Hemo_Control_5,Hemo_Control_6,Hemo_Control_7,Hemo_Control_8	3545	0.15435	True
+Hemo_OA	8	Hemo_OA_1,Hemo_OA_2,Hemo_OA_3,Hemo_OA_4,Hemo_OA_5,Hemo_OA_6,Hemo_OA_7,Hemo_OA_8	3964	0.13177	True

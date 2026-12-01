@@ -352,6 +352,7 @@ def _linked_section(candidate: dict, linked: dict) -> list:
         lines.append("")
         lines.append("Only rows marked **yes** in the last column count toward "
                      "`metabolite_linked_convergence`:")
+        lines.append("")
         lines.append("| study | layer | linked feature | compound | link type | via | KO | side | basis | "
                      "link confidence | genes for compound | credited | phenotype | stressor | direction | "
                      "effect | adj. p | counts |")
@@ -509,6 +510,7 @@ def _card_markdown(candidate: dict, forest_points: list, other_omics: list, phen
         lines.append("Evidence for this same standardized feature from other molecular layers, under any "
                       "phenotype. Only rows marked **yes** in the last column count toward convergence; the "
                       "rest are shown so adjacent evidence is not hidden:")
+        lines.append("")
         lines.append("| study | layer | feature type | phenotype | tissue | direction | effect | adj. p | same phenotype | significant | counts |")
         lines.append("|---|---|---|---|---|---|---|---|---|---|---|")
         for o in other_omics:

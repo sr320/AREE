@@ -28,12 +28,16 @@ Layer 5: User-facing Outputs
 
 ## Layer 1: Study Registry and Dataset Intake
 
-**Directories:** `registry/studies/` (one YAML per study, plus
-`_TEMPLATE.yaml` and `_batch_template.csv`), `registry/controlled_vocabularies/`
-(phenotype, stressor, assay-type, tissue, life-stage, mapping-confidence, and
-quality-flag ontologies), `registry/study_registry.csv` (flat index of
-registered studies, generated and not committed), `schemas/study.schema.json` (validation contract),
-`src/intake/` (`schema_validate.py`, `registry.py`).
+**Directories:** `registry/studies/` (one YAML per real study, plus
+`_TEMPLATE.yaml` and `_batch_template.csv`), `registry/demo_studies/`
+(simulated demo study YAMLs), `registry/controlled_vocabularies/` (species,
+phenotype, stressor, assay-type, feature-type, tissue, life-stage,
+mapping-confidence, and quality-flag ontologies), `registry/study_registry.csv`
+and `registry/demo_study_registry.csv` (flat indexes of registered studies,
+generated and not committed), `schemas/study.schema.json` (validation contract),
+`src/intake/` (`schema_validate.py`, `registry.py`, `study_claims.py`,
+`ena_samplesheet.py`, `fastq_mirror.py`, `fastq_stage.py`,
+`reference_bundle.py`, `run_intake.py`, `supplementary_table.py`).
 
 A study is registered by validating a YAML file against the JSON Schema and
 controlled vocabularies (`aree validate-study`), then appending it to
@@ -64,9 +68,12 @@ has fixture execution. Container profiles remain unverified; see
 
 ## Layer 3: Cross-study Harmonization
 
-**Directories:** `src/harmonize/` (`core.py`, `identifiers.py`, `schema.py`),
-`data/mappings/` (`gene_id_crosswalk.tsv`, `ambiguous_symbol_map.yaml`),
-`schemas/evidence.schema.json`.
+**Directories:** `src/harmonize/` (`core.py`, `identifiers.py`, `schema.py`,
+`rnaseq.py`, `methylation.py`, `proteomics.py`, `metabolomics.py`),
+`data/reference/crosswalk/` (real per-species crosswalks),
+`data/reference/orthogroups/` (active OrthoFinder run), `data/mappings/`
+(synthetic demo crosswalk, `ambiguous_symbol_map.yaml`, curated metabolite
+maps), `schemas/evidence.schema.json`.
 
 This is where assay-specific results (a DE table, a DMR table, a protein
 abundance table, a metabolite feature table) are converted into the shared,
@@ -82,16 +89,21 @@ appended to `reports/evidence/evidence_table.tsv`, invoked via
 ## Layer 4: Meta-analysis and Candidate Prioritization
 
 **Directories:** `src/meta_analysis/` (`pooling.py`, `effect_sizes.py`,
-`run.py`), `src/prioritize/` (`scoring.py`, `rank.py`), `src/reporting/`
-(`evidence_cards.py`).
+`orthogroups.py`, `run.py`), `src/prioritize/` (`scoring.py`, `rank.py`,
+`cross_species.py`, `unpooled.py`), `src/reporting/` (`evidence_cards.py`,
+`cross_species_cards.py`, `dashboard.py`, `manifest.py`, `species.py`,
+`top_candidates.py`).
 
 `aree meta-analyze` groups the evidence table by standardized feature,
-phenotype, and feature type, and pools effect sizes with a DerSimonian-Laird
-random-effects estimator (`src/meta_analysis/pooling.py`), computed directly
-in Python rather than via an R meta-analysis package (see
-[methods.md](methods.md)). Output feeds `src/prioritize`, which computes a
-transparent, weighted candidate score (`scoring.py`) and assigns one of three
-tiers using hard gates that a score cannot override (`rank.py`). See
+phenotype, feature type, simulation origin, species taxid, and contrast type,
+and pools effect sizes with a DerSimonian-Laird random-effects estimator
+(`src/meta_analysis/pooling.py`), computed directly in Python rather than via an
+R meta-analysis package (see [methods.md](methods.md)); `--level orthogroup`
+pools species' gene-level estimates across species through orthogroups. Output
+feeds `src/prioritize`, which computes a transparent, weighted candidate score
+(`scoring.py`) and assigns one of four tiers (`high_priority_cross_study`,
+`multi_omics_convergence`, `metabolite_linked_convergence`, `emerging`) using
+hard gates that a score cannot override (`rank.py`). See
 [interpreting_meta_analysis.md](interpreting_meta_analysis.md) and
 [interpreting_candidate_scores.md](interpreting_candidate_scores.md).
 `aree build-evidence-cards` (`src/reporting/evidence_cards.py`) ranks every

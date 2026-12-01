@@ -174,7 +174,8 @@ the integrity record for the reads that run used.
 
 `--source mirror` refuses to start unless every file is usable from the
 mirror; `--source ena` ignores the mirror; `--mirror-url` points at another
-copy; `--run` limits it to some runs.
+copy (HTTP/HTTPS, or `file:///path/to/raw/<ACCESSION>` for a locally mounted
+mirror directory); `--run` limits it to some runs.
 
 On Klone, `/gscratch/scrubbed` deletes files untouched for 21 days. A study
 staged there and then left can lose its FASTQ; re-running `aree fetch-fastq`

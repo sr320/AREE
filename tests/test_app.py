@@ -106,3 +106,19 @@ def test_candidate_loader_reads_precomputed_candidates_tsv_when_fresh(app_on, mo
     monkeypatch.setattr(data_access, "run_meta_analysis", lambda **kwargs: (_ for _ in ()).throw(AssertionError("should not recompute")))
     out = data_access.load_candidates(phenotype="survival")
     assert out["feature_id_standardized"].tolist() == ["G2"]
+
+
+def test_candidate_loader_preserves_numeric_gene_ids_as_strings(app_on):
+    import data_access
+    import pandas as pd
+
+    cpath = data_access.candidates_table_path()
+    cpath.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame([
+        {"feature_id_standardized": "105333935", "phenotype": "survival",
+         "tier": "emerging", "score": 50.0, "simulated": False},
+        {"feature_id_standardized": float("nan"), "phenotype": "survival",
+         "tier": "emerging", "score": 10.0, "simulated": False},
+    ]).to_csv(cpath, sep="\t", index=False)
+    out = data_access.load_candidates(phenotype="survival")
+    assert out["feature_id_standardized"].iloc[0] == "105333935"

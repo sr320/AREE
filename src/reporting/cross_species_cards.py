@@ -222,6 +222,19 @@ def _list(values: list) -> str:
     return ", ".join(values) if values else "not recorded"
 
 
+def _next_step_for_tier(tier: str, failed: list[str]) -> str:
+    if tier != "cross_species_emerging":
+        return NEXT_STEP_BY_TIER[tier]
+    if "replication" in failed:
+        return NEXT_STEP_BY_TIER["cross_species_emerging"]
+    if "quality" in failed:
+        return (
+            "Address the study-level quality caveats (see Limitations above) with "
+            "higher-replication or better-controlled studies before committing to validation."
+        )
+    return "Test the association in an independent cohort of each species once a resilience outcome is available."
+
+
 def card_markdown(candidate: dict, species_rows: list[dict], phenotype_label: str, run_ref: dict | None) -> str:
     tier = candidate["tier"]
     evidence_class = candidate.get("evidence_class", "exposure_only")
@@ -306,12 +319,13 @@ def card_markdown(candidate: dict, species_rows: list[dict], phenotype_label: st
     L.append("")
     L.append("## Recommended next validation step")
     phenotype_gap = NEXT_STEP_BY_EVIDENCE_CLASS.get(evidence_class)
+    next_step = _next_step_for_tier(tier, failed)
     if phenotype_gap and tier in ("cross_species_convergence", "cross_species_emerging"):
         L.append(phenotype_gap)
         L.append("")
-        L.append(f"Once a resilience outcome is available, the tier-appropriate step is: {NEXT_STEP_BY_TIER[tier]}")
+        L.append(f"Once a resilience outcome is available, the tier-appropriate step is: {next_step}")
     else:
-        L.append(NEXT_STEP_BY_TIER[tier])
+        L.append(next_step)
     L.append("")
     return "\n".join(L)
 

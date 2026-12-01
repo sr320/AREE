@@ -1,0 +1,143 @@
+/* Shared AREE site styling for Explore, Progress dashboard, and Evidence cards. */
+
+/* Observable Inputs buttons under Quarto cosmo theme: ensure high contrast. */
+.observablehq button:not(.btn):not(.code-copy-button):not(.navbar-toggler):not(.quarto-btn-toggle),
+.observablehq button.btn-quarto,
+form[class^="oi-"] button:not(.btn),
+form[class^="oi-"] button.btn-quarto {
+  background-color: #2780e3 !important;
+  color: #ffffff !important;
+  border: 1px solid #1f6bc2 !important;
+  border-radius: 0.25rem;
+  padding: 0.375rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.observablehq button:not(.btn):not(.code-copy-button):not(.navbar-toggler):not(.quarto-btn-toggle):hover:not(:disabled),
+.observablehq button.btn-quarto:hover:not(:disabled),
+form[class^="oi-"] button:not(.btn):hover:not(:disabled),
+form[class^="oi-"] button.btn-quarto:hover:not(:disabled) {
+  background-color: #1e67ba !important;
+  border-color: #1a5ca7 !important;
+}
+
+.observablehq button:not(.btn):not(.code-copy-button):not(.navbar-toggler):not(.quarto-btn-toggle):disabled,
+.observablehq button.btn-quarto:disabled,
+form[class^="oi-"] button:not(.btn):disabled,
+form[class^="oi-"] button.btn-quarto:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Hide @observablehq/inputs@0.10.6 leading selection checkbox column across tables. */
+.oi-3a86ea-table th:first-child:has(input[type="checkbox"]),
+.oi-3a86ea-table td:first-child:has(input[type="checkbox"]) {
+  display: none;
+}
+
+/* Compact multi-column grid for Explore multi-select filters. */
+.explore-filters .observablehq > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem 1rem;
+  align-items: start;
+  margin-bottom: 0.75rem;
+}
+
+.explore-filters form {
+  margin: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.explore-filters label {
+  font-weight: 600;
+  font-size: 0.875rem;
+  width: auto;
+  margin-bottom: 0;
+}
+
+.explore-filters select[multiple] {
+  width: 100%;
+  max-height: 7.5rem;
+  font-size: 0.85rem;
+  border: 1px solid var(--bs-border-color, #dee2e6);
+  border-radius: 0.25rem;
+  padding: 0.2rem;
+  background-color: var(--bs-body-bg, #ffffff);
+  color: var(--bs-body-color, #343a40);
+}
+
+/* Loading banner and spinner for DuckDB-WASM startup and queries. */
+.aree-loading {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.5rem 0.85rem;
+  margin: 0.5rem 0;
+  border: 1px solid #b6d4fe;
+  border-radius: 0.35rem;
+  background-color: #eff6ff;
+  color: #10335b;
+  font-size: 0.9rem;
+}
+
+.aree-spinner {
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 2px solid #9ec5fe;
+  border-top-color: #2780e3;
+  border-radius: 50%;
+  animation: aree-spin 0.8s linear infinite;
+  flex: 0 0 auto;
+}
+
+@keyframes aree-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aree-spinner { animation: none; }
+}
+
+/* Full-width Progress dashboard: keep narrative paragraphs readable while tables use full width. */
+body.aree-dashboard #quarto-document-content > p,
+body.aree-dashboard #quarto-document-content > ul,
+body.aree-dashboard #quarto-document-content .cell-output-display p,
+body.aree-dashboard #quarto-document-content .cell-output-display ul {
+  max-width: 78ch;
+}
+
+.ortho-item {
+  margin-bottom: 0.25rem;
+  line-height: 1.35;
+}
+
+.ortho-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Published evidence cards: clean top breadcrumb nav and scrollable wide tables. */
+.card-nav {
+  font-size: 0.9rem;
+  padding: 0.5rem 0;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid var(--bs-border-color, #dee2e6);
+}
+
+body.aree-card table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  font-size: 0.88rem;
+}
+
+body.aree-card #quarto-document-content > p,
+body.aree-card #quarto-document-content > ul,
+body.aree-card #quarto-document-content > blockquote {
+  max-width: 80ch;
+}

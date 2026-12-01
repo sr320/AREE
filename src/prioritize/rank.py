@@ -387,7 +387,8 @@ def build_candidates(
     for meta_dict in meta_df.to_dict("records"):
         pos = index.contributing_positions(meta_dict)
         mapping_confidences = sorted({mc_arr[p] for p in pos})
-        quality_flags = sorted({f for p in pos for f in qf_arr[p]})
+        per_record_flags = [qf_arr[p] for p in pos]
+        quality_flags = sorted({f for fl in per_record_flags for f in fl})
         own_layer = layer_of(meta_dict["feature_type"])
         supporting = index.supporting_layers(meta_dict)
         n_supporting_layers = len(supporting)
@@ -406,7 +407,13 @@ def build_candidates(
             })
         else:
             orthogroups = []
-        components = compute_components(meta_dict, mapping_confidences, quality_flags, relevance)
+        components = compute_components(
+            meta_dict,
+            mapping_confidences,
+            quality_flags,
+            relevance,
+            per_record_quality_flags=per_record_flags,
+        )
         score = candidate_score(components)
 
         is_high_priority = (

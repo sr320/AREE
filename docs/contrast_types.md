@@ -103,8 +103,12 @@ The second is the step that turns a predictive candidate into a marker.
 | Study | Comparison | Status |
 |---|---|---|
 | LI2018_HEAT_TIDAL | `intertidal_vs_subtidal_0h` | harmonized |
+| LSU2024_HYPOX_POP | `tx_vs_la_control` (primary) | harmonized |
+| PROESTOU2020_DERMO_FAM | `f266_vs_f242_control` (primary) | harmonized |
 | DECICOMP2025_POMS_AGE | `age28mo_vs_age4mo_basal` (primary), `age16mo_vs_age4mo_basal` | not started |
 | DECICOMP2025_POMS_AGE_EMSEQ | `age28mo_vs_age4mo_basal` (primary), `age16mo_vs_age4mo_basal` | not started |
+| VALDIVIESO2025_POMS_RS_EMSEQ | `resistant_vs_susceptible_gill_t0` (primary), `resistant_vs_susceptible_mantle_t0` | not started |
+| WANG2020_TIDAL_HEAT_WGBS | `intertidal_vs_subtidal_0h` | not started |
 
 The DECICOMP2025 contrasts compare ages, and age differs in development as well
 as POMS resistance; their `limitations` should say so when they are run.

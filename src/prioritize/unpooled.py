@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 
 from common import parse_flags
-from meta_analysis.run import _non_primary_comparisons, effective_standard_errors
+from meta_analysis.run import _study_pooling_rules, effective_standard_errors
 
 from .rank import (
     CANDIDATE_GROUP_COLUMNS,
@@ -59,9 +59,10 @@ def unpoolable_records(evidence_df: pd.DataFrame) -> pd.DataFrame:
         return evidence
     se = effective_standard_errors(evidence)
     unpoolable = ~(np.isfinite(se) & (se > 0))
-    non_primary = _non_primary_comparisons()
+    non_primary, opted_out = _study_pooling_rules()
+    excluded = non_primary | opted_out
     primary = np.array(
-        [(s, c) not in non_primary for s, c in zip(evidence["study_id"], evidence["comparison_id"])],
+        [(s, c) not in excluded for s, c in zip(evidence["study_id"], evidence["comparison_id"])],
         dtype=bool,
     )
     out = evidence[unpoolable & primary].copy()
