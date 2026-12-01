@@ -1,71 +1,207 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# FIFTH REAL HARD CLAM (Mercenaria mercenaria) STUDY and the second hard
+# clam acidification study, claimed 2026-11-30 on Pori from the WP5 backlog
+# (docs/candidate_studies_mussels_clams.md, "Hard clam acidification, Stony
+# Brook: three separate experiments", corrected in PR #142). Same lab as
+# SCHWANER2022_OA_FLUIDS but a different experiment: that study bought adult
+# clams (sampled 2018-01); this one rears a cohort from fertilization
+# (sampled 2018-06 to 2019-03). PRJNA909768 (22-month mantle, sampled
+# 2016-06) is a third, separate experiment and is not part of this study.
+#
+# PUBLICATION: Schwaner C, Farhat S, Barbosa M, Boutet I, Tanguy A, Pales
+# Espinosa E, Allam B (2023) Mar Biotechnol 25:83-99, doi
+# 10.1007/s10126-022-10183-3 (PubMed 36417051). Paywalled; only the abstract
+# was read. Gametes were fertilized at normal pCO2 and reared under acidified
+# (pH ~7.5, pCO2 ~1200 ppm) or control (pH ~7.9, pCO2 ~600 ppm) conditions,
+# then sampled at 2 days (larvae), 32 days (postsets), 5 and 10 months
+# (juveniles) for RNA-seq and DNA sequencing. The abstract reports shifts in
+# gene expression at every age and, at 10 months, allele-frequency shifts
+# in SNPs (RADseq), i.e. possible selection under acidification.
+#
+# DESIGN AS DEPOSITED (ENA run report and BioSamples, checked 2026-11-30).
+# 32 BioSamples, one per library, aliases C<age><A|E><1-4>, titles
+# "<age> normal <n>" / "<age> OA <n>": A is ambient (normal), E is elevated
+# pCO2 (OA) in all 32. tissue "Whole Animal", dev_stage Larvae (2 d) or
+# Juvenile (32 d to 10 mo), collection dates 2018-06, 2018-07, 2018-10,
+# 2019-03 matching the ages. Not deposited: whether a library is one animal
+# or a pool, which tank or container each replicate came from, and broodstock
+# or family structure.
+#
+# FOUR COMPARISONS, PRESPECIFIED 2026-11-30, BEFORE ANY DATA WERE DOWNLOADED.
+#   oa_vs_ambient_2d_larva (C2dE vs C2dA) is meta_analysis_primary: larval
+#   acidification is the context with the most registered comparisons (six,
+#   all oyster), so a hard clam larval contrast extends it across species.
+#   The 32-day, 5-month and 10-month comparisons are secondary. All four come
+#   from one cohort, so they are not independent of each other, and later
+#   ages are of survivors of earlier ones.
+# ---------------------------------------------------------------------------
 
 study_id: SCHWANER2023_OA_EARLY_LIFE
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.1007/s10126-022-10183-3"
   bioproject: "PRJNA887747"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR21824799-SRR21824830 (32 RNA-seq runs: 4 ages x 2 treatments x 4 replicates)"
+  ena: "PRJNA887747"
   proteomexchange: null
-  other: null
+  other: "BioSamples SAMN31183563-SAMN31183594 (one per library). PubMed 36417051."
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
-species: "Crassostrea gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+citation: "Schwaner C, Farhat S, Barbosa M, Boutet I, Tanguy A, Pales Espinosa E, Allam B (2023). Molecular features associated with resilience to ocean acidification in the northern quahog, Mercenaria mercenaria. Marine Biotechnology 25(1):83-99. https://doi.org/10.1007/s10126-022-10183-3"
+
+species: "Mercenaria mercenaria"
+strain_or_population: "Hatchery-spawned cohort reared at Stony Brook University (BioSample isolation_source 'Aquaculture'); broodstock origin, number of parents and family structure not deposited, and the paper's methods were not read."
+
+genome_assembly: "MADL_Memer_1"
+annotation_version: "GCF_021730395.1-RS_2023_01"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq 6000, paired-end 2 x 150; 48.5 GB FASTQ reported by ENA for all 32 runs, 11.5-22.5 M read pairs per run."
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 32 libraries are public in ENA/SRA under PRJNA887747. No processed results are deposited with the BioProject. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
+qc_status: "in_progress"
+analysis_status: "in_progress"
 
 comparisons:
-  - comparison_id: "comp1"
-    tissue: "gill"
-    life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
-    stressor_standardized: "temperature"
-    exposure_intensity: null
-    exposure_duration: null
-    exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
-    phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
+  - comparison_id: "oa_vs_ambient_2d_larva"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Reared from fertilization in acidified seawater (pH ~7.5, pCO2 ~1200 ppm) vs control (pH ~7.9, pCO2 ~600 ppm), per the paper's abstract; gametes fertilized at normal pCO2. Whole animals sampled at 2 days. Aliases C2dE1-4 (BioSample titles '<age> OA <n>') vs C2dA1-4 ('<age> normal <n>')."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH ~7.5 vs ~7.9 (pCO2 ~1200 vs ~600 ppm), abstract values"
+    exposure_duration: "2 days"
+    exposure_timing: "2 days post-fertilization (larvae)"
+    control_condition: "Whole D-stage larvae 2 days after fertilization reared at control pCO2 (C2dA1-4); libraries per animal or pooled not stated in the deposit."
+    treatment_condition: "Whole D-stage larvae 2 days after fertilization reared at elevated pCO2 (C2dE1-4); libraries per animal or pooled not stated in the deposit."
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
     phenotype_unit: null
-    resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
+    resilience_classification: "exposure_only"
     contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
+    sample_size: 8
+    biological_replicates: 4
+    results_file: null
+    meta_analysis_primary: true
+  - comparison_id: "oa_vs_ambient_32d_spat"
+    tissue: "whole_animal"
+    life_stage: "spat"
+    stressor_original: "Reared from fertilization in acidified seawater (pH ~7.5, pCO2 ~1200 ppm) vs control (pH ~7.9, pCO2 ~600 ppm), per the paper's abstract; gametes fertilized at normal pCO2. Whole animals sampled at 32 days. Aliases C32dE1-4 (BioSample titles '<age> OA <n>') vs C32dA1-4 ('<age> normal <n>')."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH ~7.5 vs ~7.9 (pCO2 ~1200 vs ~600 ppm), abstract values"
+    exposure_duration: "32 days"
+    exposure_timing: "32 days post-fertilization (postsets)"
+    control_condition: "Whole postset spat 32 days after fertilization reared at control pCO2 (C32dA1-4); libraries per animal or pooled not stated in the deposit."
+    treatment_condition: "Whole postset spat 32 days after fertilization reared at elevated pCO2 (C32dE1-4); libraries per animal or pooled not stated in the deposit."
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: null
+  - comparison_id: "oa_vs_ambient_5mo_juvenile"
+    tissue: "whole_animal"
+    life_stage: "juvenile"
+    stressor_original: "Reared from fertilization in acidified seawater (pH ~7.5, pCO2 ~1200 ppm) vs control (pH ~7.9, pCO2 ~600 ppm), per the paper's abstract; gametes fertilized at normal pCO2. Whole animals sampled at 5 months. Aliases C5moE1-4 (BioSample titles '<age> OA <n>') vs C5moA1-4 ('<age> normal <n>')."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH ~7.5 vs ~7.9 (pCO2 ~1200 vs ~600 ppm), abstract values"
+    exposure_duration: "5 months"
+    exposure_timing: "5 months post-fertilization (juveniles)"
+    control_condition: "Whole juveniles at 5 months reared at control pCO2 (C5moA1-4); libraries per animal or pooled not stated in the deposit."
+    treatment_condition: "Whole juveniles at 5 months reared at elevated pCO2 (C5moE1-4); libraries per animal or pooled not stated in the deposit."
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: null
+  - comparison_id: "oa_vs_ambient_10mo_juvenile"
+    tissue: "whole_animal"
+    life_stage: "juvenile"
+    stressor_original: "Reared from fertilization in acidified seawater (pH ~7.5, pCO2 ~1200 ppm) vs control (pH ~7.9, pCO2 ~600 ppm), per the paper's abstract; gametes fertilized at normal pCO2. Whole animals sampled at 10 months. Aliases C10moE1-4 (BioSample titles '<age> OA <n>') vs C10moA1-4 ('<age> normal <n>')."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH ~7.5 vs ~7.9 (pCO2 ~1200 vs ~600 ppm), abstract values"
+    exposure_duration: "10 months"
+    exposure_timing: "10 months post-fertilization (juveniles)"
+    control_condition: "Whole juveniles at 10 months reared at control pCO2 (C10moA1-4); libraries per animal or pooled not stated in the deposit."
+    treatment_condition: "Whole juveniles at 10 months reared at elevated pCO2 (C10moE1-4); libraries per animal or pooled not stated in the deposit."
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
     results_file: null
 
-quality_flags: []
-limitations: null
+quality_flags:
+  - raw_data_available
+  - low_replication
+  - ambiguous_phenotype_definition
+
+limitations: >
+  (1) Exposure only. The paper links acidification to growth, survival and
+  allele-frequency shifts at the cohort level, but no outcome separates the
+  sequenced libraries, so the comparisons are acidification responses, not
+  tolerance.
+  (2) Replication unknown. Whether each library is one animal or a pool,
+  and whether the 4 replicates per group come from separate tanks or
+  containers, is not deposited and the methods were not read. 2-day larvae
+  are almost certainly pooled. If replicates share a container, add
+  tank_level_replication.
+  (3) One cohort sampled four times. The four comparisons share rearing
+  history and are not independent; only the 2-day comparison is
+  meta_analysis_primary. Later ages are survivors of earlier ones, and the
+  abstract reports allele-frequency shifts at 10 months, so later contrasts
+  mix plastic responses with selection on standing variation.
+  (4) Whole animals. Tissue composition changes with age (larvae to
+  juveniles with shell, gill and digestive gland), so contrasts at
+  different ages are not comparable tissue for tissue.
+  (5) n = 4 per group. Treatment pH and pCO2 values are from the abstract
+  only.
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-11-30"
-  curation_notes: null
-  source_links: []
+  curation_notes: >
+    Claimed on Pori with `aree start-study --accession PRJNA887747 --study-id
+    SCHWANER2023_OA_EARLY_LIFE` (draft PR #143), after PR #142 removed
+    PRJNA887747 from SCHWANER2022_OA_FLUIDS's accessions. Sample sheet and
+    FASTQ manifest generated with `aree fetch-samplesheet --bioproject
+    PRJNA887747 --study SCHWANER2023_OA_EARLY_LIFE --label-field sample_alias
+    --label-pattern '^C(?P<age>2d|32d|5mo|10mo)(?P<treatment>A|E)(?P<rep>[1-4])$'
+    --condition-attribute treatment --condition-attribute age --attribute
+    dev_stage --attribute tissue --attribute collection_date
+    --library-strategy RNA-Seq`. Treatment is first so condition levels
+    (A_2d ... E_10mo) do not start with a digit.
+    LABEL CHECK: for all 32 BioSamples, the alias letter agrees with the
+    title (A = normal, E = OA) and the alias age with the age attribute. 32
+    distinct BioSamples, 4 per age x treatment. Run
+    scripts/check_replicate_dispersion.py after quantification to rule out
+    duplicated libraries.
+    MAPPING: life_stage larva (2 d, dev_stage Larvae), spat (32 d; the
+    abstract calls them postsets, the BioSample says Juvenile), juvenile (5
+    and 10 months). Tissue whole_larva for larvae and whole_animal for the
+    rest. phenotype acidification_tolerance is the axis term for
+    acidification; exposure_only because no outcome separated the sequenced
+    libraries. exposure_duration is the age, since rearing started at
+    fertilization.
+    PRIMARY COMPARISON prespecified on 2026-11-30 before any data were
+    downloaded (see header).
+    STORAGE (Pori): raw FASTQ, Nextflow work and stage are on
+    /Volumes/ST5/aree. The GCF_021730395.1 reference bundle and Salmon index
+    there were built for ZHOU2023_SALINITY_GILL and are reused.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA887747"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA887747"
+    - "https://doi.org/10.1007/s10126-022-10183-3"
+    - "https://pubmed.ncbi.nlm.nih.gov/36417051/"
