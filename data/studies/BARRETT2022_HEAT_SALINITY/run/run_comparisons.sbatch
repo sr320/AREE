@@ -46,6 +46,15 @@ export AREE_CONDA_CACHEDIR="${AREE_CONDA_CACHEDIR:-/gscratch/srlab/$USER/aree/co
 export AREE_APPTAINER_CACHEDIR="${AREE_APPTAINER_CACHEDIR:-/gscratch/srlab/$USER/aree/apptainer-cache}"
 mkdir -p "$NXF_HOME" "$NXF_TEMP" "$OUT" "$CFGDIR"
 
+# Salmon 1.10.3 fails on the annotation's gene lines (see klone.config), so
+# quantify against a copy without them. Rebuilt only when missing or older
+# than genomic.gtf.
+GTF="$REF/genomic.gtf"; GTF_NG="$REF/genomic.no_gene_lines.gtf"
+if [[ ! -s "$GTF_NG" || "$GTF" -nt "$GTF_NG" ]]; then
+  grep -v 'transcript_id ""' "$GTF" > "$GTF_NG.tmp" && mv "$GTF_NG.tmp" "$GTF_NG"
+fi
+echo "gtf for Salmon: $GTF_NG ($(grep -vc '^#' "$GTF_NG") records; $(grep -vc '^#' "$GTF") in genomic.gtf)"
+
 mapfile -t rows < <(tail -n +2 "$RUNDIR/comparisons.tsv")
 for row in "${rows[@]}"; do
   IFS=$'\t' read -r cmp control treatment <<< "$row"
