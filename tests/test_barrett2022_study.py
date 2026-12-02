@@ -70,7 +70,7 @@ def test_design_is_seven_groups_of_five(samplesheet):
     assert len({r["sample_accession"] for r in samplesheet}) == 35
     groups = Counter(r["condition"] for r in samplesheet)
     assert len(groups) == 7 and set(groups.values()) == {5}
-    assert ANALYSED_GROUPS <= set(groups)
+    assert set(groups) >= ANALYSED_GROUPS
 
 
 def test_comparisons_classes_and_primaries(study):
