@@ -1,0 +1,44 @@
+{
+  "study_id": "DAL2023_TEMP_ACUTE",
+  "bioproject": "PRJNA1052297",
+  "date_generated": "2026-11-30",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1052297&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "temperature"
+  ],
+  "n_runs": 40,
+  "n_samples": 20,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "control": 14,
+    "high": 12,
+    "low": 14
+  },
+  "min_group_size": 12,
+  "total_fastq_bytes": 85160692052,
+  "fastq_sources": {
+    "fastq_ftp": 40,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/DAL2023_TEMP_ACUTE/samplesheet.tsv": "1ff69789304788c7c597727e1e9a88598c64d789bcef92553e49e2614938e399",
+    "data/studies/DAL2023_TEMP_ACUTE/fastq_manifest.tsv": "31aebfd504ba948e58bd975c66c60aaf776748af8439e1fa0330cbe6d6eabe28"
+  },
+  "design_table": {
+    "path": "data/studies/DAL2023_TEMP_ACUTE/design.tsv",
+    "sha256": "8154c0134d924da7e1de64e7791c018d3e8c3ad9990d35b85072ad451e431202",
+    "join_attribute": "_alias",
+    "source": "Parsed from the deposited sample aliases (TempControlN, TempHighN, TempLowN); no publication found 2026-11-30"
+  },
+  "curation_note": "Each oyster has two deposited runs with the same library name. The second (SRR27673*, submitted ~1 month later, 97-100 bp reads without Illumina names, 97.8-99.1% of the first run's reads) is a trimmed re-upload of the first: 4.48% of TempControl1 run-1 read pairs (80-bp prefixes of both mates) occur in a 1.72M-pair sample of its second run, against 5.02% expected for a copy and 0.07% for another oyster (TempControl2). Only the first run per oyster is used; the dropped runs are listed in duplicate_runs_dropped.tsv. samplesheet.tsv and fastq_manifest.tsv were filtered after fetch-samplesheet.",
+  "n_runs_used": 20
+}

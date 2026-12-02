@@ -1,0 +1,21 @@
+sample_id	run_accession	sample_accession	sample_alias	condition	temperature	oyster	tissue	collection_date	geo_loc_name	library_layout	instrument_model	read_count
+TempHigh4	SRR27203672	SAMN38816255	TempHigh4	high	high	TempHigh4	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	33495349
+TempLow3	SRR27203673	SAMN38816254	TempLow3	low	low	TempLow3	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	34861093
+TempControl7	SRR27203674	SAMN38816253	TempControl7	control	control	TempControl7	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	31600285
+TempHigh3	SRR27203675	SAMN38816252	TempHigh3	high	high	TempHigh3	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	44718762
+TempHigh1	SRR27203676	SAMN38816251	TempHigh1	high	high	TempHigh1	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	33245464
+TempLow7	SRR27203677	SAMN38816250	TempLow7	low	low	TempLow7	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	40370423
+TempControl5	SRR27203678	SAMN38816249	TempControl5	control	control	TempControl5	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	33403499
+TempLow5	SRR27203679	SAMN38816248	TempLow5	low	low	TempLow5	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	34071021
+TempHigh8	SRR27203680	SAMN38816265	TempHigh8	high	high	TempHigh8	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	27965736
+TempLow2	SRR27203681	SAMN38816264	TempLow2	low	low	TempLow2	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	31180224
+TempLow4	SRR27203682	SAMN38816263	TempLow4	low	low	TempLow4	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	34120550
+TempControl1	SRR27203683	SAMN38816262	TempControl1	control	control	TempControl1	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	37609581
+TempHigh7	SRR27203684	SAMN38816261	TempHigh7	high	high	TempHigh7	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	34447179
+TempLow8	SRR27203685	SAMN38816260	TempLow8	low	low	TempLow8	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	41896698
+TempControl6	SRR27203686	SAMN38816259	TempControl6	control	control	TempControl6	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	39474663
+TempHigh5	SRR27203687	SAMN38816258	TempHigh5	high	high	TempHigh5	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	28045919
+TempLow1	SRR27203688	SAMN38816257	TempLow1	low	low	TempLow1	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	28548709
+TempControl4	SRR27203689	SAMN38816256	TempControl4	control	control	TempControl4	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	33824598
+TempControl3	SRR27203690	SAMN38816247	TempControl3	control	control	TempControl3	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	35938053
+TempControl2	SRR27203691	SAMN38816246	TempControl2	control	control	TempControl2	Whole oyster tissue	2013-04-05	Canada: Gulf of St. Lawrence	PAIRED	Illumina HiSeq 2500	34790213
