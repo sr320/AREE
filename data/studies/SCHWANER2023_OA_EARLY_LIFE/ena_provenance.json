@@ -1,0 +1,88 @@
+{
+  "study_id": "SCHWANER2023_OA_EARLY_LIFE",
+  "bioproject": "PRJNA887747",
+  "date_generated": "2026-11-30",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA887747&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "treatment",
+    "age"
+  ],
+  "n_runs": 32,
+  "n_samples": 32,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "A_10mo": 4,
+    "A_2d": 4,
+    "A_32d": 4,
+    "A_5mo": 4,
+    "E_10mo": 4,
+    "E_2d": 4,
+    "E_32d": 4,
+    "E_5mo": 4
+  },
+  "min_group_size": 4,
+  "total_fastq_bytes": 48513795557,
+  "fastq_sources": {
+    "fastq_ftp": 32,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/SCHWANER2023_OA_EARLY_LIFE/samplesheet.tsv": "e48b62e438b3ad5ff604457b8be52078b2b0aa68b4f4d6eaf18b3fe9cb11ffa4",
+    "data/studies/SCHWANER2023_OA_EARLY_LIFE/fastq_manifest.tsv": "b6d977ee96991374ed2d55cab1d8df2ceac5c177366091aefead24e0c00109b4"
+  },
+  "run_labels": {
+    "field": "sample_alias",
+    "pattern": "^C(?P<age>2d|32d|5mo|10mo)(?P<treatment>A|E)(?P<rep>[1-4])$",
+    "labels": {
+      "SRR21824799": "C32dA2",
+      "SRR21824800": "C32dA1",
+      "SRR21824801": "C2dE4",
+      "SRR21824802": "C2dE3",
+      "SRR21824803": "C2dE2",
+      "SRR21824804": "C2dE1",
+      "SRR21824805": "C10moE4",
+      "SRR21824806": "C10moE3",
+      "SRR21824807": "C2dA4",
+      "SRR21824808": "C10moE2",
+      "SRR21824809": "C10moE1",
+      "SRR21824810": "C10moA4",
+      "SRR21824811": "C10moA3",
+      "SRR21824812": "C10moA2",
+      "SRR21824813": "C10moA1",
+      "SRR21824814": "C5moE4",
+      "SRR21824815": "C5moE3",
+      "SRR21824816": "C5moE2",
+      "SRR21824817": "C5moE1",
+      "SRR21824818": "C2dA3",
+      "SRR21824819": "C5moA4",
+      "SRR21824820": "C5moA3",
+      "SRR21824821": "C5moA2",
+      "SRR21824822": "C5moA1",
+      "SRR21824823": "C32dE4",
+      "SRR21824824": "C32dE3",
+      "SRR21824825": "C32dE2",
+      "SRR21824826": "C32dE1",
+      "SRR21824827": "C32dA4",
+      "SRR21824828": "C32dA3",
+      "SRR21824829": "C2dA2",
+      "SRR21824830": "C2dA1"
+    }
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "RNA-Seq"
+    ],
+    "runs_by_strategy_before_filter": {
+      "RNA-Seq": 32
+    }
+  }
+}
