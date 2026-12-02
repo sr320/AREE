@@ -389,3 +389,27 @@ def test_vectorized_standard_errors_match_the_scalar_definition():
             assert np.isnan(vectorized[i]), f"row {i}: scalar missing, vectorized {vectorized[i]}"
         else:
             assert np.isclose(vectorized[i], scalar), f"row {i}: {vectorized[i]} vs {scalar}"
+
+
+def test_passed_in_frame_is_left_untouched_and_pools_like_the_table(isolated_reports):
+    """run_meta_analysis filters the caller's frame instead of copying it whole
+    (the site build's table is millions of rows), so it must not write into
+    it; EvidenceIndex shares the same frame and must not either."""
+    from prioritize.rank import EvidenceIndex
+
+    harmonize_all_demo_studies()
+    evidence = load_evidence_table()
+    before = evidence.copy()
+
+    passed_in = run_meta_analysis(feature_type="gene", evidence_df=evidence)
+    EvidenceIndex(evidence)
+
+    pd.testing.assert_frame_equal(evidence, before)
+    from_disk = run_meta_analysis(feature_type="gene")
+    key = ["feature_id_standardized", "phenotype"]
+    cols = ["k_studies", "pooled_effect", "direction_consistency"]
+    pd.testing.assert_frame_equal(
+        passed_in.sort_values(key).reset_index(drop=True)[key + cols],
+        from_disk.sort_values(key).reset_index(drop=True)[key + cols],
+        check_dtype=False,
+    )

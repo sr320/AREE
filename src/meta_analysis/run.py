@@ -292,21 +292,32 @@ def run_meta_analysis(
             )
         df = _load_evidence_for_pooling()
     else:
-        df = require_contrast_type(evidence_df).copy()
+        df = require_contrast_type(evidence_df)
+        # Whether species_taxid is all-numeric is decided on the whole table, as
+        # before, so filtering first cannot change the dtype of the pooling key.
+        taxid_to_int = (
+            "species_taxid" in df.columns
+            and not pd.api.types.is_integer_dtype(df["species_taxid"])
+            and pd.to_numeric(df["species_taxid"], errors="coerce").notna().all()
+        )
+    # Filter before copying: the caller's evidence table holds every record
+    # (millions in the site build), and only one phenotype / feature type is
+    # pooled per call, so copying it whole first doubled peak memory.
+    keep = (
+        (df["mapping_confidence"] != "unresolved")
+        & df["feature_id_standardized"].notna()
+        & df["effect_size"].notna()
+    )
+    if phenotype:
+        keep &= df["phenotype"] == phenotype
+    if feature_type:
+        keep &= df["feature_type"] == feature_type
+    df = df[keep].reset_index(drop=True)
+    if evidence_df is not None:
         if "simulated" in df.columns and not pd.api.types.is_bool_dtype(df["simulated"]):
             df["simulated"] = df["simulated"].astype(str).str.strip().str.lower().isin({"true", "1", "yes"})
-        if "species_taxid" in df.columns and not pd.api.types.is_integer_dtype(df["species_taxid"]):
-            taxid = pd.to_numeric(df["species_taxid"], errors="coerce")
-            if taxid.notna().all():
-                df["species_taxid"] = taxid.astype(int)
-    df = df[df["mapping_confidence"] != "unresolved"]
-    df = df[df["feature_id_standardized"].notna() & df["effect_size"].notna()]
-
-    if phenotype:
-        df = df[df["phenotype"] == phenotype]
-    if feature_type:
-        df = df[df["feature_type"] == feature_type]
-    df = df.reset_index(drop=True)
+        if taxid_to_int:
+            df["species_taxid"] = pd.to_numeric(df["species_taxid"], errors="coerce").astype(int)
     if len(df) == 0:
         return pd.DataFrame()
 
