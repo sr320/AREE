@@ -4,7 +4,7 @@
 #SBATCH --partition=cpu-g2
 #SBATCH --cpus-per-task=2
 #SBATCH --mem=8G
-#SBATCH --time=6-00:00:00
+#SBATCH --time=4-00:00:00
 #
 # Nextflow head job: run the comparisons in comparisons.tsv in order (female
 # gonad first, then male sperm; the two share no libraries), and harvest
