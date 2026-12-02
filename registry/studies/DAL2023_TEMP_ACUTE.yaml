@@ -31,8 +31,26 @@
 #                    acclimations, not acute whole-animal exposures.
 #   low_vs_control   cold.
 # PHENOTYPE. No tolerance was measured: both are exposure_only.
-qc_status: "not_started"
-analysis_status: "in_progress"
+#
+# RESULTS (reanalysed on Hete 2026-12-01; DESeq2 ~condition):
+#   high_vs_control (6 vs 7): 173 of 30,761 tested genes at padj < 0.05
+#                             (94 up in high), residual df 11.
+#   low_vs_control (7 vs 7):   73 of 30,980 (35 up in low), residual df 12.
+#   Salmon mapping 84-90%; rRNA 0.1-1.6% of quantified reads
+#   (rrna_fraction_qc.tsv); replicate dispersion control 0.05, high 0.06,
+#   low 0.11 (replicate_dispersion_qc.tsv).
+#   WEAK, UNEVEN RESPONSE. Few genes respond, and the high group shows no
+#   group-wide heat-shock response: summed HSP70/HSP27 expression (146 genes,
+#   hsp_expression_qc.tsv) has a median of 3,588 CPM in high vs 3,189 in
+#   control, and only 2 HSP genes are significant. Three high oysters (4, 5,
+#   7) separate from the rest on PC2. The strongest heat-shock signatures are
+#   in two LOW oysters, TempLow5 (18,424 CPM) and TempLow7 (7,569), which
+#   alone make PC1 (27% of variance) and raise the low group's dispersion.
+#   Whether the exposures were mild, the sampling late, or labels wrong cannot
+#   be told from the deposit. No oyster was excluded: none fails a measure
+#   independent of the comparison's result (curator decision 2026-12-01).
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 study_id: DAL2023_TEMP_ACUTE
 simulated: false
@@ -123,7 +141,12 @@ limitations: >
   8 per group were sampled and some were not sequenced or deposited; the
   reason is unknown. (5) No tolerance phenotype was measured: both
   comparisons are exposure_only. (6) Tanks and the unit of treatment are not
-  deposited, so oysters are treated as independent replicates.
+  deposited, so oysters are treated as independent replicates. (7) The
+  response is weak and uneven: no group-wide HSP70/HSP27 induction in the
+  high group, while two low oysters (TempLow5, TempLow7) carry the strongest
+  heat-shock signature in the study (hsp_expression_qc.tsv). The pooled heat
+  estimate should be read with this study as a likely source of
+  heterogeneity, not as evidence against a heat response.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -140,6 +163,25 @@ provenance:
     fetch-samplesheet (ena_provenance.json curation_note). The comparisons, the
     primary and the duplicate-run rule were fixed before any FASTQ was
     downloaded.
+    DOWNLOAD (Hete, 2026-11-30/12-01): the 20 first runs (40 FASTQ, 60.7 GB)
+    mirrored from NCBI's .sra with `aree mirror-fastq` to
+    /Volumes/Monarch/AREE/mirror (finished 05:07; the 20 duplicate runs are in
+    no manifest and were not mirrored), then staged into data/raw with `aree
+    fetch-fastq --mirror-url file://...`, each file accepted on the mirror
+    ledger's MD5 (fastq_staged.tsv, 0 failed).
+    REANALYSIS (Hete, 2026-12-01): -profile local,workstation, work
+    directory on /Volumes/ugreen-2TB. high_vs_control ran every task
+    (05:41-09:58, including the Salmon index); low_vs_control reused them
+    with -resume. No failures and no manifest warnings. Salmon 2.3.4, fastp
+    1.3.6, FastQC 0.12.1, DESeq2 1.42.1 / tximport 1.30.0 on R 4.3.2,
+    MultiQC 1.9. QC tables: rrna_fraction_qc.tsv (reads on the 176 rRNA
+    transcripts of rna.fna), replicate_dispersion_qc.tsv
+    (scripts/check_replicate_dispersion.py, every group passes) and
+    hsp_expression_qc.tsv (summed CPM of 146 HSP70/HSP27/small HSP genes,
+    from the feature table names). The curator chose to harmonize without
+    exclusions after reviewing the weak response.
+    HARMONIZED (2026-12-01): `aree harmonize --study DAL2023_TEMP_ACUTE` over
+    both comparisons.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1052297"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1052297"
