@@ -33,6 +33,21 @@
 #   The 32-day, 5-month and 10-month comparisons are secondary. All four come
 #   from one cohort, so they are not independent of each other, and later
 #   ages are of survivors of earlier ones.
+# RESULTS (reanalysed on Pori 2026-12-01, DESeq2 ~condition, 4 vs 4 per age;
+# genes at padj < 0.05 of genes with an adjusted p-value):
+#   oa_vs_ambient_2d_larva: 437 of 15,177 (48 up under OA; 329 with
+#   |log2FC| > 2).
+#   oa_vs_ambient_32d_spat: 26 of 18,603 (15 up).
+#   oa_vs_ambient_5mo_juvenile: 695 of 11,886 (304 up; 79 with |log2FC| > 2).
+#   oa_vs_ambient_10mo_juvenile: 141 of 17,187 (30 up; 127 with |log2FC| > 2).
+#   MITOCHONDRIAL READS DOMINATE EVERY LIBRARY: 39-89% of reads match the
+#   hard clam mitochondrial genome (NC_048487.1) and only 2-44% map to the
+#   nuclear transcriptome (0.3-9.7 M reads per library; SCHWANER2022 mapped
+#   73-80% with the same index). See library_composition_qc.tsv and
+#   limitations 6-7. Effect sizes are from nuclear genes only.
+#   No age's log2FC tracks SCHWANER2022's adults (r -0.06 to 0.09 over shared
+#   genes); ages agree weakly with each other (2 d vs 5 mo r 0.34, other pairs
+#   -0.18 to 0.14).
 # ---------------------------------------------------------------------------
 
 study_id: SCHWANER2023_OA_EARLY_LIFE
@@ -65,8 +80,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 32 libraries are public in ENA/SRA under PRJNA887747. No processed results are deposited with the BioProject. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "in_progress"
-analysis_status: "in_progress"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 comparisons:
   - comparison_id: "oa_vs_ambient_2d_larva"
@@ -86,7 +101,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 8
     biological_replicates: 4
-    results_file: null
+    results_file: "data/studies/SCHWANER2023_OA_EARLY_LIFE/SCHWANER2023_OA_EARLY_LIFE_oa_vs_ambient_2d_larva_dge_standardized.tsv"
     meta_analysis_primary: true
   - comparison_id: "oa_vs_ambient_32d_spat"
     tissue: "whole_animal"
@@ -105,7 +120,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 8
     biological_replicates: 4
-    results_file: null
+    results_file: "data/studies/SCHWANER2023_OA_EARLY_LIFE/SCHWANER2023_OA_EARLY_LIFE_oa_vs_ambient_32d_spat_dge_standardized.tsv"
   - comparison_id: "oa_vs_ambient_5mo_juvenile"
     tissue: "whole_animal"
     life_stage: "juvenile"
@@ -123,7 +138,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 8
     biological_replicates: 4
-    results_file: null
+    results_file: "data/studies/SCHWANER2023_OA_EARLY_LIFE/SCHWANER2023_OA_EARLY_LIFE_oa_vs_ambient_5mo_juvenile_dge_standardized.tsv"
   - comparison_id: "oa_vs_ambient_10mo_juvenile"
     tissue: "whole_animal"
     life_stage: "juvenile"
@@ -141,7 +156,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 8
     biological_replicates: 4
-    results_file: null
+    results_file: "data/studies/SCHWANER2023_OA_EARLY_LIFE/SCHWANER2023_OA_EARLY_LIFE_oa_vs_ambient_10mo_juvenile_dge_standardized.tsv"
 
 quality_flags:
   - raw_data_available
@@ -168,6 +183,35 @@ limitations: >
   different ages are not comparable tissue for tissue.
   (5) n = 4 per group. Treatment pH and pCO2 values are from the abstract
   only.
+  (6) Mitochondrial transcripts take most of every library. 39-89% of raw
+  reads (100,000 R1 reads per run) match the M. mercenaria mitochondrial
+  genome NC_048487.1, and every top FastQC overrepresented sequence is
+  mitochondrial; the RefSeq transcriptome has no mitochondrial transcripts,
+  so these reads are unmapped. Nuclear depth is 0.3-1.0 M reads for 2-day
+  ambient larvae, 1.1-2.9 M for 2-day OA larvae and 0.95-9.7 M at later ages;
+  only 510-702 genes per group are expressed well enough for the
+  replicate-dispersion check. Low-count genes carry little information and
+  large fold changes on small counts are common (|log2FC| > 5 in 41, 4, 1
+  and 51 significant genes at 2 d, 32 d, 5 mo and 10 mo).
+  (7) Library composition differs between arms at 5 and 10 months. At 5
+  months OA libraries are 39-63% mitochondrial vs 70-75% for ambient (median
+  nuclear depth 6.7 vs 2.7 M), and PC1 of nuclear expression tracks the
+  mitochondrial share (r = 0.72) as well as treatment. At 10 months the
+  direction reverses (OA 76-80% vs ambient 50-73%). Whether this is biology
+  (mitochondrial transcription under acidification) or library preparation
+  cannot be told from the deposit, which has no batch or lane information,
+  so at these ages treatment cannot be separated from composition.
+  (8) On/off genes at 10 months. 43 of the 51 genes with |log2FC| > 5 have
+  zero reads in one arm; 29 are expressed in all four clams of one arm and
+  absent from all four of the other. That fits genetic differences between
+  arms (presence/absence variation or divergent alleles) more than
+  regulation, consistent with the abstract's allele-frequency shifts at 10
+  months. At 2 days 18 of 41 such genes are on/off, mostly on small counts
+  driven by one or two ambient libraries.
+  (9) One outlying ambient larval library. C2dA2 (SRR21824829) has the
+  lowest nuclear depth (0.31 M, 2.2% mapped) and alone sets PC1 at 2 days
+  (51% of variance). It is kept: every significant gene keeps its sign
+  without it, and 413 of 437 keep a difference over 1 log2 unit.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -200,6 +244,32 @@ provenance:
     STORAGE (Pori): raw FASTQ, Nextflow work and stage are on
     /Volumes/ST5/aree. The GCF_021730395.1 reference bundle and Salmon index
     there were built for ZHOU2023_SALINITY_GILL and are reused.
+    DOWNLOAD: all 32 runs fetched from NCBI fastq-dump in two streams by
+    /Volumes/ST5/aree/fetch_then_run_schwaner2023.sh (2026-11-30 16:50 to
+    2026-12-01 05:06), each checked against ENA's read count on the first
+    attempt; 64 FASTQ with sha256 in fastq_ncbi_provenance.tsv.
+    REANALYSIS: run_comparison_st5.sh for the four comparisons, 2026-12-01
+    05:06-07:10, 29 of 29 Nextflow tasks each, Salmon against
+    GCF_021730395.1 (library type IU in all 32), DESeq2 ~condition, 4 vs 4.
+    QC: scripts/check_replicate_dispersion.py over the four salmon
+    directories passes for all 8 groups (median dispersion 0.013-0.141 over
+    510-702 well-expressed genes; replicate_dispersion_qc.tsv). Salmon
+    mapping 2.2-43.5%. The low mapping was traced to mitochondrial reads:
+    FastQC overrepresented sequences are AT-rich with no hit; all six top
+    sequences in C2dA2 match NC_048487.1 (fetched from NCBI 2026-12-02); a
+    25-mer scan of 100,000 R1 reads per run gives 39-89% mitochondrial
+    (library_composition_qc.tsv). GC 33%, fastp duplication about 60%.
+    library_selection is PCR in ENA, so rRNA depletion or poly-A selection is
+    not stated. PCA on log2 CPM (top 2,000 variable genes): 2 d, PC1 51% set
+    by C2dA2 (limitation 9); 32 d, no separation by arm; 5 mo, PC1 41%
+    separates arms and tracks mitochondrial share (r 0.72); 10 mo, no clean
+    separation. With the outlier library in each of 2 d, 5 mo and 10 mo
+    dropped, every significant gene keeps its sign. Cross-study: log2FC r
+    with SCHWANER2022 hemolymph and EPF is -0.06 to 0.09 at every age, with
+    0-3 genes significant in both.
+    HARMONIZED: `aree harmonize --study SCHWANER2023_OA_EARLY_LIFE`, 103,637
+    records (21,472 at 2 d, 25,544 at 32 d, 29,806 at 5 mo, 26,815 at 10
+    mo), all mapping_confidence exact.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA887747"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA887747"
