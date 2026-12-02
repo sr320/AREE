@@ -1,71 +1,159 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# WGBS of adult eastern oyster (Crassostrea virginica) female gonad and male
+# sperm after 30 days at control (~572 ppm) or elevated (~2827 ppm) pCO2
+# during reproductive conditioning at 20 C (Venkataraman et al. 2024,
+# Environmental Epigenetics 10:dvae018; exposure design from McNally et al.,
+# cited there as ref. 27). Adults from Barnstable Harbor, MA, sampled 2018-05.
+# The same animals were also RNA-seq'd (26 RNA-Seq runs in the same
+# BioProject, sample_alias S<id>); only the 26 Bisulfite-Seq runs are
+# registered here.
+#
+# Registered 2026-12-02 and claimed for Klone (draft PR #147). The
+# reanalysis has not been run yet.
 
 study_id: VENKATARAMAN2024_OA_WGBS
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.1093/eep/dvae018"
   bioproject: "PRJNA1089235"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR28381267-SRR28381318 (Bisulfite-Seq subset: 26 runs)"
+  ena: "PRJNA1089235"
   proteomexchange: null
-  other: null
+  other: "PMID 39534877; PMC11556341. Matched RNA-seq of the same 26 animals in the same BioProject (not registered here)."
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
-species: "Crassostrea gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+citation: "Venkataraman YR, Huffmyer AS, White SJ, Downey-Wall A, Ashey J, Becker DM, Bengtsson Z, Putnam HM, Strand E, Rodríguez-Casariego JA, Wanamaker SA, Lotterhos KE, Roberts SB (2024). DNA methylation correlates with transcriptional noise in response to elevated pCO2 in the eastern oyster (Crassostrea virginica). Environmental Epigenetics 10(1):dvae018. https://doi.org/10.1093/eep/dvae018"
 
-assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+species: "Crassostrea virginica"
+strain_or_population: "Wild adults from Barnstable Harbor, Barnstable, MA, USA (BioSample isolation_source); mean shell length 7.92 +/- 1.80 cm. Not a selected line."
+
+# AREE reanalyzes against its current C. virginica reference (as for
+# LSU2024_HYPOX_POP). The authors used the older GCF_002022765.2
+# (C_virginica-3.0), so coordinates differ from the paper's.
+genome_assembly: "GCF_053477285.1"
+annotation_version: "GCF_053477285.1-RS_2025_12"
+
+assay_type: ["methylation"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq 6000, 150 bp paired-end whole-genome bisulfite sequencing; Zymo-Seq WGBS Library Kit (D5465), libraries and sequencing by Zymo Research. 26 libraries, 113-309 M read pairs each; 408.6 GB FASTQ reported by ENA (female 253 GB, male 155 GB)."
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 26 WGBS runs are public in ENA/SRA under PRJNA1089235 (released 2024-03-18). One BioSample per oyster, carrying sex, exposure (control / exposed), tissue (gonad) and collection_date. Tank IDs are not in the deposit. The authors' processed outputs are in their code repository (paper ref. 78), not in a public archive; AREE does not use them. Sequence data are not committed."
 
 qc_status: "not_started"
 analysis_status: "not_started"
 
+# ---------------------------------------------------------------------------
+# Comparisons, prespecified 2026-12-02 before any data were downloaded.
+#
+# SEX. The paper analyzed sexes separately: female samples are gonad tissue,
+# male samples are motile sperm taken from the gonad, extracted with
+# different inputs. Sex is therefore confounded with sample type, and a
+# pooled sex-blocked contrast would mix two cell populations. Each sex is
+# registered as its own comparison and aligns only its own libraries.
+#
+# REPLICATION. Four 42 l tanks of 10 oysters per pCO2 level, but the
+# sequenced females came from 3 control tanks and 2 elevated tanks, and the
+# paper says only that every tank contributed at least one animal. Tank IDs
+# are not deposited, so tank cannot be modeled: the oysters are treated as
+# the replicates, and the study carries tank_level_replication.
+#
+# Direction: elevated pCO2 is the treatment arm (methylKit code 1), so a
+# positive effect means higher methylation at elevated pCO2.
+# ---------------------------------------------------------------------------
 comparisons:
-  - comparison_id: "comp1"
-    tissue: "gill"
+  - comparison_id: "female_gonad_elevated_vs_control"
+    tissue: "gonad"
     life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
-    stressor_standardized: "temperature"
-    exposure_intensity: null
-    exposure_duration: null
-    exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
-    phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
+    stressor_original: "30-day exposure to elevated pCO2 (2827 +/- 360 ppm) vs control (572 +/- 107 ppm) in a flow-through OA array during reproductive conditioning at 20 C, after 1 week acclimation at ambient pCO2 (632 +/- 64 ppm); elevated treatment undersaturated with respect to aragonite."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pCO2 2827 +/- 360 ppm vs 572 +/- 107 ppm (mean +/- SD)"
+    exposure_duration: "30 days"
+    exposure_timing: "adult reproductive conditioning; single sampling at day 30"
+    control_condition: "Female adults at control pCO2 (~572 ppm), gonad tissue (sample-sheet level female_control); 8 oysters from 3 tanks"
+    treatment_condition: "Female adults at elevated pCO2 (~2827 ppm), gonad tissue (sample-sheet level female_exposed); 8 oysters from 2 tanks"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
     phenotype_unit: null
-    resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
+    resilience_classification: "exposure_only"
     contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
+    sample_size: 16
+    biological_replicates: 8
+    meta_analysis_primary: true
     results_file: null
 
-quality_flags: []
-limitations: null
+  - comparison_id: "male_sperm_elevated_vs_control"
+    tissue: "gonad"
+    life_stage: "adult"
+    stressor_original: "30-day exposure to elevated pCO2 (2827 +/- 360 ppm) vs control (572 +/- 107 ppm) in a flow-through OA array during reproductive conditioning at 20 C, after 1 week acclimation at ambient pCO2 (632 +/- 64 ppm); elevated treatment undersaturated with respect to aragonite."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pCO2 2827 +/- 360 ppm vs 572 +/- 107 ppm (mean +/- SD)"
+    exposure_duration: "30 days"
+    exposure_timing: "adult reproductive conditioning; single sampling at day 30"
+    control_condition: "Male adults at control pCO2 (~572 ppm), motile sperm taken from the gonad (sample-sheet level male_control); 4 oysters"
+    treatment_condition: "Male adults at elevated pCO2 (~2827 ppm), motile sperm taken from the gonad (sample-sheet level male_exposed); 6 oysters"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 10
+    biological_replicates: 4
+    results_file: null
+
+quality_flags:
+  - raw_data_available
+  - single_timepoint
+  - tank_level_replication   # sequenced females from 3 control vs 2 elevated tanks; tank IDs not deposited
+  - unbalanced_design        # males 4 control vs 6 elevated
+  - low_replication          # males, 4 control oysters
+
+limitations: >
+  (1) No resilience phenotype was measured on these animals (no adult
+  mortality occurred), so both comparisons are exposure_only: they describe
+  the methylation response to elevated pCO2, not tolerance of it. (2) Tank
+  is not modelable: the 16 females came from 3 control and 2 elevated tanks
+  and tank IDs are not deposited, so pCO2 is partly confounded with tank.
+  (3) The male comparison is small and unbalanced (4 vs 6), and male samples
+  are sperm, not gonad tissue; the BioSample tissue attribute says gonad for
+  both, and this registry follows it, with the difference recorded here.
+  (4) Sex and sample type are confounded, so female and male results are not
+  directly comparable as a sex effect. (5) The exposure is a single 30-day
+  pCO2 level at 20 C, sampled once. (6) AREE aligns to GCF_053477285.1, not
+  the authors' GCF_002022765.2, so loci will not match the paper's DML
+  coordinates one to one. (7) Adults are wild-collected from one site; the
+  authors assessed relatedness from bisulfite SNPs, but AREE does not model
+  it.
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-12-02"
-  curation_notes: null
-  source_links: []
+  curation_notes: >
+    Claimed for Klone with `aree start-study --accession PRJNA1089235
+    --study-id VENKATARAMAN2024_OA_WGBS --machine Klone` (draft PR #147).
+    Sample sheet from live ENA metadata with `aree fetch-samplesheet
+    --bioproject PRJNA1089235 --study VENKATARAMAN2024_OA_WGBS
+    --library-strategy Bisulfite-Seq --condition-attribute sex
+    --condition-attribute exposure --attribute tissue --attribute
+    collection_date --methylkit-levels female_control female_exposed`:
+    26 runs, groups female_control 8, female_exposed 8, male_control 4,
+    male_exposed 6, matching the paper's Methods. The BioSample exposure
+    attribute (control / exposed) was taken to mean control vs elevated pCO2
+    per the paper; the BioProject has no other treatment.
+    methylkit_samplesheet.csv codes the female contrast;
+    methylkit_samplesheet_male_sperm_elevated_vs_control.csv (written from
+    samplesheet.tsv) codes the male one. The 26 RNA-Seq runs (sample_alias
+    prefixed S) were excluded with --library-strategy. PRIMARY COMPARISON:
+    the female contrast, chosen before any data were downloaded because it
+    is larger, balanced, and gonad tissue. Exposure values (pCO2 means +/-
+    SD, 30 days, 20 C, 4 tanks x 10 oysters per level) are from the paper's
+    Methods (PMC full text), which cites McNally et al. for the full
+    carbonate chemistry.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1089235"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1089235"
+    - "https://doi.org/10.1093/eep/dvae018"
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC11556341/"
