@@ -1,0 +1,61 @@
+{
+  "study_id": "SBU2016_OA_MANTLE",
+  "bioproject": "PRJNA909768",
+  "date_generated": "2026-12-02",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA909768&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format,run_alias",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "treatment"
+  ],
+  "n_runs": 12,
+  "n_samples": 11,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "A": 6,
+    "E": 6
+  },
+  "min_group_size": 6,
+  "total_fastq_bytes": 17353509383,
+  "fastq_sources": {
+    "fastq_ftp": 12,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/SBU2016_OA_MANTLE/samplesheet.tsv": "5123ade7dd7516370338651490db096333a6ee911f1c31e27868d2b6752fced6",
+    "data/studies/SBU2016_OA_MANTLE/fastq_manifest.tsv": "76e69c3247a0723436ca901eecddb2da9443a5e2de1afef879dcb4b27bbb1661"
+  },
+  "run_labels": {
+    "field": "run_alias",
+    "pattern": "^C22mo(?P<treatment>A|E)(?P<group>[12])(?P<rep>[abc])",
+    "labels": {
+      "SRR22561751": "C22moE2a",
+      "SRR22561752": "C22moE1c",
+      "SRR22561753": "C22moE1b",
+      "SRR22561754": "C22moE1a",
+      "SRR22561755": "C22moA2c",
+      "SRR22561756": "C22moA2b",
+      "SRR22561757": "C22moA2a",
+      "SRR22561758": "C22moA1c",
+      "SRR22561759": "C22moE2c",
+      "SRR22561760": "C22moE2b",
+      "SRR22561761": "C22moA1b",
+      "SRR22561762": "C22moA1a"
+    }
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "RNA-Seq"
+    ],
+    "runs_by_strategy_before_filter": {
+      "RNA-Seq": 12
+    }
+  }
+}
