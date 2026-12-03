@@ -1,0 +1,2 @@
+study_id	comparison_id	n_samples	n_candidate_regions	n_significant_regions	dmr_mode	tile_size	min_coverage	qvalue_cutoff	meth_diff_cutoff	replicate_unit	n_replicate_units	block_by	n_blocks	overdispersion	test	engine	df_prior	destranded	tile_min_cpgs	n_cpgs_all_units
+DECICOMP2025_POMS_AGE_EMSEQ	age16mo_vs_age4mo_basal	24	62884	3	genes	1000	10	0.05	10	NA	24	family	2	empirical-Bayes moderated variance	limma moderated t on unit M-values, ~ family + treatment, BH	limma	1.87697510371035	TRUE	10	3465025
