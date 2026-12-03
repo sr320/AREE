@@ -1,0 +1,4 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+Hypoxia	3	H1,H2,H3	2512	0.03714	True
+Normoxia	3	N1,N2,N3	2479	0.03781	True
+Reoxygenation	3	R1,R2,R3	2537	0.03323	True
