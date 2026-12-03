@@ -1,4 +1,4 @@
-version: "0.4.0"
+version: "0.5.0"
 terms:
   - id: gill
     label: Gill
@@ -39,3 +39,10 @@ terms:
   # from the same animal.
   - id: extrapallial_fluid_cells
     label: Extrapallial fluid cells (cells pelleted from extrapallial fluid)
+  # Added 2026-12-03 for studies that sequence bivalve nervous tissue
+  # (VANGELDEREN2026_HYPOXIA_GANGLIA, PRJNA1417745: mussel pedal ganglia under
+  # hypoxia and reoxygenation). Ganglia are dissected nervous tissue, not foot
+  # or mixed tissue; name the ganglion (pedal, cerebral, visceral) in the
+  # study's comparison text.
+  - id: nerve_ganglia
+    label: Nerve ganglia (dissected pedal, cerebral or visceral ganglia)
