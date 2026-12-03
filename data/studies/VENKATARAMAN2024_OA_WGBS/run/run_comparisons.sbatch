@@ -43,7 +43,13 @@ export AREE_SLURM_ACCOUNT="${AREE_SLURM_ACCOUNT:-srlab}"
 # empties an env but leaves its folders, and Nextflow then reuses the husk
 # ("trim_galore: command not found", VALDIVIESO2025 job 43548501).
 export AREE_CONDA_CACHEDIR="${AREE_CONDA_CACHEDIR:-/gscratch/srlab/$USER/aree/conda-cache}"
-mkdir -p "$NXF_HOME" "$NXF_TEMP" "$OUT" "$CFGDIR"
+# Work dir (chunk BAMs, deduplicated BAMs: ~450 GB for the female comparison)
+# on group storage: scrubbed as a whole was 99% full on 2026-12-03 (2.7 TB
+# free across all users) and threw write errors during the FASTQ download.
+# Reads stay on scrubbed. Clear this dir after each comparison is harvested.
+export AREE_WORKDIR="${AREE_WORKDIR:-/gscratch/srlab/$USER/aree/work-$STUDY}"
+mkdir -p "$NXF_HOME" "$NXF_TEMP" "$OUT" "$CFGDIR" "$AREE_WORKDIR"
+echo "== $(date -Is) work dir $AREE_WORKDIR"
 
 mapfile -t rows < <(tail -n +2 "$RUNDIR/comparisons.tsv")
 for row in "${rows[@]}"; do
