@@ -1,0 +1,103 @@
+{
+  "workflow_name": "aree-methylation",
+  "workflow_version": "0.1.0-scaffold",
+  "study_id": "UW2020_OA_PLOIDY_WGBS",
+  "comparison_id": "triploid_ph7_7_vs_ph8_2",
+  "mode": "raw_reanalysis",
+  "date_generated": "2026-11-29T06:52:45.982643376-08:00",
+  "generated_by": "automated:aree-methylation@0.1.0-scaffold",
+  "parameters": {
+    "mode": "raw_reanalysis",
+    "study_id": "UW2020_OA_PLOIDY_WGBS",
+    "comparison_id": "triploid_ph7_7_vs_ph8_2",
+    "min_coverage": 1,
+    "qvalue_cutoff": 0.05,
+    "meth_diff_cutoff": 10.0,
+    "dmr_mode": "tile",
+    "tile_size": 1000,
+    "tile_step": 1000,
+    "dmr_engine": "limma",
+    "dmr_features": "genes",
+    "unit_min_coverage": 10,
+    "tile_min_cpgs": 10,
+    "replicate_unit": null,
+    "block_by": null,
+    "design_sheet": null,
+    "bismark_align_args": "--non_directional --score_min L,0,-0.6",
+    "align_chunk_pairs": 10000000,
+    "extractor_args": "--ignore_3prime 1 --ignore_3prime_r2 1",
+    "promoter_upstream_bp": 1500,
+    "genome_assembly": "GCF_963853765.1"
+  },
+  "input_checksums": {
+    "UW2020_OA_PLOIDY_WGBS_triploid_ph7_7_vs_ph8_2_dmr_standardized.tsv": "sha256:6090a0056caf35b3d16aaa27f667d6a819383a2365245df00ae46aae825b3888",
+    "UW2020_OA_PLOIDY_WGBS_triploid_ph7_7_vs_ph8_2_methylkit_qc.tsv": "sha256:d4edd0481c56d843458d82de5612634c74f6ba90b5a1b616657b9d80832d6e0a",
+    "UW2020_OA_PLOIDY_WGBS_triploid_ph7_7_vs_ph8_2_annotation_qc.tsv": "sha256:6c7eee52c4ca2c95fccee9887f49d7887b9c6cd5d10101266b53a0ad9288bc6f",
+    "UW2020_OA_PLOIDY_WGBS_triploid_ph7_7_vs_ph8_2_standardize_qc.tsv": "sha256:efff7cd4ba4fa2ca49e901253edc844fe8e4c52bf1cdd1a8f455cc02f8c6be78"
+  },
+  "software_versions": {
+    "ANNOTATE_REGIONS": {
+      "bioconductor-genomicranges": "1.62.1",
+      "bioconductor-rtracklayer": "1.70.1",
+      "r-base": "4.5.2"
+    },
+    "BISMARK_GENOME_PREPARATION": {
+      "bismark": "0.24.2"
+    },
+    "BISMARK_METHYLATION_EXTRACTOR": {
+      "bismark": "0.24.2"
+    },
+    "COVERAGE_FILTER": {
+      "awk": "awk: unrecognized option '--version"
+    },
+    "DMR_POOLED_TILES": {
+      "bioconductor-bsseq": "1.46.0",
+      "bioconductor-dss": "2.58.0",
+      "bioconductor-limma": "3.66.0",
+      "r-base": "4.5.2",
+      "r-data.table": "1.17.8"
+    },
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "MERGE_DEDUP_CHUNKS": {
+      "bismark": "0.24.2",
+      "samtools": "1.18"
+    },
+    "STANDARDIZE_OUTPUT": {
+      "python": "3.12.12"
+    },
+    "TRIM_ALIGN_CHUNK": {
+      "bismark": "0.24.2",
+      "cutadapt": "5.2",
+      "trim_galore": "0.6.10"
+    },
+    "EMIT_MANIFEST": {
+      "python": "3.12.12"
+    }
+  },
+  "software_versions_not_captured": {
+    "RENDER_REPORT": "renders this manifest, so it runs afterwards; its versions.yml is published to methylation/report/"
+  },
+  "container_engine": "apptainer",
+  "qc_metrics": {
+    "n_standardized_regions": 27111,
+    "n_hyper": 11600,
+    "n_hypo": 15511,
+    "mean_coverage": null,
+    "pct_regions_passing_coverage_filter": null
+  },
+  "warnings": [],
+  "output_schema": [
+    "region_id",
+    "chrom",
+    "start",
+    "end",
+    "gene_id",
+    "annotation_context",
+    "meth_diff_percent",
+    "qvalue",
+    "direction"
+  ],
+  "harmonize_command": "aree harmonize --study UW2020_OA_PLOIDY_WGBS --input UW2020_OA_PLOIDY_WGBS_triploid_ph7_7_vs_ph8_2_dmr_standardized.tsv"
+}

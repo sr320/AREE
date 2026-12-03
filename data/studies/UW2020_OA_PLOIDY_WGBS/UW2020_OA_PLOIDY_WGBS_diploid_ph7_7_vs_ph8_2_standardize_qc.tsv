@@ -1,0 +1,2 @@
+study_id	comparison_id	source_mode	n_input_rows	n_output_rows	n_dropped_missing_coordinates	n_intergenic_regions_kept	n_hyper	n_hypo
+UW2020_OA_PLOIDY_WGBS	diploid_ph7_7_vs_ph8_2	raw_reanalysis	25647	25647	0	8398	13642	12005

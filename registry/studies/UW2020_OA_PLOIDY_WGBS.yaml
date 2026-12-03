@@ -1,0 +1,230 @@
+# WGBS of adult ctenidia (gill) from diploid and triploid Pacific oysters held
+# at two seawater pH levels (8.2 vs 7.7). Oysters supplied by the University
+# of Hawaii at Hilo (Maria Haws; collected by Daniel Wilkie, 2020-08-16);
+# libraries sequenced and deposited by the University of Washington (Roberts
+# lab, submitter Samuel White, BioProject submitted 2020-12-06).
+#
+# UNPUBLISHED as of 2026-11-23: no PubMed record matches the design (searched
+# "gigas triploid methylation pH"), and the BioProject lists no publication.
+# The exposure system, duration, tank layout and acclimation are NOT in the
+# deposit. Everything below about the design comes from the BioSample
+# attributes (ploidy, water_pH, tissue, dev_stage, replicate) and the run
+# sample_alias (2N_HI_05 ... 3N_LOW_12). Because the source is the Roberts
+# lab, the missing metadata should be recoverable from the lab notebooks or
+# from D. Wilkie / M. Haws; that is the first open curation item.
+#
+# Sister project of PRJNA678408 (diploid/triploid desiccation + heat, same
+# submitter, same tissue), which is not registered.
+#
+# Registered 2026-11-23. The local Chlo run was dropped the same day after
+# the subset check (data/studies/UW2020_OA_PLOIDY_WGBS/
+# mbias_check_2026-11-23.md) showed ~9-10 days of alignment there. The run
+# was started on Klone 2026-11-28 (run/ scripts: fetch, chunked alignment,
+# two comparisons harvested off scrubbed) and its pipeline tasks ran
+# 2026-11-29 (head job 43606001; settings in
+# config/UW2020_OA_PLOIDY_WGBS.config and run/klone.config). RESULT: a null.
+# No gene or 1 kb intergenic tile reaches q < 0.05 in either pH comparison
+# (smallest q 0.099 diploid, 0.26 triploid); see curation_notes.
+
+study_id: UW2020_OA_PLOIDY_WGBS
+simulated: false
+
+accessions:
+  doi: null
+  bioproject: "PRJNA682817"
+  geo: null
+  sra: "SRR13207050-SRR13207073"
+  ena: "PRJNA682817"
+  proteomexchange: null
+  other: "BioSamples SAMN17011239-SAMN17011262 (one per oyster); sister project PRJNA678408 (ploidy x desiccation/heat WGBS, same submitter)"
+
+citation: "University of Washington / University of Hawaii at Hilo (2020). Whole genome bisulfite sequencing (WGBS) of diploid and triploid Crassostrea gigas ctenidia exposed to different pH levels. NCBI BioProject PRJNA682817. Unpublished dataset."
+
+species: "Magallana gigas"
+strain_or_population: "Diploid and triploid adults supplied by University of Hawaii at Hilo (biomaterial provider Maria Haws, collected by Daniel Wilkie, USA: Hawaii, 2020-08-16). Broodstock origin, triploidy method (chemical vs mated tetraploid) and whether diploids and triploids share parents are not recorded."
+
+# AREE reanalyzes against its current reference, as for the other
+# raw_reanalysis studies.
+genome_assembly: "GCF_963853765.1"
+annotation_version: "GCF_963853765.1-RS_2024_06"
+
+assay_type: ["methylation"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq 6000, paired-end whole-genome bisulfite sequencing; 24 libraries, 37.0-82.9 M read pairs each (1,240 M total); 145.2 GB FASTQ reported by ENA. Library kit not recorded in the deposit."
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 24 runs are public in ENA/SRA under PRJNA682817 (released 2020-12-06). One BioSample per oyster, carrying ploidy, water_pH and a replicate code (e.g. 3NH11); the run sample_alias (e.g. 3N_HI_11) encodes the same and is used for the sample sheet. No methylation calls or DMR tables are deposited. Sequence data are not committed."
+
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
+
+# ---------------------------------------------------------------------------
+# Comparisons, prespecified 2026-11-23 before any data were downloaded.
+#
+# RUN-TO-GROUP MAPPING. sample_alias = <ploidy>_<pH>_<replicate>, 2N/3N =
+# diploid/triploid, HI/LOW = BioSample water_pH 8.2 / 7.7. Six oysters per
+# ploidy x pH cell. Replicate numbers 01-12 are shared across ploidies, which
+# suggests one numbering per pH, but whether a number identifies a tank,
+# a position, or just the animal is not stated.
+#
+# REPLICATION. Each library is one oyster. Whether oysters were held in one
+# tank per pH, several tanks per pH, or in individual containers is NOT
+# recorded. Until the tank layout is known, the six oysters per cell are
+# treated as the replicates, and the study carries tank_level_replication
+# as a caution: if each pH was a single tank, pH is confounded with tank.
+#
+# Only the two within-ploidy pH contrasts are registered. Ploidy contrasts
+# are not registered: no resilience outcome was measured for either ploidy
+# in this deposit, and ploidy alone is not a stressor. A ploidy x pH
+# interaction can be added later if a phenotype is recovered.
+# ---------------------------------------------------------------------------
+comparisons:
+  - comparison_id: "diploid_ph7_7_vs_ph8_2"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Diploid Crassostrea gigas ctenidia 'exposed to different pH levels' (BioProject PRJNA682817); BioSample water_pH 7.7 vs 8.2. Method of pH manipulation, duration and temperature not recorded."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "water pH 7.7 vs 8.2 (scale, carbonate chemistry and variability not recorded)"
+    exposure_duration: null
+    exposure_timing: "single sampling; collection date 2020-08-16"
+    control_condition: "Diploid adults at water pH 8.2 (sample-sheet level 2N_HI; 2N_HI_05, 08-12); 6 oysters"
+    treatment_condition: "Diploid adults at water pH 7.7 (sample-sheet level 2N_LOW; 2N_LOW_01-06); 6 oysters"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 12
+    biological_replicates: 6
+    meta_analysis_primary: true
+    results_file: "data/studies/UW2020_OA_PLOIDY_WGBS/UW2020_OA_PLOIDY_WGBS_diploid_ph7_7_vs_ph8_2_dmr_standardized.tsv.gz"
+
+  - comparison_id: "triploid_ph7_7_vs_ph8_2"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Triploid Crassostrea gigas ctenidia 'exposed to different pH levels' (BioProject PRJNA682817); BioSample water_pH 7.7 vs 8.2. Method of pH manipulation, duration and temperature not recorded."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "water pH 7.7 vs 8.2 (scale, carbonate chemistry and variability not recorded)"
+    exposure_duration: null
+    exposure_timing: "single sampling; collection date 2020-08-16"
+    control_condition: "Triploid adults at water pH 8.2 (sample-sheet level 3N_HI; 3N_HI_02, 03, 05, 08, 10, 11); 6 oysters"
+    treatment_condition: "Triploid adults at water pH 7.7 (sample-sheet level 3N_LOW; 3N_LOW_06-08, 10-12); 6 oysters"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 12
+    biological_replicates: 6
+    results_file: "data/studies/UW2020_OA_PLOIDY_WGBS/UW2020_OA_PLOIDY_WGBS_triploid_ph7_7_vs_ph8_2_dmr_standardized.tsv.gz"
+
+quality_flags:
+  - raw_data_available
+  - single_timepoint
+  - tank_level_replication   # tank layout unknown; pH may be confounded with tank
+
+limitations: >
+  (1) Unpublished, and the deposit records almost none of the exposure: how
+  pH was manipulated, for how long, at what temperature and salinity, and
+  with what carbonate chemistry are all unknown. pH 7.7 vs 8.2 is the only
+  description of the treatment. (2) The holding layout is unknown. If each
+  pH level was a single tank, the six oysters per cell are not independent
+  replicates of pH, and pH is confounded with tank. (3) No phenotype was
+  measured or deposited, so both comparisons are exposure_only; nothing
+  here says whether either ploidy tolerates low pH better. (4) The origin of
+  the diploids and triploids (shared parents or not, triploidy method) is
+  not recorded, so any ploidy difference in response is also a difference
+  in genetic background. (5) Sex and gametogenic stage are not recorded;
+  triploids are largely sterile, so reproductive state differs by ploidy.
+  (6) Triploid cells carry three alleles per locus, which changes the
+  expected methylation fractions at allele-specific sites relative to
+  diploids; within-ploidy contrasts avoid that, which is one reason only
+  those are registered. (7) Coordinate-based results are tied to
+  GCF_963853765.1. (8) The reanalysis is a null at modest power and partial
+  coverage. limma on per-oyster gene and 1 kb intergenic tile M-values, 6 v 6
+  (residual df 10), found no unit at q < 0.05 in either ploidy. Only units
+  with >= 10 CpGs and coverage >= 10 were tested: 17,249 genes and 8,398
+  tiles (diploid), 18,139 genes and 8,972 tiles (triploid), about 1.0-1.1 M
+  CpGs in all, so every gene and region that did not reach that coverage in
+  these 37-83 M-pair libraries was not tested at all. The null therefore
+  rules out only large, consistent pH differences in the well-covered units;
+  it does not show that pH has no effect on methylation, and single-CpG or
+  small-DMR differences were not tested. (9) Alignment-level
+  QC of the full run (mapping efficiency, per-library coverage, bisulfite
+  non-conversion) was not archived with the results, so it has not been
+  reviewed; the only alignment figures on record are from the 2 M-pair
+  subset of one library.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-11-23"
+  curation_notes: >
+    Claimed on Chlo with `aree start-study --accession PRJNA682817
+    --study-id UW2020_OA_PLOIDY_WGBS` (draft PR #121). Sample sheet from live
+    ENA metadata with `aree fetch-samplesheet --bioproject PRJNA682817
+    --study UW2020_OA_PLOIDY_WGBS --label-field sample_alias --label-pattern
+    '^(?P<ploidy>2N|3N)_(?P<ph>LOW|HI)_(?P<replicate>[0-9]{2})$'
+    --condition-attribute ploidy --condition-attribute ph --attribute
+    replicate --attribute tissue --methylkit-levels 2N_HI 2N_LOW`: 24 runs,
+    4 groups of 6. HI/LOW checked against the BioSample water_pH attribute
+    (8.2 / 7.7) and ploidy against the ploidy attribute. methylkit_samplesheet.csv
+    codes the diploid contrast (2N_HI = 0, 2N_LOW = 1); regenerate with
+    --methylkit-levels 3N_HI 3N_LOW for the triploid one. Orientation: low pH
+    is the treatment arm, so positive effects mean higher methylation at
+    pH 7.7. PRIMARY COMPARISON: both comparisons are exposure_response with
+    the same phenotype, so one must be primary. The diploid contrast was
+    chosen because every other OA study in AREE (LUTIER2022_OA_TIPPING,
+    TIMMINS2014_OA_GILL) is on diploids, so it is the like-for-like pool
+    member; decided before any data were downloaded. Ploidy contrasts were
+    deliberately not registered (see the comparisons header). No exclusions.
+    Publication search: PubMed "gigas triploid methylation pH" on
+    2026-11-23 returned no matching paper.
+    RUN AND RESULT (Klone, started 2026-11-28; Slurm head job 43606001,
+    pipeline tasks 2026-11-29 02:25-10:58 PST per run/pipeline_info/; all 48
+    FASTQ MD5-verified against fastq_manifest.tsv before the run): Trim
+    Galore 0.6.10, Bismark 0.24.2 '--non_directional --score_min L,0,-0.6'
+    in 10 M-pair chunks (69 diploid, 67 triploid chunk tasks), deduplicated;
+    extractor_args '--ignore_3prime 1 --ignore_3prime_r2 1'; strands merged;
+    limma 3.66.0 moderated t on gene units (gene body plus 1.5 kb promoter)
+    and 1 kb intergenic tiles, >= 10 CpGs and coverage >= 10 per unit, two
+    groups of 6 oysters, no blocking term, BH. Each comparison aligned only
+    its own 12 libraries. All tasks COMPLETED in both traces; no workflow
+    warnings in either manifest. diploid_ph7_7_vs_ph8_2: 25,647 units
+    (17,249 genes, 8,398 tiles; 997,124 CpGs), 0 at q < 0.05, smallest q
+    0.099 (GENE_LOC105320196, -0.56 points), 273 units at p < 0.01 against
+    256 expected under the null. triploid_ph7_7_vs_ph8_2: 27,111 units
+    (18,139 genes, 8,972 tiles; 1,117,455 CpGs), 0 at q < 0.05, smallest q
+    0.26, 302 units at p < 0.01 against 271 expected. The small-p counts are
+    6% and 11% above the null expectation, which is no evidence of signal
+    held back by the multiple-testing correction, and no evidence against
+    one either. 82 (diploid) and 134 (triploid) units differ by >= 10
+    points, none of them significant. Every unit carries a standard error
+    and an unadjusted p, so the null effects can be pooled. NOTED, NOT
+    EXPLAINED: in the triploid comparison 57% of units (15,511 of 27,111)
+    are lower at pH 7.7 (mean -0.46 points, median -0.06), against 47% in
+    the diploid one (12,005 of 25,647; mean +0.24). A shift of that kind
+    can come from one or two libraries differing globally (coverage,
+    conversion) as easily as from pH, and per-library methylation levels
+    were not archived, so it is recorded here and not interpreted. The
+    unit counts are lower than in the EM-seq sister run
+    (VALDIVIESO2025_POMS_RS_EMSEQ, 27,492-28,243 genes per comparison),
+    consistent with shallower libraries; library depths are 37.0-82.9 M
+    pairs with no low outlier (SRR13207058, 2N_LOW_01, is the deep one).
+    The first commit of these results (8087147) called all units "genes";
+    about a third are intergenic tiles. qc_status is passed_with_warnings
+    because (a) mapping efficiency, per-library coverage and non-conversion
+    for the full run were not archived (the manifests' mean_coverage and
+    pct_regions_passing_coverage_filter are null), and (b) the triploid
+    direction skew above is unexplained. The tank layout is still unknown
+    (limitation 2), so tank_level_replication stays. HARMONIZED 2026-11-30:
+    all 52,758 records; 35,250 gene units map exact, and 17,508 are
+    unresolved (the 17,370 intergenic tiles plus 138 gene units, 67 diploid
+    and 71 triploid, that did not resolve to a reference identifier).
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA682817"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA682817"
+    - "https://www.ncbi.nlm.nih.gov/biosample/SAMN17011247"
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA678408"

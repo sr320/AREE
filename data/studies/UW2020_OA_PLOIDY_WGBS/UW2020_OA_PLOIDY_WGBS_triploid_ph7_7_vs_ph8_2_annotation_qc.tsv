@@ -1,0 +1,6 @@
+study_id	comparison_id	annotation_context	n_regions
+UW2020_OA_PLOIDY_WGBS	triploid_ph7_7_vs_ph8_2	promoter	0
+UW2020_OA_PLOIDY_WGBS	triploid_ph7_7_vs_ph8_2	exon	0
+UW2020_OA_PLOIDY_WGBS	triploid_ph7_7_vs_ph8_2	intron	0
+UW2020_OA_PLOIDY_WGBS	triploid_ph7_7_vs_ph8_2	gene_body	18139
+UW2020_OA_PLOIDY_WGBS	triploid_ph7_7_vs_ph8_2	intergenic	8972
