@@ -1,71 +1,163 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# FIRST MUSSEL HYPOXIA STUDY and the first bivalve nervous-tissue study,
+# claimed 2026-12-03 on Pori from the WP5 backlog
+# (docs/candidate_studies_mussels_clams.md, "Update 2026-11-27: new projects
+# for single-workstation runs"). Mediterranean mussel (Mytilus
+# galloprovincialis) pedal ganglia, Stazione Zoologica Anton Dohrn, Naples.
+#
+# PUBLICATION: van Gelderen TA, D'Aniello E, Macina A, D'Aniello S, Gallo A,
+# Carrella S, Mirra S (2026). Research Square preprint
+# 10.21203/rs.3.rs-8775360/v1 (posted 2026-02-16; not peer reviewed; title
+# identical to the BioProject's). Found through Europe PMC on 2026-12-03;
+# PubMed has no record. Only the abstract could be read: the article page
+# renders client-side, so oxygen levels, durations, temperature and the
+# authors' DE results are not yet checked against the methods. The abstract
+# reports candidate adaptive genes in the transcriptome and no significant
+# miRNA changes.
+#
+# DESIGN AS DEPOSITED (ENA run report and BioSamples, checked 2026-12-03).
+# 9 BioSamples, Condition Normoxia / Hypoxia / Reoxygenation, isolate 1-3,
+# aliases N1-3, H1-3, R1-3; tissue "Pedal Ganglia"; collected 2024-11-04 at
+# Bacoli, Naples, Italy. Each BioSample carries two runs: single-end 76 bp
+# RNA-seq on a NextSeq 1000 (library_name e.g. H1-RNA, 19-21 M reads) and
+# small-RNA-seq on a NovaSeq X (library_name e.g. H1-miRNA, 22-25 bp
+# reads). Only the 9 RNA-seq runs are used (--library-strategy RNA-Seq), so
+# each library is one mussel's ganglia as deposited; whether ganglia were
+# pooled across animals is not deposited.
+#   fetch-samplesheet wrote the BioSample attribute 'Condition' as a second
+#   column also named `condition` (identical values); that duplicate column
+#   was dropped by hand. Nothing else in the sheet was edited.
+#
+# TWO COMPARISONS, PRESPECIFIED 2026-12-03, BEFORE ANY DATA WERE DOWNLOADED.
+#   hypoxia_vs_normoxia_pedal_ganglia (3 vs 3), meta_analysis_primary.
+#   reoxygenation_vs_normoxia_pedal_ganglia (3 vs 3): reoxygenated mussels
+#   went through the same hypoxia first, so this is the residual response
+#   after recovery, not an independent stressor.
+#   Both share the same 3 normoxia libraries, so they are not independent;
+#   only the hypoxia contrast is primary.
+# ---------------------------------------------------------------------------
 
 study_id: VANGELDEREN2026_HYPOXIA_GANGLIA
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.21203/rs.3.rs-8775360/v1"
   bioproject: "PRJNA1417745"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR37073527-SRR37073533, SRR37073542, SRR37073543 (9 RNA-seq runs: 3 conditions x 3 mussels). The 9 miRNA-Seq runs in the same project are not used."
+  ena: "PRJNA1417745"
   proteomexchange: null
-  other: null
+  other: "BioSamples SAMN55012753-SAMN55012761, one per mussel, each with one RNA-seq and one small-RNA run."
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
-species: "Crassostrea gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+citation: "van Gelderen TA, D'Aniello E, Macina A, D'Aniello S, Gallo A, Carrella S, Mirra S (2026). Effect of hypoxia and reoxygenation on the nervous system of the Mediterranean mussel Mytilus galloprovincialis. Research Square (preprint). https://doi.org/10.21203/rs.3.rs-8775360/v1"
+
+species: "Mytilus galloprovincialis"
+species_identity:
+  basis: authors_statement
+  notes: "Deposited as Mytilus galloprovincialis by the submitters; no genotyping is described in the deposit. Bacoli (Gulf of Naples) is within the native Mediterranean range of M. galloprovincialis, away from the M. edulis complex hybrid zones. Salmon mapping rate against the M. galloprovincialis RefSeq transcriptome is to be recorded after the run as a coarse check."
+strain_or_population: "Bacoli, Naples, Italy (BioSample geo_loc_name; isolation_source 'Sea'); collected 2024-11-04. Wild or farmed origin, size, age and sex not deposited."
+
+genome_assembly: "xbMytGall1.hap1.1"
+annotation_version: "GCF_965363235.1-RS_2025_08"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NextSeq 1000, single-end 76 bp; 6.4 GB FASTQ reported by ENA for the 9 RNA-seq runs, 18.7-21.5 M reads per run."
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw single-end FASTQ for all 9 RNA-seq libraries (and 9 small-RNA libraries, not used) are public in ENA/SRA under PRJNA1417745. No processed results are deposited. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
+qc_status: "in_progress"
+analysis_status: "in_progress"
 
 comparisons:
-  - comparison_id: "comp1"
-    tissue: "gill"
+  - comparison_id: "hypoxia_vs_normoxia_pedal_ganglia"
+    tissue: "nerve_ganglia"
     life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
-    stressor_standardized: "temperature"
+    stressor_original: "BioProject: 'Effect of hypoxia and reoxygenation on the nervous system of the Mediterranean mussel'; BioSample Condition 'Hypoxia' vs 'Normoxia'. Oxygen level, duration and temperature are not deposited."
+    stressor_standardized: "hypoxia"
     exposure_intensity: null
     exposure_duration: null
-    exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
-    phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
+    exposure_timing: "Sampled at the end of hypoxia (as deposited; timing not stated)"
+    control_condition: "Pedal ganglia of mussels held in normoxia (N1-N3)."
+    treatment_condition: "Pedal ganglia of mussels exposed to hypoxia (H1-H3)."
+    phenotype: "hypoxia_tolerance"
+    phenotype_direction: "not_applicable"
     phenotype_unit: null
-    resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
+    resilience_classification: "exposure_only"
     contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
+    sample_size: 6
+    biological_replicates: 3
     results_file: null
+    meta_analysis_primary: true
+  - comparison_id: "reoxygenation_vs_normoxia_pedal_ganglia"
+    tissue: "nerve_ganglia"
+    life_stage: "adult"
+    stressor_original: "BioSample Condition 'Reoxygenation' vs 'Normoxia': hypoxia followed by return to normoxia. Durations of both phases are not deposited."
+    stressor_standardized: "hypoxia"
+    exposure_intensity: null
+    exposure_duration: null
+    exposure_timing: "Sampled after reoxygenation following hypoxia (recovery phase; timing not stated)"
+    control_condition: "Pedal ganglia of mussels held in normoxia (N1-N3); the same libraries as the hypoxia comparison."
+    treatment_condition: "Pedal ganglia of mussels exposed to hypoxia and then reoxygenated (R1-R3)."
+    phenotype: "hypoxia_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+    meta_analysis_primary: false
 
-quality_flags: []
-limitations: null
+quality_flags:
+  - raw_data_available
+  - low_replication
+  - single_timepoint
+  - ambiguous_phenotype_definition
+  - species_assignment_unverified
+
+limitations: >
+  (1) Exposure only. No survival or physiological outcome separates the
+  sequenced mussels, so both contrasts are responses to hypoxia, not
+  hypoxia tolerance.
+  (2) Exposure unknown. Oxygen level, durations, temperature and
+  acclimation are in the preprint's methods, which could not be read; they
+  are left null rather than guessed.
+  (3) Three mussels per condition, and the two comparisons share the same
+  three normoxia libraries.
+  (4) Nervous tissue only. Pedal ganglia are a small, specialised tissue
+  and should not be pooled with gill or mantle studies without care.
+  (5) Preprint, not peer reviewed.
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-12-03"
-  curation_notes: null
-  source_links: []
+  curation_notes: >
+    Claimed on Pori with `aree start-study --accession PRJNA1417745 --study-id
+    VANGELDEREN2026_HYPOXIA_GANGLIA` (draft PR #149). Sample sheet and FASTQ
+    manifest generated with `aree fetch-samplesheet --bioproject PRJNA1417745
+    --study VANGELDEREN2026_HYPOXIA_GANGLIA --condition-attribute Condition
+    --attribute tissue --attribute collection_date --attribute isolate
+    --attribute geo_loc_name --library-strategy RNA-Seq`; the duplicate
+    `condition` column it wrote (the slug of 'Condition') was dropped.
+    LABEL CHECK: for all 9 RNA-seq runs the sample alias letter (N, H, R)
+    agrees with the BioSample Condition and title, library_name is
+    <alias>-RNA, and the isolate number matches the alias digit. 9 distinct
+    BioSamples, 3 per condition. Run scripts/check_replicate_dispersion.py
+    after quantification to rule out duplicated libraries.
+    MAPPING: tissue nerve_ganglia (term added in PR #150 for this study);
+    life_stage adult (assumed; size and age not deposited); phenotype
+    hypoxia_tolerance is the axis term for hypoxia; exposure_only because no
+    outcome separates the libraries.
+    PRIMARY COMPARISON prespecified on 2026-12-03 before any data were
+    downloaded (see header).
+    STORAGE (Pori): raw FASTQ, Nextflow work and stage are on
+    /Volumes/ST5/aree. The GCF_965363235.1 reference bundle and Salmon index
+    there (from ZJOU2023_HEAT) are reused.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1417745"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1417745"
+    - "https://doi.org/10.21203/rs.3.rs-8775360/v1"

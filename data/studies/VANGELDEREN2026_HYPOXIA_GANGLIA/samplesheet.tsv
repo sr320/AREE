@@ -1,0 +1,10 @@
+sample_id	run_accession	sample_accession	sample_alias	condition	tissue	collection_date	isolate	geo_loc_name	library_layout	instrument_model	read_count
+H3	SRR37073527	SAMN55012761	H3	Hypoxia	Pedal Ganglia	2024-11-04	3	Italy: Bacoli, Naples	SINGLE	NextSeq 1000	18864519
+R3	SRR37073528	SAMN55012760	R3	Reoxygenation	Pedal Ganglia	2024-11-04	3	Italy: Bacoli, Naples	SINGLE	NextSeq 1000	18683698
+N3	SRR37073529	SAMN55012759	N3	Normoxia	Pedal Ganglia	2024-11-04	3	Italy: Bacoli, Naples	SINGLE	NextSeq 1000	19998247
+H2	SRR37073530	SAMN55012758	H2	Hypoxia	Pedal Ganglia	2024-11-04	2	Italy: Bacoli, Naples	SINGLE	NextSeq 1000	20890891
+R2	SRR37073531	SAMN55012757	R2	Reoxygenation	Pedal Ganglia	2024-11-04	2	Italy: Bacoli, Naples	SINGLE	NextSeq 1000	19254209
+N2	SRR37073532	SAMN55012756	N2	Normoxia	Pedal Ganglia	2024-11-04	2	Italy: Bacoli, Naples	SINGLE	NextSeq 1000	20908422
+H1	SRR37073533	SAMN55012755	H1	Hypoxia	Pedal Ganglia	2024-11-04	1	Italy: Bacoli, Naples	SINGLE	NextSeq 1000	20373693
+R1	SRR37073542	SAMN55012754	R1	Reoxygenation	Pedal Ganglia	2024-11-04	1	Italy: Bacoli, Naples	SINGLE	NextSeq 1000	19486326
+N1	SRR37073543	SAMN55012753	N1	Normoxia	Pedal Ganglia	2024-11-04	1	Italy: Bacoli, Naples	SINGLE	NextSeq 1000	21481644
