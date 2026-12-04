@@ -87,6 +87,7 @@ process TRIM_ALIGN_CHUNK {
         --cores ${Math.max((task.cpus / 3) as int, 1)} \\
         --basename ${p} \\
         --output_dir . \\
+        ${params.methylation?.trim_galore_args ?: ''} \\
         ${p}_R1.fq.gz ${p}_R2.fq.gz
     rm ${p}_R1.fq.gz ${p}_R2.fq.gz
 
