@@ -1,47 +1,73 @@
-# Eastern oyster (Crassostrea virginica) whole-body RNA-seq, ocean
-# acidification (OA) crossed with a bacterial challenge, sampled 6 h and 3 d
-# after challenge. Stony Brook University (Allam lab). BioProject PRJNA909786,
-# listed in docs/candidate_studies.md (2026-11-27 update). Claimed on Hete
-# 2026-12-03 (draft PR sr320/AREE#153).
+# Eastern oyster (Crassostrea virginica) larvae, ocean acidification (OA)
+# crossed with a bacterial challenge, sampled 6 h and 3 d after challenge.
+# Stony Brook University (Allam lab). BioProject PRJNA909786, listed in
+# docs/candidate_studies.md (2026-11-27 update). Claimed on Hete 2026-12-03
+# (draft PR sr320/AREE#153).
 #
-# PUBLICATION (INFERRED, NOT YET CONFIRMED). The BioProject has no PubMed
-# link. Schwaner C, Barbosa M, Haley J, Pales Espinosa E, Allam B (2024) Fish
-# Shellfish Immunol 146:109366, doi 10.1016/j.fsi.2024.109366 (PMID
-# 38218419) is the match: same lab, OA (pH 7.5 vs 7.9) x Vibrio in
-# C. virginica, and the runs went public 2024-01-02/03, nine days before the
-# paper's online date (2024-01-11). Not in PMC; the publisher page refused
-# automated access (403), so only the abstract was read. The abstract says
-# larval susceptibility to Vibrio rose under OA (131% more mortality) and
-# that this "was associated with significant changes in their transcriptomes";
-# juveniles showed no mortality difference. So the sequenced animals are
-# taken to be larvae and the bacterium Vibrio (species and strain unread).
-# Confirm life stage, age, pH/pCO2, challenge dose and the replicate unit
-# from the methods before harmonizing.
+# PUBLICATION. Schwaner C, Barbosa M, Haley J, Pales Espinosa E, Allam B
+# (2024) Fish Shellfish Immunol 146:109366, doi 10.1016/j.fsi.2024.109366
+# (PMID 38218419). Not in PMC; the publisher page refuses automated access,
+# so the methods were read from the PDF supplied by the curator
+# (2026-12-03). The paper does not cite a BioProject ("Data will be made
+# available on request"), and the BioProject has no PubMed link. The match
+# rests on the design, which is identical to the paper's larval Exp. 3
+# (ambient/acidified x bacteria/none x 6 h/3 d, n = 3 per treatment, pools
+# of larvae, NEBNext Ultra, Novogene, 2 x 150), the lab, and the release
+# date (runs public 2024-01-02/03; paper online 2024-01-11).
+#
+# DESIGN (paper, sections 2.1-2.3). Broodstock from aquaculture facilities in
+# Shinnecock Bay, NY (the BioSamples say isolation_source "MA, NY").
+# Embryos were reared from 1 h post-fertilization in 43-L static culture
+# vessels at 25 C, ambient (bubbled air, pH 7.98, pCO2 ~480 ppm) or
+# acidified (5% CO2 in air, pH ~7.5, pCO2 ~1300 ppm). Exp. 3 follows Exp. 2:
+# larvae (six days old in Exp. 2; Exp. 3 age not stated) moved to 250-mL
+# vessels at 20 C, unfed, bubbled with air (pH 7.8, pCO2 ~600 ppm in Exp. 2)
+# or 5% CO2 (pH 7.5, ~1300 ppm), ~4000 larvae per vessel. Half the vessels of
+# each pCO2 received a bacterial cocktail (Vibrio tubiashii, V.
+# coralliilyticus, V. splendidus and Listonella anguillarum, ~10^3 CFU/mL per
+# strain, slightly below the LD50 of V. tubiashii and V. coralliilyticus for
+# bivalve larvae); the others received sterile seawater. Pools of larvae
+# were collected 6 h and 3 d after challenge, n = 3 vessels per treatment.
+# So ONE LIBRARY = THE LARVAE OF ONE 250-mL VESSEL, and the bacteria and
+# no-bacteria arms are separate vessels: every comparison is unpaired, and
+# the vessel is the experimental unit. Whether replicate i was drawn from
+# the same 43-L culture vessel across arms is not stated.
+# Phenotype (paper 3.1, Exp. 2, separate larvae, 24 h): mortality 88.4%
+# acidified + bacteria, 27.4% acidified, 23.6% ambient + bacteria, 22.1%
+# ambient. Bacteria raised mortality only under OA; OA alone barely did.
+# Paper's DE (HISAT2 to GCA_002022765.4, HTSeq, DESeq2, FDR < 0.05; Table 1):
+# DEGs only at 3 d, acidified + bacteria vs ambient + bacteria (578 up, 159
+# down) and acidified + bacteria vs acidified (1179 up, 328 down); none at
+# 6 h, and none for 3 d acidified vs ambient without bacteria or for
+# bacteria at ambient pH. Samples clustered by time, then by pCO2 at 3 d.
 #
 # DESIGN AS DEPOSITED (ENA run report and BioSamples, checked 2026-12-03).
 # 23 BioSamples, one per library. Sample aliases O{6hr,3d}{A,E}{1-3}{B,C};
 # the experiment titles decode every letter ("6 hr OA bac", "3 day con"):
-# A = control pH ("con"), E = OA, B = bacteria ("bac"), C = no bacteria;
-# 1-3 is the replicate. design.tsv parses the alias and checks it against the
-# title. Library 22 (O6hrE2C, 6 h OA without bacteria) was not deposited, so
-# that cell has n = 2. BioSample attributes: tissue "whole body",
-# collection_date 2016-08-01, isolation_source "MA, NY", isolate = library
-# number. Not deposited: life stage, whether replicate i in the bacteria and
-# no-bacteria arms shares a culture vessel or parents, and how many larvae
-# make one library (a whole-body larval library is necessarily a pool).
+# A = ambient ("con"), E = OA, B = bacteria ("bac"), C = no bacteria; 1-3 is
+# the replicate vessel. design.tsv parses the alias and checks it against the
+# title. Library 22 (O6hrE2C, 6 h OA without bacteria) was not deposited,
+# although the paper reports n = 3 for every treatment, so that cell has
+# n = 2 here. BioSample attributes: tissue "whole body", collection_date
+# 2016-08-01, isolation_source "MA, NY", isolate = library number.
 #
-# SIX COMPARISONS, PRESPECIFIED 2026-12-03, BEFORE ANY READ WAS DOWNLOADED.
+# EIGHT COMPARISONS. Six prespecified 2026-12-03 before the paper's methods
+# were read; the two 3 d OA contrasts were added the same day after reading
+# them, still before any read was downloaded, to replicate the paper's
+# Table 1 directly.
 #   condition = timepoint_ph_bacteria (e.g. h006_oa_bac).
-#   oa_vs_ctrl_nobac is meta_analysis_primary: OA vs control pH without
+#   oa_vs_ctrl_nobac is meta_analysis_primary: OA vs ambient without
 #   bacteria, both timepoints, ~ timepoint + condition (5 vs 6). It is the
 #   single-stressor acidification contrast, so it can pool with the larval
-#   acidification comparisons of other species through orthogroups. All six
-#   are exposure_response, so only the primary pools.
-#   oa_vs_ctrl_bac is the paper's headline contrast (OA vs control pH, both
-#   challenged; ~ timepoint + condition, 6 vs 6), recorded as disease
-#   evidence because larval Vibrio mortality was higher under OA.
+#   acidification comparisons of other species through orthogroups. All
+#   eight are exposure_response, so only the primary pools.
+#   oa_vs_ctrl_bac (~ timepoint + condition, 6 vs 6) and oa_vs_ctrl_bac_3d
+#   (3 vs 3, the paper's 578/159 contrast) are disease evidence: larval
+#   mortality after challenge was much higher under OA.
+#   oa_vs_ctrl_nobac_3d (3 vs 3; paper: no DEGs).
 #   bac_vs_nobac_{ctrl,oa}_{6h,3d}: the challenge response within each pH and
-#   timepoint (3 vs 3, except bac_vs_nobac_oa_6h, 3 vs 2).
+#   timepoint (3 vs 3, except bac_vs_nobac_oa_6h, 3 vs 2);
+#   bac_vs_nobac_oa_3d is the paper's 1179/328 contrast.
 #
 # PRESPECIFIED LIBRARY QC (lessons from JONES2019 and SCHWANER2023): Salmon
 # mapping rate is not enough, because rRNA maps to the RefSeq transcriptome.
@@ -60,12 +86,12 @@ accessions:
   sra: "SRR22565604-SRR22565626 (23 runs)"
   ena: "PRJNA909786"
   proteomexchange: null
-  other: "PMID 38218419 (publication link inferred, see header); 23 BioSamples, one per library (design in sample alias and experiment title only)"
+  other: "PMID 38218419. The paper cites no accession; the BioProject is matched by design and release date (see header). 23 BioSamples, one per library (design in sample alias and experiment title only)."
 
 citation: "Schwaner C, Barbosa M, Haley J, Pales Espinosa E, Allam B (2024). Transcriptomics, proteomics, and physiological assays reveal immunosuppression in the eastern oyster Crassostrea virginica exposed to acidification stress. Fish & Shellfish Immunology 146:109366. https://doi.org/10.1016/j.fsi.2024.109366"
 
 species: "Crassostrea virginica"
-strain_or_population: "Not stated in the deposit beyond isolation_source 'MA, NY' (broodstock origin, presumably Massachusetts and New York); collection_date 2016-08-01. Larval cohort reared at Stony Brook University (inferred from the abstract; methods not read)."
+strain_or_population: "Hatchery-spawned larvae from conditioned broodstock from aquaculture facilities in Shinnecock Bay, NY (paper 2.2; BioSamples say isolation_source 'MA, NY'); eggs from several females fertilized with sperm pooled from all males; collection_date 2016-08-01."
 
 genome_assembly: "GCF_053477285.1"
 annotation_version: "GCF_053477285.1-RS_2025_12"
@@ -87,13 +113,13 @@ comparisons:
   - comparison_id: "oa_vs_ctrl_nobac"
     tissue: "whole_larva"
     life_stage: "larva"
-    stressor_original: "Ocean acidification (OA, 'E') vs control pH ('A', 'con'), unchallenged larvae, sampled 6 h and 3 d after the challenge timepoint"
+    stressor_original: "Acidified (5% CO2 bubbling, pH ~7.5, pCO2 ~1300 ppm) vs ambient (air, pH 7.98 in culture, ~7.8 in the challenge vessels) seawater from 1 h post-fertilization; unchallenged larvae sampled 6 h and 3 d into the challenge period (Exp. 3)"
     stressor_standardized: "ocean_acidification"
-    exposure_intensity: "pH 7.5 vs 7.9 (abstract)"
-    exposure_duration: null
+    exposure_intensity: "pH ~7.5 / pCO2 ~1300 ppm vs pH 7.8-7.98 / ~480-600 ppm"
+    exposure_duration: "from 1 h post-fertilization to sampling (larval age at challenge not stated for Exp. 3; six days in Exp. 2)"
     exposure_timing: "timepoint (6 h, 3 d) fitted as a covariate"
-    control_condition: "control pH, no bacteria, 6 h and 3 d (6)"
-    treatment_condition: "OA, no bacteria, 6 h (2; O6hrE2C not deposited) and 3 d (3)"
+    control_condition: "ambient, sterile seawater added, 6 h and 3 d (6 vessels)"
+    treatment_condition: "acidified, sterile seawater added, 6 h (2; O6hrE2C not deposited) and 3 d (3)"
     phenotype: "acidification_tolerance"
     phenotype_direction: "not_applicable"
     phenotype_unit: null
@@ -104,35 +130,73 @@ comparisons:
     meta_analysis_primary: true
     results_file: null
 
+  - comparison_id: "oa_vs_ctrl_nobac_3d"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Acidified vs ambient seawater, unchallenged larvae, 3 d (paper Table 1: no DEGs)"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH ~7.5 / pCO2 ~1300 ppm vs pH 7.8-7.98 / ~480-600 ppm"
+    exposure_duration: "from 1 h post-fertilization to 3 d into the challenge period"
+    exposure_timing: "3 d"
+    control_condition: "ambient, no bacteria, 3 d (3 vessels)"
+    treatment_condition: "acidified, no bacteria, 3 d (3 vessels)"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+
   - comparison_id: "oa_vs_ctrl_bac"
     tissue: "whole_larva"
     life_stage: "larva"
-    stressor_original: "Ocean acidification vs control pH in larvae challenged with bacteria ('bac'; Vibrio per the abstract), sampled 6 h and 3 d after challenge"
+    stressor_original: "Acidified vs ambient seawater in larvae challenged with a Vibrio cocktail (V. tubiashii, V. coralliilyticus, V. splendidus, Listonella anguillarum, ~10^3 CFU/mL per strain), 6 h and 3 d after challenge"
     stressor_standardized: "ocean_acidification"
-    exposure_intensity: "pH 7.5 vs 7.9 (abstract), both arms bacteria-challenged"
-    exposure_duration: null
+    exposure_intensity: "pH ~7.5 / pCO2 ~1300 ppm vs pH 7.8-7.98; both arms challenged"
+    exposure_duration: "from 1 h post-fertilization to sampling"
     exposure_timing: "timepoint (6 h, 3 d) fitted as a covariate"
-    control_condition: "control pH + bacteria, 6 h and 3 d (6)"
-    treatment_condition: "OA + bacteria, 6 h and 3 d (6)"
+    control_condition: "ambient + bacteria, 6 h and 3 d (6 vessels)"
+    treatment_condition: "acidified + bacteria, 6 h and 3 d (6 vessels)"
     phenotype: "disease_susceptibility"
     phenotype_direction: "increase"
-    phenotype_unit: "larval mortality after Vibrio challenge (131% higher under OA, abstract); not measured on the sequenced pools"
+    phenotype_unit: "larval mortality 24 h after challenge, acidified 88.4% vs ambient 23.6% (Exp. 2, separate larvae, paper 3.1)"
     resilience_classification: "disease"
     contrast_type: "exposure_response"
     sample_size: 12
     biological_replicates: 6
     results_file: null
 
+  - comparison_id: "oa_vs_ctrl_bac_3d"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Acidified vs ambient seawater in Vibrio-challenged larvae, 3 d after challenge (paper Table 1: 578 up, 159 down under OA)"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH ~7.5 / pCO2 ~1300 ppm vs pH 7.8-7.98; both arms challenged"
+    exposure_duration: "from 1 h post-fertilization to 3 d after challenge"
+    exposure_timing: "3 d"
+    control_condition: "ambient + bacteria, 3 d (3 vessels)"
+    treatment_condition: "acidified + bacteria, 3 d (3 vessels)"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: "larval mortality 24 h after challenge, acidified 88.4% vs ambient 23.6% (Exp. 2, separate larvae, paper 3.1)"
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+
   - comparison_id: "bac_vs_nobac_ctrl_6h"
     tissue: "whole_larva"
     life_stage: "larva"
-    stressor_original: "Bacterial challenge ('bac') vs unchallenged, control pH, 6 h"
+    stressor_original: "Vibrio cocktail (V. tubiashii, V. coralliilyticus, V. splendidus, Listonella anguillarum, ~10^3 CFU/mL per strain) vs sterile seawater, ambient seawater, 6 h (paper Table 1: no DEGs)"
     stressor_standardized: "pathogen_challenge"
-    exposure_intensity: null
+    exposure_intensity: "~10^3 CFU/mL per strain, slightly below the LD50 of V. tubiashii and V. coralliilyticus for bivalve larvae"
     exposure_duration: "6 h"
-    exposure_timing: "control pH"
-    control_condition: "control pH, no bacteria, 6 h (3)"
-    treatment_condition: "control pH + bacteria, 6 h (3)"
+    exposure_timing: "reared and challenged under ambient seawater"
+    control_condition: "ambient, sterile seawater, 6 h (3 vessels)"
+    treatment_condition: "ambient + bacteria, 6 h (3 vessels)"
     phenotype: "disease_susceptibility"
     phenotype_direction: "not_applicable"
     phenotype_unit: null
@@ -145,13 +209,13 @@ comparisons:
   - comparison_id: "bac_vs_nobac_ctrl_3d"
     tissue: "whole_larva"
     life_stage: "larva"
-    stressor_original: "Bacterial challenge ('bac') vs unchallenged, control pH, 3 d"
+    stressor_original: "Vibrio cocktail (V. tubiashii, V. coralliilyticus, V. splendidus, Listonella anguillarum, ~10^3 CFU/mL per strain) vs sterile seawater, ambient seawater, 3 d (paper Table 1: no DEGs)"
     stressor_standardized: "pathogen_challenge"
-    exposure_intensity: null
+    exposure_intensity: "~10^3 CFU/mL per strain, slightly below the LD50 of V. tubiashii and V. coralliilyticus for bivalve larvae"
     exposure_duration: "3 d"
-    exposure_timing: "control pH"
-    control_condition: "control pH, no bacteria, 3 d (3)"
-    treatment_condition: "control pH + bacteria, 3 d (3)"
+    exposure_timing: "reared and challenged under ambient seawater"
+    control_condition: "ambient, sterile seawater, 3 d (3 vessels)"
+    treatment_condition: "ambient + bacteria, 3 d (3 vessels)"
     phenotype: "disease_susceptibility"
     phenotype_direction: "not_applicable"
     phenotype_unit: null
@@ -164,13 +228,13 @@ comparisons:
   - comparison_id: "bac_vs_nobac_oa_6h"
     tissue: "whole_larva"
     life_stage: "larva"
-    stressor_original: "Bacterial challenge ('bac') vs unchallenged, OA, 6 h"
+    stressor_original: "Vibrio cocktail (V. tubiashii, V. coralliilyticus, V. splendidus, Listonella anguillarum, ~10^3 CFU/mL per strain) vs sterile seawater, acidified seawater (pH ~7.5), 6 h (paper Table 1: no DEGs)"
     stressor_standardized: "pathogen_challenge"
-    exposure_intensity: null
+    exposure_intensity: "~10^3 CFU/mL per strain, slightly below the LD50 of V. tubiashii and V. coralliilyticus for bivalve larvae"
     exposure_duration: "6 h"
-    exposure_timing: "under OA (pH 7.5, abstract)"
-    control_condition: "OA, no bacteria, 6 h (2; O6hrE2C not deposited)"
-    treatment_condition: "OA + bacteria, 6 h (3)"
+    exposure_timing: "reared and challenged under acidified seawater (pH ~7.5)"
+    control_condition: "acidified, sterile seawater, 6 h (2 vessels; O6hrE2C not deposited)"
+    treatment_condition: "acidified + bacteria, 6 h (3 vessels)"
     phenotype: "disease_susceptibility"
     phenotype_direction: "not_applicable"
     phenotype_unit: null
@@ -183,13 +247,13 @@ comparisons:
   - comparison_id: "bac_vs_nobac_oa_3d"
     tissue: "whole_larva"
     life_stage: "larva"
-    stressor_original: "Bacterial challenge ('bac') vs unchallenged, OA, 3 d"
+    stressor_original: "Vibrio cocktail (V. tubiashii, V. coralliilyticus, V. splendidus, Listonella anguillarum, ~10^3 CFU/mL per strain) vs sterile seawater, acidified seawater (pH ~7.5), 3 d (paper Table 1: 1179 up, 328 down)"
     stressor_standardized: "pathogen_challenge"
-    exposure_intensity: null
+    exposure_intensity: "~10^3 CFU/mL per strain, slightly below the LD50 of V. tubiashii and V. coralliilyticus for bivalve larvae"
     exposure_duration: "3 d"
-    exposure_timing: "under OA (pH 7.5, abstract)"
-    control_condition: "OA, no bacteria, 3 d (3)"
-    treatment_condition: "OA + bacteria, 3 d (3)"
+    exposure_timing: "reared and challenged under acidified seawater (pH ~7.5)"
+    control_condition: "acidified, sterile seawater, 3 d (3 vessels)"
+    treatment_condition: "acidified + bacteria, 3 d (3 vessels)"
     phenotype: "disease_susceptibility"
     phenotype_direction: "not_applicable"
     phenotype_unit: null
@@ -201,38 +265,47 @@ comparisons:
 
 quality_flags:
   - raw_data_available
-  - low_replication             # 3 libraries per cell, 2 in 6 h OA without bacteria
+  - low_replication             # 3 vessels per cell; 2 in 6 h acidified without bacteria (library 22 not deposited)
   - unbalanced_design           # library 22 (O6hrE2C) not deposited
-  - ambiguous_phenotype_definition  # life stage, pathogen and replicate unit from the abstract and deposit only
 
 limitations: >
-  (1) The publication link, the life stage (larva) and the pathogen (Vibrio)
-  are inferred from the abstract and the deposit; the methods have not been
-  read. (2) Each library is presumably a pool of larvae from one culture
-  vessel; how many larvae, and whether replicate i in the bacteria and
-  no-bacteria arms shares a vessel or parents, are not deposited. If they
-  share one, the bacteria comparisons are paired and the unpaired model
-  loses power. (3) 3 libraries per cell; the 6 h OA no-bacteria cell has 2
-  because library 22 was not deposited. (4) Mortality was measured on
-  separate larvae, not on the sequenced pools. (5) No unchallenged
-  phenotype separates tolerant from sensitive animals: every comparison is a
-  treatment contrast (exposure_response). (6) Whole-larva libraries from the
-  same lab's hard clam study were dominated by mitochondrial reads
-  (SCHWANER2023_OA_EARLY_LIFE); check library composition before trusting
-  effect sizes.
+  (1) The paper cites no accession; the BioProject is matched to its larval
+  Exp. 3 by design, lab and release date, not by a citation. (2) Each
+  library is the pool of ~4000 larvae from one 250-mL vessel, so n is
+  vessels (3 per cell). Whether replicate i of different arms was drawn
+  from the same 43-L culture vessel is not stated; the model treats all
+  arms as independent. (3) Library 22 (6 h acidified, no bacteria) is not
+  deposited although the paper used n = 3 there. (4) Mortality was measured
+  on separate larvae (Exp. 1 and 2), not on the sequenced pools, and
+  bacteria raised mortality only under OA (88.4% vs 27.4%; ambient 23.6% vs
+  22.1%). (5) pH in the challenge vessels differs from rearing (ambient 7.8
+  in Exp. 2 vs 7.98 in culture), and larvae were unfed and moved from 25 to
+  20 C for the challenge; both apply equally to all arms. (6) Larval age at
+  challenge is not stated for Exp. 3 (six days in Exp. 2). (7) The paper
+  mapped to the older C_virginica-3.0 genome (GCA_002022765.4) with HISAT2 +
+  HTSeq; this reanalysis uses Salmon on GCF_053477285.1, so DEG counts will
+  differ from Table 1. (8) Whole-larva libraries from the same lab's hard
+  clam study were dominated by mitochondrial reads (SCHWANER2023_OA_EARLY_LIFE);
+  check library composition before trusting effect sizes. (9) BioSample
+  isolation_source says "MA, NY"; the paper says broodstock came from
+  Shinnecock Bay, NY.
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-12-03"
   curation_notes: >
     Claimed on Hete with `aree start-study --accession PRJNA909786 --study-id
-    SCHWANER2024_OA_VIBRIO` (draft PR sr320/AREE#153). Publication matched
-    through PubMed by lab, design and release date (see header); the
-    BioProject has no PubMed link and the full text was not reachable.
+    SCHWANER2024_OA_VIBRIO` (draft PR sr320/AREE#153). Publication found
+    through PubMed (PMID 38218419) by lab and design; methods read from the
+    PDF supplied by the curator (the publisher page refuses automated
+    access). The paper cites no accession; the match rests on the design and
+    release date (see header).
     Sample sheet and FASTQ manifest from live ENA metadata with `aree
     fetch-samplesheet`, joining design.tsv on the sample alias: 23 runs, 23
-    samples. The comparisons, the primary and the library QC rule were fixed
-    before any FASTQ was downloaded.
+    samples. Six comparisons, the primary and the library QC rule were fixed
+    before the methods were read; oa_vs_ctrl_nobac_3d and oa_vs_ctrl_bac_3d
+    were added after reading them, to mirror the paper's Table 1. All were
+    fixed before any FASTQ was downloaded.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA909786"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA909786"
