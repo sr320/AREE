@@ -46,6 +46,42 @@
 #   log2FC means higher in the more tolerant clams. Population is also
 #   every other difference between the two sources (site, history,
 #   husbandry, genetics): one population per arm.
+#
+# RESULTS (reanalysed on Pori 2026-12-04, DESeq2 ~condition, 3 vs 3 tanks):
+#   southern_vs_northern_33c_gill: 2,030 genes at padj < 0.05 of 31,363
+#   with an adjusted p-value (915 higher in the southern clams, 1,115
+#   lower; 254 with |log2FC| > 5). Every one of them also passes the
+#   authors' |FC| >= 1.5 cutoff, so the cutoff does not explain the gap to
+#   their 1,022 DEGs; their HISAT2 + StringTie pipeline and annotation
+#   differ from this Salmon + RefSeq run. Higher in the south: C1q-related
+#   factors, two perlucin-like lectins (off or nearly off in every northern
+#   pool), calmodulin, maleylacetoacetate isomerase and phosphoserine
+#   aminotransferase. Lower in the south: a notch homolog, procathepsin L,
+#   chitin synthase, autophagy-related protein 11 and serum amyloid A-5
+#   (on in all three northern pools, zero in all three southern). 96
+#   significant genes are zero in every library of one arm, a pattern
+#   expected from presence/absence variation between populations; treat
+#   these as population markers, not as regulated expression. No coherent
+#   heat-shock signal separates the populations at 33 C: 13 Hsp70-12 and
+#   IAP genes are significant, 4 higher and 9 lower in the south.
+#   SOUTHERN_3 OUTLIER (checked after quantification, design unchanged):
+#   PC1 (36% of variance) separates Southern_3 (SRR31486801) from the other
+#   five libraries; PC2 (28%) separates populations. Southern_3 carries
+#   high DNA-repair/replication transcripts (RAD51, uracil-DNA glycosylase),
+#   dual oxidases and several genes off in every other library, and lacks
+#   genes on in all others; its mapping (72.6%) and mitochondrial share
+#   (3.8%) are normal. Replicate dispersion is 0.032 for Northern and 0.094
+#   for Southern (0.020 without Southern_3). As a sensitivity check only,
+#   DESeq2 on 3 vs 2 without Southern_3 gives 2,802 genes and keeps 1,590 of
+#   the 2,030, every one with the same sign. The committed results are the
+#   prespecified 3 vs 3 run.
+#   SPECIES CHECK: Salmon maps 64-73% of reads to the R. philippinarum
+#   RefSeq transcriptome; 3.5-4.9% of reads are mitochondrial and match
+#   R. philippinarum (NC_031332.1), not R. variegatus (NC_065674.1), by
+#   specific 25-mers (6,905-9,772 vs 0-2).
+#   CROSS-STUDY: NORTHSOUTH2024_TEMP_GILL registers only exposure contrasts
+#   (28 vs 12 C), not a population contrast, so no like-for-like comparison
+#   exists in the registry; log2FC r with its heat contrast is -0.05.
 # ---------------------------------------------------------------------------
 
 study_id: SHI2026_HEAT_POPULATIONS
@@ -78,8 +114,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 6 libraries are public in ENA/SRA under PRJNA1190343. The paper gives no gene-level results table. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "in_progress"
-analysis_status: "in_progress"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 comparisons:
   - comparison_id: "southern_vs_northern_33c_gill"
@@ -99,11 +135,12 @@ comparisons:
     contrast_type: "phenotype_difference_under_exposure"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/SHI2026_HEAT_POPULATIONS/SHI2026_HEAT_POPULATIONS_southern_vs_northern_33c_gill_dge_standardized.tsv"
     meta_analysis_primary: true
 
 quality_flags:
   - raw_data_available
+  - low_replication
   - single_timepoint
 
 limitations: >
@@ -121,6 +158,16 @@ limitations: >
   the sequenced ones.
   (5) The paper and deposit disagree on the sequencer, on four of six read
   counts and on wild versus cultured origin (see header).
+  (6) One southern library (Southern_3) is an outlier that dominates PC1
+  and triples the southern replicate dispersion; 1,590 of the 2,030
+  significant genes remain without it, all in the same direction (see
+  RESULTS).
+  (7) 96 significant genes are zero in every library of one population,
+  consistent with presence/absence variation; these mark the populations
+  rather than regulated expression.
+  (8) The reanalysis finds 2,030 genes against the authors' 1,022 with the
+  same cutoffs; the pipelines and annotations differ and the authors' gene
+  list is not deposited, so the two sets cannot be compared gene by gene.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -149,6 +196,23 @@ provenance:
     STORAGE (Pori): raw FASTQ, Nextflow work and stage are on
     /Volumes/ST5/aree. The GCF_026571515.1 reference bundle and Salmon index
     there are reused.
+    DOWNLOAD: all 6 paired-end runs fetched from NCBI SRA with fastq-dump
+    3.4.1 in two streams, 19:34 on 2026-12-03 to 00:56 on 2026-12-04, each
+    on the first attempt; read counts per mate match the SRA run report and
+    SHA-256s are in fastq_ncbi_provenance.tsv (mates 1 and 2).
+    REANALYSIS: workflows/rnaseq with config/SHI2026_HEAT_POPULATIONS.config,
+    paired-end full-length path (Salmon with GCF_026571515.1 transcriptome,
+    library type IU, tximport length offsets), DESeq2 ~condition, 6
+    libraries and residual df 4, no warnings; finished 01:45 on 2026-12-04.
+    QC: replicate dispersion passes (median 0.032 Northern, 0.094 Southern
+    over 5,726-5,786 genes; replicate_dispersion_qc.tsv); the southern value
+    reflects the Southern_3 outlier, not duplicated libraries. Salmon
+    mapping 64-73%, mitochondrial share 3.5-4.9%, species confirmed by
+    mitochondrial k-mers (library_composition_qc.tsv). Outlier and
+    sensitivity check recorded in RESULTS and limitation 6. qc_status
+    passed_with_warnings.
+    HARMONIZED: results_file set; `aree harmonize --study
+    SHI2026_HEAT_POPULATIONS` on 2026-12-04.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1190343"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1190343"
