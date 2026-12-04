@@ -1,0 +1,7 @@
+sample_id	run_accession	sample_accession	sample_alias	condition	population	tissue	collection_date	isolate	geo_loc_name	age	library_layout	instrument_model	read_count
+Northern_3	SRR31486798	SAMN45032509	Northern_3	Northern	Northern	gill	2020-12	Cultured clam6	China: LaiZhou, Shandong	2years	PAIRED	Illumina HiSeq 2500	34070187
+Northern_2	SRR31486799	SAMN45032508	Northern_2	Northern	Northern	gill	2020-12	Cultured clam5	China: LaiZhou, Shandong	2years	PAIRED	Illumina HiSeq 2500	27406537
+Northern_1	SRR31486800	SAMN45032507	Northern_1	Northern	Northern	gill	2020-12	Cultured clam4	China: LaiZhou, Shandong	2years	PAIRED	Illumina HiSeq 2500	25411505
+Southern_3	SRR31486801	SAMN45032506	Southern_3	Southern	Southern	gill	2020-12	Cultured clam3	China: Lianjiang, Fujian	2years	PAIRED	Illumina HiSeq 2500	23757657
+Southern_2	SRR31486802	SAMN45032505	Southern_2	Southern	Southern	gill	2020-12	Cultured clam2	China: Lianjiang, Fujian	2years	PAIRED	Illumina HiSeq 2500	23278471
+Southern_1	SRR31486803	SAMN45032504	Southern_1	Southern	Southern	gill	2020-12	Cultured clam1	China: Lianjiang, Fujian	2years	PAIRED	Illumina HiSeq 2500	22971188

@@ -1,0 +1,55 @@
+{
+  "study_id": "SHI2026_HEAT_POPULATIONS",
+  "bioproject": "PRJNA1190343",
+  "date_generated": "2026-12-03",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1190343&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "population"
+  ],
+  "n_runs": 6,
+  "n_samples": 6,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "Northern": 3,
+    "Southern": 3
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 22215763025,
+  "fastq_sources": {
+    "fastq_ftp": 6,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/SHI2026_HEAT_POPULATIONS/samplesheet.tsv": "706d6f741cea46a5f2d9800f7612ea747f6fb90fbdfd252417c218fb3e6c7202",
+    "data/studies/SHI2026_HEAT_POPULATIONS/fastq_manifest.tsv": "ada2155a4338f249f9a9e5b0ac20ebffc341119a8ba3687c7aa09d2b6dbeabde"
+  },
+  "run_labels": {
+    "field": "sample_alias",
+    "pattern": "^(?P<population>Southern|Northern)_(?P<rep>[123])$",
+    "labels": {
+      "SRR31486798": "Northern_3",
+      "SRR31486799": "Northern_2",
+      "SRR31486800": "Northern_1",
+      "SRR31486801": "Southern_3",
+      "SRR31486802": "Southern_2",
+      "SRR31486803": "Southern_1"
+    }
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "RNA-Seq"
+    ],
+    "runs_by_strategy_before_filter": {
+      "RNA-Seq": 6
+    }
+  }
+}

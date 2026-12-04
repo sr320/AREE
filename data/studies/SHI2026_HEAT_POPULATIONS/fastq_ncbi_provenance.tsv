@@ -1,0 +1,13 @@
+run_accession	mate	file	source	tool	read_count_expected	read_count_observed	sha256
+SRR31486801	1	SRR31486801_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	23757657	23757657	15e24290782277458773db936a8ffd18227a74983d5555acb9884afde2a97a74
+SRR31486801	2	SRR31486801_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	23757657	23757657	93f9843049390838451bcfb2f5a3f2b2fc2c724c4547f3c86b285060ac548c7f
+SRR31486798	1	SRR31486798_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	34070187	34070187	6efd71e6d7390d138baba7dbd7e40e63c6cde85e8d2b2ad3e433e218dc737345
+SRR31486798	2	SRR31486798_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	34070187	34070187	905f4ffe43f650ba4ab4b307315648becc5a1ed37d6c631331c7eafbb7c8a80e
+SRR31486802	1	SRR31486802_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	23278471	23278471	97d32ed17e17b2361e93ce7ffbaeb679563f335b47d056bd7742102fe6eda804
+SRR31486802	2	SRR31486802_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	23278471	23278471	56ccd681510101351e7c7ecd61dd34c7e972da68aa3cb2177d8753fc761a2ee7
+SRR31486799	1	SRR31486799_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	27406537	27406537	1c3e533633bdbc850d7be0b5c6e67990095e7eb29503b5f0b2d3d2f83bc81af2
+SRR31486799	2	SRR31486799_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	27406537	27406537	e6b797ce4889468fe4395095c5d9554bb7258e90b69e7b7ad64da67f715eb2ff
+SRR31486803	1	SRR31486803_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	22971188	22971188	eb8206ec846cdde2858aa1a772579bba6fdd80713c580fe78b062bbd2d4e1af7
+SRR31486803	2	SRR31486803_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	22971188	22971188	61a870932bb0d1438a7335a6a80d6b54951fc738a5643c6c21ed2c2c1c66dcab
+SRR31486800	1	SRR31486800_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	25411505	25411505	5d229df2514fd0a8541f7d32dab30a4259ebcf4a1a285d697741b3e11a0b88ce
+SRR31486800	2	SRR31486800_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	25411505	25411505	d55eb0f918ed51197390409ff7504ce4446d55fa313c506d1de3d1f3f1d6445a
