@@ -1,6 +1,27 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# FIRST PACIFIC OYSTER VIBRIO PARAHAEMOLYTICUS TIME COURSE, claimed 2026-12-04
+# on Pori from docs/candidate_studies.md ("Update 2026-11-27", exposure only).
+#
+# PUBLICATION: none found (PubMed and Europe PMC searched 2026-12-04 for the
+# accession and the design). BioProject title "Pattern recognition receptor
+# identification of Vibrio parahaemolyticus in oysters", Ocean University of
+# China; released 2022-07. Exposure fields come from the deposit only.
+#
+# DESIGN AS DEPOSITED (ENA run report and BioSamples, checked 2026-12-04).
+# 18 BioSamples (SAMN20336382-SAMN20336399), one paired-end NovaSeq 6000 run
+# each, 21.4-29.1 M read pairs; aliases DG_<h>_<rep> (digestive gland) and
+# M_<h>_<rep> (mantle), h = 0, 12, 24, rep = 1-3. Collected 2019-10,
+# Qingdao. The BioSample "text" attribute numbers the samples 1-18 (DG 1-9,
+# mantle 10-18), so whether a digestive gland and a mantle library come from
+# the same oyster is not deposited; the two tissues are analysed separately.
+#
+# FOUR COMPARISONS, PRESPECIFIED 2026-12-04, BEFORE ANY DATA WERE DOWNLOADED.
+#   12 h vs 0 h and 24 h vs 0 h in each tissue (3 vs 3), DESeq2 ~condition.
+#   vparahaemolyticus_24h_vs_0h_digestive_gland is meta_analysis_primary
+#   within exposure_response: the digestive gland is where filter-feeders
+#   accumulate Vibrio, and 24 h is the longer exposure. The 0 h group is the
+#   only reference, so time, handling and tank effects are confounded with
+#   exposure.
+# ---------------------------------------------------------------------------
 
 study_id: OUC2022_VPARA_CHALLENGE
 simulated: false
@@ -9,63 +30,153 @@ accessions:
   doi: null
   bioproject: "PRJNA748527"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR15204603-SRR15204620 (18 RNA-seq runs)"
+  ena: "PRJNA748527"
   proteomexchange: null
-  other: null
+  other: "BioSamples SAMN20336382-SAMN20336399"
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
-species: "Crassostrea gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+citation: "Ocean University of China (2022). Pattern recognition receptor identification of Vibrio parahaemolyticus in oysters. NCBI BioProject PRJNA748527 (no publication found as of 2026-12-04). https://www.ncbi.nlm.nih.gov/bioproject/PRJNA748527"
+
+species: "Magallana gigas"
+strain_or_population: "Not deposited (BioSample breed 'Oyster'); collected near Qingdao, China, 2019-10."
+
+genome_assembly: "GCF_963853765.1"
+annotation_version: "GCF_963853765.1-RS_2024_06"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq 6000, paired-end; 62.3 GB FASTQ reported by ENA for the 18 runs, 21.4-29.1 M read pairs per run."
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 18 libraries are public in ENA/SRA under PRJNA748527. No publication or processed results found. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
+qc_status: "in_progress"
+analysis_status: "in_progress"
 
 comparisons:
-  - comparison_id: "comp1"
-    tissue: "gill"
+  - comparison_id: "vparahaemolyticus_12h_vs_0h_digestive_gland"
+    tissue: "digestive_gland"
     life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
-    stressor_standardized: "temperature"
+    stressor_original: "Vibrio parahaemolyticus exposure; digestive gland sampled at 0, 12 and 24 h (sample aliases DG_0/12/24_1-3). BioProject: 'Pattern recognition receptor identification of Vibrio parahaemolyticus in oysters'. Strain, dose, route and the state of the 0 h oysters are not deposited."
+    stressor_standardized: "pathogen_challenge"
     exposure_intensity: null
-    exposure_duration: null
-    exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
-    phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
-    phenotype_unit: null
-    resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
+    exposure_duration: "12 h"
+    exposure_timing: "Sampled 12 h after the start of exposure"
+    control_condition: "0 h: digestive gland of 3 oysters (DG_0_1-3), assumed sampled before or at the start of exposure; no time-matched unexposed controls were deposited."
+    treatment_condition: "12 h after Vibrio parahaemolyticus exposure: digestive gland of 3 oysters (DG_12_1-3)."
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "no phenotype reported"
+    resilience_classification: "exposure_only"
     contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
+    sample_size: 6
+    biological_replicates: 3
     results_file: null
+    meta_analysis_primary: false
+  - comparison_id: "vparahaemolyticus_24h_vs_0h_digestive_gland"
+    tissue: "digestive_gland"
+    life_stage: "adult"
+    stressor_original: "Vibrio parahaemolyticus exposure; digestive gland sampled at 0, 12 and 24 h (sample aliases DG_0/12/24_1-3). BioProject: 'Pattern recognition receptor identification of Vibrio parahaemolyticus in oysters'. Strain, dose, route and the state of the 0 h oysters are not deposited."
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "24 h"
+    exposure_timing: "Sampled 24 h after the start of exposure"
+    control_condition: "0 h: digestive gland of 3 oysters (DG_0_1-3), assumed sampled before or at the start of exposure; no time-matched unexposed controls were deposited."
+    treatment_condition: "24 h after Vibrio parahaemolyticus exposure: digestive gland of 3 oysters (DG_24_1-3)."
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "no phenotype reported"
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+    meta_analysis_primary: true
+  - comparison_id: "vparahaemolyticus_12h_vs_0h_mantle"
+    tissue: "mantle"
+    life_stage: "adult"
+    stressor_original: "Vibrio parahaemolyticus exposure; mantle sampled at 0, 12 and 24 h (sample aliases M_0/12/24_1-3). BioProject: 'Pattern recognition receptor identification of Vibrio parahaemolyticus in oysters'. Strain, dose, route and the state of the 0 h oysters are not deposited."
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "12 h"
+    exposure_timing: "Sampled 12 h after the start of exposure"
+    control_condition: "0 h: mantle of 3 oysters (M_0_1-3), assumed sampled before or at the start of exposure; no time-matched unexposed controls were deposited."
+    treatment_condition: "12 h after Vibrio parahaemolyticus exposure: mantle of 3 oysters (M_12_1-3)."
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "no phenotype reported"
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+    meta_analysis_primary: false
+  - comparison_id: "vparahaemolyticus_24h_vs_0h_mantle"
+    tissue: "mantle"
+    life_stage: "adult"
+    stressor_original: "Vibrio parahaemolyticus exposure; mantle sampled at 0, 12 and 24 h (sample aliases M_0/12/24_1-3). BioProject: 'Pattern recognition receptor identification of Vibrio parahaemolyticus in oysters'. Strain, dose, route and the state of the 0 h oysters are not deposited."
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "24 h"
+    exposure_timing: "Sampled 24 h after the start of exposure"
+    control_condition: "0 h: mantle of 3 oysters (M_0_1-3), assumed sampled before or at the start of exposure; no time-matched unexposed controls were deposited."
+    treatment_condition: "24 h after Vibrio parahaemolyticus exposure: mantle of 3 oysters (M_24_1-3)."
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "no phenotype reported"
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+    meta_analysis_primary: false
 
-quality_flags: []
-limitations: null
+quality_flags:
+  - raw_data_available
+  - low_replication
+  - ambiguous_phenotype_definition
+
+limitations: >
+  (1) Exposure only. No survival, bacterial load or other phenotype is
+  deposited, so the contrasts describe the response to Vibrio
+  parahaemolyticus, not resistance or susceptibility.
+  (2) No time-matched controls. Every contrast is against the 0 h group, so
+  time in the experiment, handling and tank effects are confounded with
+  exposure.
+  (3) Unpublished. Strain, dose, route, temperature, oyster size and origin
+  are not deposited and no paper was found.
+  (4) Three oysters per tissue and time point.
+  (5) Whether the digestive gland and mantle libraries come from the same
+  oysters is not deposited.
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-12-04"
-  curation_notes: null
-  source_links: []
+  curation_notes: >
+    Claimed on Pori with `aree start-study --accession PRJNA748527 --study-id
+    OUC2022_VPARA_CHALLENGE` (draft PR #154). Sample sheet and FASTQ
+    manifest generated with `aree fetch-samplesheet --bioproject PRJNA748527
+    --study OUC2022_VPARA_CHALLENGE --label-field sample_alias
+    --label-pattern '^(?P<tissue_code>DG|M)_(?P<hours>0|12|24)_(?P<rep>[123])$'
+    --condition-attribute tissue_code --condition-attribute hours
+    --attribute tissue --attribute collection_date --attribute geo_loc_name
+    --attribute host --attribute text --library-strategy RNA-Seq`.
+    LABEL CHECK: for all 18 runs the alias tissue code agrees with the
+    BioSample tissue (DG = Digestive gland, M = Mantle) and host attribute;
+    18 distinct BioSamples, 3 per tissue and time point. Run
+    scripts/check_replicate_dispersion.py after quantification to rule out
+    duplicated libraries.
+    MAPPING: tissue digestive_gland / mantle; life_stage adult assumed (not
+    deposited); stressor pathogen_challenge; phenotype disease_susceptibility
+    with direction not_applicable and resilience exposure_only, as in
+    JIN2025_VIBRIO_MUCUS.
+    PRIMARY COMPARISON prespecified on 2026-12-04 before any data were
+    downloaded (see header).
+    STORAGE (Pori): raw FASTQ, Nextflow work and stage are on
+    /Volumes/ST5/aree.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA748527"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA748527"
