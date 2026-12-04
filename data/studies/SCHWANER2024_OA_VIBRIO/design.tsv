@@ -1,0 +1,24 @@
+_alias	timepoint	ph	bacteria	replicate	library_number	deposited_title
+O3dA1B	d003	ctrl	bac	1	1	3 day con bac
+O3dA1C	d003	ctrl	nobac	1	2	3 day con
+O3dA2B	d003	ctrl	bac	2	3	3 day con bac
+O3dA2C	d003	ctrl	nobac	2	4	3 day con
+O3dA3B	d003	ctrl	bac	3	5	3 day con bac
+O3dA3C	d003	ctrl	nobac	3	6	3 day con
+O3dE1B	d003	oa	bac	1	7	3 day OA bac
+O3dE1C	d003	oa	nobac	1	8	3 day OA
+O3dE2B	d003	oa	bac	2	9	3 day OA bac
+O3dE2C	d003	oa	nobac	2	10	3 day OA
+O3dE3B	d003	oa	bac	3	11	3 day OA bac
+O3dE3C	d003	oa	nobac	3	12	3 day OA
+O6hrA1B	h006	ctrl	bac	1	13	6 hr con bac
+O6hrA1C	h006	ctrl	nobac	1	14	6 hr con
+O6hrA2B	h006	ctrl	bac	2	15	6 hr con bac
+O6hrA2C	h006	ctrl	nobac	2	16	6 hr con
+O6hrA3B	h006	ctrl	bac	3	17	6 hr con bac
+O6hrA3C	h006	ctrl	nobac	3	18	6 hr con
+O6hrE1B	h006	oa	bac	1	19	6 hr OA bac
+O6hrE1C	h006	oa	nobac	1	20	6 hr OA
+O6hrE2B	h006	oa	bac	2	21	6 hr OA bac
+O6hrE3B	h006	oa	bac	3	23	6 hr OA bac
+O6hrE3C	h006	oa	nobac	3	24	6 hr OA

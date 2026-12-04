@@ -1,71 +1,240 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
-
+# Eastern oyster (Crassostrea virginica) whole-body RNA-seq, ocean
+# acidification (OA) crossed with a bacterial challenge, sampled 6 h and 3 d
+# after challenge. Stony Brook University (Allam lab). BioProject PRJNA909786,
+# listed in docs/candidate_studies.md (2026-11-27 update). Claimed on Hete
+# 2026-12-03 (draft PR sr320/AREE#153).
+#
+# PUBLICATION (INFERRED, NOT YET CONFIRMED). The BioProject has no PubMed
+# link. Schwaner C, Barbosa M, Haley J, Pales Espinosa E, Allam B (2024) Fish
+# Shellfish Immunol 146:109366, doi 10.1016/j.fsi.2024.109366 (PMID
+# 38218419) is the match: same lab, OA (pH 7.5 vs 7.9) x Vibrio in
+# C. virginica, and the runs went public 2024-01-02/03, nine days before the
+# paper's online date (2024-01-11). Not in PMC; the publisher page refused
+# automated access (403), so only the abstract was read. The abstract says
+# larval susceptibility to Vibrio rose under OA (131% more mortality) and
+# that this "was associated with significant changes in their transcriptomes";
+# juveniles showed no mortality difference. So the sequenced animals are
+# taken to be larvae and the bacterium Vibrio (species and strain unread).
+# Confirm life stage, age, pH/pCO2, challenge dose and the replicate unit
+# from the methods before harmonizing.
+#
+# DESIGN AS DEPOSITED (ENA run report and BioSamples, checked 2026-12-03).
+# 23 BioSamples, one per library. Sample aliases O{6hr,3d}{A,E}{1-3}{B,C};
+# the experiment titles decode every letter ("6 hr OA bac", "3 day con"):
+# A = control pH ("con"), E = OA, B = bacteria ("bac"), C = no bacteria;
+# 1-3 is the replicate. design.tsv parses the alias and checks it against the
+# title. Library 22 (O6hrE2C, 6 h OA without bacteria) was not deposited, so
+# that cell has n = 2. BioSample attributes: tissue "whole body",
+# collection_date 2016-08-01, isolation_source "MA, NY", isolate = library
+# number. Not deposited: life stage, whether replicate i in the bacteria and
+# no-bacteria arms shares a culture vessel or parents, and how many larvae
+# make one library (a whole-body larval library is necessarily a pool).
+#
+# SIX COMPARISONS, PRESPECIFIED 2026-12-03, BEFORE ANY READ WAS DOWNLOADED.
+#   condition = timepoint_ph_bacteria (e.g. h006_oa_bac).
+#   oa_vs_ctrl_nobac is meta_analysis_primary: OA vs control pH without
+#   bacteria, both timepoints, ~ timepoint + condition (5 vs 6). It is the
+#   single-stressor acidification contrast, so it can pool with the larval
+#   acidification comparisons of other species through orthogroups. All six
+#   are exposure_response, so only the primary pools.
+#   oa_vs_ctrl_bac is the paper's headline contrast (OA vs control pH, both
+#   challenged; ~ timepoint + condition, 6 vs 6), recorded as disease
+#   evidence because larval Vibrio mortality was higher under OA.
+#   bac_vs_nobac_{ctrl,oa}_{6h,3d}: the challenge response within each pH and
+#   timepoint (3 vs 3, except bac_vs_nobac_oa_6h, 3 vs 2).
+#
+# PRESPECIFIED LIBRARY QC (lessons from JONES2019 and SCHWANER2023): Salmon
+# mapping rate is not enough, because rRNA maps to the RefSeq transcriptome.
+# After quantification, record per library the fraction of quantified reads
+# on rRNA transcripts and on mitochondrial transcripts. A library with more
+# than 50% of quantified reads on rRNA is excluded from every comparison it
+# is in. A high mitochondrial fraction is reported, not used to exclude.
+# ---------------------------------------------------------------------------
 study_id: SCHWANER2024_OA_VIBRIO
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.1016/j.fsi.2024.109366"
   bioproject: "PRJNA909786"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR22565604-SRR22565626 (23 runs)"
+  ena: "PRJNA909786"
   proteomexchange: null
-  other: null
+  other: "PMID 38218419 (publication link inferred, see header); 23 BioSamples, one per library (design in sample alias and experiment title only)"
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
-species: "Crassostrea gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+citation: "Schwaner C, Barbosa M, Haley J, Pales Espinosa E, Allam B (2024). Transcriptomics, proteomics, and physiological assays reveal immunosuppression in the eastern oyster Crassostrea virginica exposed to acidification stress. Fish & Shellfish Immunology 146:109366. https://doi.org/10.1016/j.fsi.2024.109366"
+
+species: "Crassostrea virginica"
+strain_or_population: "Not stated in the deposit beyond isolation_source 'MA, NY' (broodstock origin, presumably Massachusetts and New York); collection_date 2016-08-01. Larval cohort reared at Stony Brook University (inferred from the abstract; methods not read)."
+
+genome_assembly: "GCF_053477285.1"
+annotation_version: "GCF_053477285.1-RS_2025_12"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq 6000, paired-end 2 x 150 (base_count / read_count = 300); 21.4-29.8 M read pairs per run; 61.2 GB FASTQ for 23 runs"
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for 23 of 24 libraries are public in ENA/SRA under PRJNA909786 (library 22, O6hrE2C, was not deposited). No processed results are deposited with the BioProject. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
 qc_status: "not_started"
 analysis_status: "not_started"
 
 comparisons:
-  - comparison_id: "comp1"
-    tissue: "gill"
-    life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
-    stressor_standardized: "temperature"
-    exposure_intensity: null
+  - comparison_id: "oa_vs_ctrl_nobac"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Ocean acidification (OA, 'E') vs control pH ('A', 'con'), unchallenged larvae, sampled 6 h and 3 d after the challenge timepoint"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH 7.5 vs 7.9 (abstract)"
     exposure_duration: null
-    exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
-    phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
+    exposure_timing: "timepoint (6 h, 3 d) fitted as a covariate"
+    control_condition: "control pH, no bacteria, 6 h and 3 d (6)"
+    treatment_condition: "OA, no bacteria, 6 h (2; O6hrE2C not deposited) and 3 d (3)"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
     phenotype_unit: null
-    resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
+    resilience_classification: "exposure_only"
     contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
+    sample_size: 11
+    biological_replicates: 5
+    meta_analysis_primary: true
     results_file: null
 
-quality_flags: []
-limitations: null
+  - comparison_id: "oa_vs_ctrl_bac"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Ocean acidification vs control pH in larvae challenged with bacteria ('bac'; Vibrio per the abstract), sampled 6 h and 3 d after challenge"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH 7.5 vs 7.9 (abstract), both arms bacteria-challenged"
+    exposure_duration: null
+    exposure_timing: "timepoint (6 h, 3 d) fitted as a covariate"
+    control_condition: "control pH + bacteria, 6 h and 3 d (6)"
+    treatment_condition: "OA + bacteria, 6 h and 3 d (6)"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: "larval mortality after Vibrio challenge (131% higher under OA, abstract); not measured on the sequenced pools"
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 12
+    biological_replicates: 6
+    results_file: null
+
+  - comparison_id: "bac_vs_nobac_ctrl_6h"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Bacterial challenge ('bac') vs unchallenged, control pH, 6 h"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "6 h"
+    exposure_timing: "control pH"
+    control_condition: "control pH, no bacteria, 6 h (3)"
+    treatment_condition: "control pH + bacteria, 6 h (3)"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+
+  - comparison_id: "bac_vs_nobac_ctrl_3d"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Bacterial challenge ('bac') vs unchallenged, control pH, 3 d"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "3 d"
+    exposure_timing: "control pH"
+    control_condition: "control pH, no bacteria, 3 d (3)"
+    treatment_condition: "control pH + bacteria, 3 d (3)"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+
+  - comparison_id: "bac_vs_nobac_oa_6h"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Bacterial challenge ('bac') vs unchallenged, OA, 6 h"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "6 h"
+    exposure_timing: "under OA (pH 7.5, abstract)"
+    control_condition: "OA, no bacteria, 6 h (2; O6hrE2C not deposited)"
+    treatment_condition: "OA + bacteria, 6 h (3)"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 5
+    biological_replicates: 2
+    results_file: null
+
+  - comparison_id: "bac_vs_nobac_oa_3d"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Bacterial challenge ('bac') vs unchallenged, OA, 3 d"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "3 d"
+    exposure_timing: "under OA (pH 7.5, abstract)"
+    control_condition: "OA, no bacteria, 3 d (3)"
+    treatment_condition: "OA + bacteria, 3 d (3)"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+
+quality_flags:
+  - raw_data_available
+  - low_replication             # 3 libraries per cell, 2 in 6 h OA without bacteria
+  - unbalanced_design           # library 22 (O6hrE2C) not deposited
+  - ambiguous_phenotype_definition  # life stage, pathogen and replicate unit from the abstract and deposit only
+
+limitations: >
+  (1) The publication link, the life stage (larva) and the pathogen (Vibrio)
+  are inferred from the abstract and the deposit; the methods have not been
+  read. (2) Each library is presumably a pool of larvae from one culture
+  vessel; how many larvae, and whether replicate i in the bacteria and
+  no-bacteria arms shares a vessel or parents, are not deposited. If they
+  share one, the bacteria comparisons are paired and the unpaired model
+  loses power. (3) 3 libraries per cell; the 6 h OA no-bacteria cell has 2
+  because library 22 was not deposited. (4) Mortality was measured on
+  separate larvae, not on the sequenced pools. (5) No unchallenged
+  phenotype separates tolerant from sensitive animals: every comparison is a
+  treatment contrast (exposure_response). (6) Whole-larva libraries from the
+  same lab's hard clam study were dominated by mitochondrial reads
+  (SCHWANER2023_OA_EARLY_LIFE); check library composition before trusting
+  effect sizes.
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-12-03"
-  curation_notes: null
-  source_links: []
+  curation_notes: >
+    Claimed on Hete with `aree start-study --accession PRJNA909786 --study-id
+    SCHWANER2024_OA_VIBRIO` (draft PR sr320/AREE#153). Publication matched
+    through PubMed by lab, design and release date (see header); the
+    BioProject has no PubMed link and the full text was not reachable.
+    Sample sheet and FASTQ manifest from live ENA metadata with `aree
+    fetch-samplesheet`, joining design.tsv on the sample alias: 23 runs, 23
+    samples. The comparisons, the primary and the library QC rule were fixed
+    before any FASTQ was downloaded.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA909786"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA909786"
+    - "https://doi.org/10.1016/j.fsi.2024.109366"
+    - "https://pubmed.ncbi.nlm.nih.gov/38218419/"

@@ -1,0 +1,49 @@
+{
+  "study_id": "SCHWANER2024_OA_VIBRIO",
+  "bioproject": "PRJNA909786",
+  "date_generated": "2026-12-03",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA909786&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "timepoint",
+    "ph",
+    "bacteria"
+  ],
+  "n_runs": 23,
+  "n_samples": 23,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "d003_ctrl_bac": 3,
+    "d003_ctrl_nobac": 3,
+    "d003_oa_bac": 3,
+    "d003_oa_nobac": 3,
+    "h006_ctrl_bac": 3,
+    "h006_ctrl_nobac": 3,
+    "h006_oa_bac": 3,
+    "h006_oa_nobac": 2
+  },
+  "min_group_size": 2,
+  "total_fastq_bytes": 61152324009,
+  "fastq_sources": {
+    "fastq_ftp": 23,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/SCHWANER2024_OA_VIBRIO/samplesheet.tsv": "7de404a3c090733ba5beb352a0cf06758eb19433aa147bfacd671fddb8e1c50f",
+    "data/studies/SCHWANER2024_OA_VIBRIO/fastq_manifest.tsv": "028637ad96db840513ff81b22f3b9f8e844c8a4bf87db7f920c0584952abf078"
+  },
+  "design_table": {
+    "path": "data/studies/SCHWANER2024_OA_VIBRIO/design.tsv",
+    "sha256": "1ea7ebcf30bbe288ebaa828c241586887891fb8ce10a6387a7bbb488565ab803",
+    "join_attribute": "_alias",
+    "source": "Sample aliases O{6hr,3d}{A,E}{1-3}{B,C} decoded with the deposited experiment titles (e.g. '6 hr OA bac', '3 day con'), ENA run report for PRJNA909786, 2026-12-03"
+  }
+}
