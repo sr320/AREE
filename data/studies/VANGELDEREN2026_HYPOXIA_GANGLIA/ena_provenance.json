@@ -1,0 +1,45 @@
+{
+  "study_id": "VANGELDEREN2026_HYPOXIA_GANGLIA",
+  "bioproject": "PRJNA1417745",
+  "date_generated": "2026-12-03",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1417745&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "Condition"
+  ],
+  "n_runs": 9,
+  "n_samples": 9,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "group_sizes": {
+    "Hypoxia": 3,
+    "Normoxia": 3,
+    "Reoxygenation": 3
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 6363809981,
+  "fastq_sources": {
+    "fastq_ftp": 9,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/VANGELDEREN2026_HYPOXIA_GANGLIA/samplesheet.tsv": "757d3c1e26c5718dcdb8a9495a8a7d1ea474feb8ec9469c825b4741fcde75fc1",
+    "data/studies/VANGELDEREN2026_HYPOXIA_GANGLIA/fastq_manifest.tsv": "737b4642719da420b9ca5442e1498533292a62bda31feb9edf983536c4650220"
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "RNA-Seq"
+    ],
+    "runs_by_strategy_before_filter": {
+      "RNA-Seq": 9,
+      "miRNA-Seq": 9
+    }
+  }
+}

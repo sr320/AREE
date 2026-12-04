@@ -1,0 +1,10 @@
+run_accession	mate	url	md5	bytes	source
+SRR37073527	1	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR370/027/SRR37073527/SRR37073527.fastq.gz	d3ba3771863ef806b81aec78940bfc01	662437052	fastq_ftp
+SRR37073528	1	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR370/028/SRR37073528/SRR37073528.fastq.gz	9e4b1eb8a2ed71bd26bab08ac0aba509	664302320	fastq_ftp
+SRR37073529	1	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR370/029/SRR37073529/SRR37073529.fastq.gz	04047e10e6dd3cdd574e10951e3f573b	705348671	fastq_ftp
+SRR37073530	1	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR370/030/SRR37073530/SRR37073530.fastq.gz	0b5363dfc5578ad8379f5dc660b55cda	751182610	fastq_ftp
+SRR37073531	1	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR370/031/SRR37073531/SRR37073531.fastq.gz	21fffc366c790d584d26c8990bcd027c	697944240	fastq_ftp
+SRR37073532	1	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR370/032/SRR37073532/SRR37073532.fastq.gz	36f1ac1f6b6dedad3453f2465974a726	742337420	fastq_ftp
+SRR37073533	1	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR370/033/SRR37073533/SRR37073533.fastq.gz	9afd1873af2b47d5af9294a49687ecba	709766544	fastq_ftp
+SRR37073542	1	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR370/042/SRR37073542/SRR37073542.fastq.gz	716e68648628482546f7f85a84d67fa7	685426664	fastq_ftp
+SRR37073543	1	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR370/043/SRR37073543/SRR37073543.fastq.gz	17ea3ae880b5c4b64abbabeff78a5067	745064460	fastq_ftp
