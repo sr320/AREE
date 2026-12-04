@@ -193,7 +193,9 @@ provenance:
     rest on 1 M pairs of one female library of 26, and per-library mapping,
     conversion and coverage from the full run were not harvested (the
     manifests' mean_coverage is null), so no library could be screened as an
-    outlier. Genes named in the tables are RefSeq LOC identifiers.
+    outlier. Genes named in the tables are RefSeq LOC identifiers. All
+    117,108 records harmonize (44,924 exact; 72,184 unresolved: the 71,702
+    intergenic tiles and 482 gene units).
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1089235"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1089235"
