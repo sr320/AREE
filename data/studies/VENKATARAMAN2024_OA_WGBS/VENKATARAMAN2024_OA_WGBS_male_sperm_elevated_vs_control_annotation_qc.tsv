@@ -1,0 +1,6 @@
+study_id	comparison_id	annotation_context	n_regions
+VENKATARAMAN2024_OA_WGBS	male_sperm_elevated_vs_control	promoter	0
+VENKATARAMAN2024_OA_WGBS	male_sperm_elevated_vs_control	exon	0
+VENKATARAMAN2024_OA_WGBS	male_sperm_elevated_vs_control	intron	0
+VENKATARAMAN2024_OA_WGBS	male_sperm_elevated_vs_control	gene_body	16662
+VENKATARAMAN2024_OA_WGBS	male_sperm_elevated_vs_control	intergenic	25875
