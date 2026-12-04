@@ -16,10 +16,18 @@
 #     data/studies/VENKATARAMAN2024_OA_WGBS/run/run_comparisons.sbatch [comparison_id ...]
 #
 # With comparison ids, runs only those (in comparisons.tsv order).
+#
+# Per-CpG methylKit sensitivity run (not registered, not harmonized): set
+#   AREE_COMPARISONS=data/studies/VENKATARAMAN2024_OA_WGBS/run/comparisons_cpg.tsv
+#   AREE_EXTRA_CONFIG=data/studies/VENKATARAMAN2024_OA_WGBS/run/klone_cpg_methylkit.config
+# (sbatch --export=ALL,...). See klone_cpg_methylkit.config.
 set -euo pipefail
 
 STUDY=VENKATARAMAN2024_OA_WGBS
 RUNDIR="data/studies/$STUDY/run"
+COMPARISONS="${AREE_COMPARISONS:-$RUNDIR/comparisons.tsv}"
+EXTRA_CONFIG="${AREE_EXTRA_CONFIG:-}"
+[[ -z "$EXTRA_CONFIG" || -f "$EXTRA_CONFIG" ]] || { echo "No $EXTRA_CONFIG"; exit 1; }
 ROOT="${AREE_NXF_ROOT:-/gscratch/scrubbed/$USER/aree}"
 RAW="${AREE_RAW:-$ROOT/raw/$STUDY}"
 OUT="$ROOT/results/$STUDY"
@@ -49,9 +57,9 @@ export AREE_CONDA_CACHEDIR="${AREE_CONDA_CACHEDIR:-/gscratch/srlab/$USER/aree/co
 # Reads stay on scrubbed. Clear this dir after each comparison is harvested.
 export AREE_WORKDIR="${AREE_WORKDIR:-/gscratch/srlab/$USER/aree/work-$STUDY}"
 mkdir -p "$NXF_HOME" "$NXF_TEMP" "$OUT" "$CFGDIR" "$AREE_WORKDIR"
-echo "== $(date -Is) work dir $AREE_WORKDIR"
+echo "== $(date -Is) work dir $AREE_WORKDIR; comparisons $COMPARISONS; extra config ${EXTRA_CONFIG:-none}"
 
-mapfile -t rows < <(tail -n +2 "$RUNDIR/comparisons.tsv")
+mapfile -t rows < <(tail -n +2 "$COMPARISONS")
 for row in "${rows[@]}"; do
   IFS=$'\t' read -r cmp sheet <<< "$row"
   if [[ $# -gt 0 && ! " $* " =~ " $cmp " ]]; then continue; fi
@@ -71,7 +79,7 @@ CFG
   echo "== $(date -Is) $cmp"
   nextflow -log "$LOGS/nextflow_${cmp}_$(date +%Y%m%d_%H%M%S).log" run workflows/methylation \
     -config "config/$STUDY.config" \
-    -c "$RUNDIR/klone.config" -c "$cfg" \
+    -c "$RUNDIR/klone.config" ${EXTRA_CONFIG:+-c "$EXTRA_CONFIG"} -c "$cfg" \
     -profile apptainer,klone -resume \
     --outdir "$OUT" --tracedir "$OUT/pipeline_info_$cmp" < /dev/null
   bash "$RUNDIR/harvest.sh" "$OUT" "$cmp"
