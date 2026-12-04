@@ -7,8 +7,15 @@
 # BioProject, sample_alias S<id>); only the 26 Bisulfite-Seq runs are
 # registered here.
 #
-# Registered 2026-12-02 and claimed for Klone (draft PR #147). The
-# reanalysis has not been run yet.
+# Registered and claimed for Klone 2026-12-02 (PR #147); reanalyzed on Klone
+# 2026-12-03..04 (head job 43746171; settings in
+# config/VENKATARAMAN2024_OA_WGBS.config and run/klone.config). FASTQ were
+# fetched from ENA (gannet mirror first) and accepted only at the ENA MD5s in
+# fastq_manifest.tsv. RESULT (limma on gene units and 1 kb intergenic tiles):
+# both comparisons are nulls. Female gonad: 0 of 74,571 units at q < 0.05
+# (smallest q 0.75). Male sperm: 0 of 42,537 (smallest q 0.34). In both, the
+# number of units at p < 0.01 matches chance. No gene-level methylation
+# response to 30 days at elevated pCO2 was detected; see limitations (8).
 
 study_id: VENKATARAMAN2024_OA_WGBS
 simulated: false
@@ -43,8 +50,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 26 WGBS runs are public in ENA/SRA under PRJNA1089235 (released 2024-03-18). One BioSample per oyster, carrying sex, exposure (control / exposed), tissue (gonad) and collection_date. Tank IDs are not in the deposit. The authors' processed outputs are in their code repository (paper ref. 78), not in a public archive; AREE does not use them. Sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 # ---------------------------------------------------------------------------
 # Comparisons, prespecified 2026-12-02 before any data were downloaded.
@@ -83,7 +90,7 @@ comparisons:
     sample_size: 16
     biological_replicates: 8
     meta_analysis_primary: true
-    results_file: null
+    results_file: "data/studies/VENKATARAMAN2024_OA_WGBS/VENKATARAMAN2024_OA_WGBS_female_gonad_elevated_vs_control_dmr_standardized.tsv.gz"
 
   - comparison_id: "male_sperm_elevated_vs_control"
     tissue: "gonad"
@@ -102,7 +109,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 10
     biological_replicates: 4
-    results_file: null
+    results_file: "data/studies/VENKATARAMAN2024_OA_WGBS/VENKATARAMAN2024_OA_WGBS_male_sperm_elevated_vs_control_dmr_standardized.tsv.gz"
 
 quality_flags:
   - raw_data_available
@@ -126,7 +133,20 @@ limitations: >
   the authors' GCF_002022765.2, so loci will not match the paper's DML
   coordinates one to one. (7) Adults are wild-collected from one site; the
   authors assessed relatedness from bisulfite SNPs, but AREE does not model
-  it.
+  it. (8) Reanalysis result, and what it does not show. limma on gene units
+  (gene body plus 1.5 kb promoter) and 1 kb intergenic tiles, >= 10 CpGs and
+  coverage >= 10 per unit in every oyster, BH. Female gonad (8 v 8): 0 of
+  74,571 units (28,744 gene units, 45,827 tiles) at q < 0.05, smallest q
+  0.75; 702 units at p < 0.01 against 746 expected by chance. Male sperm
+  (4 v 6): 0 of 42,537 (16,662, 25,875), smallest q 0.34; 435 at p < 0.01
+  against 425 expected. Median differences are near zero (-0.003 and +0.008
+  points) with median standard errors of 0.27 and 0.31 points, and hyper and
+  hypo units are evenly split. These are gene- and tile-level nulls: the
+  paper's analysis was per CpG (differentially methylated loci), which this
+  reanalysis does not test, so the absence of significant units here does
+  not contradict loci reported there. The male comparison has little power
+  for anything but large consistent effects. Tank confounding (2) would
+  inflate, not hide, differences, so it does not explain the null.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -152,6 +172,28 @@ provenance:
     SD, 30 days, 20 C, 4 tanks x 10 oysters per level) are from the paper's
     Methods (PMC full text), which cites McNally et al. for the full
     carbonate chemistry.
+    RUN AND RESULT (Klone head job 43746171, 2026-12-03..04). FASTQ: all 52
+    files (26 runs, 408.6 GB) fetched by run/fetch_fastq.sbatch, each
+    accepted only at the ENA MD5 and size in fastq_manifest.tsv; the run job
+    will not start without FASTQ_OK. Library check on the first 1 M pairs of
+    SRR28381268 (mbias_check_2026-12-02.md): non-directional (58.2% unique
+    with all four strands at ~25%, against 29.4% directional), CHG/CHH 0.4%,
+    M-bias flat at both 5' ends. Trim Galore 0.6.10, Bismark 0.24.2
+    --non_directional --score_min L,0,-0.6, alignment in 10 M-pair chunks
+    (282 female, 155 male; one preempted chunk, exit 143, was retried), 
+    extractor_args '--ignore_3prime 1 --ignore_3prime_r2 1', strands merged,
+    limma 3.66.0 on M-values of gene units and 1 kb intergenic tiles,
+    >= 10 CpGs and coverage >= 10 per unit, no blocking, BH. Each sex was
+    run on its own libraries only. Units tested / q < 0.05 / smallest q:
+    female_gonad_elevated_vs_control 74,571 (from 4.49 M CpGs) / 0 / 0.75;
+    male_sperm_elevated_vs_control 42,537 (from 2.53 M CpGs) / 0 / 0.34.
+    Every unit carries a standard error and an unadjusted p, so the nulls
+    can be pooled. Workflow manifests list no warnings. qc_status is
+    passed_with_warnings because extractor trimming and the alignment mode
+    rest on 1 M pairs of one female library of 26, and per-library mapping,
+    conversion and coverage from the full run were not harvested (the
+    manifests' mean_coverage is null), so no library could be screened as an
+    outlier. Genes named in the tables are RefSeq LOC identifiers.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1089235"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1089235"
