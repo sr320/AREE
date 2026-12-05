@@ -1,0 +1,230 @@
+# FIRST PACIFIC OYSTER OsHV-1 INJECTION TIME COURSE WITH TIME-MATCHED
+# CONTROLS, claimed 2026-12-05 on Pori from docs/candidate_studies.md
+# ("Update 2026-11-27").
+#
+# PUBLICATION: He Y, Jouaux A, Ford SE, Lelong C, Sourdaine P, Mathieu M, Guo X
+# (2015) Fish Shellfish Immunol 46:131-144 (PMID 26004318), found by Europe
+# PMC full-text search for the accession. Not open access; only the abstract
+# was read. It reports explosive viral transcription peaking at 24 h and viral
+# DNA at 48 h post-injection with heavy mortality, and reduced viral activity
+# and mortality by 120 h in survivors. Dose, temperature, oyster age and
+# whether a library is one oyster or a pool come from the methods, which were
+# not read; those fields are null or marked assumed.
+#
+# DESIGN AS DEPOSITED (ENA run report and BioSamples, checked 2026-12-05).
+# 11 BioSamples (SAMN03575960-SAMN03575970), one per group: Time0, and
+# seawater-injected control ("SW") and OsHV-1-injected ("inj") at 6, 12, 24,
+# 48 and 120 h. Each BioSample has 3 single-end 71 bp Illumina Genome
+# Analyzer II runs whose experiment titles end in _1-3 / SW1-3 / inj1-3
+# (experiment aliases "<h> OsHV-1 sample 1" etc.), 33 runs, 3.6-16.7 M reads,
+# 21.5 GB. Gill, Caen (France), collected 2012-06-20 to 2012-06-25, which
+# fits sampling at 0-120 h from 2012-06-20. Ocean University of China /
+# Rutgers / Caen.
+#   SRR2002939 (12h_SW3, "12h control sample 3") is deposited with
+#   library_strategy WXS. It sits in the 12 h control BioSample with the same
+#   platform and naming as its two RNA-Seq siblings and is kept as the third
+#   12 h control; this must be confirmed after quantification (an exome or
+#   genomic library would map poorly to the transcriptome).
+#   The three runs per group share one BioSample, so the deposit does not
+#   establish that they are distinct oysters. The replicate dispersion check
+#   after quantification decides whether n = 3 is biological.
+#
+# FIVE COMPARISONS, PRESPECIFIED 2026-12-05, BEFORE ANY DATA WERE DOWNLOADED.
+#   OsHV-1 vs seawater at each of 6, 12, 24, 48 and 120 h (3 vs 3), DESeq2
+#   ~condition, each against its own time-matched control. Time0 is not used
+#   as a reference. oshv1_vs_seawater_48h_gill is meta_analysis_primary
+#   within exposure_response: 48 h is the abstract's peak of viral DNA load
+#   and mortality, and it matches the 2 dpi timepoint of
+#   CORPOREAU2014_OSHV_LOAD.
+#
+# ON PHENOTYPE CLASSIFICATION. Infected vs sham-injected is an exposure
+# contrast; no individual oyster was scored for resistance. Registered as
+# disease_susceptibility / disease with direction increase, as in
+# CALLA2026_OSHV, and flagged ambiguous_phenotype_definition.
+# ---------------------------------------------------------------------------
+
+study_id: HE2015_OSHV_TIMECOURSE
+simulated: false
+
+accessions:
+  doi: "10.1016/j.fsi.2015.05.023"
+  bioproject: "PRJNA282703"
+  geo: null
+  sra: "SRR2002821-SRR2002962 (33 runs: 32 RNA-Seq, 1 deposited as WXS)"
+  ena: "PRJNA282703"
+  proteomexchange: null
+  other: "PMID:26004318; BioSamples SAMN03575960-SAMN03575970"
+
+citation: "He Y, Jouaux A, Ford SE, Lelong C, Sourdaine P, Mathieu M, Guo X (2015). Transcriptome analysis reveals strong and complex antiviral response in a mollusc. Fish & Shellfish Immunology 46(1):131-144. https://doi.org/10.1016/j.fsi.2015.05.023"
+
+species: "Magallana gigas"
+strain_or_population: "Not deposited; oysters sampled in Caen, France (Universite de Caen Basse-Normandie), 2012-06."
+
+genome_assembly: "GCF_963853765.1"
+annotation_version: "GCF_963853765.1-RS_2024_06"
+
+assay_type: ["rnaseq"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina Genome Analyzer II, single-end 71 bp; 21.5 GB FASTQ reported by ENA for the 33 runs, 3.6-16.7 M reads per run."
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw single-end FASTQ for all 33 runs are public in ENA/SRA under PRJNA282703. No count matrix or DE table was deposited and the paper is not open access. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
+
+qc_status: "in_progress"
+analysis_status: "in_progress"
+
+comparisons:
+  - comparison_id: "oshv1_vs_seawater_6h_gill"
+    tissue: "gill"
+    life_stage: "juvenile"
+    stressor_original: "Injection of Ostreid herpesvirus 1 microvariant (OsHV-1 uVar) inoculum; gill sampled 6 h post-injection (BioSample 6h_OsHV-1, runs 6h_inj1-3). Dose, injection site and temperature are not deposited and the methods were not read."
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "6 h"
+    exposure_timing: "Sampled 6 h after injection"
+    control_condition: "Seawater-injected oysters sampled at the same time (6 h; BioSample 6h_control, 3 runs)."
+    treatment_condition: "OsHV-1 uVar-injected oysters sampled 6 h post-injection (BioSample 6h_OsHV-1, 3 runs)."
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: "mortality reported at the group level in the abstract; not linked to the sequenced animals"
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+    meta_analysis_primary: false
+  - comparison_id: "oshv1_vs_seawater_12h_gill"
+    tissue: "gill"
+    life_stage: "juvenile"
+    stressor_original: "Injection of Ostreid herpesvirus 1 microvariant (OsHV-1 uVar) inoculum; gill sampled 12 h post-injection (BioSample 12h_OsHV-1, runs 12h_inj1-3). Dose, injection site and temperature are not deposited and the methods were not read."
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "12 h"
+    exposure_timing: "Sampled 12 h after injection"
+    control_condition: "Seawater-injected oysters sampled at the same time (12 h; BioSample 12h_control, 3 runs)."
+    treatment_condition: "OsHV-1 uVar-injected oysters sampled 12 h post-injection (BioSample 12h_OsHV-1, 3 runs)."
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: "mortality reported at the group level in the abstract; not linked to the sequenced animals"
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+    meta_analysis_primary: false
+  - comparison_id: "oshv1_vs_seawater_24h_gill"
+    tissue: "gill"
+    life_stage: "juvenile"
+    stressor_original: "Injection of Ostreid herpesvirus 1 microvariant (OsHV-1 uVar) inoculum; gill sampled 24 h post-injection (BioSample 24h_OsHV-1, runs 24h_inj1-3). Dose, injection site and temperature are not deposited and the methods were not read."
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "24 h"
+    exposure_timing: "Sampled 24 h after injection"
+    control_condition: "Seawater-injected oysters sampled at the same time (24 h; BioSample 24h_control, 3 runs)."
+    treatment_condition: "OsHV-1 uVar-injected oysters sampled 24 h post-injection (BioSample 24h_OsHV-1, 3 runs)."
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: "mortality reported at the group level in the abstract; not linked to the sequenced animals"
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+    meta_analysis_primary: false
+  - comparison_id: "oshv1_vs_seawater_48h_gill"
+    tissue: "gill"
+    life_stage: "juvenile"
+    stressor_original: "Injection of Ostreid herpesvirus 1 microvariant (OsHV-1 uVar) inoculum; gill sampled 48 h post-injection (BioSample 48h_OsHV-1, runs 48h_inj1-3). Dose, injection site and temperature are not deposited and the methods were not read."
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "48 h"
+    exposure_timing: "Sampled 48 h after injection"
+    control_condition: "Seawater-injected oysters sampled at the same time (48 h; BioSample 48h_control, 3 runs)."
+    treatment_condition: "OsHV-1 uVar-injected oysters sampled 48 h post-injection (BioSample 48h_OsHV-1, 3 runs)."
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: "mortality reported at the group level in the abstract; not linked to the sequenced animals"
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+    meta_analysis_primary: true
+  - comparison_id: "oshv1_vs_seawater_120h_gill"
+    tissue: "gill"
+    life_stage: "juvenile"
+    stressor_original: "Injection of Ostreid herpesvirus 1 microvariant (OsHV-1 uVar) inoculum; gill sampled 120 h post-injection (BioSample 120h_OsHV-1, runs 120h_inj1-3). Dose, injection site and temperature are not deposited and the methods were not read."
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: null
+    exposure_duration: "120 h"
+    exposure_timing: "Sampled 120 h after injection"
+    control_condition: "Seawater-injected oysters sampled at the same time (120 h; BioSample 120h_control, 3 runs)."
+    treatment_condition: "OsHV-1 uVar-injected oysters sampled 120 h post-injection (BioSample 120h_OsHV-1, 3 runs)."
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: "mortality reported at the group level in the abstract; not linked to the sequenced animals"
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+    meta_analysis_primary: false
+
+quality_flags:
+  - raw_data_available
+  - low_replication
+  - ambiguous_phenotype_definition
+
+limitations: >
+  (1) Replicates unverified. The three runs in each group share one
+  BioSample, so the deposit does not establish that they are separate
+  oysters rather than pools or repeat sequencing of one library; the
+  replicate dispersion check after quantification must confirm it.
+  (2) One control run mislabelled. SRR2002939 (12 h control, replicate 3) is
+  deposited as WXS and is kept as RNA-seq on the strength of its BioSample,
+  title and platform; confirm from its transcriptome mapping rate.
+  (3) Methods not read. Dose, injection site, water temperature, oyster age
+  and size are not deposited and the paper is paywalled; life stage
+  juvenile is assumed from the heavy mortality the abstract reports, which
+  is typical of OsHV-1 uVar in juveniles.
+  (4) Mortality is reported for the challenge as a whole, not for the
+  sequenced oysters, so the contrasts describe the response to infection,
+  not differences in susceptibility.
+  (5) Short, older reads. 71 bp single-end Genome Analyzer II libraries with
+  3.6-16.7 M reads; one 48 h control run (48h_SW2) has only 3.6 M.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-12-05"
+  curation_notes: >
+    Claimed on Pori with `aree start-study --accession PRJNA282703 --study-id
+    HE2015_OSHV_TIMECOURSE` (draft PR #158). Sample sheet and FASTQ manifest
+    generated with `aree fetch-samplesheet --bioproject PRJNA282703 --study
+    HE2015_OSHV_TIMECOURSE --label-field experiment_title --label-pattern
+    '(?<=: )(?:T0|Time0|\d+h)_(?:control|SW|inj)?(?P<replicate>[123])$'
+    --condition-attribute _alias --attribute tissue --attribute
+    collection_date --attribute geo_loc_name --library-strategy RNA-Seq
+    --library-strategy WXS`. The condition is the BioSample alias (Time0,
+    <h>_control, <h>_OsHV-1, slugged to <h>_OsHV_1); sample_id is the run's
+    deposited label, which is inconsistent in the deposit (T0_1 vs Time0_2,
+    6h_control1 vs 12h_SW1) and is kept verbatim.
+    LABEL CHECK: every run's experiment title and alias agree with its
+    BioSample (control/SW runs only in control BioSamples, inj runs only in
+    OsHV-1 BioSamples), 3 runs per group, tissue Gill for all 11
+    BioSamples; collection dates advance with time point (06-20 for 0-12 h,
+    06-21 for 24 h, 06-22 for 48 h, 06-25 for 120 h).
+    MAPPING: tissue gill; life_stage juvenile assumed (limitation 3);
+    stressor pathogen_challenge; phenotype disease_susceptibility /
+    disease, as in CALLA2026_OSHV.
+    PRIMARY COMPARISON prespecified on 2026-12-05 before any data were
+    downloaded (see header).
+    STORAGE (Pori): raw FASTQ, Nextflow work and stage are on
+    /Volumes/ST5/aree; the GCF_963853765.1 reference and Salmon index there
+    are reused from OUC2022_VPARA_CHALLENGE.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA282703"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA282703"
+    - "https://doi.org/10.1016/j.fsi.2015.05.023"
