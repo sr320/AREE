@@ -1,0 +1,151 @@
+# WGBS of adult Pacific oyster female gonad after seven weeks at low pH
+# (7.31) vs ambient pH (7.82) at the NOAA Manchester Field Station
+# (Kenneth K. Chew Center), Feb 15 - Apr 8, 2017. Roberts lab, University of
+# Washington. Venkataraman et al. 2022, BMC Genomics 23:556.
+#
+# The exposure is the one described in the companion paper on maternal
+# carryover (the 2022 paper's ref. 31): females exposed to low pH and then
+# held 4 months at ambient pH before spawning produced fewer surviving larvae
+# 18 h after fertilization, with no difference in maturation stage or sex
+# ratio. The methylation libraries come from histology blocks of oysters
+# sampled at the END of the pH exposure, not from those spawned females.
+#
+# Registered 2026-12-03. The run is on Chlo (about 7 days of alignment); see
+# data/studies/VENKATARAMAN2022_OA_GONAD_WGBS/mbias_check_2026-12-03.md for
+# the subset test that set the library type and trimming.
+
+study_id: VENKATARAMAN2022_OA_GONAD_WGBS
+simulated: false
+
+accessions:
+  doi: "10.1186/s12864-022-08781-5"
+  bioproject: "PRJNA806944"
+  geo: null
+  sra: "SRR18052418-SRR18052425"
+  ena: "PRJNA806944"
+  proteomexchange: null
+  other: "PMID 35927609; PMCID PMC9351233. BioSamples SAMN25941521-SAMN25941528 (one per oyster, isolate 'oyster 1'-'oyster 8' = libraries zr3616_1-zr3616_8)."
+
+citation: "Venkataraman YR, White SJ, Roberts SB (2022). Differential DNA methylation in Pacific oyster reproductive tissue in response to ocean acidification. BMC Genomics 23:556. https://doi.org/10.1186/s12864-022-08781-5"
+
+species: "Magallana gigas"
+strain_or_population: "Hatchery-raised adult siblings (shell length 117.46 +/- 19.16 mm) held at the NOAA Manchester Field Station, Puget Sound, WA. Hatchery and family not stated beyond 'sibling oysters'."
+
+# AREE reanalyzes against its current reference, as for the other
+# raw_reanalysis studies. The authors aligned to an earlier assembly
+# (their ref. 57); their DML coordinates are not comparable.
+genome_assembly: "GCF_963853765.1"
+annotation_version: "GCF_963853765.1-RS_2024_06"
+
+assay_type: ["methylation"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq 6000, 150 bp paired-end WGBS; Zymo-Seq WGBS Library Kit (D5465; adapters added after bisulfite conversion, so libraries are non-directional), 100 ng DNA from paraffin-embedded histology blocks (PAXgene Tissue DNA Kit), E. coli methylation spike-ins. 8 libraries, 150.4-199.9 M read pairs each (1,384 M total); 139.2 GB FASTQ reported by ENA."
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: true
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 8 runs are public in ENA/SRA under PRJNA806944. The BioSamples carry tissue and isolate but NOT treatment; treatment, sex and gonad stage are joined from design_table.tsv (see curation_notes). The authors' DML tables (1,284 DML, earlier-assembly coordinates) are in the paper's supplement and OSF repository; AREE does not use them. Sequence data are not committed."
+
+qc_status: "in_progress"
+analysis_status: "in_progress"
+
+# ---------------------------------------------------------------------------
+# One comparison, prespecified 2026-12-03 before any alignment.
+#
+# RUN-TO-GROUP MAPPING. Libraries zr3616_1-4 are low pH and zr3616_5-8 are
+# ambient: the lab's methylKit script codes treatment c(1,1,1,1,0,0,0,0) for
+# files zr3616_1 ... zr3616_8 with "1 = low, 0 = ambient", and its stage
+# covariate c(2,0,1,1,0,1,2,3) matches the histology classification sheet
+# for slides 2-T1, 4-T3, 6-T1, 8-T2 (low) and 11-T4, Uk-02, Uk-04, Uk-06
+# (ambient). BioSample isolate 'oyster N' = library zr3616_N.
+#
+# REPLICATION. One oyster per library, 4 v 4. Tanks are not recoverable for
+# these eight animals (see limitation 2), so the oysters are the replicates
+# and the study carries tank_level_replication as a caution.
+# ---------------------------------------------------------------------------
+comparisons:
+  - comparison_id: "low_ph_vs_ambient"
+    tissue: "gonad"
+    life_stage: "adult"
+    stressor_original: "Adult C. gigas exposed to low pH (7.31 +/- 0.02) or ambient pH (7.82 +/- 0.02) for seven weeks, February 15 to April 8, 2017, at the NOAA Manchester Field Station (Venkataraman et al. 2022, Methods). Seawater chemistry is reported in the companion paper."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH 7.31 +/- 0.02 vs 7.82 +/- 0.02 (as reported)"
+    exposure_duration: "7 weeks (2017-02-15 to 2017-04-08)"
+    exposure_timing: "Adults during late-winter / early-spring gametogenesis; gonad sampled at the end of exposure"
+    control_condition: "Ambient pH 7.82; 4 oysters (zr3616_5-8; slides 11-T4, Uk-02, Uk-04, Uk-06; 3 female at stages 1-3, 1 indeterminate)"
+    treatment_condition: "Low pH 7.31; 4 oysters (zr3616_1-4; slides 2-T1, 4-T3, 6-T1, 8-T2; 3 female at stages 1-2, 1 indeterminate)"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: null
+
+quality_flags:
+  - raw_data_available
+  - low_replication          # 4 v 4 oysters
+  - single_timepoint
+  - tank_level_replication   # tank of each sequenced oyster unknown
+
+limitations: >
+  (1) Four oysters per treatment. (2) The tank of each sequenced oyster is
+  not known: the lab's analysis notes record that samples were mixed up at
+  histology, so tank could not be used as a covariate, and if tanks differed
+  in more than pH the test cannot separate them. (3) No phenotype was
+  measured on these animals, so the comparison is exposure_only. The
+  companion study's larval-survival carryover effect was measured on other
+  females (exposed, then held 4 months at ambient pH before spawning) and is
+  not a phenotype of these eight oysters. (4) Two of the eight oysters (one
+  per treatment) have indeterminate sex at histology; the rest are female at
+  gonad stages 1-3, and stage is unbalanced (ambient includes the only
+  stage-3, spawn-ready female). Gonad stage strongly shapes baseline
+  methylation; the authors used it as a covariate, the AREE reanalysis does
+  not (the limma engine supports a blocking factor, not a continuous
+  covariate), so stage differences between arms can leak into the pH
+  effect. (5) DNA came from paraffin-embedded histology blocks (xylene
+  dewaxing, PAXgene kit), which fragments DNA and can raise non-conversion
+  and duplicate rates. (6) Sibling oysters, so results reflect one genetic
+  background. (7) Coordinate-based results are tied to GCF_963853765.1; the
+  authors' 1,284 DML (methylKit, 5x per CpG, >= 50% difference, SLIM
+  q < 0.01, C->T SNPs removed) are on an earlier assembly and are not
+  directly comparable to AREE's gene- and tile-level units.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-12-03"
+  curation_notes: >
+    Claimed on Chlo with `aree start-study --accession PRJNA806944
+    --study-id VENKATARAMAN2022_OA_GONAD_WGBS` (draft PR #151). Design from
+    the full text (PMC9351233) and two Roberts lab repositories:
+    RobertsLab/project-gigas-oa-meth code/06-methylKit.Rmd (treatment vector
+    c(1,1,1,1,0,0,0,0) over zr3616_1-8, "1 = low, 0 = ambient"; stage
+    covariate c(2,0,1,1,0,1,2,3); note that tank covariates are unavailable
+    because samples were mixed up during histology) and
+    RobertsLab/project-oyster-oa data/Manchester/2018-02-27-Gigas-Histology-Classification.csv
+    (slide, sex and stage per oyster; matches the covariate vector). These
+    are committed as design_table.tsv and joined with `aree
+    fetch-samplesheet --bioproject PRJNA806944 --study
+    VENKATARAMAN2022_OA_GONAD_WGBS --design-table
+    data/studies/VENKATARAMAN2022_OA_GONAD_WGBS/design_table.tsv
+    --design-join isolate --condition-attribute ph_treatment --attribute
+    library --attribute histology_slide --attribute sex --attribute
+    gonad_stage --attribute tissue --methylkit-levels ambient low`; every
+    BioSample isolate 'oyster N' matched sample_alias/library zr3616_N.
+    Orientation: low pH is the treatment arm, so positive effects mean
+    higher methylation at pH 7.31. SUBSET TEST (2026-12-03; 1 M pairs of
+    SRR18052418, see mbias_check_2026-12-03.md): non-directional (58.6% vs
+    30.1% mapping, all four strands ~25%), CHH 0.6%, CpG M-bias flat after
+    10 bp clipping at both ends except R2 position 1. Run settings in
+    config/VENKATARAMAN2022_OA_GONAD_WGBS.config; the trim_galore_args
+    parameter was added to the methylation workflow for this study so the
+    authors' 10 bp clipping could be applied. No exclusions.
+  source_links:
+    - "https://doi.org/10.1186/s12864-022-08781-5"
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC9351233/"
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA806944"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA806944"
+    - "https://github.com/RobertsLab/project-gigas-oa-meth"
+    - "https://github.com/RobertsLab/project-oyster-oa"

@@ -1,0 +1,9 @@
+isolate	library	ph_treatment	histology_slide	sex	gonad_stage
+oyster 1	zr3616_1	low	2-T1	female	2
+oyster 2	zr3616_2	low	4-T3	indeterminate	0
+oyster 3	zr3616_3	low	6-T1	female	1
+oyster 4	zr3616_4	low	8-T2	female	1
+oyster 5	zr3616_5	ambient	11-T4	indeterminate	0
+oyster 6	zr3616_6	ambient	Uk-02	female	1
+oyster 7	zr3616_7	ambient	Uk-04	female	2
+oyster 8	zr3616_8	ambient	Uk-06	female	3

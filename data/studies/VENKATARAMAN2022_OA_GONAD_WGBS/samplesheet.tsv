@@ -1,0 +1,9 @@
+sample_id	run_accession	sample_accession	sample_alias	condition	ph_treatment	library	histology_slide	sex	gonad_stage	tissue	library_layout	instrument_model	read_count
+zr3616_8	SRR18052418	SAMN25941528	zr3616_8	ambient	ambient	zr3616_8	Uk-06	female	3	gonad	PAIRED	Illumina NovaSeq 6000	163170949
+zr3616_7	SRR18052419	SAMN25941527	zr3616_7	ambient	ambient	zr3616_7	Uk-04	female	2	gonad	PAIRED	Illumina NovaSeq 6000	150811300
+zr3616_6	SRR18052420	SAMN25941526	zr3616_6	ambient	ambient	zr3616_6	Uk-02	female	1	gonad	PAIRED	Illumina NovaSeq 6000	197572800
+zr3616_5	SRR18052421	SAMN25941525	zr3616_5	ambient	ambient	zr3616_5	11-T4	indeterminate	0	gonad	PAIRED	Illumina NovaSeq 6000	150419008
+zr3616_4	SRR18052422	SAMN25941524	zr3616_4	low	low	zr3616_4	8-T2	female	1	gonad	PAIRED	Illumina NovaSeq 6000	199920896
+zr3616_3	SRR18052423	SAMN25941523	zr3616_3	low	low	zr3616_3	6-T1	female	1	gonad	PAIRED	Illumina NovaSeq 6000	190890981
+zr3616_2	SRR18052424	SAMN25941522	zr3616_2	low	low	zr3616_2	4-T3	indeterminate	0	gonad	PAIRED	Illumina NovaSeq 6000	168555919
+zr3616_1	SRR18052425	SAMN25941521	zr3616_1	low	low	zr3616_1	2-T1	female	2	gonad	PAIRED	Illumina NovaSeq 6000	162780101
