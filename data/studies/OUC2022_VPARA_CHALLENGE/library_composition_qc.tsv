@@ -1,0 +1,28 @@
+# Library composition QC, OUC2022_VPARA_CHALLENGE, 2026-12-05 on Pori.
+# salmon_* from aux_info/meta_info.json (GCF_963853765.1 RefSeq transcriptome, which has no mitochondrial or rRNA transcripts).
+# percent_mitochondrial_200k: share of the first 200,000 read-1 sequences sharing a 25-mer (sampled every 5 bp) with the
+# C. gigas (NC_001276.1) or C. angulata (NC_012648.1) mitochondrial genome, either strand.
+# *_specific_mt_kmers: 25-mer hits in those reads unique to one of the two mitogenomes; every library is about 40:1 gigas.
+# *_cpm: summed CPM (Salmon NumReads summed to genes) of genes whose RefSeq description names vitellogenin (female gonad);
+# paramyosin, myosin heavy chain, arginine kinase, troponin or tropomyosin (muscle); or tektin, cilia- and flagella-associated,
+# radial spoke or sperm (male gonad / ciliated tissue). The three 0 h digestive gland libraries have <= 30 CPM vitellogenin and
+# two carry heavy muscle signal; 4 of 6 exposed digestive gland libraries have 3,956-30,947 CPM vitellogenin (see YAML RESULTS).
+run_accession	sample_id	condition	salmon_num_processed	salmon_percent_mapped	salmon_mapped_million	percent_mitochondrial_200k	gigas_specific_mt_kmers	angulata_specific_mt_kmers	vitellogenin_cpm	muscle_marker_cpm	sperm_flagellar_marker_cpm
+SRR15204606	DG_0_1	DG_0	22421899	79.18	17.75	5.5	9283	184	21	5374	11431
+SRR15204605	DG_0_2	DG_0	24174203	84.66	20.47	6.2	10313	206	23	129805	9132
+SRR15204614	DG_0_3	DG_0	21134677	78.77	16.65	8.2	13963	248	30	67467	7415
+SRR15204613	DG_12_1	DG_12	27056616	81.43	22.03	5.2	8413	204	190	2858	2107
+SRR15204612	DG_12_2	DG_12	23516637	77.96	18.33	7.8	12296	421	30947	6223	2175
+SRR15204611	DG_12_3	DG_12	22743702	68.68	15.62	15.9	27292	508	17672	3793	5015
+SRR15204610	DG_24_1	DG_24	25766574	79.80	20.56	5.5	8871	191	883	4203	5044
+SRR15204609	DG_24_2	DG_24	22715773	70.72	16.06	13.9	21789	431	3956	3212	3996
+SRR15204608	DG_24_3	DG_24	23174482	78.91	18.29	7.0	11436	202	21733	3092	1600
+SRR15204607	M_0_1	M_0	25564348	81.31	20.79	5.5	9095	202	50	18222	2191
+SRR15204604	M_0_2	M_0	26934802	81.59	21.98	5.1	8613	200	52	14962	3945
+SRR15204603	M_0_3	M_0	27268020	82.20	22.41	4.8	7920	183	41	12580	2858
+SRR15204620	M_12_1	M_12	27952457	81.54	22.79	4.3	6974	174	44	12637	2836
+SRR15204619	M_12_2	M_12	24979366	80.35	20.07	5.1	8446	277	100	5640	4952
+SRR15204618	M_12_3	M_12	28199874	80.72	22.76	5.1	8240	210	45	12788	2505
+SRR15204617	M_24_1	M_24	25973211	82.72	21.49	4.3	7206	202	25	14987	2550
+SRR15204616	M_24_2	M_24	28726919	79.69	22.89	5.8	9645	186	23	27083	1472
+SRR15204615	M_24_3	M_24	27343151	81.23	22.21	5.1	8602	220	21	21363	2260
