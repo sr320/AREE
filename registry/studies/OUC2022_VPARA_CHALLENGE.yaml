@@ -16,11 +16,53 @@
 #
 # FOUR COMPARISONS, PRESPECIFIED 2026-12-04, BEFORE ANY DATA WERE DOWNLOADED.
 #   12 h vs 0 h and 24 h vs 0 h in each tissue (3 vs 3), DESeq2 ~condition.
-#   vparahaemolyticus_24h_vs_0h_digestive_gland is meta_analysis_primary
-#   within exposure_response: the digestive gland is where filter-feeders
-#   accumulate Vibrio, and 24 h is the longer exposure. The 0 h group is the
-#   only reference, so time, handling and tank effects are confounded with
-#   exposure.
+#   vparahaemolyticus_24h_vs_0h_digestive_gland was prespecified as
+#   meta_analysis_primary within exposure_response (the digestive gland is
+#   where filter-feeders accumulate Vibrio, and 24 h is the longer
+#   exposure). The flag was removed 2026-12-05 when the digestive gland
+#   comparisons failed composition QC (see RESULTS); no other comparison was
+#   promoted. The 0 h group is the only reference, so time, handling and
+#   tank effects are confounded with exposure.
+#
+# RESULTS (reanalysed on Pori 2026-12-04, DESeq2 ~condition, 3 vs 3 oysters):
+#   genes at padj < 0.05 (higher after exposure / of those with padj):
+#     digestive gland 12 h 4,212 (2,370 / 28,394), 24 h 5,109 (3,114 /
+#     28,202); mantle 12 h 1,778 (917 / 27,759), 24 h 1,452 (699 / 27,540).
+#   Within each tissue the 12 h and 24 h responses agree: every gene
+#   significant at both times has the same sign (2,886 in the digestive
+#   gland, 548 in mantle; log2FC r = 0.85 and 0.62). Between tissues they
+#   barely overlap (r = 0.20-0.36).
+#   DIGESTIVE GLAND COMPOSITION CONFOUND (checked after quantification,
+#   design unchanged). The 0 h libraries differ from the exposed ones in
+#   tissue make-up, not only in exposure. All three 0 h libraries have <= 30
+#   CPM vitellogenin; 4 of the 6 exposed libraries have 3,956-30,947 CPM
+#   (DG_12_2, DG_12_3, DG_24_2, DG_24_3), i.e. they include ripe female
+#   gonad, which surrounds the digestive gland in adult oysters. DG_0_2 and
+#   DG_0_3 carry heavy muscle signal (paramyosin, myosin, arginine kinase:
+#   129,805 and 67,467 CPM against 2,858-6,223 in exposed libraries). So
+#   sex, gonad maturity and dissection are confounded with exposure: 2,084
+#   of the 5,109 24 h genes have |log2FC| > 5 (arginine kinase -12.4,
+#   vitellogenin-2 +12.7 at 12 h), and 1,907 of the 5,109 track the
+#   vitellogenin or muscle marker totals across the nine libraries
+#   (|r| > 0.8). Immune genes are among the significant ones (C1q-domain
+#   proteins, peptidoglycan-recognition proteins SC2, C-type lectins and
+#   interferon-induced protein 44-like up at 24 h; 80 of 96 immune or
+#   stress genes up), but they cannot be separated from the composition
+#   shift in this design. Replicate dispersion is high in the digestive
+#   gland (0.076-0.193) for the same reason.
+#   MANTLE: no vitellogenin in any library (<= 100 CPM) and similar muscle
+#   and ciliary marker levels across time points; dispersion 0.028-0.053.
+#   The mantle response is modest (124 genes with |log2FC| > 5 at 24 h) and
+#   mixed: TNF receptor superfamily 11A and an interleukin receptor-related
+#   protein up, while most Hsp70-12, interferon-induced 44-like, IRF1 and
+#   toll-like receptor genes go down (7 of 32 immune or stress genes up at
+#   24 h). Without time-matched controls this is a time-in-experiment
+#   response as much as a Vibrio one.
+#   SPECIES CHECK: Salmon maps 69-85% of reads to the C. gigas RefSeq
+#   transcriptome; 4.3-15.9% of reads are mitochondrial (DG_12_3 15.9%,
+#   DG_24_2 13.9%, the two lowest-mapping libraries) and match C. gigas
+#   (NC_001276.1) over C. angulata (NC_012648.1) about 40:1 by
+#   species-specific mitochondrial 25-mers (library_composition_qc.tsv).
 # ---------------------------------------------------------------------------
 
 study_id: OUC2022_VPARA_CHALLENGE
@@ -53,8 +95,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 18 libraries are public in ENA/SRA under PRJNA748527. No publication or processed results found. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "in_progress"
-analysis_status: "in_progress"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 comparisons:
   - comparison_id: "vparahaemolyticus_12h_vs_0h_digestive_gland"
@@ -74,7 +116,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/OUC2022_VPARA_CHALLENGE/OUC2022_VPARA_CHALLENGE_vparahaemolyticus_12h_vs_0h_digestive_gland_dge_standardized.tsv"
     meta_analysis_primary: false
   - comparison_id: "vparahaemolyticus_24h_vs_0h_digestive_gland"
     tissue: "digestive_gland"
@@ -93,8 +135,8 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
-    meta_analysis_primary: true
+    results_file: "data/studies/OUC2022_VPARA_CHALLENGE/OUC2022_VPARA_CHALLENGE_vparahaemolyticus_24h_vs_0h_digestive_gland_dge_standardized.tsv"
+    meta_analysis_primary: false
   - comparison_id: "vparahaemolyticus_12h_vs_0h_mantle"
     tissue: "mantle"
     life_stage: "adult"
@@ -112,7 +154,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/OUC2022_VPARA_CHALLENGE/OUC2022_VPARA_CHALLENGE_vparahaemolyticus_12h_vs_0h_mantle_dge_standardized.tsv"
     meta_analysis_primary: false
   - comparison_id: "vparahaemolyticus_24h_vs_0h_mantle"
     tissue: "mantle"
@@ -131,7 +173,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/OUC2022_VPARA_CHALLENGE/OUC2022_VPARA_CHALLENGE_vparahaemolyticus_24h_vs_0h_mantle_dge_standardized.tsv"
     meta_analysis_primary: false
 
 quality_flags:
@@ -151,6 +193,21 @@ limitations: >
   (4) Three oysters per tissue and time point.
   (5) Whether the digestive gland and mantle libraries come from the same
   oysters is not deposited.
+  (6) Digestive gland composition confound. The 0 h digestive gland
+  libraries lack the female gonad (vitellogenin) signal present in 4 of 6
+  exposed libraries, and two of them carry heavy muscle signal, so sex,
+  gonad maturity and dissection are confounded with exposure in both
+  digestive gland comparisons. About 40% of their significant genes have
+  |log2FC| > 5, and over a third track the marker totals. Treat digestive
+  gland genes as unreliable exposure markers; no digestive gland
+  comparison is meta_analysis_primary.
+  (7) Sex not recorded. Oyster sex is not deposited for any library, and if
+  the mantle libraries come from the same oysters as the digestive gland
+  ones, the mantle comparisons are also sex-imbalanced, though mantle
+  carries no gonad signal.
+  (8) No primary comparison. The prespecified primary failed QC and none
+  was promoted after results were seen, so this study contributes no
+  meta_analysis_primary record.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -176,7 +233,27 @@ provenance:
     PRIMARY COMPARISON prespecified on 2026-12-04 before any data were
     downloaded (see header).
     STORAGE (Pori): raw FASTQ, Nextflow work and stage are on
-    /Volumes/ST5/aree.
+    /Volumes/ST5/aree. The GCF_963853765.1 reference bundle was fetched to
+    ST5 and its Salmon index saved there by the first run.
+    DOWNLOAD: all 18 paired-end runs fetched from NCBI SRA with fastq-dump
+    in two streams, 06:23 to 18:00 on 2026-12-04, each on the first attempt;
+    read counts per mate match the SRA run report and SHA-256s are in
+    fastq_ncbi_provenance.tsv (mates 1 and 2).
+    REANALYSIS: workflows/rnaseq with config/OUC2022_VPARA_CHALLENGE.config,
+    paired-end full-length path (Salmon with GCF_963853765.1 transcriptome,
+    tximport length offsets), DESeq2 ~condition, 6 libraries and residual
+    df 4 per comparison, no warnings; four runs finished 18:33-20:17 on
+    2026-12-04.
+    QC: replicate dispersion passes in all six groups (median 0.135 DG_0,
+    0.193 DG_12, 0.076 DG_24, 0.035 M_0, 0.053 M_12, 0.028 M_24;
+    replicate_dispersion_qc.tsv), so no duplicated libraries. Salmon mapping
+    69-85%, mitochondrial share 4.3-15.9%, species confirmed by
+    mitochondrial k-mers, and gonad, muscle and ciliary marker totals per
+    library in library_composition_qc.tsv. The digestive gland composition
+    confound is recorded in RESULTS and limitation 6; the prespecified
+    primary flag was removed for it. qc_status passed_with_warnings.
+    HARMONIZED: results_file set for all four comparisons; `aree harmonize
+    --study OUC2022_VPARA_CHALLENGE` on 2026-12-05.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA748527"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA748527"
