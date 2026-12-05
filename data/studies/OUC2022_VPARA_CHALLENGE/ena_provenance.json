@@ -1,0 +1,72 @@
+{
+  "study_id": "OUC2022_VPARA_CHALLENGE",
+  "bioproject": "PRJNA748527",
+  "date_generated": "2026-12-04",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA748527&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "tissue_code",
+    "hours"
+  ],
+  "n_runs": 18,
+  "n_samples": 18,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "DG_0": 3,
+    "DG_12": 3,
+    "DG_24": 3,
+    "M_0": 3,
+    "M_12": 3,
+    "M_24": 3
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 62348839994,
+  "fastq_sources": {
+    "fastq_ftp": 18,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/OUC2022_VPARA_CHALLENGE/samplesheet.tsv": "bdf8e1dab8729ca1b7710b7ad0756e7b73956a06f871b3981d7be076feeeffc1",
+    "data/studies/OUC2022_VPARA_CHALLENGE/fastq_manifest.tsv": "bd210337eeaf790ce0a6e5140430150a1687581797d0134b2069541100444ad4"
+  },
+  "run_labels": {
+    "field": "sample_alias",
+    "pattern": "^(?P<tissue_code>DG|M)_(?P<hours>0|12|24)_(?P<rep>[123])$",
+    "labels": {
+      "SRR15204603": "M_0_3",
+      "SRR15204604": "M_0_2",
+      "SRR15204605": "DG_0_2",
+      "SRR15204606": "DG_0_1",
+      "SRR15204607": "M_0_1",
+      "SRR15204608": "DG_24_3",
+      "SRR15204609": "DG_24_2",
+      "SRR15204610": "DG_24_1",
+      "SRR15204611": "DG_12_3",
+      "SRR15204612": "DG_12_2",
+      "SRR15204613": "DG_12_1",
+      "SRR15204614": "DG_0_3",
+      "SRR15204615": "M_24_3",
+      "SRR15204616": "M_24_2",
+      "SRR15204617": "M_24_1",
+      "SRR15204618": "M_12_3",
+      "SRR15204619": "M_12_2",
+      "SRR15204620": "M_12_1"
+    }
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "RNA-Seq"
+    ],
+    "runs_by_strategy_before_filter": {
+      "RNA-Seq": 18
+    }
+  }
+}
