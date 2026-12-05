@@ -1,0 +1,24 @@
+sample_id	run_accession	sample_accession	sample_alias	condition	timepoint	ph	bacteria	replicate	library_number	deposited_title	library_layout	instrument_model	read_count
+O3dE2C	SRR22565604	SAMN32094223	O3dE2C	d003_oa_nobac	d003	oa	nobac	2	10	3 day OA	PAIRED	Illumina NovaSeq 6000	21705678
+O3dE2B	SRR22565605	SAMN32094222	O3dE2B	d003_oa_bac	d003	oa	bac	2	9	3 day OA bac	PAIRED	Illumina NovaSeq 6000	27559711
+O3dE1C	SRR22565606	SAMN32094221	O3dE1C	d003_oa_nobac	d003	oa	nobac	1	8	3 day OA	PAIRED	Illumina NovaSeq 6000	27385160
+O3dE1B	SRR22565607	SAMN32094220	O3dE1B	d003_oa_bac	d003	oa	bac	1	7	3 day OA bac	PAIRED	Illumina NovaSeq 6000	27584984
+O3dA3C	SRR22565608	SAMN32094219	O3dA3C	d003_ctrl_nobac	d003	ctrl	nobac	3	6	3 day con	PAIRED	Illumina NovaSeq 6000	24919509
+O3dA3B	SRR22565609	SAMN32094218	O3dA3B	d003_ctrl_bac	d003	ctrl	bac	3	5	3 day con bac	PAIRED	Illumina NovaSeq 6000	27636481
+O3dA2C	SRR22565610	SAMN32094217	O3dA2C	d003_ctrl_nobac	d003	ctrl	nobac	2	4	3 day con	PAIRED	Illumina NovaSeq 6000	24494951
+O6hrE3C	SRR22565611	SAMN32094236	O6hrE3C	h006_oa_nobac	h006	oa	nobac	3	24	6 hr OA	PAIRED	Illumina NovaSeq 6000	28791258
+O6hrE3B	SRR22565612	SAMN32094235	O6hrE3B	h006_oa_bac	h006	oa	bac	3	23	6 hr OA bac	PAIRED	Illumina NovaSeq 6000	24119013
+O6hrE2B	SRR22565613	SAMN32094234	O6hrE2B	h006_oa_bac	h006	oa	bac	2	21	6 hr OA bac	PAIRED	Illumina NovaSeq 6000	28782764
+O3dA2B	SRR22565614	SAMN32094216	O3dA2B	d003_ctrl_bac	d003	ctrl	bac	2	3	3 day con bac	PAIRED	Illumina NovaSeq 6000	28736782
+O6hrE1C	SRR22565615	SAMN32094233	O6hrE1C	h006_oa_nobac	h006	oa	nobac	1	20	6 hr OA	PAIRED	Illumina NovaSeq 6000	29617981
+O6hrE1B	SRR22565616	SAMN32094232	O6hrE1B	h006_oa_bac	h006	oa	bac	1	19	6 hr OA bac	PAIRED	Illumina NovaSeq 6000	23675086
+O6hrA3C	SRR22565617	SAMN32094231	O6hrA3C	h006_ctrl_nobac	h006	ctrl	nobac	3	18	6 hr con	PAIRED	Illumina NovaSeq 6000	25924610
+O6hrA3B	SRR22565618	SAMN32094230	O6hrA3B	h006_ctrl_bac	h006	ctrl	bac	3	17	6 hr con bac	PAIRED	Illumina NovaSeq 6000	23515484
+O6hrA2C	SRR22565619	SAMN32094229	O6hrA2C	h006_ctrl_nobac	h006	ctrl	nobac	2	16	6 hr con	PAIRED	Illumina NovaSeq 6000	23748425
+O6hrA2B	SRR22565620	SAMN32094228	O6hrA2B	h006_ctrl_bac	h006	ctrl	bac	2	15	6 hr con bac	PAIRED	Illumina NovaSeq 6000	26116721
+O6hrA1C	SRR22565621	SAMN32094227	O6hrA1C	h006_ctrl_nobac	h006	ctrl	nobac	1	14	6 hr con	PAIRED	Illumina NovaSeq 6000	23910808
+O6hrA1B	SRR22565622	SAMN32094226	O6hrA1B	h006_ctrl_bac	h006	ctrl	bac	1	13	6 hr con bac	PAIRED	Illumina NovaSeq 6000	29824818
+O3dE3C	SRR22565623	SAMN32094225	O3dE3C	d003_oa_nobac	d003	oa	nobac	3	12	3 day OA	PAIRED	Illumina NovaSeq 6000	22670001
+O3dE3B	SRR22565624	SAMN32094224	O3dE3B	d003_oa_bac	d003	oa	bac	3	11	3 day OA bac	PAIRED	Illumina NovaSeq 6000	23229432
+O3dA1C	SRR22565625	SAMN32094215	O3dA1C	d003_ctrl_nobac	d003	ctrl	nobac	1	2	3 day con	PAIRED	Illumina NovaSeq 6000	25946309
+O3dA1B	SRR22565626	SAMN32094214	O3dA1B	d003_ctrl_bac	d003	ctrl	bac	1	1	3 day con bac	PAIRED	Illumina NovaSeq 6000	26247070
