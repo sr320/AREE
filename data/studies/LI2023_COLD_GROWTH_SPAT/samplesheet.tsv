@@ -1,0 +1,7 @@
+sample_id	run_accession	sample_accession	sample_alias	condition	growth	tissue	collection_date	geo_loc_name	library_layout	instrument_model	read_count
+T3-SG-RNAseq	SRR24058831	SAMN34032091	T3-SG-RNAseq	SG	SG	larvae	2019-09-01	China: Laizhou	PAIRED	Illumina HiSeq 2500	66151210
+T2-SG-RNAseq	SRR24058832	SAMN34032090	T2-SG-RNAseq	SG	SG	larvae	2019-09-01	China: Laizhou	PAIRED	Illumina HiSeq 2500	78878403
+T1-SG-RNAseq	SRR24058833	SAMN34032089	T1-SG-RNAseq	SG	SG	larvae	2019-09-01	China: Laizhou	PAIRED	Illumina HiSeq 2500	59170943
+C3-NG-RNAseq	SRR24058834	SAMN34032088	C3-NG-RNAseq	NG	NG	larvae	2019-09-01	China: Laizhou	PAIRED	Illumina HiSeq 2500	66498056
+C2-NG-RNAseq	SRR24058835	SAMN34032087	C2-NG-RNAseq	NG	NG	larvae	2019-09-01	China: Laizhou	PAIRED	Illumina HiSeq 2500	60315701
+C1-NG-RNAseq	SRR24058836	SAMN34032086	C1-NG-RNAseq	NG	NG	larvae	2019-09-01	China: Laizhou	PAIRED	Illumina HiSeq 2500	63165574

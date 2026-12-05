@@ -1,71 +1,159 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# Pacific oyster (Magallana gigas) spat reared for 10 days at 15 C (growth
+# inhibited) or 25 C (normal growth); whole soft body, three libraries per
+# temperature. BioProject PRJNA951908 ("Transcriptome sequencing of
+# Crassostrea gigas larvae cultured at different temperatures"), Ocean
+# University of China, collection 2019-09-01, Laizhou; reads public
+# 2023-04-17. Published as Li et al. 2023, BMC Genomics 24:453
+# (doi:10.1186/s12864-023-09543-7, PMC10416452).
+#
+# DESIGN, from the paper's Methods and the sample aliases
+# (<C|T><rep>-<NG|SG>-RNAseq): spat of similar size (shell height about 2 mm),
+# first reared at 25 C, were randomly assigned to 25 C (NG, "normal growth",
+# C1-C3) or 15 C (SG, "slow growth", T1-T3), three replicates per temperature,
+# 12:12 h light:dark. After 10 days the 25 C spat were 4 +/- 0.3 mm and the
+# 15 C spat 2 +/- 0.3 mm (growth halted). ENA experiment titles confirm
+# 25C for NG and 15C for SG. ENA and the BioSamples call the animals
+# "larvae"; the paper's spat (2 mm, post-settlement) is used here.
+#
+# Libraries: rRNA-depleted (Ribo-Zero) total RNA, NEBNext Ultra directional
+# (dUTP, reverse-stranded), HiSeq 2500 150 bp paired-end, 59-79 M pairs, 54.2
+# GB for 6 runs. The paper does not say how many spat went into each library;
+# at 2-4 mm whole-body RNA, each library is most likely a pool of the spat of
+# one replicate container.
+#
+# PUBLISHED RESULT (for the label check, not used as evidence): with HISAT2/
+# StringTie and DESeq on GCF_902806645.1, 8,627 genes at padj < 0.05 and
+# |log2FC| > 1 (3,026 higher at 25 C, 4,701 higher at 15 C). Higher at 15 C:
+# AMPK and lipid genes (fatty acid synthase, stearoyl-CoA desaturase,
+# hormone-sensitive lipase, HMG-CoA reductase), autophagy (sequestosome-1/p62,
+# LC3, ATG), apoptosis inhibitors (BIRC/IAP) and caspases. Higher at 25 C:
+# insulin-pathway genes (PI3K catalytic subunit, S6 kinase, raptor), 17
+# calmodulin genes, pyrimidine metabolism. Within-group Pearson R2 0.87-0.93.
+#
+# Prespecified checks, applied after the run and before harmonizing:
+#   (1) Label check (direction): among genes significant in this reanalysis
+#       whose GCF_963853765.1 product names match fatty acid synthase,
+#       stearoyl-CoA desaturase, sequestosome-1 and calmodulin, the first
+#       three must be predominantly higher at 15 C and calmodulin genes
+#       predominantly higher at 25 C, as published. Disagreement on most of
+#       them means the NG/SG labels are treated as unverified (curator
+#       decision).
+#   (2) Pseudo-replication, as for IOCAS2022_OA_ENERGY, IOCAS2024_OA_TRANSGEN,
+#       WANG2024_HEAT_GILL and KAPSENBERG2022_OA_LARVAE: replicate dispersion
+#       (scripts/check_replicate_dispersion.py) and the share of genes at
+#       padj < 0.05. A large DE share is EXPECTED here (10 C difference for
+#       10 days on the whole organism, a two-fold size difference; the paper
+#       reports about a third of genes), so the DE share alone does not
+#       separate real biology from technical replication. Dispersion under
+#       the 0.005 floor therefore goes to a curator decision together with
+#       within-group versus between-group library correlation and an
+#       expressed-SNP comparison of the libraries of each group; it does not
+#       pass or fail automatically.
+#   (3) Library QC: Salmon mapping rate (rRNA-depleted total RNA carries
+#       intronic reads, so rates below poly-A libraries are expected; the
+#       paper reports 54-77% genome alignment with HISAT2), rRNA fraction
+#       (GTF transcript_biotype "rRNA"; paper 1.0-7.5%) and PCA, per library.
+#       No library is excluded without a curator decision recorded in
+#       curation_notes.
+qc_status: "not_started"
+analysis_status: "not_started"
 
 study_id: LI2023_COLD_GROWTH_SPAT
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.1186/s12864-023-09543-7"
   bioproject: "PRJNA951908"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR24058831-SRR24058836 (6 runs)"
+  ena: "PRJNA951908"
   proteomexchange: null
-  other: null
+  other: "BioSamples SAMN34032086-SAMN34032091; PMID 37563567; PMCID PMC10416452"
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
-species: "Crassostrea gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+citation: "Li Y, Yang B, Shi C, Tan Y, Ren L, Mokrani A, Li Q, Liu S (2023). Integrated analysis of mRNAs and lncRNAs reveals candidate marker genes and potential hub lncRNAs associated with growth regulation of the Pacific Oyster, Crassostrea gigas. BMC Genomics 24:453. https://doi.org/10.1186/s12864-023-09543-7"
+
+species: "Magallana gigas"
+strain_or_population: "Not stated in the paper; BioSamples give Laizhou, China (collection 2019-09-01). Spat from one cohort, randomly assigned to temperatures."
+
+genome_assembly: "GCF_963853765.1"
+annotation_version: "GCF_963853765.1-RS_2024_06"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "Illumina HiSeq 2500, 150 bp paired-end; rRNA-depleted (Ribo-Zero) directional libraries (NEBNext Ultra Directional, dUTP); 59-79 M read pairs per library, 54.2 GB FASTQ for 6 runs."
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw FASTQ for all 6 runs are public in ENA/SRA under PRJNA951908. The paper's DEG tables (Additional file 1) use GCF_902806645.1 gene IDs and a |log2FC| > 1 filter and are not harmonized; the study is reanalyzed from raw reads. Sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
-
+# ---------------------------------------------------------------------------
+# One comparison, prespecified 2026-12-05 before any read was downloaded.
+#
+# condition = NG (25 C, normal growth) or SG (15 C, slow growth). Control is
+# the 25 C rearing temperature the spat started at; treatment is the 15 C
+# growth-inhibiting temperature. Growth was measured on these animals (shell
+# height after 10 days), so the contrast carries growth_under_stress with a
+# decrease, classified resilience as for the growth contrasts of
+# HARNEY2016_OA_WARM_LARVAE. It is a treatment effect on one cohort, not
+# variation among animals or families in growth.
+# ---------------------------------------------------------------------------
 comparisons:
-  - comparison_id: "comp1"
-    tissue: "gill"
-    life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
+  - comparison_id: "cold_15c_vs_25c_spat"
+    tissue: "whole_animal"
+    life_stage: "spat"
+    stressor_original: "Spat cultured at a lower temperature (15 C) to create a growth-inhibited model, compared with spat cultured at normal temperature (25 C), for 10 days"
     stressor_standardized: "temperature"
-    exposure_intensity: null
-    exposure_duration: null
-    exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
-    phenotype: "thermal_tolerance"
+    exposure_intensity: "15 C vs 25 C (-10 C)"
+    exposure_duration: "10 days"
+    exposure_timing: "chronic, from about 2 mm shell height"
+    control_condition: "25 C, normal growth (NG): C1-C3"
+    treatment_condition: "15 C, slow growth (SG): T1-T3"
+    phenotype: "growth_under_stress"
     phenotype_direction: "decrease"
-    phenotype_unit: null
+    phenotype_unit: "shell height after 10 days: 2 +/- 0.3 mm at 15 C vs 4 +/- 0.3 mm at 25 C (from about 2 mm at the start)"
     resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
     contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
+    sample_size: 6
+    biological_replicates: 3
+    meta_analysis_primary: true
     results_file: null
 
-quality_flags: []
-limitations: null
+quality_flags:
+  - raw_data_available
+  - single_timepoint
+
+limitations: >
+  (1) Three libraries per temperature; the number of spat per library and
+  whether each library is one replicate container are not stated, so
+  libraries are probably pools and the effective replicate is the container.
+  (2) Whole-body RNA from spat that differ two-fold in size after 10 days:
+  tissue composition and developmental progress are confounded with
+  temperature, and genes tracking size or stage cannot be separated from the
+  direct cold response. (3) One time point (day 10) and one cold
+  temperature; no recovery. (4) Growth is the phenotype of the temperature
+  groups, not of individual animals; the contrast is a treatment effect on
+  one cohort and says nothing about heritable variation in growth. (5) The
+  paper's DEG count (8,627) used another genome (GCF_902806645.1), aligner
+  and fold-change filter; the reanalysis is not expected to reproduce it.
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-12-05"
-  curation_notes: null
-  source_links: []
+  curation_notes: >
+    Claimed on Hete with `aree start-study --accession PRJNA951908
+    --study-id LI2023_COLD_GROWTH_SPAT` (draft PR sr320/AREE#160). Design
+    and phenotype from the paper's Methods (PMC10416452); run, experiment
+    and BioSample metadata read from ENA and NCBI on 2026-12-05 (experiment
+    titles: "larvae cultured at 25C" for NG, "at 15C" for SG). The sample
+    sheet and FASTQ manifest come from `aree fetch-samplesheet` with the
+    design parsed from the sample alias (command in
+    config/LI2023_COLD_GROWTH_SPAT.config). Life stage set to spat (paper:
+    2 mm spat) rather than the deposit's "larvae". The comparison, the label
+    check and the QC rules were fixed before any FASTQ was downloaded.
+  source_links:
+    - "https://doi.org/10.1186/s12864-023-09543-7"
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC10416452/"
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA951908"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA951908"
