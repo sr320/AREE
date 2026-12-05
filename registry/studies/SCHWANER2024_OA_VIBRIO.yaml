@@ -56,7 +56,8 @@
 # them, still before any read was downloaded, to replicate the paper's
 # Table 1 directly.
 #   condition = timepoint_ph_bacteria (e.g. h006_oa_bac).
-#   oa_vs_ctrl_nobac is meta_analysis_primary: OA vs ambient without
+#   oa_vs_ctrl_nobac was to be meta_analysis_primary (withdrawn with the QC
+#   failure, see below): OA vs ambient without
 #   bacteria, both timepoints, ~ timepoint + condition (5 vs 6). It is the
 #   single-stressor acidification contrast, so it can pool with the larval
 #   acidification comparisons of other species through orthogroups. All
@@ -75,6 +76,38 @@
 # on rRNA transcripts and on mitochondrial transcripts. A library with more
 # than 50% of quantified reads on rRNA is excluded from every comparison it
 # is in. A high mitochondrial fraction is reported, not used to exclude.
+#
+# QC FAILED (reanalysed on Hete 2026-12-04; curator decision 2026-12-04,
+# before harmonizing). Salmon mapped only 0.21-7.57% of fragments per
+# library to the C. virginica RefSeq transcriptome (3 d libraries
+# 0.21-4.23%, median 0.37%; 6 h 1.36-7.57%, median 2.84%), i.e. 46,000-
+# 2,220,000 oyster fragments of 21-29 M. Salmon itself behaved: library type IU detected,
+# nothing unusual discarded. The unmapped reads are not oyster mitochondrial
+# (25-mer scan of 200,000 read-1 reads per run against NC_007175.2:
+# 0.01-27.5%, median 1.5%). A BLAST sample (71 reads from the worst and best
+# libraries, megablast against core_nt) gave 47 no-hit reads, 9 C. virginica,
+# 6 spionid polychaete (Polydora cornuta 16S near-identical; Polydora and
+# Boccardiella mitochondria), 2 bacteria and 7 other eukaryote or unclear
+# (foraminifera, Artemia 12S, ciliate histone). Polydora cornuta 16S
+# 25-mers occur in 22 of 23 libraries (up to 12.4% of reads), at or above
+# the oyster's own mitochondrial share in 9. So the deposited larval pools
+# are mostly other organisms: polychaete larvae, protists and bacteria, in
+# larvae held unfed for up to 3 d, most of which died under OA plus
+# bacteria (paper, Exp. 2). DESeq2 on the oyster fraction found 0-3 genes
+# at padj < 0.05 in every comparison; the paper's Table 1 reported 737 and
+# 1507 DEGs for the two 3 d contrasts that it found significant
+# (de_summary_vs_paper.tsv). The prespecified rRNA rule would exclude 7
+# libraries (>50% of quantified reads on rRNA), but it is computed on the
+# tiny mapped fraction and is moot.
+# Consequences. Oyster expression here is too sparse and too confounded by
+# vessel-to-vessel differences in contaminant load to support gene-level
+# evidence, and whether the paper's 3 d DEGs reflect oyster responses or
+# composition cannot be told from the deposit. Nothing is harmonized:
+# results_file stays null and no comparison is meta_analysis_primary. The
+# primary run's manifest and report and the composition evidence
+# (library_composition_qc.tsv, rrna_fraction_qc.tsv, blast_read_sample.tsv,
+# de_summary_vs_paper.tsv) are archived in data/studies/SCHWANER2024_OA_VIBRIO/
+# as provenance for the decision.
 # ---------------------------------------------------------------------------
 study_id: SCHWANER2024_OA_VIBRIO
 simulated: false
@@ -106,8 +139,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for 23 of 24 libraries are public in ENA/SRA under PRJNA909786 (library 22, O6hrE2C, was not deposited). No processed results are deposited with the BioProject. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
+qc_status: "failed"
+analysis_status: "in_progress"
 
 comparisons:
   - comparison_id: "oa_vs_ctrl_nobac"
@@ -127,7 +160,6 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 11
     biological_replicates: 5
-    meta_analysis_primary: true
     results_file: null
 
   - comparison_id: "oa_vs_ctrl_nobac_3d"
@@ -288,7 +320,11 @@ limitations: >
   clam study were dominated by mitochondrial reads (SCHWANER2023_OA_EARLY_LIFE);
   check library composition before trusting effect sizes. (9) BioSample
   isolation_source says "MA, NY"; the paper says broodstock came from
-  Shinnecock Bay, NY.
+  Shinnecock Bay, NY. (10) QC FAILED: only 0.2-7.6% of fragments per library
+  are oyster transcripts; most reads are other organisms (spionid
+  polychaete, protists, bacteria; see the header and
+  library_composition_qc.tsv). Nothing from this study is harmonized or
+  pooled.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -306,6 +342,19 @@ provenance:
     before the methods were read; oa_vs_ctrl_nobac_3d and oa_vs_ctrl_bac_3d
     were added after reading them, to mirror the paper's Table 1. All were
     fixed before any FASTQ was downloaded.
+    DOWNLOAD (Hete, 2026-12-04): all 23 runs (46 FASTQ, 61.2 GB) mirrored
+    from NCBI's .sra with `aree mirror-fastq` to /Volumes/Monarch/AREE/mirror,
+    then staged with `aree fetch-fastq --mirror-url file://...`, each file
+    accepted on the mirror ledger's MD5 (fastq_staged.tsv).
+    REANALYSIS (Hete, 2026-12-04): -profile local,workstation, work directory
+    on /Volumes/ugreen-2TB; oa_vs_ctrl_nobac ran every task, the other seven
+    reused them with -resume; all eight finished 16:09 without failures.
+    QC (2026-12-04): Salmon mapping 0.21-7.57%. Composition traced with a
+    25-mer scan (C. virginica mitochondrion NC_007175.2, Polydora cornuta 16S
+    LC905905.1, spionid mitochondria NC_061377.1, OQ078742.1, MW528029.1; all
+    fetched from NCBI that day) and an NCBI BLAST sample (RIDs in
+    blast_read_sample.tsv). Curator decision 2026-12-04: qc_status failed,
+    nothing harmonized.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA909786"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA909786"
