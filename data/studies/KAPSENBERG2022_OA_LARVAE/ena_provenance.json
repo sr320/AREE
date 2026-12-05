@@ -1,0 +1,43 @@
+{
+  "study_id": "KAPSENBERG2022_OA_LARVAE",
+  "bioproject": "PRJNA776346",
+  "date_generated": "2026-12-05",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA776346&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "regime"
+  ],
+  "n_runs": 12,
+  "n_samples": 12,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "ph74_stable": 3,
+    "ph74_var": 3,
+    "ph81_stable": 3,
+    "ph81_var": 3
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 38706908409,
+  "fastq_sources": {
+    "fastq_ftp": 12,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/KAPSENBERG2022_OA_LARVAE/samplesheet.tsv": "49727cacbfaa753f0fe25f2641c6e4c952db5e201665fe37eaac7a4bc4f93581",
+    "data/studies/KAPSENBERG2022_OA_LARVAE/fastq_manifest.tsv": "f12f7be0e6fbd201fc18339be16c11bf9bebb0458dbc1762104d05e66e02cd65"
+  },
+  "design_table": {
+    "path": "data/studies/KAPSENBERG2022_OA_LARVAE/design.tsv",
+    "sha256": "1a4eb3a082490249175c3b9031da33ef92b5469617f19f7079457e4bae165ad2",
+    "join_attribute": "_alias",
+    "source": "Inferred from the authors' DE script (github.com/MarkCBitter/MolecularBasis_OA_Adaptation, DEG_commands.R: LK-1..12 read in order, group <- rep(c('A','B','C','D'), each=3); A-D decoded from the corrected contrast comments) and Kapsenberg et al. 2022 iScience 25:104677 Methods"
+  }
+}
