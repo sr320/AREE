@@ -16,6 +16,9 @@
 # (smallest q 0.75). Male sperm: 0 of 42,537 (smallest q 0.34). In both, the
 # number of units at p < 0.01 matches chance. No gene-level methylation
 # response to 30 days at elevated pCO2 was detected; see limitations (8).
+# A per-CpG methylKit check with the paper's thresholds (2026-12-05; not
+# registered, not harmonized; data/studies/VENKATARAMAN2024_OA_WGBS/
+# cpg_methylkit/) gives DML counts close to the paper's; see limitations (9).
 
 study_id: VENKATARAMAN2024_OA_WGBS
 simulated: false
@@ -146,7 +149,23 @@ limitations: >
   reanalysis does not test, so the absence of significant units here does
   not contradict loci reported there. The male comparison has little power
   for anything but large consistent effects. Tank confounding (2) would
-  inflate, not hide, differences, so it does not explain the null.
+  inflate, not hide, differences, so it does not explain the null. (9) Per-CpG
+  sensitivity check. The same reads, run through methylKit per CpG with the
+  paper's thresholds (coverage >= 10, default logistic regression with no
+  overdispersion correction, q < 0.01 and a 50% difference), give DML counts
+  close to the paper's putative counts (before its C->T SNP removal): female
+  89 of 4,091,822 CpGs (45 hyper, 44 hypo; paper 128), male 3,552 of
+  4,899,026 (1,900 hyper, 1,652 hypo; paper 4,175). So AREE's processing
+  reproduces the paper's result at the paper's resolution, and the
+  difference from (8) lies in the test. Under that test 334,290 female and
+  314,496 male CpGs (8% and 6% of those tested) pass q < 0.01 before the 50%
+  filter, which a true null near zero would not give; with replicate
+  variance modelled (limma, (8)) nothing passes. The DMLs are therefore best
+  read as loci where pooled read counts differ, not as replicated
+  per-oyster differences. Neither sex's DMLs are harmonized into evidence.
+  Remaining method differences: each strand's CpG is tested separately
+  (paper: destrand), hi.perc 99.9 (paper 98), normalizeCoverage, no SNP
+  removal, GCF_053477285.1.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -196,6 +215,19 @@ provenance:
     outlier. Genes named in the tables are RefSeq LOC identifiers. All
     117,108 records harmonize (44,924 exact; 72,184 unresolved: the 71,702
     intergenic tiles and 482 gene units).
+    PER-CPG SENSITIVITY RUN (Klone head job 43861478, 2026-12-05; first
+    attempt 43829758 was cancelled after ANNOTATE_REGIONS, then a per-region
+    R loop, hit the 4 h 45 m limit three times). All reads realigned with the
+    registered run's settings (the earlier work dir had been cleared); then
+    DMR_METHYLKIT in base mode via run/klone_cpg_methylkit.config and
+    run/comparisons_cpg.tsv (comparison ids suffixed _cpg_methylkit), with
+    methylKit and the steps after it on srlab/cpu-g2-mem2x. Run from a Klone
+    branch with sr320/AREE#156 merged (vectorized ANNOTATE_REGIONS, checked
+    byte-identical to the loop). run/harvest.sh kept the DMLs (q <= 0.01 and
+    |difference| >= 50), a summary and the QC tables in cpg_methylkit/; the
+    full per-CpG tables (~4-5 M rows each) were not kept. DML locations:
+    female 39 exon, 28 intron, 11 promoter, 11 intergenic; male 1,601 exon,
+    1,415 intron, 295 promoter, 241 intergenic.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1089235"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1089235"

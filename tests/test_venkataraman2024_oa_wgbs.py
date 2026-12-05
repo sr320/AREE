@@ -98,3 +98,26 @@ def test_archived_results_are_nulls(study, cmp):
     assert manifest["qc_metrics"]["n_standardized_regions"] == n
     assert manifest["parameters"]["bismark_align_args"] == "--non_directional --score_min L,0,-0.6"
     assert manifest["parameters"]["extractor_args"] == "--ignore_3prime 1 --ignore_3prime_r2 1"
+
+
+# comparison -> (CpGs tested, q <= 0.01, DMLs, hyper, hypo); paper's putative
+# DMLs before SNP removal: female 128, male 4,175.
+CPG_EXPECTED = {
+    FEMALE: (4091822, 334290, 89, 45, 44),
+    MALE: (4899026, 314496, 3552, 1900, 1652),
+}
+
+
+@pytest.mark.parametrize("cmp", [FEMALE, MALE])
+def test_cpg_methylkit_sensitivity_check(study, cmp):
+    """The per-CpG check is archived, matches its DML table, and stays out of evidence."""
+    base = STUDY_DIR / "cpg_methylkit" / f"{STUDY_ID}_{cmp}_cpg_methylkit"
+    with open(f"{base}_summary.tsv") as fh:
+        summary = next(csv.DictReader(fh, delimiter="\t"))
+    assert tuple(int(v) for v in summary.values()) == CPG_EXPECTED[cmp]
+    with gzip.open(f"{base}_dmls.tsv.gz", "rt") as fh:
+        dmls = list(csv.DictReader(fh, delimiter="\t"))
+    assert len(dmls) == CPG_EXPECTED[cmp][2]
+    assert all(float(r["qvalue"]) <= 0.01 and abs(float(r["meth_diff_percent"])) >= 50 for r in dmls)
+    # Not a registered comparison, so never harmonized.
+    assert f"{cmp}_cpg_methylkit" not in {c["comparison_id"] for c in study["comparisons"]}
