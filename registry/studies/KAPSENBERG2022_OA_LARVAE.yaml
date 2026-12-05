@@ -32,8 +32,41 @@
 # direction, i.e. a small set of DEGs overwhelmingly up at low pH; if it does
 # not, the labels are treated as unverified and the study is not harmonized
 # without a curator decision.
-qc_status: "not_started"
-analysis_status: "not_started"
+#
+# RESULTS (reanalysed on Hete 2026-12-05; Salmon 2.3.4 on RefSeq
+# GCF_965363235.1, DESeq2 1.42.1, ~condition, no library excluded):
+#   lowph_at_sampling    (6 vs 6): 98 of 26,447 tested genes at padj < 0.05,
+#                                  78 up at low pH (|log2FC| 0.13-4.19).
+#   stable74_vs_stable81 (3 vs 3): 84 of 15,637 (70 up at pH 7.4).
+#   troch74_vs_stable81  (3 vs 3): 162 of 9,955 (93 up).
+#   stable74_vs_troch81  (3 vs 3): 285 of 5,445 (237 up).
+# LABEL CHECK: passed. The primary gives a small DEG set (0.37% of tested
+# genes), 80% up at low pH, as in the paper (38 DEGs, 37 up). Swapped labels
+# would put most of them down. PC2 of the non-rRNA counts (16.4% of
+# variance) tracks pH at sampling (r = 0.74; library_quality_pca.tsv).
+# Curator decision (Steven Roberts, 2026-12-05): labels treated as verified.
+#
+# QC (passed_with_warnings, curator decision 2026-12-05):
+#   Dispersion: median within-regime dispersion 0.0011-0.0044, all four
+#   groups under the 0.005 screening floor (replicate_dispersion_qc.tsv).
+#   That floor is calibrated on single animals; each library pools ~60,000
+#   larvae from its own vessel, which by itself drives dispersion far down
+#   (as for RUBIO2019_VIBRIO_SPAT, pools of 30). The pseudo-replicate
+#   signature of IOCAS2022_OA_ENERGY and WANG2024_HEAT_GILL (36-48% of genes
+#   "DE") is absent: 0.37-5.2% here, and replicates spread on the PCA
+#   rather than clustering (mean correlation within regime 0.085, between
+#   -0.124). An expressed-SNP genotype check is not informative: pools of
+#   larvae from the same nine crosses converge on the same allele
+#   frequencies.
+#   Mapping 48-61% in every library (reference population mismatch likely);
+#   rRNA 3.0-9.9% of quantified reads (rrna_fraction_qc.tsv).
+#   PC1 (29.6%) matches no design factor (vessel-level variation; LK-11 and
+#   LK-12 at one end, LK-3 and LK-5 at the other). PC2 also correlates with
+#   rRNA fraction (r = -0.64) and mapping (0.59), driven by LK-3 and LK-12,
+#   but arm means barely differ (pH 7.4: 6.0% rRNA, 53.1% mapped; pH 8.1:
+#   5.5%, 54.0%). No library was excluded.
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 study_id: KAPSENBERG2022_OA_LARVAE
 simulated: false
@@ -105,7 +138,7 @@ comparisons:
     sample_size: 12
     biological_replicates: 6
     meta_analysis_primary: true   # the paper's grouping, tied to the abnormality phenotype
-    results_file: null
+    results_file: "data/studies/KAPSENBERG2022_OA_LARVAE/KAPSENBERG2022_OA_LARVAE_lowph_at_sampling_dge_standardized.tsv"
 
   - comparison_id: "stable74_vs_stable81"
     tissue: "whole_larva"
@@ -124,7 +157,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/KAPSENBERG2022_OA_LARVAE/KAPSENBERG2022_OA_LARVAE_stable74_vs_stable81_dge_standardized.tsv"
 
   - comparison_id: "troch74_vs_stable81"
     tissue: "whole_larva"
@@ -143,7 +176,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/KAPSENBERG2022_OA_LARVAE/KAPSENBERG2022_OA_LARVAE_troch74_vs_stable81_dge_standardized.tsv"
 
   - comparison_id: "stable74_vs_troch81"
     tissue: "whole_larva"
@@ -162,7 +195,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/KAPSENBERG2022_OA_LARVAE/KAPSENBERG2022_OA_LARVAE_stable74_vs_troch81_dge_standardized.tsv"
 
 quality_flags:
   - raw_data_available
@@ -186,7 +219,13 @@ limitations: >
   GCF_965363235.1, so gene sets will not match one to one. (7) Species
   identity rests on the collection site (no genotyping). (8) Abnormality
   per regime is in Kapsenberg et al. 2018 (Fig. 3); only the grouped
-  values (34% vs 3%) are recorded here.
+  values (34% vs 3%) are recorded here. (9) Replicate dispersion is below
+  the single-animal screening floor in every group, attributed to pooling
+  ~60,000 larvae per library; lfcSE is correspondingly small (median 0.08
+  for genes with baseMean > 100 in the primary), so inverse-variance
+  pooling will weight this study heavily. (10) Salmon mapping is 48-61%
+  against GCF_965363235.1, and PC1 (30% of variance) reflects vessel-level
+  variation unrelated to the design.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -202,7 +241,14 @@ provenance:
     ENA metadata with `aree fetch-samplesheet`, joining design.tsv on the
     sample alias: 12 runs, 12 samples, 3 per regime. The comparisons, the
     primary, the label check and the QC rules were fixed before any FASTQ
-    was downloaded.
+    was downloaded. Run on Hete 2026-12-05: FASTQ mirrored to Monarch with
+    `aree mirror-fastq`, staged with MD5 checks (fastq_staged.tsv), four
+    comparisons with the AREE RNA-seq workflow (profile local,workstation).
+    Curator decisions (Steven Roberts, 2026-12-05): the decoded labels are
+    treated as verified, since the primary reproduced the paper's direction
+    (prespecified check); qc_status passed_with_warnings, with the
+    below-floor dispersion attributed to pooling (see header); no library
+    excluded.
   source_links:
     - "https://doi.org/10.1016/j.isci.2022.104677"
     - "https://pubmed.ncbi.nlm.nih.gov/35847553"
