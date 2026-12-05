@@ -1,6 +1,59 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# Pacific oyster (Magallana gigas) adult gill RNA-seq: oysters injected with
+# the ERK inhibitor or sterile seawater, sampled unheated (0 h) or after 12 h
+# of heat. BioProject PRJNA1244231 ("Transcriptome or Gene expression"; its
+# description: ERK kinase in thermal adaptation through transcriptional
+# regulation of downstream genes). BioSamples registered 2025-03-31 by the
+# Chinese Academy of Sciences, collection 2023, Qingdao, gill; reads public
+# 2026-06. NO PUBLICATION cites the BioProject (Europe PMC and PubMed
+# searches, 2026-12-05).
+#
+# DESIGN, from the sample aliases and BioSample names (<ERK|SW>-<0|12>-<rep>):
+# SW_0, SW_12, ERK_0, ERK_12, three libraries each; 12 NovaSeq 6000 paired-end
+# runs, 20-27 M pairs, 36.5 GB.
+#
+# LINK TO WANG2026_ERK_HEAT (an inference). The proteomics study of Wang et
+# al. 2026 (Commun Biol 9:844; Li Li's group, Institute of Oceanology, CAS,
+# Qingdao) has the same 2 x 2 design and pool names (SW_0/SW_12/ERK_0/ERK_12,
+# three pools of 3 oysters), adults held in Qingdao, gill tissue. Its
+# protocol is taken as this experiment's: 100 uL of 1 uM SCH772984 or sterile
+# seawater injected intramuscularly 12 h before heat; 37 C for 12 h from an
+# 18 +/- 2 C acclimation. The paper does not mention RNA-seq or this
+# BioProject, so the shared protocol, the pooling and whether RNA and protein
+# came from the same oysters are unconfirmed. The study_id prefix IOCAS
+# follows that attribution, as for IOCAS2022_OA_ENERGY; the BioSample owner
+# field names only the Chinese Academy of Sciences.
+#
+# LABEL CONFLICT. The free-text BioSample description of ERK-12-1..3 reads
+# "injected with sterilized seawater under heat stress for 12h", identical
+# to SW-12-1..3, while their alias and sample name say ERK; ERK-0-1..3 are
+# described as "injected with ERK kinase inhibitor". This is read as a
+# copy-paste error in the descriptions, and the alias is taken as the label.
+# lat_lon differs for every BioSample (35.36-37.01 N) and is not a design
+# variable.
+#
+# Prespecified checks, applied after the run and before harmonizing:
+#   (1) Heat axis: both heat contrasts must show the heat-shock response:
+#       heat-shock 70 kDa genes (GCF_963853765.1 product names) among the
+#       significant genes, predominantly up at 12 h. If not, the 0/12 labels
+#       are treated as unverified.
+#   (2) Inhibitor axis: ERK_12 libraries must be distinct from SW_12 (FASTQ
+#       checksums and read counts already differ in ENA) and must not pair
+#       one-to-one with SW_12 libraries in expression (pairwise correlation
+#       no higher than within-group). The axis itself cannot be verified from
+#       expression; if ERK_12 and SW_12 are indistinguishable, the
+#       inhibitor comparison goes to a curator decision.
+#   (3) Pseudo-replication, as for IOCAS2022_OA_ENERGY, IOCAS2024_OA_TRANSGEN
+#       and WANG2024_HEAT_GILL: replicate dispersion
+#       (scripts/check_replicate_dispersion.py) and the share of genes at
+#       padj < 0.05. Dispersion under the 0.005 floor together with a large
+#       DE share (tens of percent) fails the study; dispersion under the
+#       floor alone triggers an expressed-SNP genotype check between
+#       libraries of a group (libraries may be pools of 3 oysters).
+#   (4) Library QC: Salmon mapping rate, rRNA fraction (GTF
+#       transcript_biotype "rRNA") and PCA, reported per library. No library
+#       is excluded without a curator decision recorded in curation_notes.
+qc_status: "not_started"
+analysis_status: "not_started"
 
 study_id: IOCAS2026_ERK_HEAT_RNASEQ
 simulated: false
@@ -9,63 +62,141 @@ accessions:
   doi: null
   bioproject: "PRJNA1244231"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR32943319-SRR32943330 (12 runs)"
+  ena: "PRJNA1244231"
   proteomexchange: null
-  other: null
+  other: "SRA study SRP575846; 12 BioSamples SAMN47636220-SAMN47636231 (design in sample alias and name; descriptions of ERK-12-1..3 conflict, see header). Companion proteomics (inferred): WANG2026_ERK_HEAT, PRIDE PXD065668 and PXD065706."
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
-species: "Crassostrea gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+citation: "Chinese Academy of Sciences (2025). Magallana gigas Transcriptome or Gene expression: ERK kinase and thermal adaptation in oysters [RNA-seq dataset]. NCBI BioProject PRJNA1244231, BioSamples registered 2025-03-31, reads public 2026-06. No associated publication identified as of 2026-12-05; protocol inferred from Wang et al. 2026, Commun Biol 9:844 (doi:10.1038/s42003-026-10054-w)."
+
+species: "Magallana gigas"
+strain_or_population: "Not stated in the deposit (collection 2023, Qingdao). If this is the WANG2026_ERK_HEAT experiment: hatchery F1 from wild Qingdao broodstock (Laizhou, Shandong), grown out 4 months at Muping, then held in Qingdao and acclimated 2 weeks at 18 +/- 2 C."
+
+genome_assembly: "GCF_963853765.1"
+annotation_version: "GCF_963853765.1-RS_2024_06"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq 6000, paired-end (150 bp by base counts); 20-27 M read pairs per library, 36.5 GB FASTQ for 12 runs. Library kit not stated."
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw FASTQ for all 12 runs are public in ENA/SRA under PRJNA1244231. No processed results or publication. Sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
-
+# ---------------------------------------------------------------------------
+# Comparisons, prespecified 2026-12-05 before any read was downloaded.
+#
+# condition = <injection>_<heat_h>. comparison_ids follow WANG2026_ERK_HEAT
+# where the contrast is the same, so transcript and protein evidence line up.
+#
+# heat_12h_vs_0h_seawater is meta_analysis_primary, as in WANG2026_ERK_HEAT:
+# the heat response without the drug, comparable with other heat studies.
+# 37 C is sublethal and the contrast has no survival endpoint, so it is
+# exposure_only. The inhibitor contrast carries the phenotype (ERK inhibition
+# roughly doubled mortality at 42 C in WANG2026_ERK_HEAT) and is recorded as
+# there; it is a pharmacological perturbation of one pathway, mechanism
+# support rather than evidence about natural variation.
+#
+# NOT REGISTERED: inhibitor vs seawater unheated (ERK_0 vs SW_0). It has no
+# environmental stressor; its counts are still used in the PCA and the label
+# checks.
+# ---------------------------------------------------------------------------
 comparisons:
-  - comparison_id: "comp1"
+  - comparison_id: "heat_12h_vs_0h_seawater"
     tissue: "gill"
     life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
+    stressor_original: "Heat for 12 h vs unheated (0 h), in oysters injected with sterile seawater (deposit: 'injected with sterilized seawater under heat stress for 12h'); temperature not deposited, 37 C in the companion proteomics"
     stressor_standardized: "temperature"
-    exposure_intensity: null
-    exposure_duration: null
-    exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
+    exposure_intensity: "37 C vs 18 +/- 2 C acclimation (inferred from WANG2026_ERK_HEAT; not deposited)"
+    exposure_duration: "12 h"
+    exposure_timing: "acute"
+    control_condition: "Seawater-injected, unheated: SW-0-1..3"
+    treatment_condition: "Seawater-injected, 12 h heat: SW-12-1..3"
     phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
-    phenotype_unit: null
-    resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "no survival endpoint for this contrast; 37 C is sublethal"
+    resilience_classification: "exposure_only"
     contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
+    sample_size: 6
+    biological_replicates: 3
+    meta_analysis_primary: true   # as in WANG2026_ERK_HEAT
     results_file: null
 
-quality_flags: []
-limitations: null
+  - comparison_id: "erk_inhibitor_vs_seawater_at_12h_heat"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "ERK inhibition (alias ERK; deposit 'injected with ERK kinase inhibitor' for the 0 h libraries) vs sterile seawater injection, both after 12 h of heat; inhibitor and dose not deposited, 100 uL of 1 uM SCH772984 in the companion proteomics"
+    stressor_standardized: "temperature"
+    exposure_intensity: "ERK inhibitor vs seawater, both at heat (37 C inferred)"
+    exposure_duration: "12 h inhibitor + 12 h heat (inferred)"
+    exposure_timing: "acute"
+    control_condition: "Seawater-injected, 12 h heat: SW-12-1..3"
+    treatment_condition: "ERK-inhibitor-injected, 12 h heat: ERK-12-1..3 (BioSample descriptions say seawater; alias taken as the label, see header)"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "decrease"
+    phenotype_unit: "survival under 42 C about halved with the inhibitor (WANG2026_ERK_HEAT, n = 100 per group); not measured on these animals"
+    resilience_classification: "resilience"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+
+  - comparison_id: "heat_12h_vs_0h_inhibitor"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Heat for 12 h vs unheated (0 h), in oysters injected with the ERK inhibitor"
+    stressor_standardized: "temperature"
+    exposure_intensity: "37 C vs 18 +/- 2 C acclimation (inferred from WANG2026_ERK_HEAT; not deposited)"
+    exposure_duration: "12 h"
+    exposure_timing: "acute"
+    control_condition: "ERK-inhibitor-injected, unheated: ERK-0-1..3"
+    treatment_condition: "ERK-inhibitor-injected, 12 h heat: ERK-12-1..3"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "no survival endpoint for this contrast"
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+
+quality_flags:
+  - raw_data_available
+  - single_timepoint
+  - low_replication   # 3 libraries per group
+
+limitations: >
+  (1) No publication: heat temperature, inhibitor and dose, pooling and
+  animal origin are inferred from the companion proteomics paper (Wang et
+  al. 2026), which does not mention this RNA-seq. (2) The BioSample
+  descriptions of ERK-12-1..3 say seawater, contradicting their aliases;
+  the alias is taken as the label. (3) Three libraries per group; tank or
+  container assignment unknown. (4) Earlier IOCAS RNA-seq deposits
+  (IOCAS2022_OA_ENERGY, IOCAS2024_OA_TRANSGEN) turned out to be technical
+  replicates of one sample; the prespecified dispersion and DE-share checks
+  apply. (5) The inhibitor contrast is a pharmacological perturbation of
+  one pathway; its survival phenotype comes from other oysters at 42 C,
+  not these at 37 C. (6) One time point after heat (12 h).
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-12-05"
-  curation_notes: null
-  source_links: []
+  curation_notes: >
+    Claimed on Hete with `aree start-study --accession PRJNA1244231
+    --study-id IOCAS2026_ERK_HEAT_RNASEQ` (draft PR sr320/AREE#159). Run
+    and BioSample metadata read from ENA and NCBI (efetch, SAMN47636220-
+    SAMN47636231) on 2026-12-05; the sample sheet and FASTQ manifest come
+    from `aree fetch-samplesheet` with the design parsed from the sample
+    alias (command in config/IOCAS2026_ERK_HEAT_RNASEQ.config). Europe PMC
+    finds no article citing PRJNA1244231; PubMed searches for oyster, ERK,
+    heat and SCH772984 found only Wang et al. 2026, whose full text
+    (PMC13280272) cites BioProject PRJNA1255741 (resequencing) but not this
+    one. The comparisons, the primary, the label checks and the QC rules
+    were fixed before any FASTQ was downloaded.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1244231"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1244231"
+    - "https://doi.org/10.1038/s42003-026-10054-w"
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC13280272/"
