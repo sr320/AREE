@@ -1,0 +1,5 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+female_control	8	S16F,S19F,S39F,S44F,S52F,S53F,S54F,S76F	4284	0.19461	True
+female_exposed	8	S22F,S29F,S35F,S36F,S3F,S41F,S50F,S77F	4389	0.07096	True
+male_control	4	S13M,S64M,S6M,S7M	4239	0.26942	True
+male_exposed	6	S12M,S23M,S31M,S48M,S59M,S9M	4756	0.20255	True
