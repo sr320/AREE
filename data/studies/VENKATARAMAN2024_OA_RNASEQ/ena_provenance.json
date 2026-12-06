@@ -1,0 +1,47 @@
+{
+  "study_id": "VENKATARAMAN2024_OA_RNASEQ",
+  "bioproject": "PRJNA1089235",
+  "date_generated": "2026-12-05",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1089235&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "sex",
+    "exposure"
+  ],
+  "n_runs": 26,
+  "n_samples": 26,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "female_control": 8,
+    "female_exposed": 8,
+    "male_control": 4,
+    "male_exposed": 6
+  },
+  "min_group_size": 4,
+  "total_fastq_bytes": 73991926881,
+  "fastq_sources": {
+    "fastq_ftp": 26,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/VENKATARAMAN2024_OA_RNASEQ/samplesheet.tsv": "42e7927eaeeed70a5b03fd5d3967b99dda923639b613787e50ef7114c48f0644",
+    "data/studies/VENKATARAMAN2024_OA_RNASEQ/fastq_manifest.tsv": "f7a54ff8a792346653c67ee35c12dddd026ecad0826427c582b24ee0c1556e6e"
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "RNA-Seq"
+    ],
+    "runs_by_strategy_before_filter": {
+      "Bisulfite-Seq": 26,
+      "RNA-Seq": 26
+    }
+  }
+}
