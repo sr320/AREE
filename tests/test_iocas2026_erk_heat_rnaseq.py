@@ -56,7 +56,7 @@ def test_samplesheet_is_the_2x2_design_from_the_alias(samplesheet):
         counts[row["condition"]] = counts.get(row["condition"], 0) + 1
         injection, heat_h = row["condition"].split("_")
         assert row["sample_id"].startswith(f"{injection}-{heat_h}-")
-    assert counts == {g: 3 for g in GROUPS}
+    assert counts == dict.fromkeys(GROUPS, 3)
 
 
 def test_failed_qc_keeps_the_study_out_of_every_pool(study):
