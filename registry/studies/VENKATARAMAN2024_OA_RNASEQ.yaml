@@ -1,0 +1,161 @@
+# Total RNA-seq of adult eastern oyster (Crassostrea virginica) female gonad
+# and male sperm after 30 days at control (~572 ppm) or elevated (~2827 ppm)
+# pCO2 during reproductive conditioning at 20 C (Venkataraman et al. 2024,
+# Environmental Epigenetics 10:dvae018). These are the RNA-Seq runs of the
+# same BioProject (PRJNA1089235) and the same 26 oysters as
+# VENKATARAMAN2024_OA_WGBS: DNA and RNA were extracted together from each
+# sample, and every RNA library (sample_alias S<id>, e.g. S77F) pairs with the
+# WGBS library of the same animal (<id>, e.g. 77F) in the same group. One
+# deposit backs two studies, one per assay; this one is claimed under the
+# project's SRA study accession SRP496238 because the BioProject already names
+# the WGBS study.
+#
+# Registered and claimed for Klone 2026-12-05 (PR #162). Comparisons, sexes
+# and contrast direction are those of the WGBS study, prespecified there and
+# kept here so the two assays can be linked comparison by comparison.
+
+study_id: VENKATARAMAN2024_OA_RNASEQ
+simulated: false
+
+accessions:
+  doi: "10.1093/eep/dvae018"
+  bioproject: "PRJNA1089235"
+  geo: null
+  sra: "SRP496238 (RNA-Seq subset: 26 runs, interleaved with the Bisulfite-Seq runs in SRR28381267-SRR28381318)"
+  ena: "PRJNA1089235"
+  proteomexchange: null
+  other: "PMID 39534877; PMC11556341. BioProject and SRA study shared with VENKATARAMAN2024_OA_WGBS (WGBS of the same 26 animals): one deposit genuinely backs two studies, one per assay."
+
+citation: "Venkataraman YR, Huffmyer AS, White SJ, Downey-Wall A, Ashey J, Becker DM, Bengtsson Z, Putnam HM, Strand E, Rodríguez-Casariego JA, Wanamaker SA, Lotterhos KE, Roberts SB (2024). DNA methylation correlates with transcriptional noise in response to elevated pCO2 in the eastern oyster (Crassostrea virginica). Environmental Epigenetics 10(1):dvae018. https://doi.org/10.1093/eep/dvae018"
+
+species: "Crassostrea virginica"
+strain_or_population: "Wild adults from Barnstable Harbor, Barnstable, MA, USA (BioSample isolation_source); mean shell length 7.92 +/- 1.80 cm. Not a selected line."
+
+# As for VENKATARAMAN2024_OA_WGBS and the other C. virginica studies, AREE
+# uses its current reference. The authors mapped to GCF_002022765.2
+# (C_virginica-3.0) with HISAT2.
+genome_assembly: "GCF_053477285.1"
+annotation_version: "GCF_053477285.1-RS_2025_12"
+
+assay_type: ["rnaseq"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq 6000, 150 bp paired-end total RNA-seq; Zymo-Seq RiboFree Total RNA Library Prep Kit (R3000) from 250 ng RNA, rRNA depleted, libraries and sequencing by Zymo Research. 26 libraries, 20-67 M read pairs each (729 M in all); 74.0 GB FASTQ reported by ENA (female 40.0 GB, male 34.0 GB)."
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 26 RNA-seq runs are public in ENA/SRA under PRJNA1089235 (first public 2024-03-24). One BioSample per oyster, carrying sex, exposure (control / exposed), tissue (gonad) and collection_date (2018-05). Tank IDs are not in the deposit. The authors' processed outputs (ballgown/StringTie) are in their code repository (paper ref. 78), not in a public archive; AREE does not use them. Sequence data are not committed."
+
+qc_status: "not_started"
+analysis_status: "in_progress"
+
+# ---------------------------------------------------------------------------
+# Comparisons, prespecified 2026-12-05 before any data were downloaded, and
+# identical to VENKATARAMAN2024_OA_WGBS's.
+#
+# SEX. Female samples are gonad tissue; male samples are motile sperm taken
+# from the gonad (50 ul of sperm in seawater as extraction input). Sex is
+# therefore confounded with sample type, and each sex is its own comparison,
+# quantified and tested on its own libraries.
+#
+# REPLICATION. Four 42 l tanks of 10 oysters per pCO2 level; the sequenced
+# females came from 3 control and 2 elevated tanks, and tank IDs are not
+# deposited, so oysters are the replicates (tank_level_replication).
+#
+# Direction: elevated pCO2 is the treatment level (female_exposed /
+# male_exposed), so a positive log2 fold change means higher expression at
+# elevated pCO2.
+# ---------------------------------------------------------------------------
+comparisons:
+  - comparison_id: "female_gonad_elevated_vs_control"
+    tissue: "gonad"
+    life_stage: "adult"
+    stressor_original: "30-day exposure to elevated pCO2 (2827 +/- 360 ppm) vs control (572 +/- 107 ppm) in a flow-through OA array during reproductive conditioning at 20 C, after 1 week acclimation at ambient pCO2 (632 +/- 64 ppm); elevated treatment undersaturated with respect to aragonite."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pCO2 2827 +/- 360 ppm vs 572 +/- 107 ppm (mean +/- SD)"
+    exposure_duration: "30 days"
+    exposure_timing: "adult reproductive conditioning; single sampling at day 30"
+    control_condition: "Female adults at control pCO2 (~572 ppm), gonad tissue (sample-sheet level female_control); 8 oysters from 3 tanks"
+    treatment_condition: "Female adults at elevated pCO2 (~2827 ppm), gonad tissue (sample-sheet level female_exposed); 8 oysters from 2 tanks"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 16
+    biological_replicates: 8
+    meta_analysis_primary: true
+    results_file: null
+
+  - comparison_id: "male_sperm_elevated_vs_control"
+    tissue: "gonad"
+    life_stage: "adult"
+    stressor_original: "30-day exposure to elevated pCO2 (2827 +/- 360 ppm) vs control (572 +/- 107 ppm) in a flow-through OA array during reproductive conditioning at 20 C, after 1 week acclimation at ambient pCO2 (632 +/- 64 ppm); elevated treatment undersaturated with respect to aragonite."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pCO2 2827 +/- 360 ppm vs 572 +/- 107 ppm (mean +/- SD)"
+    exposure_duration: "30 days"
+    exposure_timing: "adult reproductive conditioning; single sampling at day 30"
+    control_condition: "Male adults at control pCO2 (~572 ppm), motile sperm taken from the gonad (sample-sheet level male_control); 4 oysters"
+    treatment_condition: "Male adults at elevated pCO2 (~2827 ppm), motile sperm taken from the gonad (sample-sheet level male_exposed); 6 oysters"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 10
+    biological_replicates: 4
+    results_file: null
+
+quality_flags:
+  - raw_data_available
+  - single_timepoint
+  - tank_level_replication   # sequenced females from 3 control vs 2 elevated tanks; tank IDs not deposited
+  - unbalanced_design        # males 4 control vs 6 elevated
+  - low_replication          # males, 4 control oysters
+
+limitations: >
+  (1) No resilience phenotype was measured on these animals (no adult
+  mortality occurred), so both comparisons are exposure_only: they describe
+  the expression response to elevated pCO2, not tolerance of it. (2) Tank
+  is not modelable: the 16 females came from 3 control and 2 elevated tanks
+  and tank IDs are not deposited, so pCO2 is partly confounded with tank.
+  (3) Male RNA is from sperm and female RNA from whole gonad (eggs plus
+  connective tissue), so the two are not comparable as a sex effect; the
+  paper notes that cell-type heterogeneity in female gonad may have raised
+  expression variance. (4) Total RNA libraries after rRNA depletion:
+  residual rRNA is removed before DESeq2 (the annotation's 176 rRNA genes,
+  listed in GCF_053477285.1-RS_2025_12_rRNA.txt). (5) The exposure is a
+  single 30-day pCO2 level at 20 C, sampled once. (6) AREE quantifies with
+  Salmon against GCF_053477285.1 and tests genes with DESeq2; the authors
+  aligned with HISAT2 to GCF_002022765.2 and tested FPKM with ballgown,
+  reporting no DEGs in either sex and one differentially expressed
+  transcript in females (LOC111134855, old annotation). Gene identifiers
+  therefore differ from the paper's.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-12-05"
+  curation_notes: >
+    Claimed for Klone with `aree start-study --accession SRP496238
+    --study-id VENKATARAMAN2024_OA_RNASEQ --machine Klone` (draft PR #162);
+    PRJNA1089235 could not name the branch because it is registered for
+    VENKATARAMAN2024_OA_WGBS. Sample sheet from live ENA metadata with
+    `aree fetch-samplesheet --bioproject PRJNA1089235 --study
+    VENKATARAMAN2024_OA_RNASEQ --library-strategy RNA-Seq
+    --condition-attribute sex --condition-attribute exposure --attribute
+    tissue --attribute collection_date`: 26 runs, groups female_control 8,
+    female_exposed 8, male_control 4, male_exposed 6, matching the paper's
+    Methods and the WGBS study. All 26 pair one to one, by animal and group,
+    with the WGBS libraries (sample_alias S<id> here, <id> there). The 26
+    Bisulfite-Seq runs were excluded with --library-strategy. PRIMARY
+    COMPARISON: the female contrast, as for the WGBS study. Library
+    protocol (Zymo-Seq RiboFree, total RNA, rRNA depleted) and the authors'
+    pipeline (fastp, HISAT2 v2.1.0, StringTie, ballgown on FPKM, p and q <
+    0.05) are from the paper's Methods (PMC full text). rRNA exclusion list:
+    `scripts/list_genes_by_biotype.py --biotype rRNA` on the bundle's
+    genomic.gtf (176 genes, all in tx2gene.tsv).
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1089235"
+    - "https://doi.org/10.1093/eep/dvae018"
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC11556341/"
