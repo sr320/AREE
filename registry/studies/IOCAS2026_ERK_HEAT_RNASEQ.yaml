@@ -52,8 +52,24 @@
 #   (4) Library QC: Salmon mapping rate, rRNA fraction (GTF
 #       transcript_biotype "rRNA") and PCA, reported per library. No library
 #       is excluded without a curator decision recorded in curation_notes.
-qc_status: "not_started"
-analysis_status: "not_started"
+#
+# QC FAILED (Hete, 2026-12-05; curator decision recorded in curation_notes).
+# Rule (3) fails: every group's replicate dispersion is under the 0.005 floor
+# (ERK_0 0.00021, ERK_12 -0.00002, SW_0 -0.00003, SW_12 0.00021) and 33-47% of
+# genes are DE in every comparison. The three libraries of each group vary
+# like technical replicates of one RNA source (within-group r 0.9955-0.9970;
+# between groups 0.954-0.973; PCA PC1-PC3 92% between groups, PC4 1.4%), the
+# pattern of IOCAS2022_OA_ENERGY and IOCAS2024_OA_TRANSGEN. Effective n = 1
+# per group, so DESeq2 p-values are invalid and NOTHING from this study is
+# harmonized or pooled. Checks (2) and (4) passed; check (1) passed for the
+# seawater heat contrast only. Tables: data/studies/IOCAS2026_ERK_HEAT_RNASEQ/
+# replicate_dispersion_qc.tsv, de_share_label_check.tsv,
+# library_correlation_qc.tsv, pca_qc.tsv, rrna_fraction_qc.tsv.
+#
+# analysis_status is in_progress because the workflow ran; it is halted at QC,
+# not awaiting harmonization.
+qc_status: "failed"
+analysis_status: "in_progress"
 
 study_id: IOCAS2026_ERK_HEAT_RNASEQ
 simulated: false
@@ -121,7 +137,8 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    meta_analysis_primary: true   # as in WANG2026_ERK_HEAT
+    # meta_analysis_primary removed after QC failed (it was true, as in
+    # WANG2026_ERK_HEAT): no comparison of this study enters any pool.
     results_file: null
 
   - comparison_id: "erk_inhibitor_vs_seawater_at_12h_heat"
@@ -165,7 +182,7 @@ comparisons:
 quality_flags:
   - raw_data_available
   - single_timepoint
-  - low_replication   # 3 libraries per group
+  - low_replication   # nominal 3 libraries per group; effective n = 1 (technical-replicate dispersion, QC failed)
 
 limitations: >
   (1) No publication: heat temperature, inhibitor and dose, pooling and
@@ -195,6 +212,25 @@ provenance:
     (PMC13280272) cites BioProject PRJNA1255741 (resequencing) but not this
     one. The comparisons, the primary, the label checks and the QC rules
     were fixed before any FASTQ was downloaded.
+
+    REANALYSIS AND QC DECISION (Hete, 2026-12-05): all 12 runs staged from
+    the Monarch mirror with ENA MD5s verified, then the AREE RNA-seq
+    workflow (raw_reanalysis, GCF_963853765.1-RS_2024_06; fastp 1.3.6,
+    Salmon 2.3.4, tximport 1.30.0, DESeq2 1.42.1, FastQC 0.12.1) ran the
+    three registered comparisons. Library QC: Salmon mapping 75.2-77.8%,
+    rRNA 0.07-0.66% of quantified reads, no library flagged.
+    scripts/check_replicate_dispersion.py FAILED all four groups (median
+    dispersion -0.00003 to 0.00021, floor 0.005), and 33.0-46.7% of tested
+    genes are at padj < 0.05 in every comparison, so prespecified rule (3)
+    fails the study; the expressed-SNP check was not needed under that
+    rule. Within-group library correlation 0.9955-0.9970 vs 0.954-0.973
+    between groups; ERK_12 and SW_12 do not pair one-to-one (check 2
+    passed). Heat check: 57 of 71 significant HSP70-family genes up with
+    heat in seawater-injected oysters, 30 up and 30 down in
+    inhibitor-injected oysters. Curator decision (Steven Roberts,
+    2026-12-05): keep the registration, mark qc_status failed, remove the
+    primary flag, do not harmonize or pool. Workflow manifests, reports and
+    QC tables are archived in data/studies/IOCAS2026_ERK_HEAT_RNASEQ/.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1244231"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1244231"
