@@ -217,7 +217,8 @@ assemblies:
     verified: "2026-10-17"
     notes: >-
       GenBank-only (GCA_) assembly: NCBI has not annotated this species, so
-      there are no NCBI Gene records and no RefSeq reference bundle. The
+      there are no NCBI Gene records. aree fetch-reference bundles it by the
+      GenBank route (rna_from_genomic transcripts, tx2gene on locus tags). The
       authors' annotation (58,540 genes, 64,639 proteins, locus tags MCOR_<n>)
       is the only gene model set, and the crosswalk is built from it by the
       GFF route with a recorded DIAMOND search against Swiss-Prot. Not in the
