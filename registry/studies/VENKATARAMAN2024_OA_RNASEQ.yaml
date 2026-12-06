@@ -13,6 +13,23 @@
 # Registered and claimed for Klone 2026-12-05 (PR #162). Comparisons, sexes
 # and contrast direction are those of the WGBS study, prespecified there and
 # kept here so the two assays can be linked comparison by comparison.
+#
+# RUN AND QC (Klone, 2026-12-05). All 26 libraries quantified with Salmon
+# against GCF_053477285.1; QC tables in data/studies/VENKATARAMAN2024_OA_RNASEQ/
+# (replicate_dispersion_qc.tsv, rrna_fraction_qc.tsv, library_quality_pca.tsv).
+# Replicate dispersion passes in every group (median 0.071-0.269, far above
+# the 0.005 floor): these are distinct wild animals. Mapping is 48-62% for
+# female gonad but 20-37% for male sperm; rRNA is 0.4-2.5% of quantified
+# reads except control male S64M (43.5%), which still has 5.0 M non-rRNA
+# reads after the rRNA genes are dropped. Male PC1 (75% of variance)
+# separates S64M (control) and S59M (exposed), the two male libraries with
+# ~35% mapping, from the rest; one sits in each group, so it does not
+# confound the contrast. No library excluded. qc_status passed_with_warnings.
+#
+# RESULT. Female: 36 genes at padj < 0.05 (15 up, 21 down at elevated pCO2),
+# most driven by 2-3 animals. Male: 21 (14 up, 7 down), led by genes that
+# are on/off by group (see limitations 7-8). The paper reported no DEGs in
+# either sex with HISAT2/StringTie/ballgown on FPKM.
 
 study_id: VENKATARAMAN2024_OA_RNASEQ
 simulated: false
@@ -47,8 +64,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 26 RNA-seq runs are public in ENA/SRA under PRJNA1089235 (first public 2024-03-24). One BioSample per oyster, carrying sex, exposure (control / exposed), tissue (gonad) and collection_date (2018-05). Tank IDs are not in the deposit. The authors' processed outputs (ballgown/StringTie) are in their code repository (paper ref. 78), not in a public archive; AREE does not use them. Sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "in_progress"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 # ---------------------------------------------------------------------------
 # Comparisons, prespecified 2026-12-05 before any data were downloaded, and
@@ -86,7 +103,7 @@ comparisons:
     sample_size: 16
     biological_replicates: 8
     meta_analysis_primary: true
-    results_file: null
+    results_file: "data/studies/VENKATARAMAN2024_OA_RNASEQ/VENKATARAMAN2024_OA_RNASEQ_female_gonad_elevated_vs_control_dge_standardized.tsv"
 
   - comparison_id: "male_sperm_elevated_vs_control"
     tissue: "gonad"
@@ -105,7 +122,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 10
     biological_replicates: 4
-    results_file: null
+    results_file: "data/studies/VENKATARAMAN2024_OA_RNASEQ/VENKATARAMAN2024_OA_RNASEQ_male_sperm_elevated_vs_control_dge_standardized.tsv"
 
 quality_flags:
   - raw_data_available
@@ -131,7 +148,24 @@ limitations: >
   aligned with HISAT2 to GCF_002022765.2 and tested FPKM with ballgown,
   reporting no DEGs in either sex and one differentially expressed
   transcript in females (LOC111134855, old annotation). Gene identifiers
-  therefore differ from the paper's.
+  therefore differ from the paper's. (7) This reanalysis finds 36 female
+  and 21 male genes at padj < 0.05 where the paper found none. Most female
+  hits are carried by 2-3 animals (e.g. LOC111112352, padj 0.0004, is high
+  only in control S39F and S16F; a group including LOC111133796,
+  SLC23A2-like, is high only in exposed S35F, S29F and S77F), consistent
+  with the paper's finding of increased expression variability rather than
+  consistent shifts; treat them as weak, animal-dependent evidence. (8) The
+  strongest male hits are presence/absence by group, not graded changes:
+  LOC144624682 has 0 reads in all 4 control males and 157-832 in all 6
+  exposed; LOC144625052, LOC111118537 (histone H4) and LOC144625132 show
+  the reverse. With 4 vs 6 wild animals this pattern is more plausibly
+  genetic (presence/absence variation is common in C. virginica) than a
+  pCO2 response, and the very large log2 fold changes (up to |24|) should
+  not be pooled as effect sizes without that caveat. (9) Male sperm
+  libraries map at only 20-37% (female gonad 48-62%), and S64M and S59M,
+  one per group, map at ~35% and drive male PC1 (75% of variance),
+  possibly from more gonad tissue in the sperm sample; S64M is also 43.5%
+  rRNA. No library was excluded.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -154,7 +188,20 @@ provenance:
     pipeline (fastp, HISAT2 v2.1.0, StringTie, ballgown on FPKM, p and q <
     0.05) are from the paper's Methods (PMC full text). rRNA exclusion list:
     `scripts/list_genes_by_biotype.py --biotype rRNA` on the bundle's
-    genomic.gtf (176 genes, all in tx2gene.tsv).
+    genomic.gtf (176 genes, all in tx2gene.tsv). Run on Klone 2026-12-05:
+    FASTQ fetched from ENA with MD5 checks (job 43875244, 52 of 52 files
+    verified), both comparisons with the AREE RNA-seq workflow and
+    run/klone.config (job 43875245); 15 of the 176 rRNA genes had reads and
+    were dropped before DESeq2 (0.8-2.5% of counts per female library,
+    0.4-43.5% per male library). QC after the run, before harmonizing:
+    scripts/check_replicate_dispersion.py (all groups pass), per-library
+    mapping and rRNA share, per-sex PCA on log CPM of the 500 most variable
+    non-rRNA genes. Curator decisions (Steven Roberts, 2026-12-05):
+    qc_status passed_with_warnings; no library excluded (S64M and S59M are
+    PCA outliers, one per group, with enough non-rRNA reads); the male
+    presence/absence genes are kept and flagged in limitation (8) rather
+    than removed, since removing contradictory or awkward findings is not
+    AREE practice.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1089235"
     - "https://doi.org/10.1093/eep/dvae018"
