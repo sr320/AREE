@@ -1,0 +1,104 @@
+{
+  "study_id": "DEWIT2018_OA_SHELL_TIMECOURSE",
+  "bioproject": "PRJNA306408",
+  "date_generated": "2026-12-05",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA306408&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "omega",
+    "hpf"
+  ],
+  "n_runs": 51,
+  "n_samples": 51,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "group_sizes": {
+    "C_06": 4,
+    "C_10": 4,
+    "C_12": 4,
+    "C_14": 4,
+    "C_16": 3,
+    "C_18": 4,
+    "NA_00": 4,
+    "T_06": 4,
+    "T_10": 4,
+    "T_12": 4,
+    "T_14": 4,
+    "T_16": 4,
+    "T_18": 4
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 59514987412,
+  "fastq_sources": {
+    "fastq_ftp": 51,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/DEWIT2018_OA_SHELL_TIMECOURSE/samplesheet.tsv": "8d58f4be41b529eb7fba701b37db4b5ba5b8be7bc01a83c611a1900d2f0aed58",
+    "data/studies/DEWIT2018_OA_SHELL_TIMECOURSE/fastq_manifest.tsv": "5388ef347efb20a2a619552bca9b669da1e917b46a81723918da84bcec89f725"
+  },
+  "run_labels": {
+    "field": "sample_alias",
+    "pattern": "(?P<culture>NET[13])_(?P<hpf>\\d\\d)(?P<omega>[CT]?)(?P<jar>[AB])",
+    "labels": {
+      "SRR6150957": "NET1_18TB",
+      "SRR6150958": "NET3_16CB",
+      "SRR6150959": "NET3_16TA",
+      "SRR6150960": "NET3_14TA",
+      "SRR6150961": "NET3_14TB",
+      "SRR6150962": "NET3_14CA",
+      "SRR6150963": "NET3_14CB",
+      "SRR6150964": "NET3_12TA",
+      "SRR6150965": "NET3_12TB",
+      "SRR6150966": "NET3_12CA",
+      "SRR6150967": "NET3_12CB",
+      "SRR6150968": "NET1_06TB",
+      "SRR6150969": "NET1_10CA",
+      "SRR6150970": "NET1_10CB",
+      "SRR6150971": "NET1_10TA",
+      "SRR6150972": "NET1_10TB",
+      "SRR6150973": "NET1_12CA",
+      "SRR6150974": "NET1_12CB",
+      "SRR6150975": "NET1_12TA",
+      "SRR6150976": "NET1_12TB",
+      "SRR6150977": "NET1_14CA",
+      "SRR6150978": "NET3_10CA",
+      "SRR6150979": "NET3_10CB",
+      "SRR6150980": "NET3_06TA",
+      "SRR6150981": "NET3_06TB",
+      "SRR6150982": "NET3_06CA",
+      "SRR6150983": "NET3_06CB",
+      "SRR6150984": "NET3_00A",
+      "SRR6150985": "NET3_00B",
+      "SRR6150986": "NET3_10TA",
+      "SRR6150987": "NET3_10TB",
+      "SRR6150988": "NET1_14TA",
+      "SRR6150989": "NET1_14CB",
+      "SRR6150990": "NET1_16CA",
+      "SRR6150991": "NET1_14TB",
+      "SRR6150992": "NET1_16TA",
+      "SRR6150993": "NET1_16CB",
+      "SRR6150994": "NET1_18CA",
+      "SRR6150995": "NET1_16TB",
+      "SRR6150996": "NET1_18TA",
+      "SRR6150997": "NET1_18CB",
+      "SRR6150998": "NET1_06CA",
+      "SRR6150999": "NET1_00B",
+      "SRR6151000": "NET1_00A",
+      "SRR6151001": "NET3_18TB",
+      "SRR6151002": "NET3_18TA",
+      "SRR6151003": "NET3_18CB",
+      "SRR6151004": "NET3_18CA",
+      "SRR6151005": "NET3_16TB",
+      "SRR6151006": "NET1_06TA",
+      "SRR6151007": "NET1_06CB"
+    }
+  }
+}
