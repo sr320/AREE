@@ -118,6 +118,8 @@ comparisons:
     biological_replicates: 3
     results_file: "data/studies/OUC2022_VPARA_CHALLENGE/OUC2022_VPARA_CHALLENGE_vparahaemolyticus_12h_vs_0h_digestive_gland_dge_standardized.tsv"
     meta_analysis_primary: false
+    exclude_from_meta_analysis:
+      reason: "The prespecified primary failed QC and no comparison was promoted after results were seen (limitation 8), so no contrast from this study pools."
   - comparison_id: "vparahaemolyticus_24h_vs_0h_digestive_gland"
     tissue: "digestive_gland"
     life_stage: "adult"
@@ -137,6 +139,8 @@ comparisons:
     biological_replicates: 3
     results_file: "data/studies/OUC2022_VPARA_CHALLENGE/OUC2022_VPARA_CHALLENGE_vparahaemolyticus_24h_vs_0h_digestive_gland_dge_standardized.tsv"
     meta_analysis_primary: false
+    exclude_from_meta_analysis:
+      reason: "The prespecified primary failed QC and no comparison was promoted after results were seen (limitation 8), so no contrast from this study pools."
   - comparison_id: "vparahaemolyticus_12h_vs_0h_mantle"
     tissue: "mantle"
     life_stage: "adult"
@@ -156,6 +160,8 @@ comparisons:
     biological_replicates: 3
     results_file: "data/studies/OUC2022_VPARA_CHALLENGE/OUC2022_VPARA_CHALLENGE_vparahaemolyticus_12h_vs_0h_mantle_dge_standardized.tsv"
     meta_analysis_primary: false
+    exclude_from_meta_analysis:
+      reason: "The prespecified primary failed QC and no comparison was promoted after results were seen (limitation 8), so no contrast from this study pools."
   - comparison_id: "vparahaemolyticus_24h_vs_0h_mantle"
     tissue: "mantle"
     life_stage: "adult"
@@ -175,6 +181,8 @@ comparisons:
     biological_replicates: 3
     results_file: "data/studies/OUC2022_VPARA_CHALLENGE/OUC2022_VPARA_CHALLENGE_vparahaemolyticus_24h_vs_0h_mantle_dge_standardized.tsv"
     meta_analysis_primary: false
+    exclude_from_meta_analysis:
+      reason: "The prespecified primary failed QC and no comparison was promoted after results were seen (limitation 8), so no contrast from this study pools."
 
 quality_flags:
   - raw_data_available
