@@ -30,6 +30,27 @@
 # natural (field) infections; 0-dose animals are field-infected only, and
 # family 90 controls gained two orders of magnitude in load over the
 # experiment. "Control" here means not injected.
+#
+# RUN AND QC (Klone, 2026-12-06). Fetch job 43882310 (122 FASTQ, 317 GB, every
+# file MD5-checked against ENA) and run job 43882311: Salmon against
+# GCF_053477285.1 on all 61 libraries, then DESeq2 per comparison (exposure
+# responses ~ family + condition). Mapping 56.7-84.9% (median 79.6%); rRNA
+# 0.3-9.0% of quantified reads (poly-A libraries, so no gene exclusion);
+# every one of the 16 family x dose groups passes the replicate-dispersion
+# check (median 0.030-0.181); no library is a PCA outlier (|z| > 3 on PCs
+# 1-3, none correlated with depth or mapping rate). PC1 (35%) separates
+# family 90 from the others and controls from injected oysters. No library
+# excluded.
+#
+# RESULT (padj < 0.05, genes): tolerant vs sensitive 1,421 at 10^8 and 1,087
+# among controls (338 shared, all same sign); 91-93% have both tolerant
+# families above (or below) both sensitive families; about 8% are
+# presence/absence-like (one family at < 0.5 CPM in every oyster). Exposure
+# responses are large: 9,213 genes in the sensitive and 7,602 in the
+# tolerant families, 5,568 shared (5,565 same sign). Paper reproduction:
+# family 84 vs 90 gives 3,156 genes (paper 1,820 transcripts) and 89 vs 90
+# gives 2,474 (paper 2,446); as in the paper, most hits have |log2FC| > 1
+# (92%, 97%) and more are up than down in the tolerant family.
 
 study_id: PROESTOU2023_DERMO_TOLERANCE
 simulated: false
@@ -64,8 +85,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 61 runs are public in ENA/SRA under PRJNA894694. The paper's DESeq2 tables (Supplementary Material S4, against CLC transcripts on C_virginica-3.0) were not used. design.tsv parses family and dose from the BioSample titles and checks them against the attributes; phenotype_group comes from the paper. Survival and per-animal parasite loads are not in the deposit. Sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "in_progress"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 # ---------------------------------------------------------------------------
 # Comparisons, prespecified 2026-12-05 before any read was downloaded.
@@ -116,7 +137,7 @@ comparisons:
     sample_size: 16
     biological_replicates: 8
     meta_analysis_primary: true   # the dose that separates the phenotypes; the paper's DE dose
-    results_file: null
+    results_file: "data/studies/PROESTOU2023_DERMO_TOLERANCE/PROESTOU2023_DERMO_TOLERANCE_tolerant_vs_sensitive_d8_dge_standardized.tsv"
 
   - comparison_id: "tolerant_vs_sensitive_control"
     tissue: "mantle"
@@ -136,7 +157,7 @@ comparisons:
     sample_size: 12
     biological_replicates: 6
     meta_analysis_primary: true
-    results_file: null
+    results_file: "data/studies/PROESTOU2023_DERMO_TOLERANCE/PROESTOU2023_DERMO_TOLERANCE_tolerant_vs_sensitive_control_dge_standardized.tsv"
 
   - comparison_id: "sensitive_d8_vs_control"
     tissue: "mantle"
@@ -156,7 +177,7 @@ comparisons:
     sample_size: 14
     biological_replicates: 6
     meta_analysis_primary: true   # sensitive group's response
-    results_file: null
+    results_file: "data/studies/PROESTOU2023_DERMO_TOLERANCE/PROESTOU2023_DERMO_TOLERANCE_sensitive_d8_vs_control_dge_standardized.tsv"
 
   - comparison_id: "tolerant_d8_vs_control"
     tissue: "mantle"
@@ -175,7 +196,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 14
     biological_replicates: 6
-    results_file: null
+    results_file: "data/studies/PROESTOU2023_DERMO_TOLERANCE/PROESTOU2023_DERMO_TOLERANCE_tolerant_d8_vs_control_dge_standardized.tsv"
 
   - comparison_id: "f084_vs_f090_d8"
     tissue: "mantle"
@@ -194,7 +215,7 @@ comparisons:
     contrast_type: "phenotype_difference_under_exposure"
     sample_size: 8
     biological_replicates: 4
-    results_file: null
+    results_file: "data/studies/PROESTOU2023_DERMO_TOLERANCE/PROESTOU2023_DERMO_TOLERANCE_f084_vs_f090_d8_dge_standardized.tsv"
 
   - comparison_id: "f089_vs_f090_d8"
     tissue: "mantle"
@@ -213,7 +234,7 @@ comparisons:
     contrast_type: "phenotype_difference_under_exposure"
     sample_size: 8
     biological_replicates: 4
-    results_file: null
+    results_file: "data/studies/PROESTOU2023_DERMO_TOLERANCE/PROESTOU2023_DERMO_TOLERANCE_f089_vs_f090_d8_dge_standardized.tsv"
 
 quality_flags:
   - raw_data_available
@@ -244,7 +265,21 @@ limitations: >
   and counts differ from the paper's. (8) Same laboratory, institution and
   challenge protocol as PROESTOU2020_DERMO_FAM, but a different year class
   and different families: cross-study agreement is replication across
-  families, not across laboratories.
+  families, not across laboratories. (9) Family 84 vs 90 gives 3,156 DE
+  genes against the paper's 1,820 DE transcripts (89 vs 90: 2,474 vs
+  2,446); with different quantification, reference and unit of test the
+  counts are not expected to match, and the direction pattern does (most
+  hits |log2FC| > 1, more up than down in the tolerant family). (10) About
+  8% of the tolerant-vs-sensitive genes are presence/absence-like, zero in
+  every oyster of at least one family: C. virginica carries extensive gene
+  presence/absence variation, so these are more likely family genotype
+  than regulated expression, and 338 genes differ in the same direction
+  among non-injected controls as at 10^8, i.e. a baseline family
+  difference rather than a challenge response. (11) The exposure responses
+  (7,602-9,213 genes) are large and mostly shared between the tolerant and
+  sensitive families; they compare injected with field-infected oysters,
+  include the injection itself, and are disease-context evidence, not
+  resilience evidence.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -268,6 +303,17 @@ provenance:
     10^6 and 10^7 groups (33 libraries) are quantified with the rest but
     enter no prespecified comparison: the paper found their loads did not
     differ and the dose that separates survival is 10^8.
+    Run 2026-12-06 on Klone (fetch job 43882310, run job 43882311; FASTQ and
+    work directory on /gscratch/srlab because scrubbed was 99% full), results
+    harvested with run/harvest.sh. QC before harmonizing:
+    replicate_dispersion_qc.tsv (scripts/check_replicate_dispersion.py, all
+    16 groups pass), rrna_fraction_qc.tsv and library_quality_pca.tsv
+    (rRNA genes from GCF_053477285.1-RS_2025_12_rRNA.txt, the list built for
+    VENKATARAMAN2024_OA_RNASEQ on the same annotation; PCA on the 500 most
+    variable non-rRNA genes over all 61 libraries). No library excluded;
+    curator decision: the lowest mapping rate (C-104, 56.7%) still gives 13.4M
+    quantified reads and C-104 is not a PCA outlier, so it is kept. qc_status
+    passed_with_warnings for the family-level replication and low n.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA894694"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA894694"

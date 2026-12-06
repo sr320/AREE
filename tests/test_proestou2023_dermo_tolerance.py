@@ -139,3 +139,104 @@ def test_config_defaults_to_the_primary():
     assert "comparison_id = 'tolerant_vs_sensitive_d8'" in text
     assert "control_level   = 'F090_d8,F120_d8'" in text
     assert "treatment_level = 'F084_d8,F089_d8'" in text
+
+
+# ---------------------------------------------------------------------------
+# Results of the Klone run (2026-12-06) and the QC applied before harmonizing.
+# ---------------------------------------------------------------------------
+# comparison: (genes with a padj after independent filtering, padj < 0.05,
+#              of which up in the treatment arm)
+DGE_EXPECTED = {
+    "tolerant_vs_sensitive_d8": (30078, 1421, 752),
+    "tolerant_vs_sensitive_control": (29635, 1087, 586),
+    "sensitive_d8_vs_control": (28736, 9213, 4829),
+    "tolerant_d8_vs_control": (27831, 7602, 3874),
+    "f084_vs_f090_d8": (26418, 3156, 2062),
+    "f089_vs_f090_d8": (27167, 2474, 1412),
+}
+
+
+def _dge(comparison_id):
+    return _rows(STUDY_DIR / f"{STUDY_ID}_{comparison_id}_dge_standardized.tsv")
+
+
+def _significant(rows):
+    return {r["gene_id"]: float(r["log2FoldChange"]) for r in rows
+            if r["padj"] not in ("", "NA", "nan") and float(r["padj"]) < 0.05}
+
+
+def test_qc_status_and_results_files(study):
+    assert study["qc_status"] == "passed_with_warnings"
+    assert study["analysis_status"] == "harmonized"
+    for c in study["comparisons"]:
+        expected = f"data/studies/{STUDY_ID}/{STUDY_ID}_{c['comparison_id']}_dge_standardized.tsv"
+        assert c["results_file"] == expected
+        assert (STUDY_DIR.parent.parent.parent / expected).exists()
+    assert "presence/absence" in study["limitations"]
+    assert "1,820" in study["limitations"]
+    assert "No library excluded" in study["provenance"]["curation_notes"]
+
+
+@pytest.mark.parametrize("comparison_id", sorted(DGE_EXPECTED))
+def test_dge_counts(comparison_id):
+    rows = _dge(comparison_id)
+    tested = [r for r in rows if r["padj"] not in ("", "NA", "nan")]
+    sig = _significant(rows)
+    up = sum(v > 0 for v in sig.values())
+    assert (len(tested), len(sig), up) == DGE_EXPECTED[comparison_id]
+
+
+def test_paper_reproduction_pattern():
+    """As in the paper: most hits |log2FC| > 1, more up than down in the tolerant family."""
+    for cid in ("f084_vs_f090_d8", "f089_vs_f090_d8"):
+        sig = _significant(_dge(cid))
+        assert sum(abs(v) > 1 for v in sig.values()) / len(sig) > 0.9
+        assert sum(v > 0 for v in sig.values()) > sum(v < 0 for v in sig.values())
+
+
+def test_baseline_family_difference_is_shared_with_challenge():
+    d8 = _significant(_dge("tolerant_vs_sensitive_d8"))
+    ctl = _significant(_dge("tolerant_vs_sensitive_control"))
+    shared = set(d8) & set(ctl)
+    assert len(shared) == 338
+    assert all((d8[g] > 0) == (ctl[g] > 0) for g in shared)
+
+
+@pytest.mark.parametrize("comparison_id", sorted(EXPECTED))
+def test_the_committed_runs_are_the_ones_registered(comparison_id):
+    manifest = json.loads((STUDY_DIR / f"{STUDY_ID}_{comparison_id}_workflow_manifest.json").read_text())
+    control, treatment, cov, _, _ = EXPECTED[comparison_id]
+    params = manifest["parameters"]
+    assert params["single_end"] is False and params["tag_seq"] is False
+    assert params["control_levels"] == control.split(",")
+    assert params["treatment_levels"] == treatment.split(",")
+    assert not params.get("exclude_samples")
+    design = manifest["deseq2_design"]
+    n = sum(TABLE1[x] for x in (control + "," + treatment).split(","))
+    assert design["n_libraries_or_units"] == n
+    if cov:
+        assert design["design"] == "~family + condition"
+        assert design["covariates_used"] == ["family"]
+        assert design["residual_df"] == n - 3
+    else:
+        assert design["design"] == "~condition"
+        assert design["residual_df"] == n - 2
+    assert not design.get("exclude_genes")   # poly-A libraries
+    assert all(f.get("matches_bundle_provenance", True) for f in manifest["reference"]["files"])
+    assert manifest["warnings"] == []
+
+
+def test_dispersion_passes_in_every_group():
+    rows = _rows(STUDY_DIR / "replicate_dispersion_qc.tsv")
+    assert {r["condition"] for r in rows} == set(TABLE1)
+    assert all(r["passes"] == "True" and float(r["median_dispersion"]) > 0.025 for r in rows)
+
+
+def test_library_qc_tables_cover_every_library_without_exclusion(samplesheet):
+    rrna = _rows(STUDY_DIR / "rrna_fraction_qc.tsv")
+    assert {r["run_accession"] for r in rrna} == {r["run_accession"] for r in samplesheet}
+    assert all(r["excluded"] == "False" for r in rrna)
+    assert all(55 < float(r["percent_mapped"]) < 90 for r in rrna)
+    assert all(float(r["percent_rrna_of_quantified"]) < 10 for r in rrna)
+    pca = _rows(STUDY_DIR / "library_quality_pca.tsv")
+    assert {r["sample_id"] for r in pca} == {r["sample_id"] for r in rrna}
