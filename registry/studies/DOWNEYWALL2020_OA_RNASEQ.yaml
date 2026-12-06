@@ -1,71 +1,176 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# RNA-seq of adult eastern oyster (Crassostrea virginica) mantle edge after 9
+# or 80 days at control (~580 uatm) or high (~2,800 uatm) pCO2: the AE17
+# exposure of Downey-Wall et al. 2020, Frontiers in Marine Science 7:566419
+# (Lotterhos lab, Northeastern University). BioProject PRJNA594029 also
+# holds MBD-BS libraries of the same oysters (23 of the 24), claimed as
+# DOWNEYWALL2020_OA_MBDBS under the BioProject; this study is claimed under
+# the SRA study accession SRP235205, as VENKATARAMAN2024_OA_RNASEQ was.
+# Found in a fresh ENA screen of C. virginica projects (2026-12-06); not in
+# docs/candidate_studies.md.
+#
+# DESIGN. Each BioSample carries pCO2 (500 or 2600 uatm, nominal), Exposure_Day
+# (9 or 80), isolate (oyster ID) and tissue (Mantle : Edge). Tank, shelf and
+# collection site are not deposited; design.tsv takes them from the authors'
+# AE17_metadata_ExperimentalExposureSamples_Simple.csv (GitHub
+# epigeneticstoocean/AE17_Cvirginica_MolecularResponse, commit bf3a14e on
+# the default branch 2022_erratum), joined on isolate. The authors' pCO2
+# targets (400 / 2800) and time points agree with the deposit for all 24
+# oysters. 2 pCO2 levels x 2 days x 6 oysters.
+#
+# EXPOSURE (paper Methods, read 2026-12-06). Wild adults (shell length 9.7
+# +/- 2.4 cm) from three intertidal sites in Plum Island Sound, MA, collected
+# April 2017; 33 days acclimation at control pCO2 and 17 C, then 80 days at
+# ~580 (control), ~1,000 (moderate) or ~2,800 uatm (high OA, calcite
+# undersaturated), with temperature raised to 19.5 C on days 39-51 for a
+# companion study. Blocked randomized design: two blocks of three 42-l
+# aquaria per treatment (6 per treatment), 12 oysters per aquarium, 4 from
+# each site. Only control and high OA were sequenced, at days 9 and 80.
+#
+# REPLICATION. The sequenced oysters come one per aquarium in every cell
+# except control day 80 (two from tank 5, none from tank 1): 6 oysters from
+# 6 tanks per cell (5 tanks for control day 80). Oysters are therefore close
+# to tank-level replicates. Shelf is nested in treatment (shelves 1-2
+# control, 4 and 6 high OA). Site (Ipswich, Rowley, Rowley2) is spread over
+# every cell and is not fitted, as in the authors' model.
 
 study_id: DOWNEYWALL2020_OA_RNASEQ
 simulated: false
 
 accessions:
-  doi: null
-  bioproject: null
+  doi: "10.3389/fmars.2020.566419"
+  bioproject: "PRJNA594029"
   geo: null
-  sra: "SRP235205"
-  ena: null
+  sra: "SRP235205 (RNA-Seq subset: 24 runs, SRR10609394-SRR10609440, interleaved with the 23 Bisulfite-Seq runs)"
+  ena: "PRJNA594029"
   proteomexchange: null
-  other: null
+  other: "bioRxiv 10.1101/2020.06.05.136424; Dryad 10.5061/dryad.8cz8w9gnk. Not indexed in PubMed. BioProject and SRA study shared with DOWNEYWALL2020_OA_MBDBS (MBD-BS of the same oysters)."
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
-species: "Crassostrea gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+citation: "Downey-Wall AM, Cameron LP, Ford BM, McNally EM, Venkataraman YR, Roberts SB, Ries JB, Lotterhos KE (2020). Ocean Acidification Induces Subtle Shifts in Gene Expression and DNA Methylation in Mantle Tissue of the Eastern Oyster (Crassostrea virginica). Frontiers in Marine Science 7:566419. https://doi.org/10.3389/fmars.2020.566419"
+
+species: "Crassostrea virginica"
+strain_or_population: "Wild adults from three intertidal sites within 8 km in Plum Island Sound, MA, USA (Ipswich, Rowley, Rowley2 in the authors' metadata); shell length 9.70 +/- 2.4 cm. Not a selected line."
+
+# As for the other C. virginica studies, AREE uses its current reference. The
+# authors aligned with STAR to GCA_002022765.4 (C_virginica-3.0) and counted
+# with RSEM.
+genome_assembly: "GCF_053477285.1"
+annotation_version: "GCF_053477285.1-RS_2025_12"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "Illumina HiSeq 3000, 150 bp paired-end; TruSeq Stranded mRNA (poly-A). 24 libraries, 36-45 M read pairs each; 147.7 GB FASTQ reported by ENA."
 
 data_availability:
-  raw_data_available: false
+  raw_data_available: true
   processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 24 RNA-seq runs are public in ENA/SRA under PRJNA594029 (first public 2020-05-26). One BioSample per oyster with pCO2, Exposure_Day, isolate and tissue. Tank, shelf and site come from the authors' GitHub metadata (design.tsv). The authors' RSEM count matrices and per-oyster EPF pH and calcification are on GitHub and Dryad; AREE does not use the counts. Sequence data are not committed."
 
 qc_status: "not_started"
-analysis_status: "not_started"
+analysis_status: "in_progress"
 
+# ---------------------------------------------------------------------------
+# Comparisons, prespecified 2026-12-06 before any read was downloaded.
+#
+# condition = pco2group_day (control_d9, control_d80, oa_d9, oa_d80). High OA
+# is the treatment level, so a positive log2 fold change means higher
+# expression at high pCO2. Each day is its own contrast; the primary is day
+# 80, the longer exposure, at which EPF pH and calcification were lower under
+# OA (paper Results). The two share contrast type and so never pool.
+#
+# Phenotype: exposure only. EPF pH and calcification were measured on these
+# oysters, but each comparison contrasts pCO2 levels, not animals that
+# differ in tolerance, so as in VENKATARAMAN2024_OA_RNASEQ the comparisons
+# are acidification_tolerance / not_applicable / exposure_only.
+# ---------------------------------------------------------------------------
 comparisons:
-  - comparison_id: "comp1"
-    tissue: "gill"
+  - comparison_id: "oa_vs_control_d80"
+    tissue: "mantle"
     life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
-    stressor_standardized: "temperature"
-    exposure_intensity: null
-    exposure_duration: null
-    exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
-    phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
+    stressor_original: "80 days at high OA (target 2,800 uatm pCO2; measured 2728.6 +/- 128.0, calcite undersaturated) vs control (target ~580; measured 579.1 +/- 16.5) in flow-through aquaria at 17 C (19.5 C on days 39-51), after 33 days acclimation at control pCO2"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pCO2 2728.6 +/- 128.0 vs 579.1 +/- 16.5 uatm (mean +/- SEM)"
+    exposure_duration: "80 days"
+    exposure_timing: "adult; sampled at day 80 of exposure (August 2017)"
+    control_condition: "Adults at control pCO2, mantle edge at day 80 (sample-sheet level control_d80); 6 oysters from 5 tanks"
+    treatment_condition: "Adults at high pCO2, mantle edge at day 80 (sample-sheet level oa_d80); 6 oysters from 6 tanks"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
     phenotype_unit: null
-    resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
+    resilience_classification: "exposure_only"
     contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
+    sample_size: 12
+    biological_replicates: 6
+    meta_analysis_primary: true   # longer exposure; EPF pH and calcification lower under OA
     results_file: null
 
-quality_flags: []
-limitations: null
+  - comparison_id: "oa_vs_control_d9"
+    tissue: "mantle"
+    life_stage: "adult"
+    stressor_original: "9 days at high OA (target 2,800 uatm pCO2) vs control (~580) in flow-through aquaria at 17 C, after 33 days acclimation at control pCO2"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pCO2 2728.6 +/- 128.0 vs 579.1 +/- 16.5 uatm (mean +/- SEM over the experiment)"
+    exposure_duration: "9 days"
+    exposure_timing: "adult; sampled at day 9 of exposure (June 2017)"
+    control_condition: "Adults at control pCO2, mantle edge at day 9 (sample-sheet level control_d9); 6 oysters from 6 tanks"
+    treatment_condition: "Adults at high pCO2, mantle edge at day 9 (sample-sheet level oa_d9); 6 oysters from 6 tanks"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 12
+    biological_replicates: 6
+    results_file: null
+
+quality_flags:
+  - raw_data_available
+
+limitations: >
+  (1) No resilience phenotype is contrasted: both comparisons describe the
+  mantle expression response to high pCO2, not tolerance of it. EPF pH and
+  calcification of these oysters are in the authors' data and could support
+  a later phenotype-linked analysis. (2) Wild adults from three sites; site
+  is spread over every cell but not fitted. (3) Shelf is nested in
+  treatment and control day 80 has two oysters from one tank, so tank and
+  shelf effects cannot be fully separated from pCO2. (4) Day-80 oysters
+  also went through the 19.5 C period (days 39-51). (5) AREE quantifies
+  with Salmon against GCF_053477285.1 and tests genes with DESeq2; the
+  authors used STAR and RSEM on GCA_002022765.4 and limma with treatment,
+  time and their interaction, reporting no gene DE by treatment at FDR <=
+  0.05 and |log2FC| >= 2 (treatment R2 0.051 in a multivariate test), so
+  gene identifiers and counts differ from the paper's. (6) The paper
+  dropped one control day-80 RNA library as an outlier (not identified in
+  the text read); AREE runs all 24 and decides exclusions from its own QC.
+  (7) Same laboratory group as VENKATARAMAN2024_OA_RNASEQ/WGBS, but a
+  different experiment (2017, 80 days, mantle vs 2018, 30 days, gonad).
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-12-06"
-  curation_notes: null
-  source_links: []
+  curation_notes: >
+    Claimed for Klone with `aree start-study --accession SRP235205
+    --study-id DOWNEYWALL2020_OA_RNASEQ --machine Klone` (draft PR #166);
+    the MBD-BS libraries are claimed separately as DOWNEYWALL2020_OA_MBDBS
+    under PRJNA594029 (draft PR #167). design.tsv from the authors'
+    AE17_metadata_ExperimentalExposureSamples_Simple.csv at commit bf3a14e
+    (pCO2 400 -> control, 2800 -> oa; Timepoint -> day; tankID, shelf,
+    pop -> site), joined on isolate. Sample sheet and FASTQ manifest from
+    live ENA metadata with `aree fetch-samplesheet --bioproject PRJNA594029
+    --study DOWNEYWALL2020_OA_RNASEQ --library-strategy RNA-Seq
+    --design-table data/studies/DOWNEYWALL2020_OA_RNASEQ/design.tsv
+    --design-join isolate --condition-attribute pco2_group
+    --condition-attribute day --attribute pCO2 --attribute Exposure_Day
+    --attribute tank_id --attribute shelf --attribute site --attribute
+    tissue --attribute collection_date`: 24 runs, 6 per group, every
+    deposited pCO2 and Exposure_Day agreeing with the authors' metadata.
+    Exposure design and the authors' pipeline from the paper's Methods
+    (Frontiers full text, 2026-12-06); the Results numbers quoted in the
+    limitations were read from a summary of the page and should be checked
+    against the PDF before they are relied on. The comparisons and the
+    primary were fixed before any FASTQ was downloaded.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA594029"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA594029"
+    - "https://doi.org/10.3389/fmars.2020.566419"
+    - "https://github.com/epigeneticstoocean/AE17_Cvirginica_MolecularResponse"
