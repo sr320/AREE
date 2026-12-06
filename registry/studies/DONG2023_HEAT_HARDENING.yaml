@@ -1,71 +1,124 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# FIRST MYTILUS CORUSCUS STUDY: HEAT-HARDENED VS WILD GILL, claimed
+# 2026-12-06 on Pori from docs/candidate_studies_mussels_clams.md. First run
+# against the MCOR1.1 GenBank-route reference bundle (PR #168).
+#
+# PUBLICATION: Dong Z, Li H, Wang Y, ... Qi P, Guo B (2023) Sci Total Environ
+# 903:165785 (PMID 37499827), matched by title wording, submitter (Zhenyu
+# Dong, Zhejiang Ocean University) and the BioProject description. Only the
+# abstract was read. It reports that heat-hardening raised thermotolerance in
+# physiological experiments, 2,935 DEGs, enrichment of Toll-like receptor
+# signalling and arachidonic acid metabolism, and up-regulated HSP70 and CYP2
+# family members. The hardening regime, recovery time before sampling, and
+# whether "wild" mussels were also held in the laboratory come from the
+# methods, which were not read; those fields are null or marked assumed.
+#
+# DESIGN AS DEPOSITED (ENA run report and BioSamples, checked 2026-12-06).
+# 6 BioSamples (SAMN34176850-SAMN34176855), one run each, aliases H1-H3
+# (isolate "The heat-harden Mytilus coruscus No.<n>") and W1-W3 ("The wild
+# Mytilus coruscus No.<n>"). Paired-end BGISEQ-500, 21.4-21.5 M read pairs
+# per run, 13.7 GB FASTQ. Gill, adult, age "2.5" (unit not stated), temp
+# "18 C" for all six, Zhoushan, collected 2022-12-01. One BioSample per
+# isolate number, so each library is taken to be one mussel; the replicate
+# dispersion check after quantification tests that.
+#
+# SAME COLLECTION AS ZJOU2023_HEAT? ZJOU2023_HEAT (PRJNA954971) was deposited
+# as M. galloprovincialis by the same collector, same place and same date
+# (Zhoushan, 2022-12-01, Zhenyu Dong). Two species from one collection is
+# possible, but at curation the mitochondrial reads of this study are checked
+# against M. coruscus, and the overlap is recorded either way.
+#
+# RELATION TO PRJNA1510489. That project (heat hardening, control vs hardened
+# at recovery days 1-11) is from the same group (He et al. 2026 Mar
+# Biotechnol 28(6)). It is a later, separate experiment with its own animals;
+# whether the two can be counted as independent studies is decided when it is
+# registered.
+#
+# ONE COMPARISON, PRESPECIFIED 2026-12-06, BEFORE ANY DATA WERE DOWNLOADED.
+#   heat_hardened_vs_wild_gill: H vs W (3 vs 3), DESeq2 ~condition,
+#   meta_analysis_primary. Hardening was done to the animals, so the contrast
+#   is an exposure_response (docs/contrast_types.md, rule 1), not a baseline
+#   difference by origin, even though both arms were apparently sampled at
+#   18 C. The hardened group's higher thermotolerance was measured at the
+#   group level in the paper, so the comparison is classified as resilience
+#   evidence with direction increase, flagged ambiguous_phenotype_definition
+#   because no sequenced mussel was scored.
+# ---------------------------------------------------------------------------
 
 study_id: DONG2023_HEAT_HARDENING
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.1016/j.scitotenv.2023.165785"
   bioproject: "PRJNA955399"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR24174392-SRR24174397 (6 runs)"
+  ena: "PRJNA955399"
   proteomexchange: null
-  other: null
+  other: "PMID:37499827; BioSamples SAMN34176850-SAMN34176855"
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
-species: "Crassostrea gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+citation: "Dong Z, Li H, Wang Y, Lin S, Guo F, Zhao J, Yao R, Zhu L, Wang W, Buttino I, Qi P, Guo B (2023). Transcriptome profiling reveals the strategy of thermal tolerance enhancement caused by heat-hardening in Mytilus coruscus. Science of the Total Environment 903:165785. https://doi.org/10.1016/j.scitotenv.2023.165785"
+
+species: "Mytilus coruscus"
+strain_or_population: "Zhoushan, Zhejiang, China; collected 2022-12-01 by Zhenyu Dong (BioSample collected_by). Wild or farmed origin, size and sex not deposited; age '2.5', unit not stated."
+
+genome_assembly: "MCOR1.1"
+annotation_version: "GenBank annotation submitted by Ningbo University"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "BGISEQ-500 (DNBSEQ), paired-end 150 bp; 13.7 GB FASTQ reported by ENA for the 6 runs, 21.4-21.5 M read pairs per run."
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 6 runs are public in ENA/SRA under PRJNA955399. No count matrix or DE table was deposited and the paper is not open access. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
+qc_status: "in_progress"
+analysis_status: "in_progress"
 
 comparisons:
-  - comparison_id: "comp1"
+  - comparison_id: "heat_hardened_vs_wild_gill"
     tissue: "gill"
     life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
+    stressor_original: "Heat-hardening (prior brief exposure to temperatures above the optimum; regime not deposited and the methods were not read); BioSamples deposited with temp 18 C for both groups."
     stressor_standardized: "temperature"
     exposure_intensity: null
     exposure_duration: null
-    exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
+    exposure_timing: "Sampled after hardening; recovery time before sampling not deposited"
+    control_condition: "Wild (not heat-hardened) mussels, BioSamples W1-W3, deposited temp 18 C."
+    treatment_condition: "Heat-hardened mussels, BioSamples H1-H3, deposited temp 18 C."
     phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
-    phenotype_unit: null
+    phenotype_direction: "increase"
+    phenotype_unit: "thermotolerance enhancement reported at the group level in the abstract; not linked to the sequenced animals"
     resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
     contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
+    sample_size: 6
+    biological_replicates: 3
     results_file: null
+    meta_analysis_primary: true
 
-quality_flags: []
-limitations: null
+quality_flags:
+  - raw_data_available
+  - low_replication
+  - single_timepoint
+  - ambiguous_phenotype_definition
+
+limitations: >
+  Registered before download; completed at curation. (1) Only the abstract
+  was read: the hardening regime, recovery period and the holding history of
+  the wild group are unknown. (2) 3 mussels per group, one library each.
+  (3) The thermotolerance increase is a group-level result from the paper; no
+  sequenced animal was scored. (4) First study against the MCOR1.1 GenBank
+  annotation (authors' gene models, locus tags MCOR_<n>); gene IDs harmonize
+  through the GFF-route crosswalk, where only 9,877 of 58,540 genes have a
+  Swiss-Prot hit.
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-12-06"
-  curation_notes: null
-  source_links: []
+  curation_notes: "Sample sheet from `aree fetch-samplesheet --bioproject PRJNA955399 --label-field sample_alias --label-pattern '(?P<group>[HW])(?P<replicate>[123])' --condition-attribute group --attribute tissue --attribute isolate --attribute dev_stage --attribute temp`; condition H = heat-hardened, W = wild. Comparison prespecified 2026-12-06 before download."
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA955399"
+    - "https://pubmed.ncbi.nlm.nih.gov/37499827/"
+    - "https://doi.org/10.1016/j.scitotenv.2023.165785"
