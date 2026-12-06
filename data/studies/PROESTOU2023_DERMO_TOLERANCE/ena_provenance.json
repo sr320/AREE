@@ -1,0 +1,56 @@
+{
+  "study_id": "PROESTOU2023_DERMO_TOLERANCE",
+  "bioproject": "PRJNA894694",
+  "date_generated": "2026-12-05",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA894694&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "family",
+    "dose"
+  ],
+  "n_runs": 61,
+  "n_samples": 61,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "F084_ctl": 3,
+    "F084_d6": 4,
+    "F084_d7": 4,
+    "F084_d8": 4,
+    "F089_ctl": 3,
+    "F089_d6": 4,
+    "F089_d7": 5,
+    "F089_d8": 4,
+    "F090_ctl": 3,
+    "F090_d6": 4,
+    "F090_d7": 4,
+    "F090_d8": 4,
+    "F120_ctl": 3,
+    "F120_d6": 4,
+    "F120_d7": 4,
+    "F120_d8": 4
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 339657728965,
+  "fastq_sources": {
+    "fastq_ftp": 61,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/PROESTOU2023_DERMO_TOLERANCE/samplesheet.tsv": "1a804ce5320c335c062d9cf3e77bbb9cba48d4c19260e24db394c2cff7aab78a",
+    "data/studies/PROESTOU2023_DERMO_TOLERANCE/fastq_manifest.tsv": "5aec283178249d90255874a0fc3274a4aa0af9610415e157e496b803f1a3b1f0"
+  },
+  "design_table": {
+    "path": "data/studies/PROESTOU2023_DERMO_TOLERANCE/design.tsv",
+    "sha256": "64845510bce67f06acf122fca1549d90184b6f43758e493084e1607dc40479e4",
+    "join_attribute": "_alias",
+    "source": "Parsed from each BioSample's title (dose, family) and its breed and Treatment attributes (ENA, 2026-12-05), cross-checked against each other and the alias prefix (A=084, B=089, C=090, I=120); phenotype_group from Proestou et al. 2023 Results 3.1 (84, 89 tolerant; 90, 120 sensitive)"
+  }
+}
