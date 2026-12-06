@@ -1,0 +1,5 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+ERK_0	3	ERK-0-1,ERK-0-2,ERK-0-3	7365	0.00021	False
+ERK_12	3	ERK-12-1,ERK-12-2,ERK-12-3	7113	-2e-05	False
+SW_0	3	SW-0-1,SW-0-2,SW-0-3	6959	-3e-05	False
+SW_12	3	SW-12-1,SW-12-2,SW-12-3	6975	0.00021	False
