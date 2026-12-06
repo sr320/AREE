@@ -1,0 +1,2 @@
+comparison_id	genes_tested	genes_padj_lt_0_05	pct_de	n_higher_at_15C	n_higher_at_25C	padj_lt_0_05_and_abs_lfc_gt_1	paper_degs_padj_lt_0_05_abs_lfc_gt_1
+cold_15c_vs_25c_spat	29934	18042	60.3	9162	8880	8889	8627

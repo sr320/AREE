@@ -1,0 +1,47 @@
+{
+  "study_id": "LI2023_COLD_GROWTH_SPAT",
+  "bioproject": "PRJNA951908",
+  "date_generated": "2026-12-05",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA951908&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "growth"
+  ],
+  "n_runs": 6,
+  "n_samples": 6,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "NG": 3,
+    "SG": 3
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 54187516733,
+  "fastq_sources": {
+    "fastq_ftp": 6,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/LI2023_COLD_GROWTH_SPAT/samplesheet.tsv": "04676306b2c1abaa09140c86367d745e7d9a35b04b911dbabc2ae606636a6c47",
+    "data/studies/LI2023_COLD_GROWTH_SPAT/fastq_manifest.tsv": "fb18deea2b81063c9f0b7fef98ab4e0b57322af92094448cfeba65cb4e60b92e"
+  },
+  "run_labels": {
+    "field": "sample_alias",
+    "pattern": "(?P<temp_group>C|T)(?P<replicate>[123])-(?P<growth>NG|SG)-RNAseq",
+    "labels": {
+      "SRR24058831": "T3-SG-RNAseq",
+      "SRR24058832": "T2-SG-RNAseq",
+      "SRR24058833": "T1-SG-RNAseq",
+      "SRR24058834": "C3-NG-RNAseq",
+      "SRR24058835": "C2-NG-RNAseq",
+      "SRR24058836": "C1-NG-RNAseq"
+    }
+  }
+}
