@@ -55,8 +55,30 @@
 #       (GTF transcript_biotype "rRNA"; paper 1.0-7.5%) and PCA, per library.
 #       No library is excluded without a curator decision recorded in
 #       curation_notes.
-qc_status: "not_started"
-analysis_status: "not_started"
+#
+# QC FAILED (Hete, 2026-12-06; curator decision recorded in curation_notes).
+# The labels are right: check (1) agrees for all four gene families, and
+# 8,889 genes at padj < 0.05 and |log2FC| > 1 reproduce the paper's 8,627.
+# But the replicates are not independent. SG dispersion is under the 0.005
+# floor (0.00457; NG 0.00636), libraries correlate at r 0.988-0.997 within a
+# temperature vs 0.872-0.924 between, and the expressed-SNP check
+# (genotype_check/) finds that libraries of one temperature differ in allele
+# fraction only 1.18-1.30x as much as two libraries of one RNA would, while
+# libraries of different temperatures differ 1.60-1.96x, also at SNPs in
+# genes that are not DE (233 sites: within 0.84-1.44x, between 1.67-2.65x),
+# so the between-temperature difference is genetic, not allele-specific
+# expression. Each temperature's three libraries therefore come from one
+# pool (technical replicates, or splits of one container's spat): effective
+# n = 1 per temperature, DESeq2 standard errors and p-values rest on
+# technical variation only, and NOTHING from this study is harmonized or
+# pooled. Tables: data/studies/LI2023_COLD_GROWTH_SPAT/ de_share.tsv,
+# label_check.tsv, replicate_dispersion_qc.tsv, library_correlation_qc.tsv,
+# pca_qc.tsv, rrna_fraction_qc.tsv, genotype_check/.
+#
+# analysis_status is in_progress because the workflow ran; it is halted at QC,
+# not awaiting harmonization.
+qc_status: "failed"
+analysis_status: "in_progress"
 
 study_id: LI2023_COLD_GROWTH_SPAT
 simulated: false
@@ -117,17 +139,20 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    meta_analysis_primary: true
+    # meta_analysis_primary removed after QC failed (it was true): the
+    # comparison enters no pool.
     results_file: null
 
 quality_flags:
   - raw_data_available
   - single_timepoint
+  - low_replication   # nominal 3 libraries per temperature; effective n = 1 (genotype check, QC failed)
 
 limitations: >
   (1) Three libraries per temperature; the number of spat per library and
-  whether each library is one replicate container are not stated, so
-  libraries are probably pools and the effective replicate is the container.
+  whether each library is one replicate container are not stated; the
+  genotype check shows each temperature's libraries come from one pool, so
+  the effective n is 1 per temperature (QC failed).
   (2) Whole-body RNA from spat that differ two-fold in size after 10 days:
   tissue composition and developmental progress are confounded with
   temperature, and genes tracking size or stage cannot be separated from the
@@ -152,6 +177,29 @@ provenance:
     config/LI2023_COLD_GROWTH_SPAT.config). Life stage set to spat (paper:
     2 mm spat) rather than the deposit's "larvae". The comparison, the label
     check and the QC rules were fixed before any FASTQ was downloaded.
+
+    REANALYSIS AND QC DECISION (Hete, 2026-12-06): the 6 runs were staged
+    from the Monarch mirror with ENA MD5s verified, and the AREE RNA-seq
+    workflow (raw_reanalysis, GCF_963853765.1-RS_2024_06; fastp 1.3.6,
+    Salmon 2.3.4, tximport 1.30.0, DESeq2 1.42.1, FastQC 0.12.1) ran
+    cold_15c_vs_25c_spat in 2 h 57 min. Library QC: Salmon mapping 55.6-62.9%
+    at 25 C and 40.9-42.7% at 15 C; rRNA 2.1-7.9% of quantified reads at
+    25 C and 6.9-15.3% at 15 C (both differences track temperature); no
+    library excluded. Label check passed (fatty acid synthase 1/1,
+    stearoyl-CoA desaturase 2/2 and sequestosome-1 1/1 higher at 15 C;
+    calmodulin 20 of 30 higher at 25 C). 18,042 of 29,934 genes (60.3%) at
+    padj < 0.05. scripts/check_replicate_dispersion.py: NG 0.00636 (pass),
+    SG 0.00457 (fail). Expressed-SNP check (genotype_check/, scripts
+    adapted from WANG2024_HEAT_GILL: first 3 M read pairs per library on
+    the most expressed transcript of the 400 most expressed genes, minimap2
+    2.31, samtools/bcftools 1.25; 4,919 biallelic SNPs with depth >= 30 in
+    all six libraries): within-temperature allele-fraction differences are
+    1.18-1.30x read-sampling noise, between temperatures 1.60-1.96x, and the
+    gap holds at SNPs in non-DE genes. Curator decision (Steven Roberts,
+    2026-12-06): effective n = 1 per temperature; keep the registration,
+    mark qc_status failed, remove the primary flag, do not harmonize or
+    pool. Workflow manifest, report and QC tables are archived in
+    data/studies/LI2023_COLD_GROWTH_SPAT/.
   source_links:
     - "https://doi.org/10.1186/s12864-023-09543-7"
     - "https://pmc.ncbi.nlm.nih.gov/articles/PMC10416452/"
