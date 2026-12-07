@@ -1,0 +1,212 @@
+# FIRST MYTILUS CORUSCUS STUDY: HEAT-HARDENED VS WILD GILL, claimed
+# 2026-12-06 on Pori from docs/candidate_studies_mussels_clams.md. First run
+# against the MCOR1.1 GenBank-route reference bundle (PR #168).
+#
+# PUBLICATION: Dong Z, Li H, Wang Y, ... Qi P, Guo B (2023) Sci Total Environ
+# 903:165785 (PMID 37499827), matched by title wording, submitter (Zhenyu
+# Dong, Zhejiang Ocean University) and the BioProject description. Only the
+# abstract was read. It reports that heat-hardening raised thermotolerance in
+# physiological experiments, 2,935 DEGs, enrichment of Toll-like receptor
+# signalling and arachidonic acid metabolism, and up-regulated HSP70 and CYP2
+# family members. The hardening regime, recovery time before sampling, and
+# whether "wild" mussels were also held in the laboratory come from the
+# methods, which were not read; those fields are null or marked assumed.
+#
+# DESIGN AS DEPOSITED (ENA run report and BioSamples, checked 2026-12-06).
+# 6 BioSamples (SAMN34176850-SAMN34176855), one run each, aliases H1-H3
+# (isolate "The heat-harden Mytilus coruscus No.<n>") and W1-W3 ("The wild
+# Mytilus coruscus No.<n>"). Paired-end BGISEQ-500, 21.4-21.5 M read pairs
+# per run, 13.7 GB FASTQ. Gill, adult, age "2.5" (unit not stated), temp
+# "18 C" for all six, Zhoushan, collected 2022-12-01. One BioSample per
+# isolate number, so each library is taken to be one mussel; the replicate
+# dispersion check after quantification tests that.
+#
+# SAME COLLECTION AS ZJOU2023_HEAT? ZJOU2023_HEAT (PRJNA954971) was deposited
+# as M. galloprovincialis by the same collector, same place and same date
+# (Zhoushan, 2022-12-01, Zhenyu Dong). Two species from one collection is
+# possible, but at curation the mitochondrial reads of this study are checked
+# against M. coruscus, and the overlap is recorded either way.
+#
+# RELATION TO PRJNA1510489. That project (heat hardening, control vs hardened
+# at recovery days 1-11) is from the same group (He et al. 2026 Mar
+# Biotechnol 28(6)). It is a later, separate experiment with its own animals;
+# whether the two can be counted as independent studies is decided when it is
+# registered.
+#
+# ONE COMPARISON, PRESPECIFIED 2026-12-06, BEFORE ANY DATA WERE DOWNLOADED.
+#   heat_hardened_vs_wild_gill: H vs W (3 vs 3), DESeq2 ~condition,
+#   meta_analysis_primary. Hardening was done to the animals, so the contrast
+#   is an exposure_response (docs/contrast_types.md, rule 1), not a baseline
+#   difference by origin, even though both arms were apparently sampled at
+#   18 C. The hardened group's higher thermotolerance was measured at the
+#   group level in the paper, so the comparison is classified as resilience
+#   evidence with direction increase, flagged ambiguous_phenotype_definition
+#   because no sequenced mussel was scored.
+#
+# RESULTS (reanalysed on Pori 2026-12-06/07, DESeq2 ~condition, 3 hardened vs
+# 3 wild mussels, MCOR1.1 GenBank-route transcriptome):
+#   28,793 genes tested, all resolved exactly through mcoru_gene_id_crosswalk
+#   (gene_id = the authors' locus tag). 529 at padj < 0.05, 277 higher and
+#   252 lower in hardened mussels; 863 at padj < 0.1. The paper reports
+#   2,935 DEGs from its own pipeline and thresholds, which were not read.
+#   Only 164 of the 529 have a Swiss-Prot-based description. The abstract's
+#   pathways are barely visible at padj < 0.05: one HSP70-family gene, an
+#   HSPA12A-like one rather than an inducible HSP70 (MCOR_38965, up); one
+#   TLR4-like gene (MCOR_13678, up); two cytochrome P450s, the CYP2C29-like
+#   one (CYP2 family, as in the abstract) up and a CYP27C1-like one down;
+#   and five phospholipase genes (two up, three down).
+#   103 significant genes have |log2FC| > 5, and 33 are on/off (below 1
+#   normalized count in every mussel of one arm, at least 5 in every mussel
+#   of the other). Each mussel lacks 1,456-1,938 genes that another mussel
+#   expresses at >= 20 normalized counts, as expected from the extensive
+#   gene presence/absence variation of Mytilus genomes; with 3 animals per
+#   arm such genes can split by arm by chance (limitation 5).
+#   QC. Salmon mapped 50.7-54.7% of read pairs (10.9-11.7 M per mussel).
+#   Replicate dispersion passes (H 0.041, W 0.088; median per-gene over
+#   ~2,450 well-expressed genes), so each library behaves as one animal.
+#   PCA of the 2,000 most variable genes: PC1 (27.5%) puts the three
+#   hardened mussels together (21 to 32) and the wild ones apart (-70, -11,
+#   6), the W3 mussel being the outlier; spearman correlations between
+#   mussels are 0.28-0.51 with no arm structure beyond PC1.
+#   SPECIES. Mitochondrial 25-mers in the first 400,000 reads: every mussel
+#   is M. coruscus-type (384,233-534,091 coruscus-specific hits against
+#   77-136 galloprovincialis-specific). The same check on 200,000 reads of
+#   two ZJOU2023_HEAT runs (SRR24150741 mantle, SRR24150747 gill) gives the
+#   reverse (6,212 and 6,787 coruscus-specific against 400,894 and 257,027
+#   galloprovincialis-specific), so the two deposits sampled different
+#   species from one collection, as deposited, and neither is mislabelled.
+#   FIRST GENBANK-ROUTE RUN. The first run (2026-12-06) tested only 4,507
+#   genes: the DESeq2 step cut transcript ids at the first dot, merging all
+#   genes on a scaffold. Fixed in #172 (ids kept whole when cutting would
+#   merge genes); the committed results are from the rerun of 2026-12-07.
+# ---------------------------------------------------------------------------
+
+study_id: DONG2023_HEAT_HARDENING
+simulated: false
+
+accessions:
+  doi: "10.1016/j.scitotenv.2023.165785"
+  bioproject: "PRJNA955399"
+  geo: null
+  sra: "SRR24174392-SRR24174397 (6 runs)"
+  ena: "PRJNA955399"
+  proteomexchange: null
+  other: "PMID:37499827; BioSamples SAMN34176850-SAMN34176855"
+
+citation: "Dong Z, Li H, Wang Y, Lin S, Guo F, Zhao J, Yao R, Zhu L, Wang W, Buttino I, Qi P, Guo B (2023). Transcriptome profiling reveals the strategy of thermal tolerance enhancement caused by heat-hardening in Mytilus coruscus. Science of the Total Environment 903:165785. https://doi.org/10.1016/j.scitotenv.2023.165785"
+
+species: "Mytilus coruscus"
+strain_or_population: "Zhoushan, Zhejiang, China; collected 2022-12-01 by Zhenyu Dong (BioSample collected_by). Wild or farmed origin, size and sex not deposited; age '2.5', unit not stated."
+
+genome_assembly: "MCOR1.1"
+annotation_version: "GenBank annotation submitted by Ningbo University"
+
+assay_type: ["rnaseq"]
+analysis_mode: "raw_reanalysis"
+platform: "BGISEQ-500 (DNBSEQ), paired-end 150 bp; 13.7 GB FASTQ reported by ENA for the 6 runs, 21.4-21.5 M read pairs per run."
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 6 runs are public in ENA/SRA under PRJNA955399. No count matrix or DE table was deposited and the paper is not open access. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
+
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
+
+comparisons:
+  - comparison_id: "heat_hardened_vs_wild_gill"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Heat-hardening (prior brief exposure to temperatures above the optimum; regime not deposited and the methods were not read); BioSamples deposited with temp 18 C for both groups."
+    stressor_standardized: "temperature"
+    exposure_intensity: null
+    exposure_duration: null
+    exposure_timing: "Sampled after hardening; recovery time before sampling not deposited"
+    control_condition: "Wild (not heat-hardened) mussels, BioSamples W1-W3, deposited temp 18 C."
+    treatment_condition: "Heat-hardened mussels, BioSamples H1-H3, deposited temp 18 C."
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "increase"
+    phenotype_unit: "thermotolerance enhancement reported at the group level in the abstract; not linked to the sequenced animals"
+    resilience_classification: "resilience"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: "data/studies/DONG2023_HEAT_HARDENING/DONG2023_HEAT_HARDENING_heat_hardened_vs_wild_gill_dge_standardized.tsv"
+    meta_analysis_primary: true
+
+quality_flags:
+  - raw_data_available
+  - low_replication
+  - single_timepoint
+  - ambiguous_phenotype_definition
+
+limitations: >
+  (1) Only the abstract was read: the hardening regime, the recovery period
+  before sampling and the holding history of the wild group are unknown.
+  "Wild" may mean field-collected animals not held alongside the hardened
+  ones, in which case the contrast also carries any effect of laboratory
+  holding. (2) 3 mussels per arm, one library each; dispersion confirms
+  individual animals, but power is low and the wild arm is more variable
+  (W3 is a PC1 outlier). (3) The thermotolerance increase is a group-level
+  result from the paper; no sequenced animal was scored, hence
+  ambiguous_phenotype_definition. (4) First study against the MCOR1.1
+  GenBank annotation: gene IDs are the authors' locus tags and only 9,877 of
+  58,540 genes (164 of the 529 significant) have a Swiss-Prot-based
+  description. M. coruscus is not yet in an orthogroup run, so this
+  evidence cannot pool with other species. (5) Gene presence/absence
+  variation: 103 significant genes have |log2FC| > 5 and 33 are on/off
+  between arms. These may reflect which mussels carry a gene rather than how
+  it is regulated; their effect sizes should not be read as expression
+  changes. (6) Effect sizes are unshrunken DESeq2 log2 fold changes, as for
+  every AREE RNA-seq study. (7) The paper reports 2,935 DEGs; this
+  reanalysis finds 529 at padj < 0.05 with the AREE pipeline. The
+  difference is not explained, since the paper's methods were not read.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-12-06"
+  curation_notes: >
+    Claimed on Pori with `aree start-study --accession PRJNA955399 --study-id
+    DONG2023_HEAT_HARDENING` (draft PR #170). Sample sheet and FASTQ manifest
+    generated with `aree fetch-samplesheet --bioproject PRJNA955399 --study
+    DONG2023_HEAT_HARDENING --label-field sample_alias --label-pattern
+    '(?P<group>[HW])(?P<replicate>[123])' --condition-attribute group
+    --attribute tissue --attribute isolate --attribute dev_stage --attribute
+    temp`; condition H = heat-hardened, W = wild.
+    LABEL CHECK: each alias H1-H3 / W1-W3 matches its BioSample isolate ("The
+    heat-harden Mytilus coruscus No.<n>" / "The wild Mytilus coruscus
+    No.<n>"), one run per BioSample, tissue Gill, dev_stage adult, temp 18 C,
+    collected 2022-12-01 for all six.
+    MAPPING: tissue gill; life_stage adult (deposited); stressor temperature;
+    phenotype thermal_tolerance, direction increase, resilience,
+    exposure_response (hardening was done to the animals).
+    PRIMARY COMPARISON prespecified on 2026-12-06 before any data were
+    downloaded (see header).
+    REFERENCE: MCOR1.1 (GCA_011752425.2) bundled with `aree fetch-reference
+    --assembly GCA_011752425.2` by the GenBank route (PR #168); Salmon index
+    built at the first run and saved beside the bundle on /Volumes/ST5/aree.
+    DOWNLOAD: all 6 paired-end runs fetched from NCBI SRA with fastq-dump in
+    two streams, 13:29 to 22:23 on 2026-12-06, each on the first attempt;
+    read counts match the SRA run report and SHA-256s are in
+    fastq_ncbi_provenance.tsv.
+    REANALYSIS: workflows/rnaseq with config/DONG2023_HEAT_HARDENING.config,
+    paired-end full-length path (Salmon, tximport length offsets), DESeq2
+    ~condition, 6 libraries, residual df 4. The first run (22:51 on
+    2026-12-06) merged genes by scaffold (see RESULTS); after #172 the
+    comparison was rerun, finishing 05:11 on 2026-12-07, with transcript ids
+    kept whole (design JSON transcript_version_stripped false) and no
+    manifest warnings. Those are the committed results.
+    QC: replicate dispersion passes in both arms (replicate_dispersion_qc.tsv);
+    Salmon mapping, mitochondrial share and type per library are in
+    library_composition_qc.tsv. All six mussels are M. coruscus by
+    mitochondrial k-mers, so species_assignment_unverified is not set.
+    qc_status passed_with_warnings (low replication, presence/absence
+    genes).
+    HARMONIZED: results_file set; `aree harmonize --study
+    DONG2023_HEAT_HARDENING` on 2026-12-07, 28,793 evidence records, all
+    mapping_confidence exact.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA955399"
+    - "https://pubmed.ncbi.nlm.nih.gov/37499827/"
+    - "https://doi.org/10.1016/j.scitotenv.2023.165785"
