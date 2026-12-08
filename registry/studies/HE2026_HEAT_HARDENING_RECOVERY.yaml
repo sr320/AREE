@@ -1,71 +1,187 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# SECOND MYTILUS CORUSCUS STUDY: HEAT-HARDENING RECOVERY TIME COURSE,
+# claimed 2026-12-08 on Pori after DONG2023_HEAT_HARDENING (#170), against the
+# same MCOR1.1 GenBank-route bundle.
+#
+# PUBLICATION: He W, Fu J, Wang Y, Zheng P, Chen Y, Peng Z, Wu X, Wang W, Guo B
+# (2026) Mar Biotechnol 28(6), doi 10.1007/s10126-026-10735-x (PMID 43102673),
+# matched by title, submitter (Wenjin He, Zhejiang Ocean University) and the
+# BioProject description. Only the abstract was read. After heat hardening the
+# Arrhenius breakpoint temperature (ABT) rose and then fell over about 5 days;
+# ammonia excretion peaked on day 9 and SOD stayed above control on days 7 and
+# 9; 1,052 lncRNAs changed during formation and maintenance of hardening. The
+# hardening regime, the control's handling and the library preparation come
+# from the methods, which were not read.
+#
+# DESIGN AS DEPOSITED (ENA run report and BioSamples, checked 2026-12-08).
+# 24 BioSamples (SAMN62308912-SAMN62308935), one run each, aliases
+# D<day>_<rep>_<C|T> for recovery days 1, 3, 7 and 11, 3 controls (C) and 3
+# hardened (T) per day. Gill, Zhejiang, collected 2025-11-30 (one date for
+# all), Illumina NovaSeq X Plus. One BioSample per mussel label, so each
+# library is taken to be one mussel; the dispersion check tests that.
+#   MIXED LIBRARIES IN EACH RUN. Every SRA run interleaves 151 bp read pairs
+#   with 75 bp single reads from another lane that carry the QIAseq miRNA
+#   adapter (AACTGTAGGCACCATCAAT; 145,581 of the first 150,000 single reads
+#   of SRR40183419): the study's small-RNA library. ENA lists them as a third,
+#   unpaired FASTQ (about 280 MB per run), and fetch-samplesheet left it out
+#   of the manifest. Downloads use fastq-dump --split-3, keep only the pairs,
+#   and record and discard the single reads
+#   (~/aree-data/fetch_ncbi_verified_split3.sh).
+#
+# RELATION TO DONG2023_HEAT_HARDENING. Same lab, same species and tissue, but
+# a different experiment (2025 vs 2022 collection, its own animals), so the
+# two count as independent studies. DONG2023 compares hardened with "wild"
+# mussels at one unstated time point; this study has time-matched controls.
+#
+# FOUR COMPARISONS, PRESPECIFIED 2026-12-08, BEFORE ANY DATA WERE DOWNLOADED.
+#   Hardened vs control at each recovery day (3 vs 3), DESeq2 ~condition,
+#   each against its own day's control. hardened_vs_control_day1_gill is
+#   meta_analysis_primary: day 1 is the earliest point and lies inside the
+#   ~5-day window in which the abstract reports raised ABT. Days 1 and 3 are
+#   classified resilience / thermal_tolerance increase (group-level ABT, so
+#   ambiguous_phenotype_definition). Days 7 and 11 come after ABT has fallen
+#   back, so they are exposure_only with direction not_applicable: they record
+#   what persists after hardening, not a tolerance difference.
+# ---------------------------------------------------------------------------
 
 study_id: HE2026_HEAT_HARDENING_RECOVERY
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.1007/s10126-026-10735-x"
   bioproject: "PRJNA1510489"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR40183410-SRR40183433 (24 runs)"
+  ena: "PRJNA1510489"
   proteomexchange: null
-  other: null
+  other: "PMID:43102673; BioSamples SAMN62308912-SAMN62308935"
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
-species: "Crassostrea gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+citation: "He W, Fu J, Wang Y, Zheng P, Chen Y, Peng Z, Wu X, Wang W, Guo B (2026). Molecular Mechanisms of Non-coding RNAs Involved in the Maintenance of Heat-hardening in the Thick-shelled Mussel Mytilus coruscus. Marine Biotechnology 28(6). https://doi.org/10.1007/s10126-026-10735-x"
+
+species: "Mytilus coruscus"
+strain_or_population: "Zhejiang, China; collected 2025-11-30 (BioSample collection_date). Origin, size, sex and age not deposited."
+
+genome_assembly: "MCOR1.1"
+annotation_version: "GenBank annotation submitted by Ningbo University"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq X Plus, paired-end 151 bp (plus interleaved 75 bp single-end miRNA reads, not used); 64.8 GB FASTQ reported by ENA for the 48 paired files, 40.7-52.4 M spots per run."
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw FASTQ for all 24 runs are public in ENA/SRA under PRJNA1510489. No count matrix or DE table was deposited and the paper is not open access. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
+qc_status: "in_progress"
+analysis_status: "in_progress"
 
 comparisons:
-  - comparison_id: "comp1"
+  - comparison_id: "hardened_vs_control_day1_gill"
     tissue: "gill"
     life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
+    stressor_original: "Heat hardening (27 C, 3 h per day for 5 days in the group's earlier study, Wang et al. 2025; the regime of this experiment comes from its methods, which were not read), then recovery; gill sampled on recovery day 1 (BioSamples D1_1-3_T)."
     stressor_standardized: "temperature"
     exposure_intensity: null
     exposure_duration: null
-    exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
+    exposure_timing: "Recovery day 1 after heat hardening"
+    control_condition: "Control (not hardened) mussels sampled on day 1 (BioSamples D1_1-3_C)."
+    treatment_condition: "Heat-hardened mussels sampled on recovery day 1 (BioSamples D1_1-3_T)."
     phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
-    phenotype_unit: null
+    phenotype_direction: "increase"
+    phenotype_unit: "Arrhenius breakpoint temperature (ABT) of heart rate, raised after hardening for about 5 days (abstract); group level, not measured on the sequenced animals"
     resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
     contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
+    sample_size: 6
+    biological_replicates: 3
     results_file: null
+    meta_analysis_primary: true
+  - comparison_id: "hardened_vs_control_day3_gill"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Heat hardening (27 C, 3 h per day for 5 days in the group's earlier study, Wang et al. 2025; the regime of this experiment comes from its methods, which were not read), then recovery; gill sampled on recovery day 3 (BioSamples D3_1-3_T)."
+    stressor_standardized: "temperature"
+    exposure_intensity: null
+    exposure_duration: null
+    exposure_timing: "Recovery day 3 after heat hardening"
+    control_condition: "Control (not hardened) mussels sampled on day 3 (BioSamples D3_1-3_C)."
+    treatment_condition: "Heat-hardened mussels sampled on recovery day 3 (BioSamples D3_1-3_T)."
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "increase"
+    phenotype_unit: "Arrhenius breakpoint temperature (ABT) of heart rate, raised after hardening for about 5 days (abstract); group level, not measured on the sequenced animals"
+    resilience_classification: "resilience"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+    meta_analysis_primary: false
+  - comparison_id: "hardened_vs_control_day7_gill"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Heat hardening (27 C, 3 h per day for 5 days in the group's earlier study, Wang et al. 2025; the regime of this experiment comes from its methods, which were not read), then recovery; gill sampled on recovery day 7 (BioSamples D7_1-3_T)."
+    stressor_standardized: "temperature"
+    exposure_intensity: null
+    exposure_duration: null
+    exposure_timing: "Recovery day 7 after heat hardening"
+    control_condition: "Control (not hardened) mussels sampled on day 7 (BioSamples D7_1-3_C)."
+    treatment_condition: "Heat-hardened mussels sampled on recovery day 7 (BioSamples D7_1-3_T)."
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "ABT back near control after about 5 days (abstract), so no tolerance difference is claimed at this time point"
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+    meta_analysis_primary: false
+  - comparison_id: "hardened_vs_control_day11_gill"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Heat hardening (27 C, 3 h per day for 5 days in the group's earlier study, Wang et al. 2025; the regime of this experiment comes from its methods, which were not read), then recovery; gill sampled on recovery day 11 (BioSamples D11_1-3_T)."
+    stressor_standardized: "temperature"
+    exposure_intensity: null
+    exposure_duration: null
+    exposure_timing: "Recovery day 11 after heat hardening"
+    control_condition: "Control (not hardened) mussels sampled on day 11 (BioSamples D11_1-3_C)."
+    treatment_condition: "Heat-hardened mussels sampled on recovery day 11 (BioSamples D11_1-3_T)."
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "ABT back near control after about 5 days (abstract), so no tolerance difference is claimed at this time point"
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+    meta_analysis_primary: false
 
-quality_flags: []
-limitations: null
+quality_flags:
+  - raw_data_available
+  - low_replication
+  - ambiguous_phenotype_definition
+
+limitations: >
+  Registered before download; completed at curation. (1) Only the abstract
+  was read: the hardening regime, control handling and library preparation
+  are unknown. (2) 3 mussels per group, one library each. (3) The ABT rise is
+  a group-level result from the paper; no sequenced animal was scored.
+  (4) Each SRA run mixes the mRNA/lncRNA pairs with miRNA single reads; only
+  the pairs are used. (5) Gene IDs are MCOR1.1 locus tags harmonized through
+  the GFF-route crosswalk (9,877 of 58,540 genes have a Swiss-Prot hit), and
+  M. coruscus is not yet in an orthogroup run.
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-12-08"
-  curation_notes: null
-  source_links: []
+  curation_notes: >
+    Claimed on Pori with `aree start-study --accession PRJNA1510489 --study-id
+    HE2026_HEAT_HARDENING_RECOVERY` (draft PR #173). Sample sheet and FASTQ
+    manifest from `aree fetch-samplesheet --bioproject PRJNA1510489 --study
+    HE2026_HEAT_HARDENING_RECOVERY --label-field sample_alias --label-pattern
+    'D(?P<day>\d+)_(?P<replicate>[123])_(?P<arm>[CT])' --condition-attribute
+    day --condition-attribute arm --attribute tissue --attribute
+    collection_date`; condition <day>_<C|T>. Comparisons prespecified
+    2026-12-08 before download.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1510489"
+    - "https://pubmed.ncbi.nlm.nih.gov/43102673/"
+    - "https://doi.org/10.1007/s10126-026-10735-x"
