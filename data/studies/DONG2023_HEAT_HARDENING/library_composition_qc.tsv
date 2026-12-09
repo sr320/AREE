@@ -1,0 +1,12 @@
+# Library composition QC, DONG2023_HEAT_HARDENING, 2026-12-07 on Pori.
+# salmon_* from aux_info/meta_info.json (MCOR1.1 GCA_011752425.2 GenBank-route transcriptome, read pairs).
+# percent_mitochondrial_400k: share of the first 400,000 read-1 sequences sharing a 25-mer (sampled every 5 bp) with the
+# M. coruscus (NC_024733.1) or M. galloprovincialis (NC_006886.1) mitochondrial genome, either strand. *_specific_mt_kmers:
+# 25-mer hits unique to one of the two; mt_type is the larger. Every mussel is M. coruscus-type.
+run_accession	sample_id	condition	salmon_num_processed	salmon_percent_mapped	salmon_mapped_million	percent_mitochondrial_400k	coruscus_specific_mt_kmers	galloprovincialis_specific_mt_kmers	mt_type
+SRR24174392	W3	W	21355629	52.95	11.31	8.2	480774	128	coruscus
+SRR24174393	W2	W	21521276	53.95	11.61	6.3	388323	80	coruscus
+SRR24174394	W1	W	21395216	54.67	11.7	6.2	384233	77	coruscus
+SRR24174395	H3	H	21430938	50.66	10.86	8.7	534091	136	coruscus
+SRR24174396	H2	H	21418394	52.26	11.19	8.0	475998	119	coruscus
+SRR24174397	H1	H	21447000	51.12	10.96	8.0	491427	87	coruscus

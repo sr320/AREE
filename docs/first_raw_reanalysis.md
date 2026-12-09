@@ -311,7 +311,7 @@ HFS+ or APFS, which support the symlinks and permissions Nextflow relies on.
 | `/Volumes/blue-block/aree/reference/<ASSEMBLY>/` | blue-block | Transcriptome, GTF, tx2gene, Salmon index; `data/reference/<ASSEMBLY>` is a symlink here |
 | `results/` | internal APFS | Published outputs, unchanged, so `aree harmonize` relative paths keep working |
 
-The symlinks are gitignored (`data/raw/`, `data/reference/GCF_*/`). Recreate
+The symlinks are gitignored (`data/raw/`, `data/reference/GCF_*/`, `data/reference/GCA_*/`). Recreate
 them on a new machine with:
 
 ```bash

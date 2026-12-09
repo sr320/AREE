@@ -266,3 +266,133 @@ def test_proteins_are_not_fetched_unless_asked(fake_ncbi):
     prov = _fetch(fake_ncbi)
     assert "primary_proteome" not in prov
     assert not (fake_ncbi["dest"] / "protein.faa").exists()
+
+
+# --------------------------------------------------------------------------- #
+# GenBank route: a GCA_ assembly carrying its authors' annotation
+# --------------------------------------------------------------------------- #
+
+GB_ACC = "GCA_000000002.1"
+GB_FOLDER = f"{GB_ACC}_GbAsm1"
+GB_GTF = f"""#gtf-version 2.2
+#!genome-build GbAsm1
+#!genome-build-accession NCBI_Assembly:{GB_ACC}
+ctg1\tEMBL\tgene\t1\t900\t.\t+\t.\tgene_id "TST_1"; transcript_id ""; locus_tag "TST_1";
+ctg1\tEMBL\ttranscript\t1\t900\t.\t+\t.\tgene_id "TST_1"; transcript_id "unassigned_transcript_1"; locus_tag "TST_1";
+ctg1\tEMBL\ttranscript\t1\t800\t.\t+\t.\tgene_id "TST_1"; transcript_id "unassigned_transcript_2"; locus_tag "TST_1";
+ctg2\tEMBL\ttranscript\t1\t500\t.\t-\t.\tgene_id "TST_2"; transcript_id "unassigned_transcript_3"; locus_tag "TST_2";
+"""
+GB_RNA = (">lcl|ctg1_mrna_1 [locus_tag=TST_1] [location=1..900] [gbkey=mRNA]\nACGT\n"
+          ">lcl|ctg1_mrna_2 [locus_tag=TST_1] [location=1..800] [gbkey=mRNA]\nACG\n"
+          ">lcl|ctg2_mrna_3 [locus_tag=TST_2] [location=complement(1..500)] [gbkey=mRNA]\nTTT\n")
+
+
+@pytest.fixture
+def fake_genbank(tmp_path, monkeypatch):
+    """A fake NCBI GenBank folder plus a registered GCA_ assembly with a GFF-route crosswalk."""
+    remote = tmp_path / "ncbi_gb"
+    remote.mkdir()
+    for suffix, text in (("_rna_from_genomic.fna.gz", GB_RNA), ("_genomic.gtf.gz", GB_GTF),
+                         ("_genomic.fna.gz", ">ctg1\nACGT\n>ctg2\nACGT\n")):
+        with gzip.open(remote / f"{GB_FOLDER}{suffix}", "wt") as fh:
+            fh.write(text)
+    md5_text = "".join(f"{_md5(p)}  ./{p.name}\n" for p in sorted(remote.iterdir()))
+    crosswalk = tmp_path / "gb_gene_id_crosswalk.tsv"
+    crosswalk.write_text("# test\ngene_id\tncbi_gene_id\tgene_symbol\nTST_1\t\tABC1\n")
+    record = {
+        "assembly_id": "GbAsm1", "species": "Testus genbankus", "ncbi_taxid": 2,
+        "ncbi_assembly_accession": GB_ACC, "is_ncbi_reference": False,
+        "annotation_release": "GenBank annotation submitted by Test University",
+        "identifier_crosswalk": str(crosswalk),
+    }
+    monkeypatch.setattr(rb, "resolve_assembly", lambda value: record if value in (GB_ACC, "GbAsm1") else None)
+    listing = f'<a href="{GB_FOLDER}/">{GB_FOLDER}/</a>'
+
+    def get_text(url):
+        if url.endswith("md5checksums.txt"):
+            return md5_text
+        assert url == rb.accession_dir_url(GB_ACC), url
+        return listing
+
+    def download(url, dest):
+        shutil.copy(remote / url.rsplit("/", 1)[1], dest)
+
+    return {"record": record, "remote": remote, "get_text": get_text, "download": download,
+            "dest": tmp_path / "gb_bundle"}
+
+
+def _fetch_gb(fake, **kwargs):
+    return rb.fetch_bundle(GB_ACC, dest=fake["dest"], get_text=fake["get_text"],
+                           download=fake["download"], today="2026-12-06", **kwargs)
+
+
+def test_genbank_plan_uses_rna_from_genomic(fake_genbank):
+    plan = rb.plan_bundle(GB_ACC, get_text=fake_genbank["get_text"])
+    assert plan["route"] == "genbank"
+    assert {f["remote"]: f["local"] for f in plan["files"]} == {
+        f"{GB_FOLDER}_rna_from_genomic.fna.gz": "rna.fna",
+        f"{GB_FOLDER}_genomic.gtf.gz": "genomic.gtf",
+    }
+
+
+def test_genbank_tx2gene_maps_salmon_names_to_locus_tags(fake_genbank):
+    prov = _fetch_gb(fake_genbank)
+    tx2gene = (fake_genbank["dest"] / "tx2gene.tsv").read_text().splitlines()
+    assert tx2gene == ["lcl|ctg1_mrna_1\tTST_1", "lcl|ctg1_mrna_2\tTST_1", "lcl|ctg2_mrna_3\tTST_2"]
+    assert prov["route"] == "genbank"
+    assert prov["tx2gene"] == {"transcripts": 3, "genes": 2}
+    assert prov["annotation_release_matches_registry"] is True
+    entry = next(f for f in prov["files"] if f["file"] == "tx2gene.tsv")
+    assert entry["derived_from"] == "rna.fna"
+    cov = prov["crosswalk_coverage"]
+    assert cov["key"] == "gene_id" and cov["found_in_crosswalk"] == 1 and cov["missing_examples"] == ["TST_2"]
+    assert rb.check_bundle(fake_genbank["dest"]) == []
+
+
+def test_genbank_refuses_a_transcript_without_a_locus_tag(tmp_path):
+    fasta = tmp_path / "rna.fna"
+    fasta.write_text(">lcl|a_mrna_1 [locus_tag=X_1]\nA\n>lcl|a_mrna_2 [gbkey=mRNA]\nC\n")
+    with pytest.raises(rb.ReferenceBundleError, match="no locus_tag"):
+        rb.build_tx2gene_from_fasta(fasta)
+
+
+def test_genbank_refuses_mismatched_transcript_counts(fake_genbank):
+    with gzip.open(fake_genbank["remote"] / f"{GB_FOLDER}_genomic.gtf.gz", "wt") as fh:
+        fh.write(GB_GTF.rsplit("\n", 2)[0] + "\n")  # drop the last transcript
+    md5_text = "".join(f"{_md5(p)}  ./{p.name}\n" for p in sorted(fake_genbank["remote"].iterdir()))
+    get_text = fake_genbank["get_text"]
+    fake_genbank["get_text"] = lambda url: md5_text if url.endswith("md5checksums.txt") else get_text(url)
+    with pytest.raises(rb.ReferenceBundleError, match="do not describe the same annotation"):
+        _fetch_gb(fake_genbank)
+
+
+def test_genbank_flags_a_gtf_from_another_assembly(fake_genbank):
+    fake_genbank["record"]["ncbi_assembly_accession"] = "GCA_000000002.2"
+    with pytest.raises(rb.ReferenceBundleError):
+        # The folder lookup for the new version finds nothing in the old listing.
+        _fetch_gb(fake_genbank)
+    fake_genbank["record"]["ncbi_assembly_accession"] = GB_ACC
+    _fetch_gb(fake_genbank)
+    prov_path = fake_genbank["dest"] / rb.PROVENANCE_NAME
+    prov = json.loads(prov_path.read_text())
+    prov["annotation_release_matches_registry"] = False
+    prov_path.write_text(json.dumps(prov))
+    assert any("genome-build-accession" in p for p in rb.check_bundle(fake_genbank["dest"]))
+
+
+def test_genbank_refuses_proteins(fake_genbank):
+    with pytest.raises(rb.ReferenceBundleError, match="--proteins needs a RefSeq assembly"):
+        rb.plan_bundle(GB_ACC, get_text=fake_genbank["get_text"], with_proteins=True)
+
+
+def test_real_registry_routes():
+    """MCOR1.1 (authors' GenBank annotation) can have a bundle; the unannotated
+    cockle assembly and the RefSeq-less Roslin oyster assembly cannot."""
+    from common import resolve_assembly
+
+    assert rb.bundle_route(resolve_assembly("GCA_011752425.2")) == "genbank"
+    assert rb.bundle_route(resolve_assembly("GCF_963853765.1")) == "refseq"
+    with pytest.raises(rb.ReferenceBundleError, match="no registered annotation"):
+        rb.bundle_route(resolve_assembly("xbCliNutt1.hap2.1"))
+    with pytest.raises(rb.ReferenceBundleError, match="no NCBI RefSeq annotation"):
+        rb.bundle_route(resolve_assembly("cgigas_uk_roslin_v1"))
