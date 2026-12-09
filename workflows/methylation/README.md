@@ -1,11 +1,14 @@
 # AREE methylation / WGBS / EM-seq workflow
 
-STATUS: **`processed_results_harmonization` mode is executed, verified, and
-covered by current-version CI; the Bismark/methylKit raw path is not.** It did
-not run before 2026-08-28; see `../../docs/first_raw_reanalysis.md` for the
-defects that prevented it. No container has been pulled. The raw branch contains
-real DSL2 wiring and tool commands, but no bisulfite FASTQ fixture or real raw
-study has exercised them.
+STATUS: **`processed_results_harmonization` mode is verified in CI, and the
+Bismark + pooled-limma `raw_reanalysis` path has completed at full depth on real
+data** (`CIBNOR2021_HEAT_RRSS`, 132,587 harmonized regions, 2026-10-16). Chunked
+alignment (`methylation.align_chunk_pairs`) has also been checked against
+unchunked alignment on Klone (`-profile apptainer,klone`) using 400k-pair EM-seq
+subsamples from `VALDIVIESO2025_POMS_RS_EMSEQ`. The default `methylKit`
+unpooled raw path has no CI bisulfite FASTQ fixture yet. See
+`../../docs/first_raw_reanalysis.md` for the defects that kept processed mode
+from running before 2026-08-28.
 
 ## What this workflow does
 
@@ -67,12 +70,13 @@ Required inputs:
   methylKit's `sample.id`/`treatment` vectors
 - `params.methylation.study_id`, `params.methylation.comparison_id`
 
-**This mode has never been run.** There is no synthetic bisulfite FASTQ
-fixture in this repository to smoke-test it against (see
-`config/demo.config` header). A future contributor adding a raw-data smoke
-test should generate a small synthetic bisulfite-converted FASTQ pair (e.g.
-via `Sherman` or a hand-rolled converter) plus a toy genome/GTF, per the
-roadmap in `docs/roadmap.md`.
+**CI coverage note.** While the Bismark + `DMR_POOLED_TILES` (`dmr_engine = 'limma'`)
+raw path has run at full depth on `CIBNOR2021_HEAT_RRSS` (and chunked alignment
+has been checked on Klone), there is still no synthetic bisulfite FASTQ fixture
+in this repository to smoke-test the raw path in CI (see `config/demo.config`
+header). A future contributor adding a raw-data CI smoke test should generate a
+small synthetic bisulfite-converted FASTQ pair (e.g. via `Sherman` or a
+hand-rolled converter) plus a toy genome/GTF, per `docs/roadmap.md`.
 
 #### Alignment and extraction options
 
@@ -85,6 +89,54 @@ default mapped 15.5% of pairs uniquely, and `--score_min L,0,-0.6` mapped
 53.9%. Non-directional mode and a larger insert limit made no difference.
 Use `extractor_args` for M-bias trimming (e.g. `--ignore_r2 N`) after
 checking the M-bias plot.
+
+#### Chunked alignment (`methylation.align_chunk_pairs`)
+
+A deep library is one long Bismark task: about 20 h for 224 M read pairs on
+a 10-core workstation. On a scheduler with short or preemptible jobs, such
+as Klone's ckpt partitions, it never finishes. Set
+`methylation.align_chunk_pairs` (e.g. `20000000`) to trim, align and
+deduplicate each library as chunks of that many read pairs
+(`modules/methylation/bismark_chunked.nf`):
+
+- `COUNT_READ_PAIRS` counts the pairs in raw R1.
+- `TRIM_ALIGN_CHUNK` cuts one chunk's records out of the raw R1/R2, runs
+  Trim Galore and Bismark exactly as `TRIM_GALORE` and `BISMARK_ALIGN` do,
+  and keeps only the chunk BAM and reports. It needs both tools in one
+  environment and no public image has them, so it declares a pinned conda
+  environment (Bismark 0.24.2, Trim Galore 0.6.10, samtools 1.18).
+- `MERGE_DEDUP_CHUNKS` concatenates the chunk BAMs in chunk order with
+  `samtools cat` (mates stay adjacent), runs `deduplicate_bismark`, and keeps
+  only the deduplicated BAM. It also sums the chunk reports into one
+  per-library `*_PE_report.txt` in Bismark's own layout
+  (`bin/sum_bismark_pe_reports.sh`), recomputing percentages from the summed
+  counts.
+
+Everything about the size of the reads (chunk FASTQs, trimmed reads, Bismark's
+temporary files, the merged BAM) exists only in the task's node-local scratch
+directory. Only chunk BAMs and deduplicated BAMs reach shared storage: about
+1.8x the raw reads, against about 4.4x for a first version that kept trimmed
+reads, chunk FASTQs and the merged BAM. That version overflowed Klone's
+shared scratch twice.
+
+Duplicates that fall in different chunks are still removed, because
+deduplication runs on the whole library. Bismark aligns each pair
+independently, so the merged BAM holds the same alignments as an unchunked
+run's, but in a different record order. `deduplicate_bismark` keeps the first
+read of each duplicate set it meets, so a few CpG calls can come from a
+different (equally valid) read of a duplicate set.
+
+Checked on 4 EM-seq libraries of `VALDIVIESO2025_POMS_RS_EMSEQ` (400k pairs
+each, 4 chunks per library, Klone, October 2026). Pairs analysed, unique
+alignments, mapping efficiency, CpG methylation and duplicates removed were
+identical to the unchunked path for all four. The CpG reports differ at
+104-245 of 948k-988k covered CpGs per library (0.011-0.026%), by one read
+each.
+
+The per-chunk alignment and trimming reports are published in
+`bismark_align/<sample>_chunk_reports/`. Unset or `0` keeps the
+one-task-per-library path. See
+[docs/running_on_klone.md](../../docs/running_on_klone.md).
 
 #### Replication unit (`methylation.replicate_unit`)
 
@@ -114,6 +166,32 @@ power: the true regions ranked near the top but none reached q < 0.05. Where
 a region's estimated overdispersion falls below 1, methylKit resets it to 1,
 so a few null regions can still get small q-values; the `meth_diff_cutoff`
 filter is the second guard.
+
+#### Matched sets (`methylation.block_by`, limma only)
+
+Some designs pair units across the two arms: a population contributing one
+resistant and one susceptible animal, or the same animal sampled before and
+after a challenge. An unpaired test then treats the population (or animal)
+effect as noise. Set `methylation.block_by` to the design-sheet column that
+names the matched set, with `dmr_engine = 'limma'`:
+
+```
+methylation.dmr_engine   = 'limma'
+methylation.block_by     = 'population'
+methylation.design_sheet = 'data/studies/<STUDY_ID>/samplesheet.tsv'
+```
+
+limma then fits `~ block + treatment` (a paired / randomized-block test), and
+`meth_diff_percent` is the mean within-block difference. Each block must hold
+both arms, at least two blocks are needed, and a replicate unit may not span
+blocks. `analysis_method` becomes `limma_blocked_pooled_<features>`, and the
+QC table records `block_by` and `n_blocks`.
+
+On synthetic data with 5 blocks × 2 arms, a block effect (SD 0.8 on the logit
+scale) shared within each block and a ±1 logit effect on 20 of 400 tiles, the
+unpaired fit called none of the 20 at q < 0.05 in five seeds. The blocked fit
+called 12–19, with 0–2 of 380 null tiles at q < 0.05 and 3.4–6.6% of null
+tiles at p < 0.05 (`tests/test_dmr_pooled_tiles_block.py`).
 
 #### DMR engines (`methylation.dmr_engine`)
 
@@ -253,11 +331,17 @@ Every process uses the exact image tags declared in `containers/README.md`:
 `quay.io/biocontainers/fastqc:0.12.1--hdfd78af_0`,
 `quay.io/biocontainers/trim-galore:0.6.10--hdfd78af_0`,
 `quay.io/biocontainers/bismark:0.24.2--hdfd78af_0`,
-`bioconductor/bioconductor_docker:RELEASE_3_18` (methylKit DMR calling,
-GenomicRanges/rtracklayer annotation), `python:3.11-slim` (standardize/
-manifest steps, stdlib only), `ghcr.io/quarto-dev/quarto:1.5.57` (report).
-None of these images have been pulled or run as part of this task — see
-`containers/README.md` "What is real vs. aspirational here."
+`quay.io/biocontainers/seqkit:2.8.2--h9ee0642_0` (chunk splitting),
+`quay.io/biocontainers/bioconductor-dss:2.58.0--r45h01b2380_0` (limma/DSS
+pooled DMRs), `quay.io/biocontainers/bioconductor-methylkit:1.36.0--r45ha27e39d_0`
+(methylKit DMRs, GenomicRanges/rtracklayer annotation),
+`quay.io/biocontainers/python:3.12.12` (standardize/manifest steps, stdlib
+only; it has the `ps` Nextflow needs, which `python:3.11-slim` lacks) and
+`rocker/verse:4.5.2` (report: R, knitr and quarto). All of them ran under
+Apptainer on Klone in October 2026 (see
+[docs/running_on_klone.md](../../docs/running_on_klone.md)). The earlier
+`bioconductor/bioconductor_docker:RELEASE_3_18` had limma but not
+data.table, DSS or methylKit, and the quarto image had no R.
 
 ## Running
 
@@ -280,9 +364,8 @@ nextflow run main.nf -profile docker \
 **Neither of the above commands has actually been executed in this build.**
 The `docker,demo` invocation is expected to be runnable on a machine with
 Docker and Nextflow installed, since `processed_results_harmonization` mode
-only depends on `python:3.11-slim` and `ghcr.io/quarto-dev/quarto:1.5.57`,
-both lightweight, real, pullable images — but that has not been verified
-here.
+only depends on `quay.io/biocontainers/python:3.12.12` and
+`rocker/verse:4.5.2` — but that has not been verified here.
 
 ## What has and has not been run (honesty statement)
 

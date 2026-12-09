@@ -1,4 +1,4 @@
-version: "0.2.0"
+version: "0.5.0"
 terms:
   - id: gill
     label: Gill
@@ -27,3 +27,22 @@ terms:
     label: Byssal gland (mussel foot tissue secreting byssal threads)
   - id: siphon
     label: Siphon
+  # Added 2026-10-21 for parental-effect studies that sequence spawned eggs
+  # (TIMMINS2025_OA_PARENTAL). Not gonad: eggs are released gametes, sampled
+  # after spawning; pair with life_stage gamete.
+  - id: eggs
+    label: Eggs (spawned, unfertilized oocytes)
+  # Added 2026-11-29 for bivalve studies that sequence cells pelleted from
+  # extrapallial fluid, the calcifying fluid between mantle and shell
+  # (SCHWANER2022_OA_FLUIDS, PRJNA900255). Not hemocytes: those are pelleted
+  # from hemolymph, and EPF cells are a separate compartment even when taken
+  # from the same animal.
+  - id: extrapallial_fluid_cells
+    label: Extrapallial fluid cells (cells pelleted from extrapallial fluid)
+  # Added 2026-12-03 for studies that sequence bivalve nervous tissue
+  # (VANGELDEREN2026_HYPOXIA_GANGLIA, PRJNA1417745: mussel pedal ganglia under
+  # hypoxia and reoxygenation). Ganglia are dissected nervous tissue, not foot
+  # or mixed tissue; name the ganglion (pedal, cerebral, visceral) in the
+  # study's comparison text.
+  - id: nerve_ganglia
+    label: Nerve ganglia (dissected pedal, cerebral or visceral ganglia)

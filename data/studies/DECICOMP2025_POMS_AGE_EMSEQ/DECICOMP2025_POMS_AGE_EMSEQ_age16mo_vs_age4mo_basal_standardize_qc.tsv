@@ -1,0 +1,2 @@
+study_id	comparison_id	source_mode	n_input_rows	n_output_rows	n_dropped_missing_coordinates	n_intergenic_regions_kept	n_hyper	n_hypo
+DECICOMP2025_POMS_AGE_EMSEQ	age16mo_vs_age4mo_basal	raw_reanalysis	62884	62884	0	37537	34940	27944

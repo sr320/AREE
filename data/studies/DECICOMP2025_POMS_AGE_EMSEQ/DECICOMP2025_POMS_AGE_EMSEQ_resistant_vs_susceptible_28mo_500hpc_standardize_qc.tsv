@@ -1,0 +1,2 @@
+study_id	comparison_id	source_mode	n_input_rows	n_output_rows	n_dropped_missing_coordinates	n_intergenic_regions_kept	n_hyper	n_hypo
+DECICOMP2025_POMS_AGE_EMSEQ	resistant_vs_susceptible_28mo_500hpc	raw_reanalysis	62860	62860	0	37486	28701	34159

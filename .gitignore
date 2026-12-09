@@ -53,6 +53,7 @@ docs/explore/data/
 # No trailing slash: on most machines these are symlinks to a drive, and a
 # pattern ending in / does not match a symlink.
 data/reference/GCF_*
+data/reference/GCA_*
 
 # Flat study indexes, generated from registry/studies/*.yaml and
 # registry/demo_studies/*.yaml by `aree build-registry`.
@@ -70,3 +71,11 @@ data/reference/orthogroups/_work/
 # The simulated demo table (metabolite_gene_links_demo.*) IS committed.
 data/mappings/metabolite_gene_links_mgigas.*
 data/mappings/_sources/
+
+# Ask AREE eval output: keep results and summaries; transcripts and rendered reports are derived or bulky
+.claude/hillclimb/**/traces/
+.claude/hillclimb/**/report.html
+.claude/hillclimb/**/state.json
+.claude/hillclimb/**/trajectory/
+.claude/hillclimb/**/progress.txt
+.claude/hillclimb/**/.harness_approved

@@ -5,6 +5,8 @@ project:
   # so Quarto must be told to copy them (written by `aree export-site-data`).
   resources:
     - explore/data/
+    # The Ask AREE page's script, loaded by a raw <script> tag Quarto doesn't scan.
+    - ask/ask.js
 
 website:
   title: "AREE"
@@ -17,6 +19,8 @@ website:
         href: index.qmd
       - text: "Explore"
         href: explore.qmd
+      - text: "Ask AREE"
+        href: ask.qmd
       - text: "About"
         href: about.qmd
       - text: "Docs"
@@ -35,8 +39,12 @@ website:
             href: about.qmd
           - text: "Explore the evidence"
             href: explore.qmd
+          - text: "Ask AREE (chat)"
+            href: ask.qmd
           - text: "Querying AREE (explorer + MCP)"
             href: querying_aree.md
+          - text: "Ask AREE chat service"
+            href: ask_aree.md
           - text: "Installation"
             href: installation.md
           - text: "Why this resource matters"
@@ -53,8 +61,14 @@ website:
             href: candidate_studies_mussels_clams.md
           - text: "Running studies on several machines"
             href: parallel_study_runs.md
+          - text: "Running a study on Klone (UW Hyak)"
+            href: running_on_klone.md
+          - text: "Klone autopilot plan"
+            href: klone_autopilot_plan.md
           - text: "First raw reanalysis"
             href: first_raw_reanalysis.md
+          - text: "Mirroring study FASTQ to gannet"
+            href: fastq_mirror.md
           - text: "Reference bundles"
             href: reference_bundles.md
           - text: "Defining a phenotype"
@@ -105,6 +119,8 @@ website:
 format:
   html:
     theme: cosmo
+    css: styles.css
     toc: true
     code-copy: true
     code-overflow: wrap
+    include-after-body: nav-active.html

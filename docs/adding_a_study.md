@@ -92,7 +92,18 @@ sample-size fields. `contrast_type` says whether the arms are a treatment and
 its control (`exposure_response`) or groups that differ in resilience, and if
 so whether they were sampled at baseline or under the challenge; see
 [contrast_types.md](contrast_types.md). If a study has both kinds, choose
-`meta_analysis_primary` separately within each contrast type.
+`meta_analysis_primary` separately within each contrast type. A comparison
+that should never pool, even as a study's only one of its type (for example a
+confounded field contrast), takes `exclude_from_meta_analysis` with a `reason`
+instead; see [interpreting_meta_analysis.md](interpreting_meta_analysis.md).
+`aree validate-study` fails if two or more comparisons with a `results_file`
+would land in the same pool (same `contrast_type`, `phenotype` and assay, none
+of them excluded, and either none or more than one flagged
+`meta_analysis_primary`). Meta-analysis refuses that case because the
+contrasts share samples or controls. Fix it before the study is merged.
+Setting `meta_analysis_primary: false` on every comparison does not help: if
+none is flagged `true`, all of them pool. Either flag one, chosen before you
+look at results, or give the others `exclude_from_meta_analysis`.
 `results_file` points at the processed results table for that comparison when
 `analysis_mode` is `processed_results_harmonization` (or when raw-mode output
 has already been produced and staged, as in the demo).
@@ -237,6 +248,10 @@ same runs:
   or missing) is an error naming the run, not a silent omission. Resolve it
   with the submitter or ENA before going further. Do not hand-edit the
   manifest.
+
+To download, use `aree fetch-fastq --study STUDY_ID`. It takes each file from
+the lab's gannet mirror where one exists and from ENA otherwise, and verifies
+every file ([fastq_mirror.md](fastq_mirror.md)).
 
 **Before downloading** a `raw_reanalysis` study, pre-screen its replicates on
 the first ~1 M reads of each library:

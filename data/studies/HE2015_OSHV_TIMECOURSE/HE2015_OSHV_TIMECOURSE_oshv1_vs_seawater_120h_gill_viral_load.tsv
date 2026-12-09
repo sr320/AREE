@@ -1,0 +1,7 @@
+sample_id	library_id	condition	pairs_processed	viral_pairs	viral_per_million	virus_detected	excluded_from_de
+120h_SW1	SRR2002956	120h_control	7704192	2	0.26	False	False
+120h_SW2	SRR2002957	120h_control	7488795	35	4.67	False	False
+120h_SW3	SRR2002958	120h_control	9462328	0	0.0	False	False
+120h_inj1	SRR2002959	120h_OsHV_1	10114899	126	12.46	False	False
+120h_inj2	SRR2002961	120h_OsHV_1	12110579	6	0.5	False	False
+120h_inj3	SRR2002962	120h_OsHV_1	7616555	40	5.25	False	False

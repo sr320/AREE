@@ -13,8 +13,21 @@
 # the same animals is not stated. No publication cites this accession; the
 # MetaboLights record names a manuscript in preparation (Valdivieso et al.).
 #
-# NOT YET RUN. 60 paired-end libraries, 710.5 GB of FASTQ; see the config for
-# storage and runtime notes.
+# Claimed 2026-11-26 and reanalyzed on Klone (UW Hyak) 2026-11-29..30 (head job
+# 43623607; 60 paired-end libraries, 72-107 M read pairs each; settings in
+# config/DECICOMP2025_POMS_AGE_EMSEQ.config and run/klone.config). FASTQ were
+# staged from the gannet mirror of ENA's files (run/fetch_fastq.sbatch) and
+# accepted only at the ENA MD5s in fastq_manifest.tsv, not from the SRA copy.
+# RESULT (limma on gene units and 1 kb intergenic tiles, family blocked):
+# resistant vs susceptible is a null (0 of 62,860 units at q < 0.05). The age
+# contrasts are not: 171 units (16 vs 4 months) and 6 units (28 vs 4 months)
+# reach q < 0.05, nearly all hypermethylated in the older cohort and mostly by
+# about 1 point; 3 and 2 of them exceed 10 points, all in one 80 kb stretch of
+# NC_088854.1. The two age contrasts share the 4-month libraries, and age is
+# confounded with cohort and challenge year, so these are single-study
+# associations with age cohort, not replicated and not resistance markers.
+# The 28 vs 4 month contrast also carries an unexplained genome-wide shift;
+# see limitations (1) and curation_notes.
 
 study_id: DECICOMP2025_POMS_AGE_EMSEQ
 simulated: false
@@ -40,16 +53,16 @@ annotation_version: "GCF_963853765.1-RS_2024_06"
 
 assay_type: ["methylation"]
 analysis_mode: "raw_reanalysis"
-platform: "Illumina NovaSeq 6000, paired-end Enzymatic Methyl-seq (EM-seq). 60 libraries, 143-213 M read pairs each (median about 173 M), 710.5 GB of FASTQ reported by ENA. ENA library_strategy is Bisulfite-Seq. The project description says NextSeq 550 and calls the assay 'RNA-Seq ... on extracted DNA using the EM-seq kit'; the run records (NovaSeq 6000, Bisulfite-Seq) are taken as authoritative."
+platform: "Illumina NovaSeq 6000, paired-end Enzymatic Methyl-seq (EM-seq). 60 libraries, 71.7-106.6 M read pairs each (median 86.9 M), 2 x 150 bp; 710.5 GB of FASTQ reported by ENA. ENA's read_count counts each mate, so it is twice the pair count (base_count = 2 x pairs x 150). ENA library_strategy is Bisulfite-Seq. The project description says NextSeq 550 and calls the assay 'RNA-Seq ... on extracted DNA using the EM-seq kit'; the run records (NovaSeq 6000, Bisulfite-Seq) are taken as authoritative."
 
 data_availability:
   raw_data_available: true
   processed_data_available: false
   status: "available"
-  access_notes: "Raw paired-end FASTQ for all 60 runs are public in ENA under PRJEB105019 (first public 2025-12-06). No methylation calls or publication are available. Sample sheet, methylKit sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed. One run, ERR15996548 (F14R_C3_T0_S3, in the primary comparison's reference arm), has no ENA-processed FASTQ (empty fastq_ftp); only the submitter's files are listed (submitted_ftp, with MD5s). fastq_manifest.tsv uses those two files for it (source = submitted_ftp). Released before any publication: check reuse expectations with the submitters before publishing results."
+  access_notes: "Raw paired-end FASTQ for all 60 runs are public in ENA under PRJEB105019 (first public 2025-12-06). No methylation calls or publication are available. Sample sheet, methylKit sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed. One run, ERR15996548 (F14R_C3_T0_S3, in the primary comparison's reference arm), has no ENA-processed FASTQ (empty fastq_ftp); only the submitter's files are listed (submitted_ftp, with MD5s). fastq_manifest.tsv uses those two files for it (source = submitted_ftp). The 2026-11 Klone reanalysis used ENA's own files (the submitter's two for ERR15996548), fetched through the lab's gannet mirror by run/fetch_fastq.sbatch, which accepts a file only at the MD5 and size in fastq_manifest.tsv; the run job refuses to start until all 120 files have passed. An earlier plan (2026-10-22) to stage from NCBI's SRA copy on AWS, whose files are not byte-identical to ENA's, was not used for this run. Released before any publication: check reuse expectations with the submitters before publishing results."
 
-qc_status: "not_started"
-analysis_status: "not_started"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 # ---------------------------------------------------------------------------
 # DESIGN AS DEPOSITED. 60 libraries, one whole individual oyster each, parsed
@@ -65,10 +78,11 @@ analysis_status: "not_started"
 #
 # REPLICATION. Libraries are individual oysters, and each arm holds 6 per
 # family from both families, so individuals are the replicates and family is
-# balanced across arms. No replicate_unit is set. DMR_METHYLKIT has no
-# covariate term, so family adds unmodeled variance; per-family runs are the
-# sensitivity analysis. Tank of origin is not deposited (the 28-month cohort
-# was spread over 15 tanks).
+# balanced across arms. No replicate_unit is set. Family is modeled as a
+# block: limma fits ~ family + treatment on the 24 individuals of each
+# comparison (2 blocks). Per-family runs remain an unrun sensitivity
+# analysis. Tank of origin is not deposited (the 28-month cohort was spread
+# over 15 tanks).
 #
 # PRIMARY COMPARISON. The 28 vs 4 month basal contrast is primary so that it
 # pairs with DECICOMP2025_POMS_AGE's primary metabolomic contrast on the same
@@ -95,7 +109,7 @@ comparisons:
     contrast_type: "baseline_phenotype_difference"
     sample_size: 24
     biological_replicates: 6
-    results_file: null
+    results_file: "data/studies/DECICOMP2025_POMS_AGE_EMSEQ/DECICOMP2025_POMS_AGE_EMSEQ_age28mo_vs_age4mo_basal_dmr_standardized.tsv.gz"
     meta_analysis_primary: true
 
   - comparison_id: "age16mo_vs_age4mo_basal"
@@ -115,7 +129,7 @@ comparisons:
     contrast_type: "baseline_phenotype_difference"
     sample_size: 24
     biological_replicates: 6
-    results_file: null
+    results_file: "data/studies/DECICOMP2025_POMS_AGE_EMSEQ/DECICOMP2025_POMS_AGE_EMSEQ_age16mo_vs_age4mo_basal_dmr_standardized.tsv.gz"
     meta_analysis_primary: false
 
   - comparison_id: "resistant_vs_susceptible_28mo_500hpc"
@@ -135,7 +149,7 @@ comparisons:
     contrast_type: "phenotype_difference_under_exposure"
     sample_size: 24
     biological_replicates: 6
-    results_file: null
+    results_file: "data/studies/DECICOMP2025_POMS_AGE_EMSEQ/DECICOMP2025_POMS_AGE_EMSEQ_resistant_vs_susceptible_28mo_500hpc_dmr_standardized.tsv.gz"
     meta_analysis_primary: false
 
 quality_flags:
@@ -144,9 +158,41 @@ quality_flags:
   - ambiguous_phenotype_definition
 
 limitations: >
-  (1) Not yet run: 710.5 GB of paired-end FASTQ. Staging needs a drive with
-  room (Monarch had 167 GB free on 2026-10-13), and Bismark at about 174 M
-  read pairs per library is a multi-day job. (2) Resistant vs susceptible:
+  (1) Reanalysis result, and what it does not show. limma on gene units (gene
+  body plus 1.5 kb promoter) and 1 kb intergenic tiles, ~ family + treatment,
+  24 individuals per comparison, BH. Resistant vs susceptible at 500 hpc is a
+  null: 0 of 62,860 units at q < 0.05 (smallest q 0.39) and 562 units at
+  p < 0.01 against 629 expected by chance. With 12 animals per class this
+  rules out large, consistent differences only. The age contrasts are not
+  null. 16 vs 4 months: 171 of 62,884 units at q < 0.05 (106 gene units, 65
+  tiles; 166 hypermethylated at 16 months; median absolute difference 1.2
+  points). 28 vs 4 months: 6 of 66,993 units at q < 0.05, all intergenic
+  tiles, all hypermethylated at 28 months, none a gene unit. Only 3 and 2
+  units also differ by 10 points or more (the workflow's reporting cutoff),
+  and all lie in one 80 kb stretch of NC_088854.1: the adjacent tiles
+  34,354,001-34,355,000 and 34,355,001-34,356,000 in both contrasts (+12.7
+  and +10.6 points at 16 months, +21.8 and +18.7 at 28 months) and gene unit
+  LOC117681419 at 16 months only (-12.7 points, q 0.013; -5.9, q 0.65 at 28
+  months). The two age contrasts share the same 12 four-month libraries, so
+  a unit seen in both is one observation of "differs from the 4-month
+  cohort", not a replication. These are single-study statistical
+  associations with age cohort. They cannot be separated from the confounds
+  in (3), and a block of large differences confined to one locus is also
+  what a sequence variant segregating between the cohort samples would
+  produce (see (4)). They are not validated and are not evidence of a
+  resistance mechanism: the tile present in the resistant vs susceptible
+  table shows no difference there (-2.7 points, SE 3.0). Unexplained
+  feature of 28 vs 4 months: 58,394 of 66,993 units are nominally
+  hypermethylated at 28 months (median +1.36 points; +0.03 and -0.01 in the
+  other two comparisons) and its standard errors are about six times larger
+  (median 1.63 points against 0.27 and 0.21). The other comparisons share
+  the 4-month arm or use other 28-month animals and show neither, so the
+  shift and the extra variance sit in the 12 basal 28-month libraries. One
+  or more atypical libraries, a library or conversion batch, and a real
+  cohort-wide difference are all possible; per-library mapping, conversion
+  and coverage figures from the full run are not archived, so this cannot be
+  resolved from the committed files. Treat the 28 vs 4 month effect sizes
+  with caution. (2) Resistant vs susceptible:
   how individuals were classed R or S at 500 hpc is not deposited. Both
   classes were sampled at the same time point, so "susceptible" cannot simply
   mean "died": possibly infected but surviving, high viral load, or
@@ -159,9 +205,9 @@ limitations: >
   resistance phenotype is a cohort-level survival difference, not measured on
   these individuals, and the values are not deposited. Only the two families
   with the strongest age effect were profiled (selection on the outcome).
-  (4) Family is not modeled by DMR_METHYLKIT. It is balanced across arms, so
-  it adds variance rather than bias; run per family as a sensitivity
-  analysis. Family genetic background also creates C/T SNPs that EM-seq, like
+  (4) Family is modeled as a block (~ family + treatment), with only two
+  families; a family-by-age or family-by-phenotype interaction is not
+  modeled, and the per-family sensitivity runs have not been done. Family genetic background also creates C/T SNPs that EM-seq, like
   bisulfite data, cannot separate from methylation without genotype-aware
   filtering. (5) Whole-animal libraries mix tissues whose proportions change
   with age and disease. (6) Same experiment as DECICOMP2025_POMS_AGE
@@ -209,6 +255,57 @@ provenance:
     "PRJEB105019" (13 DECICOMP-related papers, none using it). Ask the
     submitters (J. Vidal-Dupiol, IHPE) for the R/S assignment criteria, the
     cohort survival values, and whether these are the metabolomics animals.
+    2026-10-22: read-pair counts corrected. The earlier 143-213 M (median
+    about 173 M) "read pairs" were ENA read_count values, which count each
+    mate: ERR15996532 has 82,832,153 pairs in its SRA copy (R1 = R2), against
+    ENA read_count 165,664,306 and base_count 24,849,645,900 = 2 x 82,832,153
+    x 150. Halved for all 60 runs: 71.7-106.6 M pairs, median 86.9 M. Same
+    day, staging switched from ENA (about 0.5 MB/s) to NCBI's SRA copy on AWS
+    (sra-pub-run-odp): each run is downloaded as .sra, checked with
+    vdb-validate, split with fasterq-dump (sra-tools 3.4.1), required to
+    match ENA's read_count and base_count exactly, gzipped with pigz, and
+    recorded in sra_provenance.tsv. That SRA staging was not used for the
+    run below.
+    RUN AND RESULT (Klone head job 43623607, 2026-11-29..30; claimed
+    2026-11-26). FASTQ: ENA's files from the gannet mirror, each accepted
+    only at the MD5 and size in fastq_manifest.tsv (run/fetch_fastq.sbatch
+    writes FASTQ_OK when all 120 pass, and run/run_comparisons.sbatch will
+    not start without it). Trim Galore 0.6.10, Bismark 0.24.2, directional,
+    --score_min L,0,-0.6, alignment in 20 M-pair chunks; every library's
+    full set of chunks completed (one preempted chunk task, exit 143, was
+    retried). extractor_args '--ignore 2 --ignore_r2 12 --ignore_3prime 1
+    --ignore_3prime_r2 1' from the M-bias check of 2026-11-26
+    (mbias_check_2026-11-26.md). Strands merged; limma 3.66.0 on M-values of
+    gene units (gene body plus 1.5 kb promoter) and 1 kb intergenic tiles,
+    >= 10 CpGs and coverage >= 10 per unit, ~ family + treatment (block_by
+    family, 2 blocks, 24 samples), BH. Units tested / q < 0.05 / q < 0.05
+    with a difference of 10 points or more (the n_significant_regions of the
+    dmr_qc tables) / smallest q: age28mo_vs_age4mo_basal 66,993 (25,858
+    gene units, 41,135 tiles) / 6 / 2 / 2.8e-4; age16mo_vs_age4mo_basal
+    62,884 (25,347, 37,537) / 171 / 3 / 2.7e-5;
+    resistant_vs_susceptible_28mo_500hpc 62,860 (25,374, 37,486) / 0 / 0 /
+    0.39. Units at p < 0.01 against the 1% expected under the null: 1,181 vs
+    670, 1,381 vs 629, 562 vs 629. So the age contrasts carry more small
+    p-values than chance and the R vs S contrast fewer. All six units
+    significant at 28 months are also significant at 16 months, in the same
+    direction; the contrasts share the 4-month arm, so this is not
+    independent support. Of the 170 units significant at 16 months that were
+    also tested at 28 months, 169 have the same sign there. The units beyond
+    10 points and the genome-wide shift in 28 vs 4 months are described in
+    limitations (1). Every unit carries a standard error and an unadjusted
+    p, so null and small effects can be pooled. Workflow manifests list no
+    warnings. qc_status is passed_with_warnings for three reasons: (a)
+    extractor trimming rests on the first 1 M read pairs of one library
+    (ERR15996532) of 60, and non-directional mode was not tested; (b) the
+    only mapping figure on record is that test's 48.6%, because per-library
+    mapping, conversion and coverage from the full run were not harvested
+    (the manifests' mean_coverage is null), so no library could be screened
+    as an outlier; (c) the unexplained genome-wide shift and inflated
+    standard errors of 28 vs 4 months. The batch_confounded flag is not set:
+    age is confounded with challenge year and storage time (limitations
+    (3)), but whether library preparation or sequencing batches follow the
+    cohorts is not deposited. Ask the submitters. Genes named here are
+    RefSeq LOC identifiers; no product annotation was consulted.
   source_links:
     - "https://www.ebi.ac.uk/ena/browser/view/PRJEB105019"
     - "https://www.ebi.ac.uk/metabolights/MTBLS13463"

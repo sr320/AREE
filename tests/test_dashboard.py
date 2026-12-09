@@ -2,6 +2,7 @@
 real and simulated evidence apart, and say plainly when outputs are missing."""
 import json
 
+import pandas as pd
 import pytest
 from click.testing import CliRunner
 from conftest import ALL_DEMO_STUDY_IDS
@@ -147,6 +148,10 @@ def test_cli_build_dashboard_writes_json(tmp_path, monkeypatch):
 
 @pytest.mark.parametrize("citation,expected", [
     ("Calla B, Thompson NF, Burge CA (2026). Population-specific ...", "Calla B, Thompson NF, Burge CA (2026)"),
+    ("Valdivieso A, Duperret L, Petton B, Courtay G, Romatif O, Pouzadoux J, Henry S, Smith B (2025). Title",
+     "Valdivieso A et al. (2025)"),
+    ("A very long citation without a parenthesized year that exceeds eighty characters and should break cleanly on a word boundary",
+     "A very long citation without a parenthesized year that exceeds eighty…"),
     ("", ""),
     (None, ""),
 ])
@@ -187,11 +192,95 @@ def test_predictive_baseline_section_lists_significant_baseline_candidates(tmp_p
     assert pb["top"][0]["is_predictive_baseline"] is True
     assert pb["top"][0]["contrast_type"] == "baseline_phenotype_difference"
     assert pb["studies"] == ["BASE_STUDY"] and pb["phenotypes"] == ["thermal_tolerance"]
+    assert pb["studies_significant"] == ["BASE_STUDY"]
     json.dumps(pb)  # serializable as data.json
+
+
+def test_predictive_baseline_null_study_is_not_named_as_a_significant_source(tmp_path, monkeypatch):
+    import pandas as pd
+
+    sig = _candidate_row("111", "baseline_phenotype_difference", 1e-6)
+    null = {**_candidate_row("222", "baseline_phenotype_difference", 0.96), "studies": "NULL_STUDY"}
+    pooled = {**_candidate_row("333", "baseline_phenotype_difference", 0.01, k=2),
+              "studies": "BASE_STUDY|OTHER_STUDY"}
+    table = tmp_path / "candidates.tsv"
+    pd.DataFrame([sig, null, pooled]).to_csv(table, sep="\t", index=False)
+    monkeypatch.setattr(dashboard, "CANDIDATES_TABLE", table)
+
+    pb = dashboard._candidate_summary({"thermal_tolerance": "Thermal tolerance"})["predictive_baseline"]
+    assert pb["studies"] == ["BASE_STUDY", "NULL_STUDY", "OTHER_STUDY"]
+    assert pb["studies_significant"] == ["BASE_STUDY", "OTHER_STUDY"]
+    assert pb["n_significant"] == 2 and pb["n_significant_replicated"] == 1
 
 
 def test_predictive_baseline_section_is_present_when_there_is_none(tmp_path, monkeypatch):
     _point_at_reports(monkeypatch, tmp_path / "empty_reports")
     data = build_dashboard_data(tmp_path / "data.json")
     assert data["candidates"]["predictive_baseline"] == {
-        "n": 0, "n_significant": 0, "n_significant_replicated": 0, "studies": [], "phenotypes": [], "top": []}
+        "n": 0, "n_significant": 0, "n_significant_replicated": 0, "studies": [],
+        "studies_significant": [], "phenotypes": [], "top": []}
+
+
+def test_load_evidence_keeps_numeric_gene_ids_as_strings_without_dot_zero(tmp_path, monkeypatch):
+    ev_path = tmp_path / "evidence_table.tsv"
+    pd.DataFrame([
+        {"study_id": "S1", "simulated": False, "species_taxid": 29159, "feature_id_standardized": "111134846",
+         "feature_id_original": "111134846", "orthogroup_id": "OG1", "phenotype": "thermal_tolerance",
+         "adjusted_p_value": 0.01},
+        {"study_id": "S1", "simulated": False, "species_taxid": 29159, "feature_id_standardized": float("nan"),
+         "feature_id_original": "UNRES1", "orthogroup_id": float("nan"), "phenotype": "thermal_tolerance",
+         "adjusted_p_value": 0.5},
+    ]).to_csv(ev_path, sep="\t", index=False)
+    monkeypatch.setattr(dashboard, "EVIDENCE_TABLE", ev_path)
+    ev = dashboard._load_evidence()
+    row = {"feature_id_standardized": "105333935", "species_taxid": 129788, "orthogroup_id": "OG1", "simulated": False}
+    dashboard._attach_ortholog_lookup([row], ev)
+    assert row["orthologs"][0]["genes"] == ["111134846"]
+
+
+def test_gff_route_crosswalk_populates_gene_annotations(tmp_path, monkeypatch):
+    cw = tmp_path / "mgall_gene_id_crosswalk.tsv"
+    pd.DataFrame([
+        {"gene_id": "MGAL_101", "ncbi_gene_id": "", "gene_symbol": "hsp70", "gene_description": "Heat shock protein 70",
+         "gene_type": "protein_coding"},
+    ]).to_csv(cw, sep="\t", index=False)
+    monkeypatch.setattr(dashboard, "_built_crosswalks", lambda: [cw])
+    frame = dashboard.gene_annotation_frame()
+    assert frame.loc[0, "feature_id"] == "MGAL_101"
+    ann = dashboard._gene_annotations(["MGAL_101"])
+    assert ann["MGAL_101"]["gene_symbol"] == "hsp70"
+    assert ann["MGAL_101"]["gene_description"] == "Heat shock protein 70"
+
+
+def test_publish_card_adds_nav_and_humanizes_tokens(tmp_path):
+    raw = tmp_path / "src_card.md"
+    raw.write_text(
+        "# Evidence card: 105318598 — Toxicant tolerance\n\n"
+        "**Tier:** `high_priority_cross_study`  **Score:** 54.67 / 100\n"
+        "**Evidence class:** `stress_response`  **Contrast type:** `exposure_response`\n\n"
+        "Stressor(s) behind the pooled estimate: `harmful_algal_bloom|pollutant_exposure`.\n"
+        "- Ortholog context: orthogroup `OG1` is on its own card under "
+        "`evidence_cards/cross_species/` (`aree build-cross-species-cards`).\n"
+        "- Independent studies supporting: 2 (STUDY_A|STUDY_B)\n"
+        "- Quality flags present across contributing evidence: low_replication|raw_data_available\n\n"
+        "Other molecular layers:\n"
+        "| study | layer |\n"
+        "|---|---|\n"
+        "| S1 | methylation |\n"
+    )
+    cards_dir = tmp_path / "dashboard" / "cards"
+    page = dashboard._publish_card(raw, cards_dir)
+    assert page == "dashboard/cards/src_card.html"
+    published = (cards_dir / "src_card.md").read_text()
+    assert "\nsidebar: false\n" in published
+    assert "\ncode-copy: false\n" in published
+    assert "\npage-layout: full\n" in published
+    assert "[← Back to Progress & findings](../../index.html)" in published
+    assert "High priority (cross-study)" in published
+    assert "Stress response" in published
+    assert "Exposure response" in published
+    assert "harmful algal bloom, pollutant exposure." in published
+    assert "STUDY_A, STUDY_B" in published
+    assert "low replication, raw data available" in published
+    assert "aree build-cross-species-cards" not in published
+    assert "Other molecular layers:\n\n| study | layer |" in published

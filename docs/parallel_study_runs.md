@@ -61,7 +61,7 @@ This:
    checkout is untouched;
 3. writes a stub study YAML (with `study_id`, the accession, `registered_by`
    and the date filled in) and a stub `config/<STUDY_ID>.config`;
-4. links this checkout's `data/raw` and `data/reference/GCF_*` drive symlinks
+4. links this checkout's `data/raw` and `data/reference/GCF_*` and `GCA_*` drive symlinks
    into the worktree, so the run reads from and writes to the same drives;
 5. commits, **pushes the branch (this is the claim)**, and opens a draft PR
    titled `[study] <STUDY_ID> (<ACCESSION>)`. The PR body names the machine and

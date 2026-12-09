@@ -38,6 +38,23 @@ jobs:
         with:
           python-version: "3.11"
 
+      # Ranking the full evidence table (about 4 M records) peaks near 12 GB,
+      # which leaves too little headroom on the 16 GB runner: the job was
+      # killed mid-step, reported only as "lost communication with the server".
+      # A large swap file absorbs the peak; the build only runs slower if it
+      # actually pages.
+      - name: Add swap for the ranking step
+        run: |
+          sudo swapoff -a || true
+          sudo rm -f /swapfile /mnt/swapfile
+          if [ -d /mnt ]; then dir=/mnt; else dir=; fi
+          sudo fallocate -l 16G "$dir/swapfile"
+          sudo chmod 600 "$dir/swapfile"
+          sudo mkswap "$dir/swapfile"
+          sudo swapon "$dir/swapfile"
+          free -h
+          df -h / /mnt || true
+
       - name: Install package
         run: |
           python -m pip install --upgrade pip

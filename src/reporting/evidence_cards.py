@@ -14,6 +14,13 @@ A genome-wide pool produces a candidate per gene. Rendering ~30,000 cards for
 genes that show no signal anywhere takes tens of minutes and buries the
 reader; the threshold is what makes the card set readable. Pass
 `all_cards=True` (CLI: `--all-cards`) to render every candidate regardless.
+
+The directory mirrors the latest build: a card this build did not write is
+deleted, so a candidate that no longer qualifies (it lost its significant
+signal, its study was withdrawn, or the build was filtered) leaves no card
+behind. Only cards directly in `reports/evidence_cards/` are touched; the
+cross-species cards in its `cross_species/` subdirectory belong to their own
+builder.
 """
 from __future__ import annotations
 
@@ -345,6 +352,7 @@ def _linked_section(candidate: dict, linked: dict) -> list:
         lines.append("")
         lines.append("Only rows marked **yes** in the last column count toward "
                      "`metabolite_linked_convergence`:")
+        lines.append("")
         lines.append("| study | layer | linked feature | compound | link type | via | KO | side | basis | "
                      "link confidence | genes for compound | credited | phenotype | stressor | direction | "
                      "effect | adj. p | counts |")
@@ -502,6 +510,7 @@ def _card_markdown(candidate: dict, forest_points: list, other_omics: list, phen
         lines.append("Evidence for this same standardized feature from other molecular layers, under any "
                       "phenotype. Only rows marked **yes** in the last column count toward convergence; the "
                       "rest are shown so adjacent evidence is not hidden:")
+        lines.append("")
         lines.append("| study | layer | feature type | phenotype | tissue | direction | effect | adj. p | same phenotype | significant | counts |")
         lines.append("|---|---|---|---|---|---|---|---|---|---|---|")
         for o in other_omics:
@@ -625,18 +634,25 @@ def _card_slug(candidate: dict) -> str:
     )
 
 
-def rank_all_candidates(evidence_df: pd.DataFrame, phenotype: str | None, feature_type: str | None) -> pd.DataFrame:
+def rank_all_candidates(
+    evidence_df: pd.DataFrame,
+    phenotype: str | None,
+    feature_type: str | None,
+    index: EvidenceIndex | None = None,
+) -> pd.DataFrame:
     """Meta-analyze and rank every candidate matching the filters, one evidence pass."""
     scope = evidence_df
     if phenotype:
         scope = scope[scope["phenotype"] == phenotype]
     feature_types = [feature_type] if feature_type else sorted(scope["feature_type"].dropna().unique())
+    if index is None and feature_types:
+        index = EvidenceIndex(evidence_df)
 
     frames = []
     for ftype in feature_types:
-        meta_df = run_meta_analysis(phenotype=phenotype, feature_type=ftype)
+        meta_df = run_meta_analysis(phenotype=phenotype, feature_type=ftype, evidence_df=evidence_df)
         if len(meta_df):
-            frames.append(build_candidates(meta_df, evidence_df))
+            frames.append(build_candidates(meta_df, evidence_df, index=index))
     pooled = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
     # Features whose evidence is entirely unpoolable get an unscored `emerging`
     # row instead of vanishing (prioritize/unpooled.py).
@@ -653,6 +669,7 @@ class CardBuildResult:
     index: list                  # one entry per card written (also saved as index.json)
     n_candidates: int            # every ranked candidate, written or not
     candidates_path: Path | None # reports/evidence_cards/candidates.tsv, or None if no candidates
+    n_stale_removed: int = 0     # cards from an earlier build that this one did not write
 
 
 def build_evidence_cards(
@@ -676,21 +693,24 @@ def build_evidence_cards_report(
     all_cards: bool = False,
 ) -> CardBuildResult:
     evidence = add_partition_columns(load_evidence_table())
-    candidates_df = rank_all_candidates(evidence, phenotype, feature_type)
+    index = EvidenceIndex(evidence)
+    candidates_df = rank_all_candidates(evidence, phenotype, feature_type, index=index)
     if len(candidates_df) == 0:
         return CardBuildResult(index=[], n_candidates=0, candidates_path=None)
 
     EVIDENCE_CARDS_DIR.mkdir(parents=True, exist_ok=True)
-    index = EvidenceIndex(evidence)
     phenotype_vocab = load_vocab("phenotype_ontology")
 
     card_files = []
     written = []
     for candidate in candidates_df.to_dict("records"):
+        if not all_cards:
+            pooled_q = candidate.get("adjusted_p_value")
+            pooled_sig = pooled_q is not None and pooled_q == pooled_q and pooled_q <= max_adjusted_p
+            if not pooled_sig and not index.has_significant_record(candidate, max_adjusted_p):
+                card_files.append("")
+                continue
         forest_points = _forest_points(index, candidate)
-        if not all_cards and not has_significant_signal(candidate, forest_points, max_adjusted_p):
-            card_files.append("")
-            continue
 
         phenotype_label = phenotype_vocab.get(candidate["phenotype"], {}).get("label", candidate["phenotype"])
         card_path = EVIDENCE_CARDS_DIR / f"{_card_slug(candidate)}.md"
@@ -716,8 +736,16 @@ def build_evidence_cards_report(
             "card_file": str(card_path),
         })
 
+    # index.json and candidates.tsv describe this build only, so the cards must too.
+    # glob is not recursive: cross_species/ is left to its own builder.
+    keep = {Path(row["card_file"]).name for row in written}
+    stale = [p for p in EVIDENCE_CARDS_DIR.glob("*.md") if p.name not in keep]
+    for p in stale:
+        p.unlink()
+
     candidates_df = candidates_df.assign(card_file=card_files)
     candidates_path = EVIDENCE_CARDS_DIR / "candidates.tsv"
     candidates_df.to_csv(candidates_path, sep="\t", index=False)
     (EVIDENCE_CARDS_DIR / "index.json").write_text(json.dumps(written, indent=2, default=str))
-    return CardBuildResult(index=written, n_candidates=len(candidates_df), candidates_path=candidates_path)
+    return CardBuildResult(index=written, n_candidates=len(candidates_df), candidates_path=candidates_path,
+                           n_stale_removed=len(stale))

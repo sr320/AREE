@@ -1,0 +1,5 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+ph74_stable	3	LK-1,LK-2,LK-3	5646	0.00441	False
+ph74_var	3	LK-7,LK-8,LK-9	5872	0.00105	False
+ph81_stable	3	LK-4,LK-5,LK-6	5778	0.00239	False
+ph81_var	3	LK-10,LK-11,LK-12	5741	0.004	False

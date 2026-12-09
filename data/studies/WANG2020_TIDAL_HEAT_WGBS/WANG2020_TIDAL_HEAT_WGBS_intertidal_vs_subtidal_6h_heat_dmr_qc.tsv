@@ -1,0 +1,2 @@
+study_id	comparison_id	n_samples	n_candidate_regions	n_significant_regions	dmr_mode	tile_size	min_coverage	qvalue_cutoff	meth_diff_cutoff	replicate_unit	n_replicate_units	block_by	n_blocks	overdispersion	test	engine	df_prior	destranded	tile_min_cpgs	n_cpgs_all_units
+WANG2020_TIDAL_HEAT_WGBS	intertidal_vs_subtidal_6h_heat	6	86655	7	genes	1000	10	0.05	10	NA	6	NA	NA	empirical-Bayes moderated variance	limma moderated t on unit M-values, BH	limma	1.90944804154941	TRUE	10	4083504

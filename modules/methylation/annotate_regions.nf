@@ -16,7 +16,8 @@
 process ANNOTATE_REGIONS {
     tag "${study_id}:${comparison_id}"
     label 'process_medium'
-    container 'bioconductor/bioconductor_docker:RELEASE_3_18'
+    // GenomicRanges and rtracklayer (methylKit dependencies), R 4.5.2.
+    container 'quay.io/biocontainers/bioconductor-methylkit:1.36.0--r45ha27e39d_0'
     publishDir "${params.outdir}/methylation/annotated", mode: params.publish_mode
 
     input:
@@ -71,36 +72,23 @@ process ANNOTATE_REGIONS {
     exons_reduced    <- reduce(exons)
     introns_gr <- suppressWarnings(GenomicRanges::setdiff(genebody_by_gene, exons_reduced))
 
-    classify_region <- function(gr_region) {
-        if (length(subsetByOverlaps(gr_region, promoters_gr)) > 0) return("promoter")
-        if (length(subsetByOverlaps(gr_region, exons)) > 0) return("exon")
-        if (length(subsetByOverlaps(gr_region, introns_gr)) > 0) return("intron")
-        if (length(subsetByOverlaps(gr_region, genes)) > 0) return("gene_body")
-        return("intergenic")
-    }
+    # Vectorized over all regions at once: one overlap query per feature set
+    # instead of up to five per region in an R loop, which could not finish
+    # a per-CpG methylKit table (4.09 M CpGs, VENKATARAMAN2024_OA_WGBS) in a
+    # 4 h 45 m task. Same rules as before: the first matching context in the
+    # order promoter > exon > intron > gene_body > intergenic, and the gene_id
+    # of the first overlapping gene in GTF order ("" when none). An intergenic
+    # region is still kept, per the no-silent-loss provenance requirement
+    # (see src/harmonize/methylation.py).
+    contexts <- rep("intergenic", length(dmr_gr))
+    contexts[overlapsAny(dmr_gr, genes)]       <- "gene_body"
+    contexts[overlapsAny(dmr_gr, introns_gr)]  <- "intron"
+    contexts[overlapsAny(dmr_gr, exons)]       <- "exon"
+    contexts[overlapsAny(dmr_gr, promoters_gr)] <- "promoter"
 
-    nearest_gene_id <- function(gr_region) {
-        hits <- findOverlaps(gr_region, genes)
-        if (length(hits) > 0) {
-            gene_hit <- genes[subjectHits(hits)[1]]
-            gid <- gene_hit\$gene_id
-            if (is.null(gid)) gid <- NA_character_
-            return(gid)
-        }
-        # No direct overlap: report nearest gene_id for context but the
-        # region is still classified/kept as intergenic per the no-silent-
-        # loss provenance requirement (see src/harmonize/methylation.py).
-        return(NA_character_)
-    }
-
-    contexts  <- character(length(dmr_gr))
-    gene_ids  <- character(length(dmr_gr))
-    for (i in seq_along(dmr_gr)) {
-        region_i <- dmr_gr[i]
-        contexts[i] <- classify_region(region_i)
-        gid <- nearest_gene_id(region_i)
-        gene_ids[i] <- ifelse(is.na(gid), "", gid)
-    }
+    first_gene <- findOverlaps(dmr_gr, genes, select = "first")
+    gene_ids <- if (is.null(genes\$gene_id)) rep(NA_character_, length(dmr_gr)) else as.character(genes\$gene_id[first_gene])
+    gene_ids[is.na(gene_ids)] <- ""
 
     # A DMR step that classifies its own units (DMR_POOLED_TILES with
     # dmr_features = 'genes') keeps that: a gene-body unit stays with its gene,

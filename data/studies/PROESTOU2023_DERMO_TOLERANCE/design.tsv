@@ -1,0 +1,62 @@
+_alias	family	dose	phenotype_group	treatment_deposited	sample_title
+A-125	F084	d6	tolerant	Dose 1x10^6	Dose 1x10^6: biological replicate for family 84
+A-128	F084	d6	tolerant	Dose 1x10^6	Dose 1x10^6: biological replicate for family 84
+A-132	F084	d6	tolerant	Dose 1x10^6	Dose 1x10^6: biological replicate for family 84
+A-136	F084	d6	tolerant	Dose 1x10^6	Dose 1x10^6: biological replicate for family 84
+A-142	F084	d7	tolerant	Dose 1x10^7	Dose 1x10^7: biological replicate for family 84
+A-15	F084	ctl	tolerant	Control	Control group: biological replicate for family 84
+A-152	F084	d7	tolerant	Dose 1x10^7	Dose 1x10^7: biological replicate for family 84
+A-158	F084	d7	tolerant	Dose 1x10^7	Dose 1x10^7: biological replicate for family 84
+A-163	F084	d7	tolerant	Dose 1x10^7	Dose 1x10^7: biological replicate for family 84
+A-192	F084	d8	tolerant	Dose 1x10^8	Dose 1x10^8: biological replicate for family 84
+A-214	F084	d8	tolerant	Dose 1x10^8	Dose 1x10^8: biological replicate for family 84
+A-221	F084	d8	tolerant	Dose 1x10^8	Dose 1x10^8: biological replicate for family 84
+A-23	F084	ctl	tolerant	Control	Control group: biological replicate for family 84
+A-240	F084	d8	tolerant	Dose 1x10^8	Dose 1x10^8: biological replicate for family 84
+A-36	F084	ctl	tolerant	Control	Control group: biological replicate for family 84
+B-113	F089	d6	tolerant	Dose 1x10^6	Dose 1x10^6: biological replicate for family 89
+B-118	F089	d6	tolerant	Dose 1x10^6	Dose 1x10^6: biological replicate for family 89
+B-133	F089	d6	tolerant	Dose 1x10^6	Dose 1x10^6: biological replicate for family 89
+B-14	F089	ctl	tolerant	Control	Control group: biological replicate for family 89
+B-146	F089	d7	tolerant	Dose 1x10^7	Dose 1x10^7: biological replicate for family 89
+B-171	F089	d7	tolerant	Dose 1x10^7	Dose 1x10^7: biological replicate for family 89
+B-176	F089	d7	tolerant	Dose 1x10^7	Dose 1x10^7: biological replicate for family 89
+B-183	F089	d7	tolerant	Dose 1x10^7	Dose 1x10^7: biological replicate for family 89
+B-188	F089	d7	tolerant	Dose 1x10^7	Dose 1x10^7: biological replicate for family 89
+B-197	F089	d8	tolerant	Dose 1x10^8	Dose 1x10^8: biological replicate for family 89
+B-20	F089	ctl	tolerant	Control	Control group: biological replicate for family 89
+B-216	F089	d8	tolerant	Dose 1x10^8	Dose 1x10^8: biological replicate for family 89
+B-228	F089	d8	tolerant	Dose 1x10^8	Dose 1x10^8: biological replicate for family 89
+B-239	F089	d8	tolerant	Dose 1x10^8	Dose 1x10^8: biological replicate for family 89
+B-33	F089	ctl	tolerant	Control	Control group: biological replicate for family 89
+B-94	F089	d6	tolerant	Dose 1x10^6	Dose 1x10^6: biological replicate for family 89
+C-104	F090	d6	sensitive	Dose 1x10^6	Dose 1x10^6: biological replicate for family 90
+C-12	F090	ctl	sensitive	Control	Control group: biological replicate for family 90
+C-121	F090	d6	sensitive	Dose 1x10^6	Dose 1x10^6: biological replicate for family 90
+C-127	F090	d6	sensitive	Dose 1x10^6	Dose 1x10^6: biological replicate for family 90
+C-130	F090	d6	sensitive	Dose 1x10^6	Dose 1x10^6: biological replicate for family 90
+C-143	F090	d7	sensitive	Dose 1x10^7	Dose 1x10^7: biological replicate for family 90
+C-158	F090	d7	sensitive	Dose 1x10^7	Dose 1x10^7: biological replicate for family 90
+C-162	F090	d7	sensitive	Dose 1x10^7	Dose 1x10^7: biological replicate for family 90
+C-174	F090	d7	sensitive	Dose 1x10^7	Dose 1x10^7: biological replicate for family 90
+C-208	F090	d8	sensitive	Dose 1x10^8	Dose 1x10^8: biological replicate for family 90
+C-210	F090	d8	sensitive	Dose 1x10^8	Dose 1x10^8: biological replicate for family 90
+C-214	F090	d8	sensitive	Dose 1x10^8	Dose 1x10^8: biological replicate for family 90
+C-228	F090	d8	sensitive	Dose 1x10^8	Dose 1x10^8: biological replicate for family 90
+C-23	F090	ctl	sensitive	Control	Control group: biological replicate for family 90
+C-38	F090	ctl	sensitive	Control	Control group: biological replicate for family 90
+I-102	F120	d6	sensitive	Dose 1x10^6	Dose 1x10^6: biological replicate for family 120
+I-120	F120	d6	sensitive	Dose 1x10^6	Dose 1x10^6: biological replicate for family 120
+I-131	F120	d6	sensitive	Dose 1x10^6	Dose 1x10^6: biological replicate for family 120
+I-135	F120	d6	sensitive	Dose 1x10^6	Dose 1x10^6: biological replicate for family 120
+I-143	F120	d7	sensitive	Dose 1x10^7	Dose 1x10^7: biological replicate for family 120
+I-148	F120	d7	sensitive	Dose 1x10^7	Dose 1x10^7: biological replicate for family 120
+I-158	F120	d7	sensitive	Dose 1x10^7	Dose 1x10^7: biological replicate for family 120
+I-17	F120	ctl	sensitive	Control	Control group: biological replicate for family 120
+I-190	F120	d7	sensitive	Dose 1x10^7	Dose 1x10^7: biological replicate for family 120
+I-205	F120	d8	sensitive	Dose 1x10^8	Dose 1x10^8: biological replicate for family 120
+I-230	F120	d8	sensitive	Dose 1x10^8	Dose 1x10^8: biological replicate for family 120
+I-234	F120	d8	sensitive	Dose 1x10^8	Dose 1x10^8: biological replicate for family 120
+I-237	F120	d8	sensitive	Dose 1x10^8	Dose 1x10^8: biological replicate for family 120
+I-26	F120	ctl	sensitive	Control	Control group: biological replicate for family 120
+I-39	F120	ctl	sensitive	Control	Control group: biological replicate for family 120

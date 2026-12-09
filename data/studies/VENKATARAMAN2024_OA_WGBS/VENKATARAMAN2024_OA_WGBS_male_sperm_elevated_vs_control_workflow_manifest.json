@@ -1,0 +1,103 @@
+{
+  "workflow_name": "aree-methylation",
+  "workflow_version": "0.1.0-scaffold",
+  "study_id": "VENKATARAMAN2024_OA_WGBS",
+  "comparison_id": "male_sperm_elevated_vs_control",
+  "mode": "raw_reanalysis",
+  "date_generated": "2026-12-03T18:33:44.540851835-08:00",
+  "generated_by": "automated:aree-methylation@0.1.0-scaffold",
+  "parameters": {
+    "mode": "raw_reanalysis",
+    "study_id": "VENKATARAMAN2024_OA_WGBS",
+    "comparison_id": "male_sperm_elevated_vs_control",
+    "min_coverage": 1,
+    "qvalue_cutoff": 0.05,
+    "meth_diff_cutoff": 10.0,
+    "dmr_mode": "tile",
+    "tile_size": 1000,
+    "tile_step": 1000,
+    "dmr_engine": "limma",
+    "dmr_features": "genes",
+    "unit_min_coverage": 10,
+    "tile_min_cpgs": 10,
+    "replicate_unit": null,
+    "block_by": null,
+    "design_sheet": null,
+    "bismark_align_args": "--non_directional --score_min L,0,-0.6",
+    "align_chunk_pairs": 10000000,
+    "extractor_args": "--ignore_3prime 1 --ignore_3prime_r2 1",
+    "promoter_upstream_bp": 1500,
+    "genome_assembly": "GCF_053477285.1"
+  },
+  "input_checksums": {
+    "VENKATARAMAN2024_OA_WGBS_male_sperm_elevated_vs_control_dmr_standardized.tsv": "sha256:b939c26cf43027e0021ef0f5d838c8d60ecb46861aa17e8c41f2ac0674b232e2",
+    "VENKATARAMAN2024_OA_WGBS_male_sperm_elevated_vs_control_methylkit_qc.tsv": "sha256:0e4438d22fc564b2c6b8accff917e8be324831d735ed17d9b58f936b18f73fd9",
+    "VENKATARAMAN2024_OA_WGBS_male_sperm_elevated_vs_control_annotation_qc.tsv": "sha256:da616a09c733256c11c08d844a10accb34cde8a03087c934e85ff134a6220b38",
+    "VENKATARAMAN2024_OA_WGBS_male_sperm_elevated_vs_control_standardize_qc.tsv": "sha256:8a27d6dba793ff1eddbfdd95e3c5dd8738e3f300a37b4f90655fc26af587fe68"
+  },
+  "software_versions": {
+    "ANNOTATE_REGIONS": {
+      "bioconductor-genomicranges": "1.62.1",
+      "bioconductor-rtracklayer": "1.70.1",
+      "r-base": "4.5.2"
+    },
+    "BISMARK_GENOME_PREPARATION": {
+      "bismark": "0.24.2"
+    },
+    "BISMARK_METHYLATION_EXTRACTOR": {
+      "bismark": "0.24.2"
+    },
+    "COVERAGE_FILTER": {
+      "awk": "awk: unrecognized option '--version"
+    },
+    "DMR_POOLED_TILES": {
+      "bioconductor-bsseq": "1.46.0",
+      "bioconductor-dss": "2.58.0",
+      "bioconductor-limma": "3.66.0",
+      "r-base": "4.5.2",
+      "r-data.table": "1.17.8"
+    },
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "MERGE_DEDUP_CHUNKS": {
+      "bismark": "0.24.2",
+      "samtools": "1.18"
+    },
+    "STANDARDIZE_OUTPUT": {
+      "python": "3.12.12"
+    },
+    "TRIM_ALIGN_CHUNK": {
+      "bismark": "0.24.2",
+      "cutadapt": "5.2",
+      "trim_galore": "0.6.10"
+    },
+    "EMIT_MANIFEST": {
+      "python": "3.12.12"
+    }
+  },
+  "software_versions_not_captured": {
+    "RENDER_REPORT": "renders this manifest, so it runs afterwards; its versions.yml is published to methylation/report/"
+  },
+  "container_engine": "apptainer",
+  "qc_metrics": {
+    "n_standardized_regions": 42537,
+    "n_hyper": 22104,
+    "n_hypo": 20433,
+    "mean_coverage": null,
+    "pct_regions_passing_coverage_filter": null
+  },
+  "warnings": [],
+  "output_schema": [
+    "region_id",
+    "chrom",
+    "start",
+    "end",
+    "gene_id",
+    "annotation_context",
+    "meth_diff_percent",
+    "qvalue",
+    "direction"
+  ],
+  "harmonize_command": "aree harmonize --study VENKATARAMAN2024_OA_WGBS --input VENKATARAMAN2024_OA_WGBS_male_sperm_elevated_vs_control_dmr_standardized.tsv"
+}

@@ -14,7 +14,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from common import DATA_DIR, STUDIES_DIR, load_vocab
+from common import DATA_DIR, REPO_ROOT, STUDIES_DIR, load_vocab
 
 STUDY_PATH = STUDIES_DIR / "CALLA2026_OSHV.yaml"
 STUDY_DIR = DATA_DIR / "studies" / "CALLA2026_OSHV"
@@ -134,29 +134,34 @@ def test_unknown_exposure_parameters_are_null_not_invented(study):
         assert comp["exposure_timing"] is None
 
 
-def test_analysis_status_reflects_partial_full_depth_reanalysis(study):
-    """Three full-depth comparisons have been run; the remaining three are still pending."""
-    assert study["analysis_status"] == "in_progress"
-    assert study["qc_status"] == "in_progress"
-    completed = {
-        c["comparison_id"]: c["results_file"]
-        for c in study["comparisons"]
-        if c["results_file"] is not None
+def test_all_comparisons_run_at_full_depth_and_harmonized(study):
+    """All six comparisons have full-depth results; viral QC leaves warnings."""
+    assert study["analysis_status"] == "harmonized"
+    assert study["qc_status"] == "passed_with_warnings"
+    for comp in study["comparisons"]:
+        cid = comp["comparison_id"]
+        assert comp["results_file"] == (
+            f"data/studies/CALLA2026_OSHV/CALLA2026_OSHV_{cid}_dge_standardized.tsv"
+        )
+        assert (REPO_ROOT / comp["results_file"]).exists()
+        assert (STUDY_DIR / f"CALLA2026_OSHV_{cid}_workflow_manifest.json").exists()
+
+
+def test_uninfected_challenged_animals_are_kept():
+    """Virus-negative challenged animals stay in; only the infected control goes."""
+    kept_negative = {
+        "midori_oshv1_usa_vs_control": {"DO_SD_3", "DO_SD_4"},
+        "miyagi_oshv1_france_vs_control": {"YA_FR_1", "YA_FR_3"},
     }
-    assert completed == {
-        "midori_oshv1_australia_vs_control": (
-            "data/studies/CALLA2026_OSHV/"
-            "CALLA2026_OSHV_midori_oshv1_australia_vs_control_dge_standardized.tsv"
-        ),
-        "midori_oshv1_france_vs_control": (
-            "data/studies/CALLA2026_OSHV/"
-            "CALLA2026_OSHV_midori_oshv1_france_vs_control_dge_standardized.tsv"
-        ),
-        "miyagi_oshv1_usa_vs_control": (
-            "data/studies/CALLA2026_OSHV/"
-            "CALLA2026_OSHV_miyagi_oshv1_usa_vs_control_dge_standardized.tsv"
-        ),
-    }
+    for cid, negatives in kept_negative.items():
+        with open(STUDY_DIR / f"CALLA2026_OSHV_{cid}_viral_load.tsv") as fh:
+            rows = {r["sample_id"]: r for r in csv.DictReader(fh, delimiter="\t")}
+        for sid in negatives:
+            assert rows[sid]["virus_detected"] == "False"
+            assert rows[sid]["excluded_from_de"] == "False"
+    with open(STUDY_DIR / "CALLA2026_OSHV_midori_oshv1_usa_vs_control_viral_load.tsv") as fh:
+        rows = {r["sample_id"]: r for r in csv.DictReader(fh, delimiter="\t")}
+    assert rows["DO_CT_4"]["excluded_from_de"] == "True"
 
 
 def test_ambiguous_phenotype_is_flagged(study):

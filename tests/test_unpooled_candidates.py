@@ -4,6 +4,7 @@ out of every pooled estimate yet remain visible as an unscored candidate.
 HESSER2024_VCOR publishes only a significance-filtered DEG list with log2FC and
 padj; before this, its `disease_resistance` comparison — the only real
 resilience-classified comparison in the registry — vanished from the ranking."""
+import json
 import math
 from pathlib import Path
 
@@ -80,6 +81,15 @@ def test_unpoolable_only_feature_gets_an_unscored_emerging_row_and_card(isolated
     assert candidates.index[candidates["pooling_status"] == "unpooled"].min() > \
         candidates.index[candidates["pooling_status"] == "pooled"].max()
 
+    # The evidence table is read from TSV, where simulated and species_taxid are
+    # text. Pooled and unpooled entries must reach index.json with the same types:
+    # the text "False" is truthy to anything that reads the index.
+    index = json.loads((Path(report.candidates_path).parent / "index.json").read_text())
+    assert {r["phenotype"] for r in index} >= {"disease_resistance", "larval_viability"}
+    for entry in [*index, *report.index]:
+        assert isinstance(entry["simulated"], bool), entry
+        assert isinstance(entry["species_taxid"], int), entry
+
     card = Path(row["card_file"]).read_text()
     assert "not scored (unpooled)" in card
     assert "significance-filtered" in card
@@ -99,3 +109,25 @@ def test_feature_with_a_pooled_candidate_gets_no_extra_unpooled_row(isolated_rep
     card = Path(candidates.iloc[0]["card_file"]).read_text()
     assert "Records left out of the pool" in card
     assert "FILTERED_STUDY" in card
+
+
+def test_opted_out_unpoolable_comparison_is_excluded_from_candidates(isolated_reports, tmp_path, monkeypatch):
+    import meta_analysis.run as meta_run
+
+    harmonize_all_demo_studies()
+    _write_evidence(isolated_reports, _rows(_source(), [
+        ("opted_out_rec", "OPT_STUDY", "disease_resistance", None, None, 1e-12),
+    ]))
+    studies_dir = tmp_path / "studies"
+    studies_dir.mkdir()
+    (studies_dir / "OPT_STUDY.yaml").write_text(
+        "study_id: OPT_STUDY\n"
+        "comparisons:\n"
+        "  - comparison_id: OPT_STUDY_comparison\n"
+        "    contrast_type: exposure_response\n"
+        "    exclude_from_meta_analysis:\n"
+        "      reason: Confounded field comparison.\n"
+    )
+    monkeypatch.setattr(meta_run, "study_files", lambda: sorted(studies_dir.glob("*.yaml")))
+    report = build_evidence_cards_report()
+    assert report.n_candidates == 0

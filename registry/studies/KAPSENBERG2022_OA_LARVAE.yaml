@@ -1,0 +1,258 @@
+# Mediterranean mussel (Mytilus galloprovincialis) mid-trochophore larvae
+# from four pH regimes that isolate low-pH exposure during the trochophore
+# stage, when low pH sets up abnormal D-veliger shells. Kapsenberg et al.
+# 2022, iScience 25:104677 (the "RNA screen"; Exp. 3 of Kapsenberg et al.
+# 2018, Proc R Soc B, for the rearing and phenotypes). BioProject
+# PRJNA776346, cited in the paper's key resources table.
+#
+# DESIGN (paper Methods). Adults from the Bay of Villefranche-sur-Mer
+# (February 2017); embryos of nine pairs pooled and split into 12 culture
+# vessels, three per regime, 14.3 C:
+#   ph81_stable  pH_T 8.1 throughout
+#   ph74_stable  pH_T 7.4 throughout
+#   ph74_var     starts 7.4, raised to 8.1 during the trochophore stage
+#   ph81_var     starts 8.1, lowered to 7.4 during the trochophore stage
+# ~60,000 larvae per vessel sampled at mid-trochophore (33 hpf), TRIzol,
+# RIN 9.5 +/- 0.3; TruSeq stranded mRNA, one HiSeq 4000 lane, 100 bp PE.
+# Abnormal development by pH during the trochophore stage: 34% (ph74_stable
+# + ph81_var) vs 3% (ph81_stable + ph74_var). The paper's analysis (Salmon
+# against a M. galloprovincialis transcriptome, edgeR/limma-voom, FDR < 0.05)
+# grouped cultures by pH at sampling, 6 vs 6, and found 38 DEGs, 37 up at
+# low pH (logFC 0.32-1.25), plus 5 more by qPCR (43 pH-responsive genes).
+#
+# GROUP LABELS ARE NOT DEPOSITED. BioSamples carry only the aliases LK-1 to
+# LK-12. The authors' script (github.com/MarkCBitter/MolecularBasis_
+# OA_Adaptation, DEG_commands.R) reads LK-1..LK-12 in order into groups
+# A-D, three each, and its corrected contrast comments are satisfied by one
+# assignment only: A = ph74_stable (LK-1..3), B = ph81_stable (LK-4..6),
+# C = ph74_var (LK-7..9), D = ph81_var (LK-10..12). (B - A is "even, different
+# pH"; D - B and C - A are "even vs variable" at start pH 8.1 and 7.4;
+# (A + D) vs (B + C) is pH at the sensitive time.) This decoding is an
+# inference. Prespecified check: the primary must reproduce the paper's
+# direction, i.e. a small set of DEGs overwhelmingly up at low pH; if it does
+# not, the labels are treated as unverified and the study is not harmonized
+# without a curator decision.
+#
+# RESULTS (reanalysed on Hete 2026-12-05; Salmon 2.3.4 on RefSeq
+# GCF_965363235.1, DESeq2 1.42.1, ~condition, no library excluded):
+#   lowph_at_sampling    (6 vs 6): 98 of 26,447 tested genes at padj < 0.05,
+#                                  78 up at low pH (|log2FC| 0.13-4.19).
+#   stable74_vs_stable81 (3 vs 3): 84 of 15,637 (70 up at pH 7.4).
+#   troch74_vs_stable81  (3 vs 3): 162 of 9,955 (93 up).
+#   stable74_vs_troch81  (3 vs 3): 285 of 5,445 (237 up).
+# LABEL CHECK: passed. The primary gives a small DEG set (0.37% of tested
+# genes), 80% up at low pH, as in the paper (38 DEGs, 37 up). Swapped labels
+# would put most of them down. PC2 of the non-rRNA counts (16.4% of
+# variance) tracks pH at sampling (r = 0.74; library_quality_pca.tsv).
+# Curator decision (Steven Roberts, 2026-12-05): labels treated as verified.
+#
+# QC (passed_with_warnings, curator decision 2026-12-05):
+#   Dispersion: median within-regime dispersion 0.0011-0.0044, all four
+#   groups under the 0.005 screening floor (replicate_dispersion_qc.tsv).
+#   That floor is calibrated on single animals; each library pools ~60,000
+#   larvae from its own vessel, which by itself drives dispersion far down
+#   (as for RUBIO2019_VIBRIO_SPAT, pools of 30). The pseudo-replicate
+#   signature of IOCAS2022_OA_ENERGY and WANG2024_HEAT_GILL (36-48% of genes
+#   "DE") is absent: 0.37-5.2% here, and replicates spread on the PCA
+#   rather than clustering (mean correlation within regime 0.085, between
+#   -0.124). An expressed-SNP genotype check is not informative: pools of
+#   larvae from the same nine crosses converge on the same allele
+#   frequencies.
+#   Mapping 48-61% in every library (reference population mismatch likely);
+#   rRNA 3.0-9.9% of quantified reads (rrna_fraction_qc.tsv).
+#   PC1 (29.6%) matches no design factor (vessel-level variation; LK-11 and
+#   LK-12 at one end, LK-3 and LK-5 at the other). PC2 also correlates with
+#   rRNA fraction (r = -0.64) and mapping (0.59), driven by LK-3 and LK-12,
+#   but arm means barely differ (pH 7.4: 6.0% rRNA, 53.1% mapped; pH 8.1:
+#   5.5%, 54.0%). No library was excluded.
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
+
+study_id: KAPSENBERG2022_OA_LARVAE
+simulated: false
+
+accessions:
+  doi: "10.1016/j.isci.2022.104677"
+  bioproject: "PRJNA776346"
+  geo: null
+  sra: "SRR16641561-SRR16641572 (12 runs)"
+  ena: "PRJNA776346"
+  proteomexchange: null
+  other: "PMID 35847553; PMC9283884; 12 BioSamples SAMN22787241-SAMN22787252 (aliases LK-1..LK-12 only; design decoded from the authors' DEG_commands.R)"
+
+citation: "Kapsenberg L, Bitter MC, Miglioli A, Aparicio-Estalella C, Pelejero C, Gattuso J-P, Dumollard R (2022). Molecular basis of ocean acidification sensitivity and adaptation in Mytilus galloprovincialis. iScience 25(8):104677. https://doi.org/10.1016/j.isci.2022.104677"
+
+species: "Mytilus galloprovincialis"
+species_identity:
+  basis: collection_site
+  notes: "Adults collected in February 2017 from a weather-buoy line in the Bay of Villefranche-sur-Mer (43.682 N, 7.319 E), Mediterranean, within the native range of M. galloprovincialis and away from the Atlantic M. edulis hybrid zones. No genotyping of the parents is described. Salmon mapping against the M. galloprovincialis RefSeq transcriptome is recorded after the run as a coarse check."
+strain_or_population: "Wild adults from the Bay of Villefranche-sur-Mer, France (February 2017); larvae from nine single-pair crosses pooled."
+
+genome_assembly: "GCF_965363235.1"
+annotation_version: "GCF_965363235.1-RS_2025_08"
+
+assay_type: ["rnaseq"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina HiSeq 4000, 100 bp paired-end, TruSeq stranded mRNA; 28-38 M read pairs per culture, 38.7 GB FASTQ for 12 runs"
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw FASTQ for all 12 runs are public in ENA/SRA under PRJNA776346; treatment labels are not deposited (see the header). The paper's DEG list (Table S1) is against a de novo M. galloprovincialis transcriptome and was not used. Sequence data are not committed."
+
+# ---------------------------------------------------------------------------
+# Comparisons, prespecified 2026-12-05 before any read was downloaded.
+#
+# condition = regime. Phenotype: abnormal D-veliger development was scored on
+# these cultures (Kapsenberg et al. 2018, Exp. 3), so the comparisons are
+# recorded as acidification_tolerance with direction decrease, as for
+# HARNEY2016_OA_WARM_LARVAE.
+#
+# lowph_at_sampling is meta_analysis_primary: the paper's grouping (pH 7.4
+# vs 8.1 at the trochophore stage, 6 vs 6), the one tied to the 34% vs 3%
+# abnormality. The three single-regime contrasts are secondary.
+#
+# Prespecified QC, applied after the run and before harmonizing: Salmon
+# mapping rate and rRNA fraction (GTF transcript_biotype "rRNA") per
+# library, PCA and replicate dispersion. A library is excluded only if it
+# is a clear outlier on these and the exclusion is recorded with evidence;
+# no exclusion without a curator decision in curation_notes.
+# ---------------------------------------------------------------------------
+comparisons:
+  - comparison_id: "lowph_at_sampling"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "pH_T 7.4 vs 8.1 during the trochophore stage (stable 7.4 and 8.1-to-7.4 cultures vs stable 8.1 and 7.4-to-8.1 cultures), sampled at mid-trochophore"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH_T 7.4 vs 8.1"
+    exposure_duration: "from early embryo to 33 hpf; pH at sampling held through the trochophore stage"
+    exposure_timing: "mid-trochophore (33 hpf, 14.3 C); half of each arm started at the other pH"
+    control_condition: "pH_T 8.1 at sampling: ph81_stable (3) and ph74_var (3) cultures"
+    treatment_condition: "pH_T 7.4 at sampling: ph74_stable (3) and ph81_var (3) cultures"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "decrease"
+    phenotype_unit: "abnormal D-veliger development: 34% (pH 7.4 at trochophore) vs 3% (pH 8.1), per Kapsenberg et al. 2018 Exp. 3"
+    resilience_classification: "resilience"
+    contrast_type: "exposure_response"
+    sample_size: 12
+    biological_replicates: 6
+    meta_analysis_primary: true   # the paper's grouping, tied to the abnormality phenotype
+    results_file: "data/studies/KAPSENBERG2022_OA_LARVAE/KAPSENBERG2022_OA_LARVAE_lowph_at_sampling_dge_standardized.tsv"
+
+  - comparison_id: "stable74_vs_stable81"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Stable pH_T 7.4 vs stable 8.1 from early embryo, sampled at mid-trochophore"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH_T 7.4 vs 8.1"
+    exposure_duration: "early embryo to 33 hpf"
+    exposure_timing: "mid-trochophore (33 hpf, 14.3 C)"
+    control_condition: "ph81_stable (3 cultures)"
+    treatment_condition: "ph74_stable (3 cultures)"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "decrease"
+    phenotype_unit: "abnormal D-veliger development per regime in Kapsenberg et al. 2018 Exp. 3"
+    resilience_classification: "resilience"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: "data/studies/KAPSENBERG2022_OA_LARVAE/KAPSENBERG2022_OA_LARVAE_stable74_vs_stable81_dge_standardized.tsv"
+
+  - comparison_id: "troch74_vs_stable81"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "pH_T 8.1 lowered to 7.4 during the trochophore stage vs stable 8.1, sampled at mid-trochophore"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH_T 7.4 vs 8.1 at the trochophore stage only"
+    exposure_duration: "trochophore stage up to 33 hpf"
+    exposure_timing: "both arms at 8.1 before the trochophore stage"
+    control_condition: "ph81_stable (3 cultures)"
+    treatment_condition: "ph81_var (3 cultures)"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "decrease"
+    phenotype_unit: "abnormal D-veliger development per regime in Kapsenberg et al. 2018 Exp. 3"
+    resilience_classification: "resilience"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: "data/studies/KAPSENBERG2022_OA_LARVAE/KAPSENBERG2022_OA_LARVAE_troch74_vs_stable81_dge_standardized.tsv"
+
+  - comparison_id: "stable74_vs_troch81"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Stable pH_T 7.4 vs 7.4 raised to 8.1 during the trochophore stage, sampled at mid-trochophore"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH_T 7.4 vs 8.1 at the trochophore stage only"
+    exposure_duration: "trochophore stage up to 33 hpf"
+    exposure_timing: "both arms at 7.4 before the trochophore stage"
+    control_condition: "ph74_var (3 cultures)"
+    treatment_condition: "ph74_stable (3 cultures)"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "decrease"
+    phenotype_unit: "abnormal D-veliger development per regime in Kapsenberg et al. 2018 Exp. 3"
+    resilience_classification: "resilience"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: "data/studies/KAPSENBERG2022_OA_LARVAE/KAPSENBERG2022_OA_LARVAE_stable74_vs_troch81_dge_standardized.tsv"
+
+quality_flags:
+  - raw_data_available
+  - single_timepoint
+  - low_replication                 # 3 cultures per regime in the secondary contrasts
+  - species_assignment_unverified   # M. edulis complex; basis collection_site
+
+limitations: >
+  (1) Treatment labels are not deposited; the assignment of LK-1..LK-12 to
+  regimes is inferred from the authors' analysis script and checked only
+  by whether the reanalysis reproduces the paper's direction. (2) All 12
+  cultures come from one pooled set of nine crosses, so cultures are
+  replicate vessels of one genetic pool, not independent families. (3)
+  Each library is ~60,000 larvae from one vessel. (4) One time point
+  (mid-trochophore, 33 hpf); abnormality was scored later, on D-veligers.
+  Low pH also slows development, so expression differences may partly
+  reflect developmental delay. (5) The variable regimes change pH during
+  the trochophore stage, so the timing of exposure relative to sampling
+  differs between the two arms of the primary. (6) The paper's DEGs are
+  against a de novo transcriptome; this reanalysis uses RefSeq
+  GCF_965363235.1, so gene sets will not match one to one. (7) Species
+  identity rests on the collection site (no genotyping). (8) Abnormality
+  per regime is in Kapsenberg et al. 2018 (Fig. 3); only the grouped
+  values (34% vs 3%) are recorded here. (9) Replicate dispersion is below
+  the single-animal screening floor in every group, attributed to pooling
+  ~60,000 larvae per library; lfcSE is correspondingly small (median 0.08
+  for genes with baseMean > 100 in the primary), so inverse-variance
+  pooling will weight this study heavily. (10) Salmon mapping is 48-61%
+  against GCF_965363235.1, and PC1 (30% of variance) reflects vessel-level
+  variation unrelated to the design.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-12-05"
+  curation_notes: >
+    Claimed on Hete with `aree start-study --accession PRJNA776346
+    --study-id KAPSENBERG2022_OA_LARVAE` (draft PR sr320/AREE#157).
+    Publication matched through the paper's key resources table, which
+    lists PRJNA776346 for the RNA-seq; design, sampling and phenotypes read
+    from the open-access full text (PMC9283884). Group labels decoded from
+    the authors' DEG_commands.R (see header) and written to design.tsv
+    with the author group letter; sample sheet and FASTQ manifest from live
+    ENA metadata with `aree fetch-samplesheet`, joining design.tsv on the
+    sample alias: 12 runs, 12 samples, 3 per regime. The comparisons, the
+    primary, the label check and the QC rules were fixed before any FASTQ
+    was downloaded. Run on Hete 2026-12-05: FASTQ mirrored to Monarch with
+    `aree mirror-fastq`, staged with MD5 checks (fastq_staged.tsv), four
+    comparisons with the AREE RNA-seq workflow (profile local,workstation).
+    Curator decisions (Steven Roberts, 2026-12-05): the decoded labels are
+    treated as verified, since the primary reproduced the paper's direction
+    (prespecified check); qc_status passed_with_warnings, with the
+    below-floor dispersion attributed to pooling (see header); no library
+    excluded.
+  source_links:
+    - "https://doi.org/10.1016/j.isci.2022.104677"
+    - "https://pubmed.ncbi.nlm.nih.gov/35847553"
+    - "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9283884"
+    - "https://github.com/MarkCBitter/MolecularBasis_OA_Adaptation"
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA776346"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA776346"

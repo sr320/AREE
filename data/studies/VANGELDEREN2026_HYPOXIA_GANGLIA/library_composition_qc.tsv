@@ -1,0 +1,17 @@
+# Library composition QC, VANGELDEREN2026_HYPOXIA_GANGLIA, 2026-12-03 on Pori.
+# salmon_* from aux_info/meta_info.json (GCF_965363235.1 RefSeq transcriptome, which has no mitochondrial or rRNA transcripts).
+# percent_mitochondrial_200k: share of the first 200,000 raw reads sharing a 25-mer (sampled every 5 bp) with the
+# M. galloprovincialis (NC_006886.1) or M. edulis (NC_006161.1) female-type mitochondrial genome, either strand.
+# *_specific_mt_kmers: 25-mer hits in those reads unique to one of the two mitogenomes. Every library has hits to both,
+# about 2:1 galloprovincialis:edulis, so this coarse check neither confirms nor rules out the species (see YAML).
+# Isolate 3 libraries (all conditions) are the most mitochondrial; isolate drives PC1 (see YAML RESULTS).
+run_accession	sample_id	condition	isolate	salmon_num_processed	salmon_percent_mapped	salmon_mapped_million	percent_mitochondrial_200k	galloprovincialis_specific_mt_kmers	edulis_specific_mt_kmers
+SRR37073533	H1	Hypoxia	1	20208100	52.46	10.60	13.4	30337	9644
+SRR37073543	N1	Normoxia	1	21422329	51.94	11.13	11.5	22655	9167
+SRR37073542	R1	Reoxygenation	1	19389755	51.12	9.91	12.9	28982	9519
+SRR37073530	H2	Hypoxia	2	20769189	52.81	10.97	12.3	27287	11514
+SRR37073532	N2	Normoxia	2	20738793	50.09	10.39	14.5	26429	10021
+SRR37073531	R2	Reoxygenation	2	19051457	51.21	9.76	13.4	32628	14592
+SRR37073527	H3	Hypoxia	3	18548819	49.34	9.15	20.2	48223	21380
+SRR37073529	N3	Normoxia	3	19837594	49.16	9.75	20.1	38510	20575
+SRR37073528	R3	Reoxygenation	3	18545539	50.90	9.44	17.3	42039	15931

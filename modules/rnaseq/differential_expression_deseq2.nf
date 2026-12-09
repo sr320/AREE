@@ -255,8 +255,34 @@ process DIFFERENTIAL_EXPRESSION_DESEQ2 {
     # read out of quant.sf but does NOT touch tx2gene, so a map built from a
     # versioned annotation (every NCBI GTF) silently stops matching. Strip
     # both sides so the two are compared on the same footing.
-    tx2gene\$transcript_id <- sub("\\\\..*", "", tx2gene\$transcript_id)
-    tx2gene <- unique(tx2gene)
+    #
+    # tximport strips everything after the FIRST dot, which is only a version
+    # for ids like XM_011421234.3. GenBank-route transcripts are named
+    # lcl|CACVKT020000001.1_mrna_1: cut at the first dot, every transcript on
+    # a scaffold becomes one id and their genes merge. So strip only when no
+    # two genes would then share an id; otherwise keep ids whole on both sides.
+    # BEGIN tx_version_policy
+    tx_version_policy <- function(tx2gene) {
+        tx2gene <- unique(tx2gene)
+        if (anyDuplicated(tx2gene\$transcript_id)) {
+            stop("tx2gene maps one transcript_id to more than one gene_id")
+        }
+        stripped <- sub("\\\\..*", "", tx2gene\$transcript_id)
+        genes_per_id <- tapply(tx2gene\$gene_id, stripped, function(g) length(unique(g)))
+        if (any(genes_per_id > 1)) {
+            n_shared <- sum(genes_per_id > 1)
+            message(sprintf(paste0("transcript ids kept whole: cutting at the first dot would give ",
+                                   "%d ids shared by more than one gene (e.g. %s)"),
+                            n_shared, names(genes_per_id)[genes_per_id > 1][1]))
+            return(list(strip = FALSE, tx2gene = tx2gene))
+        }
+        tx2gene\$transcript_id <- stripped
+        list(strip = TRUE, tx2gene = unique(tx2gene))
+    }
+    # END tx_version_policy
+    tx_policy <- tx_version_policy(tx2gene)
+    tx2gene <- tx_policy\$tx2gene
+    strip_tx_version <- tx_policy\$strip
 
     # Genes dropped before anything is estimated, e.g. rRNA in total-RNA
     # libraries (65-97% of counts in ZHONG2025_PONV1_MORTALITY). Measured
@@ -310,7 +336,7 @@ process DIFFERENTIAL_EXPRESSION_DESEQ2 {
     if (pseudo_bulk) {
         # Length-scaled counts can be summed across animals; tximport's
         # per-sample length offsets cannot, so they are folded in here.
-        txi <- tximport(quant_files, type = "salmon", tx2gene = tx2gene, ignoreTxVersion = TRUE,
+        txi <- tximport(quant_files, type = "salmon", tx2gene = tx2gene, ignoreTxVersion = strip_tx_version,
                         countsFromAbundance = if (args\$tag_seq) "no" else "lengthScaledTPM")
         txi <- drop_genes(txi)
         unit_counts <- t(rowsum(t(txi\$counts), group = samples\$replicate_unit))
@@ -324,7 +350,7 @@ process DIFFERENTIAL_EXPRESSION_DESEQ2 {
                               unit_info\$n_libraries), collapse = ", "), ")")
         col_data <- unit_info
     } else {
-        txi <- tximport(quant_files, type = "salmon", tx2gene = tx2gene, ignoreTxVersion = TRUE)
+        txi <- tximport(quant_files, type = "salmon", tx2gene = tx2gene, ignoreTxVersion = strip_tx_version)
         txi <- drop_genes(txi)
         col_data <- samples
     }
@@ -386,6 +412,7 @@ process DIFFERENTIAL_EXPRESSION_DESEQ2 {
         paste0('  "covariates_dropped_constant": ', json_arr(covariates_dropped), ","),
         paste0('  "tag_seq": ', if (args\$tag_seq) "true" else "false", ","),
         paste0('  "length_model": ', json_str(length_model), ","),
+        paste0('  "transcript_version_stripped": ', if (strip_tx_version) "true" else "false", ","),
         paste0('  "exclude_genes": ', if (exclude_used) paste0("{",
             '"file": ', json_str(basename(args\$exclude_genes)), ", ",
             '"md5": ', json_str(unname(tools::md5sum(args\$exclude_genes))), ", ",

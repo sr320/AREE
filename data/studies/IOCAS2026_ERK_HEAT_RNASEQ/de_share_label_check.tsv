@@ -1,0 +1,4 @@
+comparison_id	genes_tested	genes_padj_lt_0_05	pct_de	n_up	n_down	hsp70_family_significant	hsp70_up	hsp70_down
+heat_12h_vs_0h_seawater	28169	13143	46.7	6513	6630	71	57	14
+erk_inhibitor_vs_seawater_at_12h_heat	27467	9068	33.0	4551	4517	57	20	37
+heat_12h_vs_0h_inhibitor	28041	10468	37.3	5188	5280	60	30	30

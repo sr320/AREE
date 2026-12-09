@@ -1,0 +1,207 @@
+# SIXTH REAL HARD CLAM (Mercenaria mercenaria) STUDY and the third hard clam
+# acidification study, claimed 2026-12-02 on Pori from the WP5 backlog
+# (docs/candidate_studies_mussels_clams.md, "Hard clam acidification, Stony
+# Brook: three separate experiments"). Same lab as SCHWANER2022_OA_FLUIDS
+# (adults, sampled 2018-01) and SCHWANER2023_OA_EARLY_LIFE (cohort reared
+# from fertilization, sampled 2018-06 to 2019-03), but a separate, earlier
+# experiment: these clams were sampled 2016-06.
+#
+# PUBLICATION: none found (PubMed searched 2026-12-02 for hard clam
+# acidification, pCO2 or dissolution with transcriptome, RNA-seq or gene
+# expression; the only hits are the two Schwaner papers registered as the
+# studies above and an unrelated 2014 proteasome study). The study_id is
+# therefore institution + sampling year, as for UW2016_HEATSHOCK_MANTLE.
+# BioProject title "RNASeq mantle Clams Dissolution"; description
+# "Comparison of mantle of 22 month old clams exposed to varying pCO2"
+# (registered 2022-12-07 by Stony Brook University).
+#
+# DESIGN AS DEPOSITED (ENA run report and BioSamples, checked 2026-12-02).
+# 12 runs, paired-end 2 x 150, NovaSeq 6000. Experiment titles: "Oa clam"
+# for the E libraries, "control clam" for the A libraries. Submitted file
+# names (run_alias) are C22mo<A|E><1|2><a|b|c>_1.fq.gz: 2 arms x 2 groups x
+# 3 clams. All BioSamples: tissue mantle, collection_date 2016-06-01,
+# isolation_source "MA, NY", isolate 1-12 in alias order. What groups 1 and
+# 2 are (two tanks per arm, or two source populations, e.g. MA and NY) is not
+# deposited.
+#   DEPOSIT ERROR, RESOLVED FROM RUN METADATA: BioSample SAMN32093344
+#   (C22moA2a, isolate 4) carries two runs and SAMN32093345 (C22moA2b,
+#   isolate 5) none. SRR22561756 has library_name 5 and submitted file
+#   C22moA2b_1.fq.gz, so it is clam A2b attached to the wrong BioSample;
+#   SRR22561757 has library_name 4 and file C22moA2a_1.fq.gz, so it is A2a.
+#   The sample sheet is keyed on the submitted file names (sample_id
+#   C22moA2b for SRR22561756) and keeps the deposited sample_alias.
+#   SRR22561757 (A2a) is shallow: 5.5 M read pairs vs 15.7-17.3 M for the
+#   other 11.
+#
+# ONE COMPARISON, PRESPECIFIED 2026-12-02, BEFORE ANY DATA WERE DOWNLOADED.
+#   oa_vs_ambient_22mo_mantle (E vs A, 6 vs 6 clams), DESeq2 ~condition.
+#   meta_analysis_primary. Group (1/2) is not modelled: if it is a tank it
+#   is nested in treatment and cannot be a block; if it is a source
+#   population it should be. Its structure is to be checked after
+#   quantification (PCA, within-group vs between-group correlation) and
+#   recorded, not used to change the prespecified design.
+#
+# RESULTS (reanalysed on Pori 2026-12-02, DESeq2 ~condition, 6 vs 6):
+#   oa_vs_ambient_22mo_mantle: 355 genes at padj < 0.05 of 27,577 with an
+#   adjusted p-value (181 up under OA; 124 with |log2FC| > 2; 33 with
+#   |log2FC| > 5, of which 11 have no reads in one arm and 2 are on in all 6
+#   clams of one arm and off in all 6 of the other).
+#   PC1 (21% of variance, top 2,000 genes) separates the arms completely.
+#   Both groups of 3 give the same direction for 99% of the 355 genes.
+#   GROUPS (checked after quantification, design unchanged): mean Spearman r
+#   within a group 0.895, between groups of the same arm 0.891, between arms
+#   0.881; clams in group 1 of one arm are no closer to group 1 of the other
+#   arm (0.881) than to group 2 (0.880). Groups show no tank or population
+#   structure at this resolution.
+#   A2a (SRR22561757) and A2b (SRR22561756) are different clams: r 0.896,
+#   within the range of other pairs (max 0.918). Dropping shallow A2a keeps
+#   the sign of all 355 genes.
+#   LIBRARY COMPOSITION: 20-48% of reads are mitochondrial (NC_048487.1) and
+#   35-61% map to the nuclear transcriptome; control libraries are more
+#   mitochondrial (29.8-48.4%, median 39.9) than OA (20.0-34.7%, median 28.8;
+#   Mann-Whitney p 0.008), and PC1 tracks it (r -0.56). With mitochondrial
+#   share as a covariate in a per-gene linear model of log-CPM, 226 of the
+#   355 genes keep an arm effect at p < 0.05 and 22 have a mitochondrial
+#   effect. See library_composition_qc.tsv and limitation 6.
+#   No overlap with the lab's other acidification studies: log2FC r -0.05
+#   with SCHWANER2022 hemolymph and EPF, -0.07 to 0.08 with SCHWANER2023's
+#   four ages; 2-17 genes significant in both per pair, with no consistent
+#   direction.
+# ---------------------------------------------------------------------------
+
+study_id: SBU2016_OA_MANTLE
+simulated: false
+
+accessions:
+  doi: null
+  bioproject: "PRJNA909768"
+  geo: null
+  sra: "SRR22561751-SRR22561762 (12 RNA-seq runs: 2 treatments x 2 groups x 3 clams)"
+  ena: "PRJNA909768"
+  proteomexchange: null
+  other: "BioSamples SAMN32093341-SAMN32093352 (SAMN32093344 carries two runs and SAMN32093345 none; see header). No publication found."
+
+citation: "Stony Brook University (2022). RNASeq mantle Clams Dissolution: comparison of mantle of 22 month old clams exposed to varying pCO2. NCBI BioProject PRJNA909768 (unpublished deposit). https://www.ncbi.nlm.nih.gov/bioproject/PRJNA909768"
+
+species: "Mercenaria mercenaria"
+strain_or_population: "22-month-old clams; BioSample isolation_source 'MA, NY' for all 12, so the source may be Massachusetts and New York stock. Whether groups 1 and 2 in the file names are those two sources, or tanks, is not deposited."
+
+genome_assembly: "MADL_Memer_1"
+annotation_version: "GCF_021730395.1-RS_2023_01"
+
+assay_type: ["rnaseq"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq 6000, paired-end 2 x 150; 17.4 GB FASTQ reported by ENA for all 12 runs, 5.5-17.3 M read pairs per run."
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 12 libraries are public in ENA/SRA under PRJNA909768. No processed results and no publication. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
+
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
+
+comparisons:
+  - comparison_id: "oa_vs_ambient_22mo_mantle"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "BioProject: 'Comparison of mantle of 22 month old clams exposed to varying pCO2'. Experiment titles 'Oa clam' (E libraries) vs 'control clam' (A libraries). pCO2 or pH values, duration and whether pCO2 varied over time are not deposited."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: null
+    exposure_duration: null
+    exposure_timing: "Sampled at 22 months of age (2016-06-01)"
+    control_condition: "Mantle of 22-month-old clams held at control pCO2 ('control clam'; C22moA1a-c, A2a-c)."
+    treatment_condition: "Mantle of 22-month-old clams held at elevated pCO2 ('Oa clam'; C22moE1a-c, E2a-c)."
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 12
+    biological_replicates: 6
+    results_file: "data/studies/SBU2016_OA_MANTLE/SBU2016_OA_MANTLE_oa_vs_ambient_22mo_mantle_dge_standardized.tsv"
+    meta_analysis_primary: true
+
+quality_flags:
+  - raw_data_available
+  - single_timepoint
+  - ambiguous_phenotype_definition
+
+limitations: >
+  (1) Exposure only. No outcome separates the sequenced clams; the
+  BioProject title mentions shell dissolution but no measurement is
+  deposited, so this is an acidification response, not tolerance.
+  (2) No publication. Exposure intensity, duration and husbandry are
+  unknown; "varying pCO2" may mean the treatment fluctuated. Treat the
+  contrast as elevated vs control pCO2 only.
+  (3) Group structure unknown. The 6 clams per arm come in two groups of 3,
+  which may be tanks (then the effective replication is 2 per arm and
+  tank_level_replication applies) or source populations (MA and NY, then
+  population is a block). The prespecified design ignores it. After
+  quantification the groups showed no structure (within-group correlation
+  equal to between-group), which does not rule out a tank effect too small
+  to see with 3 clams per group.
+  (4) One mislabelled run. SRR22561756 is filed under A2a's BioSample but its
+  library number and file name say A2b; A2a itself (SRR22561757) is shallow
+  at 5.5 M read pairs.
+  (5) life_stage juvenile is an assumption: no dev_stage is deposited, and
+  hard clams may mature in their second year.
+  (6) Library composition differs between arms. Control libraries carry
+  more mitochondrial reads (median 40% vs 29% for OA) and PC1 tracks the
+  share. Allowing for it leaves 226 of 355 genes with an arm effect; the
+  rest may partly reflect composition rather than expression.
+  (7) No agreement with the lab's other acidification studies (log2FC r
+  -0.07 to 0.08 with SCHWANER2022 and SCHWANER2023), so this response is
+  specific to this experiment, tissue or age until replicated.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-12-02"
+  curation_notes: >
+    Claimed on Pori with `aree start-study --accession PRJNA909768 --study-id
+    SBU2016_OA_MANTLE` (draft PR #148). PR #142 had already removed
+    PRJNA909768 from SCHWANER2022_OA_FLUIDS's accessions. Sample sheet and
+    FASTQ manifest generated with `aree fetch-samplesheet --bioproject
+    PRJNA909768 --study SBU2016_OA_MANTLE --label-field run_alias
+    --label-pattern '^C22mo(?P<treatment>A|E)(?P<group>[12])(?P<rep>[abc])'
+    --condition-attribute treatment --attribute group --attribute tissue
+    --attribute collection_date --attribute isolate --library-strategy
+    RNA-Seq`. Keyed on run_alias (the submitted file name) rather than
+    sample_alias because two runs share sample_alias C22moA2a; fetch-samplesheet
+    warns that 12 runs share 11 BioSamples.
+    LABEL CHECK: for all 12 runs the treatment letter agrees with the
+    experiment title (A = 'control clam', E = 'Oa clam'), and library_name
+    equals the BioSample isolate number for 11 runs; for SRR22561756 it is
+    5 (A2b's isolate) while the run sits on isolate 4's BioSample. 12
+    distinct libraries, 6 per arm, 3 per group. Run
+    scripts/check_replicate_dispersion.py after quantification to rule out
+    duplicated libraries, in particular that SRR22561756 and SRR22561757 are
+    different clams.
+    MAPPING: tissue mantle; life_stage juvenile (assumed, see limitation 5);
+    phenotype acidification_tolerance is the axis term for acidification;
+    exposure_only because no outcome separates the libraries.
+    PRIMARY COMPARISON prespecified on 2026-12-02 before any data were
+    downloaded (see header).
+    STORAGE (Pori): raw FASTQ, Nextflow work and stage are on
+    /Volumes/ST5/aree. The GCF_021730395.1 reference bundle and Salmon index
+    there are reused. Check the mitochondrial read share early: libraries
+    from the same lab (SCHWANER2023_OA_EARLY_LIFE) were 39-89%
+    mitochondrial.
+    DOWNLOAD: all 24 FASTQ fetched from NCBI SRA with fastq-dump 3.4.1 in
+    two streams (one per arm), 08:52-13:44 on 2026-12-02; read counts match
+    the SRA run report and SHA-256s are in fastq_ncbi_provenance.tsv.
+    REANALYSIS: workflows/rnaseq with config/SBU2016_OA_MANTLE.config, full
+    length path (Salmon with GCF_021730395.1 transcriptome, tximport length
+    offsets), DESeq2 ~condition, 12 libraries, residual df 10, no warnings;
+    finished 15:01.
+    QC: replicate dispersion passes in both arms (median 0.029 and 0.034 over
+    2,358 and 2,444 genes). Mitochondrial share 20-48% (first 100,000 R1
+    reads, 25-mer match to NC_048487.1), higher in the control arm
+    (library_composition_qc.tsv, limitation 6). Salmon mapping 35-61%. A2a and
+    A2b are distinct clams. qc_status passed_with_warnings.
+    HARMONIZED: results_file set; `aree harmonize --study SBU2016_OA_MANTLE`
+    on 2026-12-02.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA909768"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA909768"

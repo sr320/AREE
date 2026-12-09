@@ -1,0 +1,122 @@
+{
+  "workflow_name": "aree-rnaseq",
+  "workflow_version": "0.1.0-scaffold",
+  "mode": "raw_reanalysis",
+  "study_id": "HE2026_HEAT_HARDENING_RECOVERY",
+  "comparison_id": "hardened_vs_control_day1_gill",
+  "input_files": [
+    {
+      "name": "HE2026_HEAT_HARDENING_RECOVERY_hardened_vs_control_day1_gill_dge_standardized.tsv",
+      "sha256": "fe4e1b1eabb1e6952413e2155cf25df0dfeeabae49fae9c298581174e2b3154c"
+    }
+  ],
+  "parameters": {
+    "mode": "raw_reanalysis",
+    "study_id": "HE2026_HEAT_HARDENING_RECOVERY",
+    "comparison_id": "hardened_vs_control_day1_gill",
+    "outdir": "results/rnaseq/HE2026_HEAT_HARDENING_RECOVERY/hardened_vs_control_day1_gill",
+    "exclude_samples": [],
+    "control_levels": [
+      "1_C"
+    ],
+    "treatment_levels": [
+      "1_T"
+    ],
+    "replicate_unit": null,
+    "covariates": [],
+    "single_end": false,
+    "se_adapter": null,
+    "tag_seq": false,
+    "viral_reference": null,
+    "exclude_genes": null
+  },
+  "deseq2_design": {
+    "design": "~condition",
+    "covariates_requested": [],
+    "covariates_used": [],
+    "covariates_dropped_constant": [],
+    "tag_seq": false,
+    "length_model": "tximport average transcript length offsets",
+    "transcript_version_stripped": false,
+    "exclude_genes": null,
+    "n_libraries_or_units": 6,
+    "residual_df": 4
+  },
+  "software_versions": {
+    "DIFFERENTIAL_EXPRESSION_DESEQ2": {
+      "bioconductor-deseq2": "1.50.2",
+      "bioconductor-tximport": "1.38.2",
+      "r-base": "4.5.3"
+    },
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "SALMON_QUANT": {
+      "salmon": "2.8.0"
+    },
+    "SAMPLE_QC": {
+      "multiqc": "1.35"
+    },
+    "STANDARDIZE_OUTPUT": {
+      "pandas": "3.0.6",
+      "python": "3.11.17"
+    },
+    "TRIM_FASTP": {
+      "fastp": "1.4.0"
+    },
+    "EMIT_MANIFEST": {
+      "python": "3.11.17"
+    }
+  },
+  "software_versions_not_captured": {
+    "RENDER_REPORT": "renders this manifest, so it runs afterwards; its versions.yml is published to rnaseq/reports/"
+  },
+  "container_engine": null,
+  "reference": {
+    "genome_assembly": "GCA_011752425.2",
+    "annotation_version": "GenBank annotation submitted by Ningbo University",
+    "transcript_fasta": "data/reference/GCA_011752425.2/rna.fna",
+    "gtf": "data/reference/GCA_011752425.2/genomic.gtf",
+    "tx2gene": "data/reference/GCA_011752425.2/tx2gene.tsv",
+    "salmon_index": "/Volumes/ST5/aree/reference/GCA_011752425.2/salmon_index",
+    "files": [
+      {
+        "name": "genomic.gtf",
+        "sha256": "7193268c62cee3e659807ae36e939f3109976cd748c9c33b053bedf384f5419d",
+        "matches_bundle_provenance": true
+      },
+      {
+        "name": "reference_provenance.json",
+        "sha256": "d0a5960fb44f024e16b301ffdb2f62cd71cf14c593c86bc8a3d9847e018cb92e"
+      },
+      {
+        "name": "rna.fna",
+        "sha256": "09d5e4d8953b9f900ff381ac8b90788d03f9829a9eed5a03a11f48cd3d60c2d8",
+        "matches_bundle_provenance": true
+      },
+      {
+        "name": "tx2gene.tsv",
+        "sha256": "fb2237813bc84adbf30c824a877f4442bab320cfe79a9de60c677554a906c0fc",
+        "matches_bundle_provenance": true
+      }
+    ],
+    "bundle": {
+      "bundle": "GCA_011752425.2",
+      "assembly_id": "MCOR1.1",
+      "ncbi_assembly_accession": "GCA_011752425.2",
+      "annotation_source": null,
+      "annotation_release_matches_registry": true,
+      "date_generated": "2026-12-06",
+      "bundler_version": "1.1.0"
+    }
+  },
+  "workflow_start": "2026-12-08T07:04:39.198187-08:00",
+  "qc_metrics": {
+    "mean_reads_per_sample": null,
+    "mean_mapping_rate_percent": null,
+    "n_samples": null,
+    "note": "QC metrics are not populated in processed_results_harmonization mode or in this unexecuted scaffold run."
+  },
+  "viral_load": null,
+  "warnings": []
+}

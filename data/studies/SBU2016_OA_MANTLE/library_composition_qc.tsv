@@ -1,0 +1,17 @@
+# Library composition QC, SBU2016_OA_MANTLE, 2026-12-02 on Pori.
+# salmon_* from aux_info/meta_info.json (GCF_021730395.1 transcriptome, which has no mitochondrial or rRNA transcripts).
+# percent_mitochondrial_R1_100k: share of the first 100,000 raw R1 reads sharing a 25-mer (sampled every 20 bp) with the
+# M. mercenaria mitochondrial genome NC_048487.1, either strand. Control (A) libraries are more mitochondrial than OA (E).
+comparison_id	condition	sample_id	run_accession	salmon_num_processed	salmon_percent_mapped	salmon_mapped_million	percent_mitochondrial_R1_100k
+oa_vs_ambient_22mo_mantle	E	C22moE2a	SRR22561751	16719150	58.57	9.79	22.7
+oa_vs_ambient_22mo_mantle	E	C22moE1c	SRR22561752	16494265	52.89	8.72	27.9
+oa_vs_ambient_22mo_mantle	E	C22moE1b	SRR22561753	16696919	51.90	8.67	29.6
+oa_vs_ambient_22mo_mantle	E	C22moE1a	SRR22561754	15928971	47.28	7.53	34.7
+oa_vs_ambient_22mo_mantle	A	C22moA2c	SRR22561755	17189024	43.23	7.43	40.3
+oa_vs_ambient_22mo_mantle	A	C22moA2b	SRR22561756	16117366	53.91	8.69	29.8
+oa_vs_ambient_22mo_mantle	A	C22moA2a	SRR22561757	5436854	42.45	2.31	42.7
+oa_vs_ambient_22mo_mantle	A	C22moA1c	SRR22561758	15596936	44.94	7.01	39.3
+oa_vs_ambient_22mo_mantle	E	C22moE2c	SRR22561759	16343791	40.43	6.61	29.6
+oa_vs_ambient_22mo_mantle	E	C22moE2b	SRR22561760	17110017	60.72	10.39	20.0
+oa_vs_ambient_22mo_mantle	A	C22moA1b	SRR22561761	16946411	34.55	5.85	48.4
+oa_vs_ambient_22mo_mantle	A	C22moA1a	SRR22561762	17160650	44.39	7.62	39.4

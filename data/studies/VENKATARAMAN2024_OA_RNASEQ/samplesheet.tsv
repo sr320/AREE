@@ -1,0 +1,27 @@
+sample_id	run_accession	sample_accession	sample_alias	condition	sex	exposure	tissue	collection_date	library_layout	instrument_model	read_count
+S77F	SRR28381271	SAMN40533955	S77F	female_exposed	female	exposed	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	27897791
+S76F	SRR28381272	SAMN40533954	S76F	female_control	female	control	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	26071715
+S64M	SRR28381274	SAMN40533953	S64M	male_control	male	control	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	23911361
+S59M	SRR28381275	SAMN40533952	S59M	male_exposed	male	exposed	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	21942298
+S54F	SRR28381276	SAMN40533951	S54F	female_control	female	control	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	23173114
+S53F	SRR28381277	SAMN40533950	S53F	female_control	female	control	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	23169880
+S52F	SRR28381278	SAMN40533949	S52F	female_control	female	control	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	23665656
+S50F	SRR28381279	SAMN40533948	S50F	female_exposed	female	exposed	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	20280193
+S48M	SRR28381280	SAMN40533947	S48M	male_exposed	male	exposed	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	67430692
+S44F	SRR28381281	SAMN40533946	S44F	female_control	female	control	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	25043491
+S41F	SRR28381282	SAMN40533945	S41F	female_exposed	female	exposed	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	22562824
+S39F	SRR28381283	SAMN40533944	S39F	female_control	female	control	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	24529412
+S36F	SRR28381285	SAMN40533943	S36F	female_exposed	female	exposed	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	21713698
+S35F	SRR28381286	SAMN40533942	S35F	female_exposed	female	exposed	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	20255295
+S31M	SRR28381287	SAMN40533941	S31M	male_exposed	male	exposed	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	20376418
+S29F	SRR28381288	SAMN40533940	S29F	female_exposed	female	exposed	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	22594305
+S23M	SRR28381289	SAMN40533939	S23M	male_exposed	male	exposed	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	40458949
+S22F	SRR28381290	SAMN40533938	S22F	female_exposed	female	exposed	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	28462926
+S19F	SRR28381291	SAMN40533937	S19F	female_control	female	control	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	24330509
+S16F	SRR28381292	SAMN40533936	S16F	female_control	female	control	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	24191000
+S13M	SRR28381293	SAMN40533935	S13M	male_control	male	control	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	29537018
+S12M	SRR28381294	SAMN40533934	S12M	male_exposed	male	exposed	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	34273621
+S9M	SRR28381296	SAMN40533933	S9M	male_exposed	male	exposed	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	37607822
+S7M	SRR28381297	SAMN40533932	S7M	male_control	male	control	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	29392763
+S6M	SRR28381298	SAMN40533931	S6M	male_control	male	control	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	43766517
+S3F	SRR28381299	SAMN40533930	S3F	female_exposed	female	exposed	gonad	2018-05	PAIRED	Illumina NovaSeq 6000	22059111

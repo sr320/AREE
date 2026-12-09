@@ -10,6 +10,8 @@
  *   - raw_reanalysis:
  *       FASTQC -> TRIM_GALORE -> BISMARK_GENOME_PREPARATION + BISMARK_ALIGN
  *       -> BISMARK_DEDUPLICATE -> BISMARK_METHYLATION_EXTRACTOR
+ *       (or, with align_chunk_pairs: COUNT_READ_PAIRS -> TRIM_ALIGN_CHUNK
+ *       -> MERGE_DEDUP_CHUNKS -> BISMARK_METHYLATION_EXTRACTOR)
  *       -> COVERAGE_FILTER -> DMR_METHYLKIT -> ANNOTATE_REGIONS
  *       -> STANDARDIZE_OUTPUT -> EMIT_MANIFEST -> RENDER_REPORT
  *   - processed_results_harmonization:
@@ -25,6 +27,9 @@ include { TRIM_GALORE }                     from '../../modules/methylation/trim
 include { BISMARK_GENOME_PREPARATION }      from '../../modules/methylation/bismark_align.nf'
 include { BISMARK_ALIGN }                   from '../../modules/methylation/bismark_align.nf'
 include { BISMARK_DEDUPLICATE }             from '../../modules/methylation/bismark_align.nf'
+include { COUNT_READ_PAIRS }                from '../../modules/methylation/bismark_chunked.nf'
+include { TRIM_ALIGN_CHUNK }                from '../../modules/methylation/bismark_chunked.nf'
+include { MERGE_DEDUP_CHUNKS }              from '../../modules/methylation/bismark_chunked.nf'
 include { BISMARK_METHYLATION_EXTRACTOR }   from '../../modules/methylation/bismark_methylation_extractor.nf'
 include { COVERAGE_FILTER }                 from '../../modules/methylation/coverage_filter.nf'
 include { DMR_METHYLKIT }                   from '../../modules/methylation/dmr_methylkit.nf'
@@ -52,8 +57,10 @@ def paramsAsJson() {
         unit_min_coverage    : params.methylation?.unit_min_coverage,
         tile_min_cpgs        : params.methylation?.tile_min_cpgs,
         replicate_unit       : params.methylation?.replicate_unit ?: null,
+        block_by             : params.methylation?.block_by ?: null,
         design_sheet         : params.methylation?.design_sheet ?: null,
         bismark_align_args   : params.methylation?.bismark_align_args ?: '',
+        align_chunk_pairs    : params.methylation?.align_chunk_pairs ?: null,
         extractor_args       : params.methylation?.extractor_args ?: '',
         promoter_upstream_bp : params.methylation?.promoter_upstream_bp,
         genome_assembly      : params.genome_assembly,
@@ -80,19 +87,55 @@ workflow {
         annotation_gtf_ch = Channel.fromPath(params.annotation_gtf, checkIfExists: true)
 
         FASTQC(reads_ch)
-        TRIM_GALORE(reads_ch)
 
         BISMARK_GENOME_PREPARATION(genome_fasta_ch)
 
-        aligned_ch = BISMARK_ALIGN(
-            TRIM_GALORE.out.trimmed_reads,
-            BISMARK_GENOME_PREPARATION.out.genome_dir.first()
-        )
-
-        deduped_ch = BISMARK_DEDUPLICATE(aligned_ch.bam)
+        // align_chunk_pairs > 0: each library is trimmed, aligned and
+        // deduplicated as chunks of that many read pairs, with every
+        // read-sized intermediate on node-local scratch (modules/methylation/
+        // bismark_chunked.nf). Unset or 0: TRIM_GALORE -> BISMARK_ALIGN ->
+        // BISMARK_DEDUPLICATE, one task per library.
+        def chunk_pairs = (params.methylation.align_chunk_pairs ?: 0) as long
+        def align_versions_ch
+        if (chunk_pairs > 0) {
+            COUNT_READ_PAIRS(reads_ch)
+            chunk_reads_ch = COUNT_READ_PAIRS.out.counted.flatMap { sample_id, reads, n_text ->
+                def n = n_text.trim() as long
+                if (n < 1) error "no read pairs counted for ${sample_id}"
+                def n_chunks = ((n + chunk_pairs - 1) / chunk_pairs) as int
+                def key = groupKey(sample_id, n_chunks)
+                (0..<n_chunks).collect { i ->
+                    def first = i * chunk_pairs + 1
+                    def last  = Math.min((i + 1) * chunk_pairs, n)
+                    tuple(key, String.format('chunk%04d', i + 1), first, last, reads)
+                }
+            }
+            TRIM_ALIGN_CHUNK(chunk_reads_ch, BISMARK_GENOME_PREPARATION.out.genome_dir.first())
+            MERGE_DEDUP_CHUNKS(
+                TRIM_ALIGN_CHUNK.out.chunk_bam
+                    .groupTuple()
+                    .map { key, chunk_ids, bams, reports, trim_reports ->
+                        tuple(key.toString(), chunk_ids, bams, reports, trim_reports.flatten())
+                    }
+            )
+            dedup_bam_ch = MERGE_DEDUP_CHUNKS.out.dedup_bam
+            align_versions_ch = TRIM_ALIGN_CHUNK.out.versions
+                .mix(MERGE_DEDUP_CHUNKS.out.versions)
+        } else {
+            TRIM_GALORE(reads_ch)
+            BISMARK_ALIGN(
+                TRIM_GALORE.out.trimmed_reads,
+                BISMARK_GENOME_PREPARATION.out.genome_dir.first()
+            )
+            BISMARK_DEDUPLICATE(BISMARK_ALIGN.out.bam)
+            dedup_bam_ch = BISMARK_DEDUPLICATE.out.dedup_bam
+            align_versions_ch = TRIM_GALORE.out.versions
+                .mix(BISMARK_ALIGN.out.versions)
+                .mix(BISMARK_DEDUPLICATE.out.versions)
+        }
 
         extracted_ch = BISMARK_METHYLATION_EXTRACTOR(
-            deduped_ch.dedup_bam,
+            dedup_bam_ch,
             BISMARK_GENOME_PREPARATION.out.genome_dir.first()
         )
 
@@ -132,7 +175,17 @@ workflow {
         if (replicate_unit && !params.methylation.design_sheet) {
             error "methylation.replicate_unit '${replicate_unit}' needs methylation.design_sheet naming a TSV with that column"
         }
-        design_sheet_ch = replicate_unit
+        // Matched sets (limma only): block_by names a design-sheet column, e.g.
+        // the population contributing one animal to each arm, or the animal
+        // sampled before and after; the test is then ~ block + treatment.
+        def block_by = params.methylation.block_by ?: ''
+        if (block_by && !params.methylation.design_sheet) {
+            error "methylation.block_by '${block_by}' needs methylation.design_sheet naming a TSV with that column"
+        }
+        if (block_by && (params.methylation.dmr_engine ?: 'methylkit') != 'limma') {
+            error "methylation.block_by is supported only with methylation.dmr_engine = 'limma'"
+        }
+        design_sheet_ch = (replicate_unit || block_by)
             ? Channel.fromPath(params.methylation.design_sheet, checkIfExists: true).first()
             : Channel.value(file("${projectDir}/assets/NO_DESIGN_SHEET"))
 
@@ -153,6 +206,7 @@ workflow {
             params.methylation.tile_size,
             params.methylation.tile_min_cpgs,
             replicate_unit,
+            block_by,
             design_sheet_ch,
             dmr_engine,
             params.methylation.dmr_features ?: 'tiles',
@@ -201,10 +255,8 @@ workflow {
         // manifest's software_versions. A process added to this DAG must add
         // its .out.versions here too (tests/test_workflow_versions.py checks).
         versions_ch = FASTQC.out.versions
-            .mix(TRIM_GALORE.out.versions)
             .mix(BISMARK_GENOME_PREPARATION.out.versions)
-            .mix(BISMARK_ALIGN.out.versions)
-            .mix(BISMARK_DEDUPLICATE.out.versions)
+            .mix(align_versions_ch)
             .mix(BISMARK_METHYLATION_EXTRACTOR.out.versions)
             .mix(COVERAGE_FILTER.out.versions)
             // Only the DMR process that ran has outputs; the ternary reads that one.
