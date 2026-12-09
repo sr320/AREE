@@ -41,6 +41,42 @@
 #   ambiguous_phenotype_definition). Days 7 and 11 come after ABT has fallen
 #   back, so they are exposure_only with direction not_applicable: they record
 #   what persists after hardening, not a tolerance difference.
+#
+# RESULTS (reanalysed on Pori 2026-12-08, DESeq2 ~condition per day, 3
+# hardened vs 3 control mussels, MCOR1.1 GenBank-route transcriptome,
+# transcript ids kept whole):
+#   day  genes tested  padj < 0.05  higher in hardened  |log2FC| > 5  on/off
+#    1      35,713          51              17               23          8
+#    3      35,777         143              95               32         12
+#    7      35,507         170              67               49         26
+#   11      36,035         383             250               57         19
+#   (on/off: below 1 normalized count in every mussel of one arm, at least 5
+#   in every mussel of the other.) The DE count rises after ABT has fallen
+#   back, the opposite of what a tolerance-linked signature would do, and
+#   the days barely agree: Spearman correlations of log2FC between days are
+#   -0.13 to 0.19 over all genes, and pairwise overlaps of padj < 0.05 genes
+#   are 1-11. An additive model over all 24 libraries (~day + arm) finds 6
+#   genes for hardened vs control, 2 of them presence/absence-like
+#   (log2FC -25 and -28). So hardening leaves no consistent gill expression
+#   signature in this design; the per-day lists are mostly day-specific
+#   and individual-specific variation, and day 1 (primary) is the weakest.
+#   OUTLIER. Control mussel D11_3_C sits alone on PC1 (-63 against -15 to
+#   20 for the other 23); it lies outside the other five day-11 mussels for
+#   218 of the 383 day-11 genes. Leaving it out gives 455 genes (266 shared),
+#   so it does not cause the high day-11 count. It passes every QC check and
+#   is kept.
+#   QC. 30.3-40.6 M read pairs per mussel kept; 9.9-13.2 M miRNA single
+#   reads per run discarded. Salmon mapped only 27.4-46.6% of pairs
+#   (10.4-17.2 M), lower than DONG2023 (50.7-54.7%); the unmapped share was
+#   not characterized. Replicate dispersion passes in all 8 groups
+#   (0.0087-0.0286; hardened groups 0.0087-0.0189, controls 0.0190-0.0286),
+#   so each library behaves as one animal. PCA of the 2,000 most variable
+#   genes over all 24: PC1-PC5 explain 9.8, 8.1, 6.5, 5.8, 5.4%; day accounts
+#   for 40% and 43% of PC1 and PC3, arm for at most 12% of any of PC1-PC4.
+#   SPECIES. Mitochondrial 25-mers in the first 400,000 read-1 sequences:
+#   all 24 mussels are M. coruscus-type (10,623-919,088 coruscus-specific
+#   hits against 2-163 galloprovincialis-specific). The mitochondrial share
+#   varies from 0.2 to 11.4% between mussels.
 # ---------------------------------------------------------------------------
 
 study_id: HE2026_HEAT_HARDENING_RECOVERY
@@ -73,8 +109,8 @@ data_availability:
   status: "available"
   access_notes: "Raw FASTQ for all 24 runs are public in ENA/SRA under PRJNA1510489. No count matrix or DE table was deposited and the paper is not open access. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "in_progress"
-analysis_status: "in_progress"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 comparisons:
   - comparison_id: "hardened_vs_control_day1_gill"
@@ -94,7 +130,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/HE2026_HEAT_HARDENING_RECOVERY/HE2026_HEAT_HARDENING_RECOVERY_hardened_vs_control_day1_gill_dge_standardized.tsv"
     meta_analysis_primary: true
   - comparison_id: "hardened_vs_control_day3_gill"
     tissue: "gill"
@@ -113,7 +149,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/HE2026_HEAT_HARDENING_RECOVERY/HE2026_HEAT_HARDENING_RECOVERY_hardened_vs_control_day3_gill_dge_standardized.tsv"
     meta_analysis_primary: false
   - comparison_id: "hardened_vs_control_day7_gill"
     tissue: "gill"
@@ -132,7 +168,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/HE2026_HEAT_HARDENING_RECOVERY/HE2026_HEAT_HARDENING_RECOVERY_hardened_vs_control_day7_gill_dge_standardized.tsv"
     meta_analysis_primary: false
   - comparison_id: "hardened_vs_control_day11_gill"
     tissue: "gill"
@@ -151,7 +187,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/HE2026_HEAT_HARDENING_RECOVERY/HE2026_HEAT_HARDENING_RECOVERY_hardened_vs_control_day11_gill_dge_standardized.tsv"
     meta_analysis_primary: false
 
 quality_flags:
@@ -160,14 +196,28 @@ quality_flags:
   - ambiguous_phenotype_definition
 
 limitations: >
-  Registered before download; completed at curation. (1) Only the abstract
-  was read: the hardening regime, control handling and library preparation
-  are unknown. (2) 3 mussels per group, one library each. (3) The ABT rise is
-  a group-level result from the paper; no sequenced animal was scored.
-  (4) Each SRA run mixes the mRNA/lncRNA pairs with miRNA single reads; only
-  the pairs are used. (5) Gene IDs are MCOR1.1 locus tags harmonized through
-  the GFF-route crosswalk (9,877 of 58,540 genes have a Swiss-Prot hit), and
-  M. coruscus is not yet in an orthogroup run.
+  (1) Only the abstract was read: the hardening regime, control handling and
+  library preparation are unknown. (2) 3 mussels per group, one library
+  each; dispersion confirms individual animals, but power is low. (3) The
+  ABT rise is a group-level result from the paper; no sequenced animal was
+  scored, hence ambiguous_phenotype_definition on days 1 and 3. (4) No
+  consistent hardening signature: log2FC barely correlates between days
+  (Spearman -0.13 to 0.19), padj < 0.05 lists overlap by 1-11 genes, and an
+  additive ~day + arm model finds 6 genes. Day 1, the prespecified primary
+  comparison, has the fewest (51), and the count rises to 383 on day 11,
+  after ABT has fallen back. Single-day genes from this study should be
+  read as unreplicated. (5) Gene presence/absence variation: 23-57
+  significant genes per day have |log2FC| > 5 and 8-26 are on/off between
+  arms; these may reflect which mussels carry a gene rather than its
+  regulation. (6) Salmon mapped only 27.4-46.6% of read pairs, against
+  50.7-54.7% in DONG2023; the cause was not investigated. (7) Control
+  mussel D11_3_C is a PCA outlier, kept because it passes QC and removing
+  it does not lower the day-11 count. (8) Each SRA run mixes the
+  mRNA/lncRNA pairs with miRNA single reads; only the pairs are used.
+  (9) Gene IDs are MCOR1.1 locus tags (9,877 of 58,540 genes have a
+  Swiss-Prot hit), and M. coruscus is not yet in an orthogroup run, so this
+  evidence cannot pool with other species. (10) Effect sizes are
+  unshrunken DESeq2 log2 fold changes, as for every AREE RNA-seq study.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -181,6 +231,39 @@ provenance:
     day --condition-attribute arm --attribute tissue --attribute
     collection_date`; condition <day>_<C|T>. Comparisons prespecified
     2026-12-08 before download.
+    LABEL CHECK: every alias D<day>_<rep>_<C|T> matches its BioSample (one
+    run per BioSample, tissue gill, collected 2025-11-30 for all 24);
+    6 libraries per day, 3 per arm.
+    MAPPING: tissue gill; life_stage adult; stressor temperature;
+    exposure_response. Days 1 and 3 resilience / thermal_tolerance increase;
+    days 7 and 11 exposure_only, direction not_applicable (prespecified; the
+    validator's override warnings are expected).
+    REFERENCE: MCOR1.1 (GCA_011752425.2) GenBank-route bundle and Salmon
+    index from DONG2023_HEAT_HARDENING on /Volumes/ST5/aree.
+    DOWNLOAD: all 24 runs fetched from NCBI SRA with fastq-dump --split-3 in
+    three streams, 04:03 to about 17:45 on 2026-12-08, each on the first
+    attempt. For every run mate 1 and mate 2 counts match, and pairs plus
+    discarded single reads equal the SRA spot count; SHA-256s of the kept
+    mates and of the discarded single-read file (mate u) are in
+    fastq_ncbi_provenance.tsv.
+    REANALYSIS: workflows/rnaseq with
+    config/HE2026_HEAT_HARDENING_RECOVERY.config, paired-end full-length path
+    (Salmon, tximport length offsets), DESeq2 ~condition per day, 6
+    libraries, residual df 4, transcript ids kept whole (design JSON
+    transcript_version_stripped false), no manifest warnings. Day 1 finished
+    07:44, day 3 10:36, day 7 13:56 and day 11 18:19 on 2026-12-08.
+    QC: replicate dispersion passes in all 8 groups
+    (replicate_dispersion_qc.tsv); read pairs kept, miRNA reads discarded,
+    Salmon mapping, mitochondrial share and type per library are in
+    library_composition_qc.tsv. All 24 mussels are M. coruscus by
+    mitochondrial k-mers, so species_assignment_unverified is not set.
+    Cross-day concordance, the additive model and the D11_3_C sensitivity
+    check were run from the committed Salmon output (see RESULTS) and are
+    not part of the workflow. qc_status passed_with_warnings (low
+    replication, low mapping rate, no consistent signature across days,
+    presence/absence genes).
+    HARMONIZED: results_file set for all four comparisons; `aree harmonize
+    --study HE2026_HEAT_HARDENING_RECOVERY` on 2026-12-08.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1510489"
     - "https://pubmed.ncbi.nlm.nih.gov/43102673/"
