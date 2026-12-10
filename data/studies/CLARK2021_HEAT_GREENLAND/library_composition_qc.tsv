@@ -1,0 +1,20 @@
+# Library composition QC, CLARK2021_HEAT_GREENLAND, inner_fjord_warm_day_vs_subtidal_control libraries, 2026-12-10 on Pori.
+# read_pairs from fastq_ncbi_provenance.tsv (NCBI SRA, sha256- and read-count-verified). salmon_* from aux_info/meta_info.json (GCF_963676685.1 RefSeq transcriptome).
+# percent_mitochondrial_500k: share of the first 500,000 read-1 sequences sharing a 25-mer (sampled every 5 bp) with any of four Mytilus
+# mitogenomes, either strand: M. edulis F-type NC_006161.1, M. edulis haplotype 2 (male-type) AY823624.1, M. trossulus NC_007687.1,
+# M. galloprovincialis NC_006886.1. *_specific: reads with >= 2 25-mers unique to that genome among the four. edulis F and galloprovincialis
+# counts are near-equal in every library, so that pair does not discriminate here; the informative test is edulis vs trossulus.
+# trossulus_share_of_edulis = trossulus_specific / (edulis_F + edulis_M): 0.007-0.061, no library trossulus-type. male_type_present: M-type
+# reads > 20% of F-type (doubly uniparental inheritance; likely males). Mitochondria cannot rule out nuclear M. trossulus introgression.
+# PC1/PC2: joint PCA of log2 CPM over all 19 reanalyzed libraries (genes with CPM > 1 in >= 4); PC1 (52.6%) separates field from lab animals.
+run_accession	sample_id	condition	read_pairs	salmon_num_processed	salmon_percent_mapped	percent_mitochondrial_500k	edulis_F_specific	edulis_M_specific	trossulus_F_specific	galloprovincialis_F_specific	trossulus_share_of_edulis	male_type_present	PC1	PC2
+ERR4859139	E-MTAB-9786:Sample 1	collected_from_outer_fjord_none	22735867	22602671	66.41	13.17	23230	2947	1601	26270	0.061	no	146.2	-27.9
+ERR4859140	E-MTAB-9786:Sample 2	collected_from_outer_fjord_none	22384825	22219580	73.45	9.37	18076	244	322	18977	0.018	no	178.1	-18.7
+ERR4859141	E-MTAB-9786:Sample 3	collected_from_outer_fjord_none	31204617	31000773	83.28	3.11	6611	218	106	6462	0.016	no	101.6	156.4
+ERR4859142	E-MTAB-9786:Sample 4	collected_from_outer_fjord_none	23545663	23367875	84.63	4.17	8906	206	135	9015	0.015	no	65.9	190.4
+ERR4859143	E-MTAB-9786:Sample 5	collected_from_outer_fjord_none	24762554	24580802	73.15	7.48	16059	257	175	14744	0.011	no	195.1	-37.5
+ERR4859144	E-MTAB-9786:Sample 10	collected_from_inner_fjord_on_warm_day_none	21819099	21647201	68.87	14.82	18949	22952	295	19554	0.007	yes	114.0	-63.1
+ERR4859145	E-MTAB-9786:Sample 6	collected_from_inner_fjord_on_warm_day_none	25573646	25407367	77.56	8.15	16113	204	268	17294	0.016	no	31.6	143.2
+ERR4859146	E-MTAB-9786:Sample 7	collected_from_inner_fjord_on_warm_day_none	24694534	24553975	75.49	7.8	5492	23798	936	4865	0.032	yes	81.4	-92.3
+ERR4859147	E-MTAB-9786:Sample 8	collected_from_inner_fjord_on_warm_day_none	25637200	25464637	74.14	5.56	11204	204	171	11082	0.015	no	200.1	-37.9
+ERR4859148	E-MTAB-9786:Sample 9	collected_from_inner_fjord_on_warm_day_none	25221099	25014860	47.07	4.46	4820	8224	436	5282	0.033	yes	115.7	-64.1
