@@ -1,0 +1,13 @@
+run_accession	mate	url	md5	bytes	source
+SRR24058831	1	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR240/031/SRR24058831/SRR24058831_1.fastq.gz	5ee2125e893e3ab3595e0bd6ca21088d	4428336757	fastq_ftp
+SRR24058831	2	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR240/031/SRR24058831/SRR24058831_2.fastq.gz	b1eed66f1d70674435a0b809a6577371	4545638302	fastq_ftp
+SRR24058832	1	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR240/032/SRR24058832/SRR24058832_1.fastq.gz	524a78af1208911ea8f22604e506c2c9	5327015246	fastq_ftp
+SRR24058832	2	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR240/032/SRR24058832/SRR24058832_2.fastq.gz	ae9e8c5ec80ee09a22a1028b304e878f	5351662281	fastq_ftp
+SRR24058833	1	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR240/033/SRR24058833/SRR24058833_1.fastq.gz	d6cd2132d886ad25fcb72b88531af686	3895108915	fastq_ftp
+SRR24058833	2	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR240/033/SRR24058833/SRR24058833_2.fastq.gz	4ced0d65b25544873837a13bd3929394	4080930415	fastq_ftp
+SRR24058834	1	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR240/034/SRR24058834/SRR24058834_1.fastq.gz	7f92df1378d7e71b00e7dd1c6682c332	4543021399	fastq_ftp
+SRR24058834	2	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR240/034/SRR24058834/SRR24058834_2.fastq.gz	f97fbd0bac823459d05c1ea800415877	4670187901	fastq_ftp
+SRR24058835	1	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR240/035/SRR24058835/SRR24058835_1.fastq.gz	df5606811be5f261894d021a74ae9bec	4090667145	fastq_ftp
+SRR24058835	2	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR240/035/SRR24058835/SRR24058835_2.fastq.gz	54df55b4e420953e365797bc2a68cc56	4182622119	fastq_ftp
+SRR24058836	1	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR240/036/SRR24058836/SRR24058836_1.fastq.gz	98f89ff7321a985a5651924230e0ab25	4485217788	fastq_ftp
+SRR24058836	2	ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR240/036/SRR24058836/SRR24058836_2.fastq.gz	78b6300b807d53211121db3d1a8484d4	4587108465	fastq_ftp

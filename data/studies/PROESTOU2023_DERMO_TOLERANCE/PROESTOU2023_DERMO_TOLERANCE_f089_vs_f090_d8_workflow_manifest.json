@@ -1,0 +1,123 @@
+{
+  "workflow_name": "aree-rnaseq",
+  "workflow_version": "0.1.0-scaffold",
+  "mode": "raw_reanalysis",
+  "study_id": "PROESTOU2023_DERMO_TOLERANCE",
+  "comparison_id": "f089_vs_f090_d8",
+  "input_files": [
+    {
+      "name": "PROESTOU2023_DERMO_TOLERANCE_f089_vs_f090_d8_dge_standardized.tsv",
+      "sha256": "26c632be8b2acbf55148e516b6a7fc2aa312732375c161d410c8c7a983035097"
+    }
+  ],
+  "parameters": {
+    "mode": "raw_reanalysis",
+    "study_id": "PROESTOU2023_DERMO_TOLERANCE",
+    "comparison_id": "f089_vs_f090_d8",
+    "outdir": "/gscratch/scrubbed/sr320/aree/results/PROESTOU2023_DERMO_TOLERANCE",
+    "exclude_samples": [],
+    "control_levels": [
+      "F090_d8"
+    ],
+    "treatment_levels": [
+      "F089_d8"
+    ],
+    "replicate_unit": null,
+    "covariates": [],
+    "single_end": false,
+    "se_adapter": null,
+    "tag_seq": false,
+    "viral_reference": null,
+    "exclude_genes": null
+  },
+  "deseq2_design": {
+    "design": "~condition",
+    "covariates_requested": [],
+    "covariates_used": [],
+    "covariates_dropped_constant": [],
+    "tag_seq": false,
+    "length_model": "tximport average transcript length offsets",
+    "exclude_genes": null,
+    "n_libraries_or_units": 8,
+    "residual_df": 6
+  },
+  "software_versions": {
+    "DIFFERENTIAL_EXPRESSION_DESEQ2": {
+      "bioconductor-deseq2": "1.50.2",
+      "bioconductor-tximport": "1.38.2",
+      "r-base": "4.5.3"
+    },
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "SALMON_INDEX": {
+      "salmon": "1.10.3"
+    },
+    "SALMON_QUANT": {
+      "salmon": "1.10.3"
+    },
+    "SAMPLE_QC": {
+      "multiqc": "1.21"
+    },
+    "STANDARDIZE_OUTPUT": {
+      "pandas": "2.3.1",
+      "python": "3.12.3"
+    },
+    "TRIM_FASTP": {
+      "fastp": "0.23.4"
+    },
+    "EMIT_MANIFEST": {
+      "python": "3.12.12"
+    }
+  },
+  "software_versions_not_captured": {
+    "RENDER_REPORT": "renders this manifest, so it runs afterwards; its versions.yml is published to rnaseq/reports/"
+  },
+  "container_engine": "apptainer",
+  "reference": {
+    "genome_assembly": "GCF_053477285.1",
+    "annotation_version": "GCF_053477285.1-RS_2025_12",
+    "transcript_fasta": "/gscratch/srlab/sr320/aree/reference/GCF_053477285.1/rna.fna",
+    "gtf": "/gscratch/srlab/sr320/aree/reference/GCF_053477285.1/genomic.no_gene_lines.gtf",
+    "tx2gene": "/gscratch/srlab/sr320/aree/reference/GCF_053477285.1/tx2gene.tsv",
+    "salmon_index": null,
+    "files": [
+      {
+        "name": "genomic.no_gene_lines.gtf",
+        "sha256": "04d232907ff2ae6f0b1d5dfe6b00e0139e012d3b4c4a38053fc6e15f29d26da5"
+      },
+      {
+        "name": "reference_provenance.json",
+        "sha256": "c26ab887a61811f43726bc4be363c08b23a52823b2340c350a268776010205db"
+      },
+      {
+        "name": "rna.fna",
+        "sha256": "65d5012a1ba21aa3d9036332e6a342f27cd6dd5f8ced915b8e548ff063208c2c",
+        "matches_bundle_provenance": true
+      },
+      {
+        "name": "tx2gene.tsv",
+        "sha256": "9915431be58c0be6d715958b73c5fc3b91d43557f00f45d0b45983e0e00ba260",
+        "matches_bundle_provenance": true
+      }
+    ],
+    "bundle": {
+      "bundle": "GCF_053477285.1",
+      "assembly_id": "ASM5347728v1",
+      "ncbi_assembly_accession": "GCF_053477285.1",
+      "annotation_source": "NCBI RefSeq GCF_053477285.1-RS_2025_12",
+      "annotation_release_matches_registry": true,
+      "date_generated": "2026-12-02",
+      "bundler_version": "1.0.0"
+    }
+  },
+  "workflow_start": "2026-12-06T03:17:23.290705890-08:00",
+  "qc_metrics": {
+    "mean_reads_per_sample": null,
+    "mean_mapping_rate_percent": null,
+    "n_samples": null,
+    "note": "QC metrics are not populated in processed_results_harmonization mode or in this unexecuted scaffold run."
+  },
+  "viral_load": null,
+  "warnings": []
+}

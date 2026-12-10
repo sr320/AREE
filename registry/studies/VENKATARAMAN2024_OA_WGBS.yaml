@@ -1,0 +1,235 @@
+# WGBS of adult eastern oyster (Crassostrea virginica) female gonad and male
+# sperm after 30 days at control (~572 ppm) or elevated (~2827 ppm) pCO2
+# during reproductive conditioning at 20 C (Venkataraman et al. 2024,
+# Environmental Epigenetics 10:dvae018; exposure design from McNally et al.,
+# cited there as ref. 27). Adults from Barnstable Harbor, MA, sampled 2018-05.
+# The same animals were also RNA-seq'd (26 RNA-Seq runs in the same
+# BioProject, sample_alias S<id>); only the 26 Bisulfite-Seq runs are
+# registered here.
+#
+# Registered and claimed for Klone 2026-12-02 (PR #147); reanalyzed on Klone
+# 2026-12-03..04 (head job 43746171; settings in
+# config/VENKATARAMAN2024_OA_WGBS.config and run/klone.config). FASTQ were
+# fetched from ENA (gannet mirror first) and accepted only at the ENA MD5s in
+# fastq_manifest.tsv. RESULT (limma on gene units and 1 kb intergenic tiles):
+# both comparisons are nulls. Female gonad: 0 of 74,571 units at q < 0.05
+# (smallest q 0.75). Male sperm: 0 of 42,537 (smallest q 0.34). In both, the
+# number of units at p < 0.01 matches chance. No gene-level methylation
+# response to 30 days at elevated pCO2 was detected; see limitations (8).
+# A per-CpG methylKit check with the paper's thresholds (2026-12-05; not
+# registered, not harmonized; data/studies/VENKATARAMAN2024_OA_WGBS/
+# cpg_methylkit/) gives DML counts close to the paper's; see limitations (9).
+
+study_id: VENKATARAMAN2024_OA_WGBS
+simulated: false
+
+accessions:
+  doi: "10.1093/eep/dvae018"
+  bioproject: "PRJNA1089235"
+  geo: null
+  sra: "SRR28381267-SRR28381318 (Bisulfite-Seq subset: 26 runs)"
+  ena: "PRJNA1089235"
+  proteomexchange: null
+  other: "PMID 39534877; PMC11556341. Matched RNA-seq of the same 26 animals in the same BioProject (not registered here)."
+
+citation: "Venkataraman YR, Huffmyer AS, White SJ, Downey-Wall A, Ashey J, Becker DM, Bengtsson Z, Putnam HM, Strand E, Rodríguez-Casariego JA, Wanamaker SA, Lotterhos KE, Roberts SB (2024). DNA methylation correlates with transcriptional noise in response to elevated pCO2 in the eastern oyster (Crassostrea virginica). Environmental Epigenetics 10(1):dvae018. https://doi.org/10.1093/eep/dvae018"
+
+species: "Crassostrea virginica"
+strain_or_population: "Wild adults from Barnstable Harbor, Barnstable, MA, USA (BioSample isolation_source); mean shell length 7.92 +/- 1.80 cm. Not a selected line."
+
+# AREE reanalyzes against its current C. virginica reference (as for
+# LSU2024_HYPOX_POP). The authors used the older GCF_002022765.2
+# (C_virginica-3.0), so coordinates differ from the paper's.
+genome_assembly: "GCF_053477285.1"
+annotation_version: "GCF_053477285.1-RS_2025_12"
+
+assay_type: ["methylation"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq 6000, 150 bp paired-end whole-genome bisulfite sequencing; Zymo-Seq WGBS Library Kit (D5465), libraries and sequencing by Zymo Research. 26 libraries, 113-309 M read pairs each; 408.6 GB FASTQ reported by ENA (female 253 GB, male 155 GB)."
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 26 WGBS runs are public in ENA/SRA under PRJNA1089235 (released 2024-03-18). One BioSample per oyster, carrying sex, exposure (control / exposed), tissue (gonad) and collection_date. Tank IDs are not in the deposit. The authors' processed outputs are in their code repository (paper ref. 78), not in a public archive; AREE does not use them. Sequence data are not committed."
+
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
+
+# ---------------------------------------------------------------------------
+# Comparisons, prespecified 2026-12-02 before any data were downloaded.
+#
+# SEX. The paper analyzed sexes separately: female samples are gonad tissue,
+# male samples are motile sperm taken from the gonad, extracted with
+# different inputs. Sex is therefore confounded with sample type, and a
+# pooled sex-blocked contrast would mix two cell populations. Each sex is
+# registered as its own comparison and aligns only its own libraries.
+#
+# REPLICATION. Four 42 l tanks of 10 oysters per pCO2 level, but the
+# sequenced females came from 3 control tanks and 2 elevated tanks, and the
+# paper says only that every tank contributed at least one animal. Tank IDs
+# are not deposited, so tank cannot be modeled: the oysters are treated as
+# the replicates, and the study carries tank_level_replication.
+#
+# Direction: elevated pCO2 is the treatment arm (methylKit code 1), so a
+# positive effect means higher methylation at elevated pCO2.
+# ---------------------------------------------------------------------------
+comparisons:
+  - comparison_id: "female_gonad_elevated_vs_control"
+    tissue: "gonad"
+    life_stage: "adult"
+    stressor_original: "30-day exposure to elevated pCO2 (2827 +/- 360 ppm) vs control (572 +/- 107 ppm) in a flow-through OA array during reproductive conditioning at 20 C, after 1 week acclimation at ambient pCO2 (632 +/- 64 ppm); elevated treatment undersaturated with respect to aragonite."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pCO2 2827 +/- 360 ppm vs 572 +/- 107 ppm (mean +/- SD)"
+    exposure_duration: "30 days"
+    exposure_timing: "adult reproductive conditioning; single sampling at day 30"
+    control_condition: "Female adults at control pCO2 (~572 ppm), gonad tissue (sample-sheet level female_control); 8 oysters from 3 tanks"
+    treatment_condition: "Female adults at elevated pCO2 (~2827 ppm), gonad tissue (sample-sheet level female_exposed); 8 oysters from 2 tanks"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 16
+    biological_replicates: 8
+    meta_analysis_primary: true
+    results_file: "data/studies/VENKATARAMAN2024_OA_WGBS/VENKATARAMAN2024_OA_WGBS_female_gonad_elevated_vs_control_dmr_standardized.tsv.gz"
+
+  - comparison_id: "male_sperm_elevated_vs_control"
+    tissue: "gonad"
+    life_stage: "adult"
+    stressor_original: "30-day exposure to elevated pCO2 (2827 +/- 360 ppm) vs control (572 +/- 107 ppm) in a flow-through OA array during reproductive conditioning at 20 C, after 1 week acclimation at ambient pCO2 (632 +/- 64 ppm); elevated treatment undersaturated with respect to aragonite."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pCO2 2827 +/- 360 ppm vs 572 +/- 107 ppm (mean +/- SD)"
+    exposure_duration: "30 days"
+    exposure_timing: "adult reproductive conditioning; single sampling at day 30"
+    control_condition: "Male adults at control pCO2 (~572 ppm), motile sperm taken from the gonad (sample-sheet level male_control); 4 oysters"
+    treatment_condition: "Male adults at elevated pCO2 (~2827 ppm), motile sperm taken from the gonad (sample-sheet level male_exposed); 6 oysters"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 10
+    biological_replicates: 4
+    results_file: "data/studies/VENKATARAMAN2024_OA_WGBS/VENKATARAMAN2024_OA_WGBS_male_sperm_elevated_vs_control_dmr_standardized.tsv.gz"
+
+quality_flags:
+  - raw_data_available
+  - single_timepoint
+  - tank_level_replication   # sequenced females from 3 control vs 2 elevated tanks; tank IDs not deposited
+  - unbalanced_design        # males 4 control vs 6 elevated
+  - low_replication          # males, 4 control oysters
+
+limitations: >
+  (1) No resilience phenotype was measured on these animals (no adult
+  mortality occurred), so both comparisons are exposure_only: they describe
+  the methylation response to elevated pCO2, not tolerance of it. (2) Tank
+  is not modelable: the 16 females came from 3 control and 2 elevated tanks
+  and tank IDs are not deposited, so pCO2 is partly confounded with tank.
+  (3) The male comparison is small and unbalanced (4 vs 6), and male samples
+  are sperm, not gonad tissue; the BioSample tissue attribute says gonad for
+  both, and this registry follows it, with the difference recorded here.
+  (4) Sex and sample type are confounded, so female and male results are not
+  directly comparable as a sex effect. (5) The exposure is a single 30-day
+  pCO2 level at 20 C, sampled once. (6) AREE aligns to GCF_053477285.1, not
+  the authors' GCF_002022765.2, so loci will not match the paper's DML
+  coordinates one to one. (7) Adults are wild-collected from one site; the
+  authors assessed relatedness from bisulfite SNPs, but AREE does not model
+  it. (8) Reanalysis result, and what it does not show. limma on gene units
+  (gene body plus 1.5 kb promoter) and 1 kb intergenic tiles, >= 10 CpGs and
+  coverage >= 10 per unit in every oyster, BH. Female gonad (8 v 8): 0 of
+  74,571 units (28,744 gene units, 45,827 tiles) at q < 0.05, smallest q
+  0.75; 702 units at p < 0.01 against 746 expected by chance. Male sperm
+  (4 v 6): 0 of 42,537 (16,662, 25,875), smallest q 0.34; 435 at p < 0.01
+  against 425 expected. Median differences are near zero (-0.003 and +0.008
+  points) with median standard errors of 0.27 and 0.31 points, and hyper and
+  hypo units are evenly split. These are gene- and tile-level nulls: the
+  paper's analysis was per CpG (differentially methylated loci), which this
+  reanalysis does not test, so the absence of significant units here does
+  not contradict loci reported there. The male comparison has little power
+  for anything but large consistent effects. Tank confounding (2) would
+  inflate, not hide, differences, so it does not explain the null. (9) Per-CpG
+  sensitivity check. The same reads, run through methylKit per CpG with the
+  paper's thresholds (coverage >= 10, default logistic regression with no
+  overdispersion correction, q < 0.01 and a 50% difference), give DML counts
+  close to the paper's putative counts (before its C->T SNP removal): female
+  89 of 4,091,822 CpGs (45 hyper, 44 hypo; paper 128), male 3,552 of
+  4,899,026 (1,900 hyper, 1,652 hypo; paper 4,175). So AREE's processing
+  reproduces the paper's result at the paper's resolution, and the
+  difference from (8) lies in the test. Under that test 334,290 female and
+  314,496 male CpGs (8% and 6% of those tested) pass q < 0.01 before the 50%
+  filter, which a true null near zero would not give; with replicate
+  variance modelled (limma, (8)) nothing passes. The DMLs are therefore best
+  read as loci where pooled read counts differ, not as replicated
+  per-oyster differences. Neither sex's DMLs are harmonized into evidence.
+  Remaining method differences: each strand's CpG is tested separately
+  (paper: destrand), hi.perc 99.9 (paper 98), normalizeCoverage, no SNP
+  removal, GCF_053477285.1.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-12-02"
+  curation_notes: >
+    Claimed for Klone with `aree start-study --accession PRJNA1089235
+    --study-id VENKATARAMAN2024_OA_WGBS --machine Klone` (draft PR #147).
+    Sample sheet from live ENA metadata with `aree fetch-samplesheet
+    --bioproject PRJNA1089235 --study VENKATARAMAN2024_OA_WGBS
+    --library-strategy Bisulfite-Seq --condition-attribute sex
+    --condition-attribute exposure --attribute tissue --attribute
+    collection_date --methylkit-levels female_control female_exposed`:
+    26 runs, groups female_control 8, female_exposed 8, male_control 4,
+    male_exposed 6, matching the paper's Methods. The BioSample exposure
+    attribute (control / exposed) was taken to mean control vs elevated pCO2
+    per the paper; the BioProject has no other treatment.
+    methylkit_samplesheet.csv codes the female contrast;
+    methylkit_samplesheet_male_sperm_elevated_vs_control.csv (written from
+    samplesheet.tsv) codes the male one. The 26 RNA-Seq runs (sample_alias
+    prefixed S) were excluded with --library-strategy. PRIMARY COMPARISON:
+    the female contrast, chosen before any data were downloaded because it
+    is larger, balanced, and gonad tissue. Exposure values (pCO2 means +/-
+    SD, 30 days, 20 C, 4 tanks x 10 oysters per level) are from the paper's
+    Methods (PMC full text), which cites McNally et al. for the full
+    carbonate chemistry.
+    RUN AND RESULT (Klone head job 43746171, 2026-12-03..04). FASTQ: all 52
+    files (26 runs, 408.6 GB) fetched by run/fetch_fastq.sbatch, each
+    accepted only at the ENA MD5 and size in fastq_manifest.tsv; the run job
+    will not start without FASTQ_OK. Library check on the first 1 M pairs of
+    SRR28381268 (mbias_check_2026-12-02.md): non-directional (58.2% unique
+    with all four strands at ~25%, against 29.4% directional), CHG/CHH 0.4%,
+    M-bias flat at both 5' ends. Trim Galore 0.6.10, Bismark 0.24.2
+    --non_directional --score_min L,0,-0.6, alignment in 10 M-pair chunks
+    (282 female, 155 male; one preempted chunk, exit 143, was retried), 
+    extractor_args '--ignore_3prime 1 --ignore_3prime_r2 1', strands merged,
+    limma 3.66.0 on M-values of gene units and 1 kb intergenic tiles,
+    >= 10 CpGs and coverage >= 10 per unit, no blocking, BH. Each sex was
+    run on its own libraries only. Units tested / q < 0.05 / smallest q:
+    female_gonad_elevated_vs_control 74,571 (from 4.49 M CpGs) / 0 / 0.75;
+    male_sperm_elevated_vs_control 42,537 (from 2.53 M CpGs) / 0 / 0.34.
+    Every unit carries a standard error and an unadjusted p, so the nulls
+    can be pooled. Workflow manifests list no warnings. qc_status is
+    passed_with_warnings because extractor trimming and the alignment mode
+    rest on 1 M pairs of one female library of 26, and per-library mapping,
+    conversion and coverage from the full run were not harvested (the
+    manifests' mean_coverage is null), so no library could be screened as an
+    outlier. Genes named in the tables are RefSeq LOC identifiers. All
+    117,108 records harmonize (44,924 exact; 72,184 unresolved: the 71,702
+    intergenic tiles and 482 gene units).
+    PER-CPG SENSITIVITY RUN (Klone head job 43861478, 2026-12-05; first
+    attempt 43829758 was cancelled after ANNOTATE_REGIONS, then a per-region
+    R loop, hit the 4 h 45 m limit three times). All reads realigned with the
+    registered run's settings (the earlier work dir had been cleared); then
+    DMR_METHYLKIT in base mode via run/klone_cpg_methylkit.config and
+    run/comparisons_cpg.tsv (comparison ids suffixed _cpg_methylkit), with
+    methylKit and the steps after it on srlab/cpu-g2-mem2x. Run from a Klone
+    branch with sr320/AREE#156 merged (vectorized ANNOTATE_REGIONS, checked
+    byte-identical to the loop). run/harvest.sh kept the DMLs (q <= 0.01 and
+    |difference| >= 50), a summary and the QC tables in cpg_methylkit/; the
+    full per-CpG tables (~4-5 M rows each) were not kept. DML locations:
+    female 39 exon, 28 intron, 11 promoter, 11 intergenic; male 1,601 exon,
+    1,415 intron, 295 promoter, 241 intergenic.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1089235"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1089235"
+    - "https://doi.org/10.1093/eep/dvae018"
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC11556341/"

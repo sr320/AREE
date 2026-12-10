@@ -1,0 +1,2 @@
+study_id	comparison_id	source_mode	n_input_rows	n_output_rows	n_dropped_missing_coordinates	n_intergenic_regions_kept	n_hyper	n_hypo
+VENKATARAMAN2024_OA_WGBS	female_gonad_elevated_vs_control_cpg_methylkit	raw_reanalysis	4091822	4091822	0	1170891	2370477	1721345

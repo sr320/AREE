@@ -1,0 +1,9 @@
+comparison_id	genes_in_table	genes_with_padj	padj_lt_0.05	up	down	paper_table1_degs
+bac_vs_nobac_ctrl_3d	6412	6405	0	0	0	0
+bac_vs_nobac_ctrl_6h	16274	16259	0	0	0	0
+bac_vs_nobac_oa_3d	10651	10390	1	1	0	1179 up, 328 down
+bac_vs_nobac_oa_6h	17448	17448	3	3	0	0
+oa_vs_ctrl_bac	17016	16437	0	0	0	not reported
+oa_vs_ctrl_bac_3d	6460	6440	1	1	0	578 up, 159 down
+oa_vs_ctrl_nobac	18269	17808	0	0	0	not reported
+oa_vs_ctrl_nobac_3d	10645	10458	0	0	0	0

@@ -2,8 +2,10 @@
 
 A raw reanalysis needs the reference its reads are mapped to: a transcriptome,
 an annotation, and a transcript-to-gene map for RNA-seq, plus the genome for
-methylation. AREE calls that set a **reference bundle** and keeps one per NCBI
-RefSeq assembly under `data/reference/<ACCESSION>/`.
+methylation. AREE calls that set a **reference bundle** and keeps one per
+annotated NCBI assembly under `data/reference/<ACCESSION>/`. Most are RefSeq
+(`GCF_`) assemblies; a GenBank (`GCA_`) assembly whose authors deposited their
+own annotation can be bundled too (see *GenBank-annotated assemblies* below).
 
 Bundles are fetched, never hand-assembled:
 
@@ -15,8 +17,10 @@ aree fetch-reference --assembly GCF_965363235.1 --proteins # + one protein per g
 
 `--assembly` takes any registered assembly id or accession from
 `data/reference/genome_assemblies.yaml`. The command refuses an assembly that
-is not registered, and one without an NCBI RefSeq annotation (NCBI publishes no
-transcriptome or GTF for those; for example the Roslin oyster assembly).
+is not registered, and one with no annotation NCBI can serve: a GenBank
+assembly with no registered annotation release and crosswalk, or any other
+assembly without a RefSeq annotation (for example the Roslin oyster assembly).
+The command prints which route it took (`route: refseq` or `route: genbank`).
 
 ## What a bundle contains
 
@@ -38,6 +42,37 @@ Salmon and Bismark indexes are **not** part of the bundle. The workflows build
 them on first use. A Salmon index built once can be reused by setting
 `salmon_index` in the study config, as the oyster studies do.
 
+## GenBank-annotated assemblies
+
+Some species have no RefSeq annotation, only the gene models their genome
+authors deposited with a GenBank assembly. *Mytilus coruscus* is the first:
+MCOR1.1 (GCA_011752425.2). The command takes the **genbank route** when a
+`GCA_` assembly in `genome_assemblies.yaml` has both an `annotation_release`
+and an `identifier_crosswalk` (built by the GFF route, see
+[adding_a_species.md](adding_a_species.md)):
+
+```bash
+aree fetch-reference --assembly GCA_011752425.2
+```
+
+The route differs from RefSeq in three places:
+
+| | RefSeq route | GenBank route |
+|---|---|---|
+| `rna.fna` from | `*_rna.fna.gz` | `*_rna_from_genomic.fna.gz` (transcripts cut from the genome by NCBI) |
+| `tx2gene.tsv` from | the GTF (`transcript_id`, GeneID) | the FASTA headers: first header word (e.g. `lcl\|CACVKT020000001.1_mrna_1`, the name Salmon reports) paired with its `[locus_tag=...]` |
+| Release check | GTF `annotation-source` | GTF `genome-build-accession` is `NCBI_Assembly:<accession>` |
+| Crosswalk key | `ncbi_gene_id` | `gene_id` (the authors' locus tag) |
+
+The GTF of a GenBank annotation names transcripts `unassigned_transcript_N`,
+which match nothing in the FASTA, so tx2gene cannot come from it. The command
+refuses a FASTA sequence without a locus tag, and refuses a bundle whose FASTA
+and GTF transcript counts differ (they would not describe the same annotation).
+`--proteins` needs a RefSeq assembly and is refused here.
+
+For MCOR1.1 the bundle holds 64,930 transcripts from 58,540 genes, and every
+locus tag is in `mcoru_gene_id_crosswalk.tsv` (100% coverage).
+
 ## What gets checked
 
 Every downloaded file is compared with NCBI's published MD5 before it is used;
@@ -51,7 +86,8 @@ a mismatch deletes the file and stops. `reference_provenance.json` then records:
   exits non-zero: update `genome_assemblies.yaml` and rebuild the species'
   crosswalk before using the bundle, or evidence would claim an annotation it
   did not come from;
-- **how many of the bundle's GeneIDs the species' identifier crosswalk knows.**
+- **how many of the bundle's gene IDs the species' identifier crosswalk knows**
+  (NCBI GeneIDs on the RefSeq route, locus tags on the GenBank route).
   The workflow's gene IDs are what `aree harmonize` resolves, so anything below
   100% becomes `unresolved` evidence. It should be 100% when the crosswalk and
   the bundle come from the same annotation release.
@@ -72,7 +108,7 @@ re-run leaves those files on disk but no longer recorded.
 ## Where bundles live
 
 Bundles are large (the oyster genomic GTF alone is 459 MB decompressed) and are
-not committed: `data/reference/GCF_*` is gitignored. On a workstation with
+not committed: `data/reference/GCF_*` and `data/reference/GCA_*` are gitignored. On a workstation with
 external storage, make `data/reference/<ACCESSION>` a symlink before fetching,
 and the bundle is written through it:
 
@@ -82,7 +118,7 @@ ln -sfn ~/aree-data/reference/GCF_965363235.1 data/reference/GCF_965363235.1
 aree fetch-reference --assembly GCF_965363235.1
 ```
 
-`aree start-study` links every `data/reference/GCF_*` symlink into a study's
+`aree start-study` links every `data/reference/GCF_*` and `GCA_*` symlink into a study's
 worktree, so one bundle serves every study branch on that machine. See
 *Storage layout* in [first_raw_reanalysis.md](first_raw_reanalysis.md).
 

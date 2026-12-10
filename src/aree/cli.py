@@ -161,7 +161,7 @@ def start_study_cmd(accession, study_id, worktree_dir, registered_by, machine, n
     for f in res["linked"]:
         click.echo(f"  linked : {f} (same drive as this checkout)")
     if not res["linked"]:
-        click.echo(click.style("  No data/raw or data/reference/GCF_* symlinks found to copy; link this "
+        click.echo(click.style("  No data/raw or data/reference/GC[AF]_* symlinks found to copy; link this "
                                "machine's drives into the worktree before running.", fg="yellow"))
     if res["pushed"]:
         click.echo(click.style("Claimed  : branch pushed", fg="green"))
@@ -891,8 +891,11 @@ def chat_serve_cmd(host, port, data_dir):
 @click.option("--check", "check_only", is_flag=True,
               help="Verify an existing bundle against its reference_provenance.json.")
 def fetch_reference_cmd(assembly, dest, with_genome, with_proteins, plan_only, check_only):
-    """Fetch a RefSeq reference bundle (transcriptome, GTF, tx2gene) for raw reanalysis.
+    """Fetch a reference bundle (transcriptome, GTF, tx2gene) for raw reanalysis.
 
+    RefSeq (GCF_) assemblies use NCBI's RefSeq transcriptome; GenBank (GCA_)
+    assemblies registered with their authors' annotation and a GFF-route
+    crosswalk use NCBI's rna_from_genomic transcripts keyed by locus tag.
     Every file is checked against NCBI's MD5s and recorded with SHA-256 in
     reference_provenance.json, along with whether the GTF's annotation release
     matches the registry and how many of its genes the species' crosswalk knows.
@@ -935,6 +938,7 @@ def fetch_reference_cmd(assembly, dest, with_genome, with_proteins, plan_only, c
 
     click.echo(click.style(f"Bundle {prov['bundle']} for {prov['assembly_id']} ({prov['species']})",
                            fg="green"))
+    click.echo(f"  route: {prov.get('route', 'refseq')}")
     click.echo(f"  tx2gene: {prov['tx2gene']['transcripts']} transcripts, "
                f"{prov['tx2gene']['genes']} genes")
     cov = prov["crosswalk_coverage"]
@@ -950,6 +954,11 @@ def fetch_reference_cmd(assembly, dest, with_genome, with_proteins, plan_only, c
         click.echo(f"  primary proteome: {pp['genes']} genes (one protein each)"
                    + (f", {pp['crosswalk_coverage']['pct']}% in the crosswalk"
                       if pp["crosswalk_coverage"].get("checked") else ""))
+    if not prov["annotation_release_matches_registry"] and prov.get("route") == "genbank":
+        click.echo(click.style(
+            f"  WARNING: GTF genome-build-accession {prov['gtf_header'].get('genome-build-accession')!r} "
+            f"does not name the registered assembly {prov['ncbi_assembly_accession']!r}.", fg="red"))
+        sys.exit(1)
     if not prov["annotation_release_matches_registry"]:
         click.echo(click.style(
             f"  WARNING: GTF annotation-source {prov['gtf_header'].get('annotation-source')!r} "

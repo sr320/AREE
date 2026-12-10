@@ -1,0 +1,3 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+Northern	3	Northern_1,Northern_2,Northern_3	5726	0.03165	True
+Southern	3	Southern_1,Southern_2,Southern_3	5786	0.0944	True

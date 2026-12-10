@@ -1,0 +1,13 @@
+_alias	regime	start_ph	sampling_ph	author_group	culture
+LK-1	ph74_stable	7.4	7.4	A	1
+LK-2	ph74_stable	7.4	7.4	A	2
+LK-3	ph74_stable	7.4	7.4	A	3
+LK-4	ph81_stable	8.1	8.1	B	1
+LK-5	ph81_stable	8.1	8.1	B	2
+LK-6	ph81_stable	8.1	8.1	B	3
+LK-7	ph74_var	7.4	8.1	C	1
+LK-8	ph74_var	7.4	8.1	C	2
+LK-9	ph74_var	7.4	8.1	C	3
+LK-10	ph81_var	8.1	7.4	D	1
+LK-11	ph81_var	8.1	7.4	D	2
+LK-12	ph81_var	8.1	7.4	D	3
