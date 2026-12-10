@@ -10,9 +10,14 @@
 # ratio. The methylation libraries come from histology blocks of oysters
 # sampled at the END of the pH exposure, not from those spawned females.
 #
-# Registered 2026-12-03. The run is on Chlo (about 7 days of alignment); see
+# Registered 2026-12-03. Full raw reanalysis run on Chlo 2026-12-04..09; see
 # data/studies/VENKATARAMAN2022_OA_GONAD_WGBS/mbias_check_2026-12-03.md for
-# the subset test that set the library type and trimming.
+# the subset test that set the library type and trimming, and library_qc.tsv
+# for per-library alignment, duplication and conversion metrics.
+#
+# RESULT: no pH effect detected at gene or 1 kb tile level (0 of 65,713
+# units at q < 0.05; smallest q 0.33; p-values uniform). This is an
+# exposure_only null at 4 v 4 oysters, not evidence of absence.
 
 study_id: VENKATARAMAN2022_OA_GONAD_WGBS
 simulated: false
@@ -47,8 +52,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 8 runs are public in ENA/SRA under PRJNA806944. The BioSamples carry tissue and isolate but NOT treatment; treatment, sex and gonad stage are joined from design_table.tsv (see curation_notes). The authors' DML tables (1,284 DML, earlier-assembly coordinates) are in the paper's supplement and OSF repository; AREE does not use them. Sequence data are not committed."
 
-qc_status: "in_progress"
-analysis_status: "in_progress"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 # ---------------------------------------------------------------------------
 # One comparison, prespecified 2026-12-03 before any alignment.
@@ -82,7 +87,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 8
     biological_replicates: 4
-    results_file: null
+    results_file: "data/studies/VENKATARAMAN2022_OA_GONAD_WGBS/VENKATARAMAN2022_OA_GONAD_WGBS_low_ph_vs_ambient_dmr_standardized.tsv.gz"
 
 quality_flags:
   - raw_data_available
@@ -141,7 +146,21 @@ provenance:
     10 bp clipping at both ends except R2 position 1. Run settings in
     config/VENKATARAMAN2022_OA_GONAD_WGBS.config; the trim_galore_args
     parameter was added to the methylation workflow for this study so the
-    authors' 10 bp clipping could be applied. No exclusions.
+    authors' 10 bp clipping could be applied. No exclusions. FULL RUN
+    (Chlo, 2026-12-04 to 2026-12-09, 54 tasks, no failures; Trim Galore
+    0.6.10, Bismark 0.24.2 non-directional): 146-195 M trimmed pairs per
+    library, 59.2-59.8% unique mapping, 22.0-25.9% duplicates removed, CpG
+    methylation 10.8-11.8%, CHG 0.5%, CHH 0.6% in every library (good
+    conversion despite FFPE DNA), 75-78% of cytosines covered
+    (library_qc.tsv). RESULT (limma moderated t on unit M-values, BH;
+    3,825,316 CpGs at >= 10x in all 8 libraries, grouped into 26,893 gene
+    bodies and 38,820 intergenic 1 kb tiles with >= 10 CpGs): 0 units at
+    q < 0.05, smallest q 0.33; the p-value histogram is flat (662 units at
+    p < 0.01 vs 657 expected by chance); 32,772 hyper and 32,941 hypo.
+    Recorded as an exposure_only null at 4 v 4. It does not contradict the
+    authors' 1,284 DML, which were per-CpG methylKit calls with gonad stage
+    as a covariate on an earlier assembly; per-CpG signal at a few loci can
+    be diluted at gene and tile level, and stage is not modelled here.
   source_links:
     - "https://doi.org/10.1186/s12864-022-08781-5"
     - "https://pmc.ncbi.nlm.nih.gov/articles/PMC9351233/"
