@@ -23,17 +23,24 @@
 #     direction; log2FC Spearman 0.22 over all genes. Its overlap with
 #     heat_32c_vs_subtidal_control (808 of 825 shared DE genes concordant,
 #     Spearman 0.46) is inflated by the shared control arm.
-#   heat_32c_vs_subtidal_control (primary): 17,873 of 33,579 genes at
-#     padj < 0.05 (6,200 up, 11,673 down). REVIEW BEFORE POOLING: half of all
+#   heat_32c_vs_subtidal_control (former primary): 17,873 of 33,579 genes at
+#     padj < 0.05 (6,200 up, 11,673 down). NOT POOLED: half of all
 #     genes differing after a 2 h heat shock is not a heat response. The field
 #     controls are three times as variable as either lab group (median
 #     dispersion 0.25 vs 0.08-0.09) and map at a different rate (mean 76% vs
 #     70% for 32 C and 62% for 22 C), so this contrast is dominated by
 #     field-vs-lab sampling (limitation 2), as feared before it was run.
-#   heat_32c_vs_22c: 3,516 of 29,624 genes (898 up, 2,618 down).
-# The primary designation was prespecified and is left unchanged here;
-# switching it after seeing results is a curation decision to record
-# explicitly, not to make silently.
+#   heat_32c_vs_22c (primary since 2026-12-10): 3,516 of 29,624 genes (898
+#     up, 2,618 down).
+# PRIMARY SWITCHED AFTER SEEING RESULTS, by curator decision (Steven Roberts,
+# 2026-12-10). The prespecified primary, heat_32c_vs_subtidal_control, is
+# dominated by field-vs-lab sampling (above), so meta_analysis_primary moved
+# to heat_32c_vs_22c, where both arms were lab-held and given the same vial
+# protocol. Cost: its reference is a 22 C exposure, not an unheated control,
+# so it measures the response to 32 C beyond 22 C and will understate any
+# response shared by both temperatures; it does not match BARRETT2022's
+# 33 C vs 5 C design exactly. The switch is post hoc and recorded as such;
+# the prespecified choice is kept below as history.
 #
 # Registered from deposited metadata and the publication, which is CONFIRMED:
 # Clark, Peck and Thyrring (2021), Science of the Total Environment 767:144366,
@@ -54,13 +61,14 @@
 # 4 for M32, so 24 libraries in all.
 #
 # THREE COMPARISONS, PRESPECIFIED 2026-10-17, BEFORE ANY DATA WERE RUN.
-#   heat_32c_vs_subtidal_control (M32 vs MC) is meta_analysis_primary: an acute
+#   heat_32c_vs_subtidal_control (M32 vs MC) was meta_analysis_primary: an acute
 #     heat exposure against an unheated control of the same population, the
 #     design PRJEB48959 shares (33 C vs a 5 C control). Its caveat: the heated
 #     animals were held in the lab and the controls were sampled in the field,
 #     so lab handling is confounded with heat (limitations 2).
 #   heat_32c_vs_22c (M32 vs M22) removes that confound (both lab-held, same
-#     protocol) but its reference is itself a 22 C exposure. Not pooled.
+#     protocol) but its reference is itself a 22 C exposure. Not pooled as
+#     prespecified; made primary 2026-12-10 (see RESULTS).
 #   inner_fjord_warm_day_vs_subtidal_control (MI vs MC) is the in-situ
 #     acclimatization contrast. Not pooled. Its contrast_type is
 #     exposure_response, though its arms also differ in habitat (intertidal vs
@@ -146,7 +154,6 @@ comparisons:
     sample_size: 9
     biological_replicates: 4
     results_file: "data/studies/CLARK2021_HEAT_GREENLAND/CLARK2021_HEAT_GREENLAND_heat_32c_vs_subtidal_control_dge_standardized.tsv"
-    meta_analysis_primary: true
   - comparison_id: "heat_32c_vs_22c"
     tissue: "gill"
     life_stage: "adult"
@@ -165,6 +172,7 @@ comparisons:
     sample_size: 9
     biological_replicates: 4
     results_file: "data/studies/CLARK2021_HEAT_GREENLAND/CLARK2021_HEAT_GREENLAND_heat_32c_vs_22c_dge_standardized.tsv"
+    meta_analysis_primary: true
   - comparison_id: "inner_fjord_warm_day_vs_subtidal_control"
     tissue: "gill"
     life_stage: "adult"
@@ -194,7 +202,7 @@ limitations: >
   the animals were assigned by collection site, not genotyped. The paper
   itself notes M. trossulus dominates northern Greenland and that Arctic
   Mytilus hybridize. Every record carries species_assignment_unverified
-  (docs/species_identity.md). (2) The primary comparison confounds heat with
+  (docs/species_identity.md). (2) The prespecified primary, heat_32c_vs_subtidal_control, confounds heat with
   handling: heated animals were held in lab aquaria and given the shock in
   vials; controls were sampled in the field. heat_32c_vs_22c is free of that
   confound but uses a 22 C exposure as its reference. (3) Small arms: 4 heated

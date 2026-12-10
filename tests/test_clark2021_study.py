@@ -62,7 +62,7 @@ def test_species_identity_is_declared_and_flagged(study):
 
 def test_one_primary_exposure_comparison(study):
     comps = {c["comparison_id"]: c for c in study["comparisons"]}
-    assert [cid for cid, c in comps.items() if c.get("meta_analysis_primary")] == ["heat_32c_vs_subtidal_control"]
+    assert [cid for cid, c in comps.items() if c.get("meta_analysis_primary")] == ["heat_32c_vs_22c"]
     for c in comps.values():
         assert c["phenotype"] == "thermal_tolerance" and c["tissue"] == "gill"
         assert c["resilience_classification"] == "stress_response"
@@ -114,10 +114,13 @@ def test_inner_fjord_result_counts():
     assert sum(abs(float(r["log2FoldChange"])) >= 10 for r in sig) == 34
 
 
-def test_primary_designation_unchanged_until_curated(study):
-    """The confounded primary is flagged, not silently switched."""
+def test_post_hoc_primary_switch_is_recorded():
+    """The primary moved off the field-vs-lab confounded contrast, and says so."""
     text = STUDY_PATH.read_text()
-    assert "REVIEW BEFORE POOLING" in text
+    assert "PRIMARY SWITCHED AFTER SEEING RESULTS" in text
+    config = (REPO_ROOT / "config" / f"{STUDY_ID}.config").read_text()
+    assert "comparison_id = 'heat_32c_vs_22c'" in config
+    assert "control_level   = 'collected_from_outer_fjord_warmed_to_22_degrees'" in config
 
 
 def test_ncbi_provenance_covers_the_inner_fjord_libraries():
