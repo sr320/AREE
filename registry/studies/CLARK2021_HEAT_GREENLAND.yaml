@@ -3,10 +3,26 @@
 # heat), with PRJEB48959 (Barrett et al. 2022) as its intended partner for a
 # within-species pool on thermal_tolerance.
 #
-# REANALYZED 2026-10-18 on Pori (two of three comparisons; the inner-fjord
-# comparison is not run yet). Both ran cleanly: design ~ condition, standard
-# length offsets, 4 vs 5 mussels, residual df 7, reference matching the
-# bundle, no warnings. Replicate dispersion passes in every group.
+# RESULTS. REANALYZED on Pori: the two lab-heat comparisons 2026-10-18, the
+# inner-fjord comparison 2026-12-09 (its first attempt in October failed when
+# the disk filled). All three ran cleanly: design ~ condition, standard length
+# offsets, reference matching the bundle, no warnings. Replicate dispersion
+# passes in every group. The five control libraries, quantified twice two
+# months apart, gave identical Salmon mapping rates.
+#   inner_fjord_warm_day_vs_subtidal_control: 1,011 of 35,040 genes at
+#     padj < 0.05 (564 up, 447 down), 5 vs 5, residual df 8. Both arms were
+#     sampled in the field and are equally variable (median dispersion 0.21
+#     and 0.25), so the field-vs-lab confound below does not apply to it; on
+#     the joint PCA (19 libraries) the inner-fjord mussels sit with the
+#     controls (PC1, 52.6%, is field vs lab). 34 genes change by |log2FC| >= 10
+#     (31 of them down: expressed in controls, absent in some inner-fjord
+#     animals), consistent with gene presence-absence variation between the
+#     two sites rather than regulation. No canonical inducible HSP70 is among
+#     the DE genes (one HSP70 12A-like is up). Of its DE genes also DE in
+#     heat_32c_vs_22c (arms independent of it), 119 of 129 change in the same
+#     direction; log2FC Spearman 0.22 over all genes. Its overlap with
+#     heat_32c_vs_subtidal_control (808 of 825 shared DE genes concordant,
+#     Spearman 0.46) is inflated by the shared control arm.
 #   heat_32c_vs_subtidal_control (primary): 17,873 of 33,579 genes at
 #     padj < 0.05 (6,200 up, 11,673 down). REVIEW BEFORE POOLING: half of all
 #     genes differing after a 2 h heat shock is not a heat response. The field
@@ -83,7 +99,13 @@ species_identity:
     M. edulis from their location, citing that M. edulis occurs around Nuuk
     while M. trossulus dominates northern Greenland, and itself notes ongoing
     hybridization in Arctic Mytilus. No species-diagnostic markers are reported
-    for the sequenced animals.
+    for the sequenced animals. AREE checked mitochondrial reads in the 10
+    inner-fjord and control libraries (library_composition_qc.tsv): all are
+    M. edulis-type (female-type, plus male-type in 4), with M. trossulus-
+    specific reads at 0.7-6.1% of M. edulis-specific ones, about background.
+    Mitochondria cannot exclude nuclear M. trossulus introgression, so the
+    flag stays; the 9 lab-heated libraries were not checked (their reads were
+    deleted after the October run).
 strain_or_population: "Wild Godthåbsfjorden population near Nuuk, Greenland (64°N): subtidal and intertidal animals from the outer fjord, intertidal animals from the inner fjord; sampled in summer 2018."
 
 # AREE reanalyzes against the NCBI RefSeq annotation its M. edulis crosswalk is
@@ -103,7 +125,7 @@ data_availability:
   access_notes: "Raw paired-end FASTQ for all 24 libraries are public in ENA under PRJEB41447 (first public 2020-11-25), brokered from ArrayExpress E-MTAB-9786, whose sample table and BioSample attributes ('environmental history', 'stimulus') carry the design. Only the libraries in registered comparisons need staging. The authors' FPKM tables from a de novo assembly are not reused. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
 qc_status: "passed_with_warnings"
-analysis_status: "in_progress"
+analysis_status: "harmonized"
 
 comparisons:
   - comparison_id: "heat_32c_vs_subtidal_control"
@@ -184,7 +206,14 @@ limitations: >
   (6) Reference: AREE maps to the RefSeq M. edulis annotation
   (GCF_963676685.1, from a Wellcome Sanger genome of unstated geographic
   origin); Greenland animals, or any M. trossulus ancestry in them, will map
-  less completely.
+  less completely. Salmon mapped 47-85% of read pairs. (7) The inner-fjord
+  comparison contrasts two sites as well as two temperatures: intertidal vs
+  subtidal habitat, inner vs outer fjord, and possibly different local gene
+  content (34 on/off genes), so it is an acclimatization-in-situ contrast,
+  not a controlled exposure. (8) Sex was not recorded. Male-type
+  mitochondrial reads mark 3 of 5 inner-fjord mussels and none of the 5
+  controls as likely males, so sex is unbalanced in that comparison (gill,
+  but gonad can extend into the mantle near it).
 
 provenance:
   registered_by: "Steven Roberts"
@@ -221,9 +250,30 @@ provenance:
     Harmonized per comparison against medul_gene_id_crosswalk.tsv: all 63,203
     records exact; 55,770 carry an orthogroup. DESeq2 calls at padj < 0.05:
     17,873 for heat_32c_vs_subtidal_control (see the header), 3,516 for
-    heat_32c_vs_22c. The inner-fjord comparison needs 5 more libraries
-    (18.6 GB) and is pending. contrast_type (added on main after the claim) is
+    heat_32c_vs_22c. contrast_type (added on main after the claim) is
     exposure_response for all three.
+    DOWNLOAD (2026-12-09): the inner-fjord run of 2026-10-22 failed with no
+    space left on device; it was rerun on Pori with reads and work on
+    /Volumes/ST5. The 10 libraries (5 controls again, 5 inner-fjord) came from
+    NCBI SRA (fastq-dump --split-files, two streams), each accepted only when
+    both mates held read_count = half ENA's read_count (ArrayExpress runs
+    count both mates) and recorded with sha256 in fastq_ncbi_provenance.tsv;
+    all 10 passed on the first attempt. The October ENA download of the first
+    14 libraries is not in that file.
+    REFERENCE: the GCF_963676685.1 bundle was rebuilt (refseq route; 77,736
+    transcripts, 48,455 genes, all in the medul crosswalk); its rna.fna, GTF
+    and tx2gene sha256s equal the October bundle's.
+    REANALYSIS: inner_fjord_warm_day_vs_subtidal_control ran natively, 36
+    tasks, no failures, about 1 h; residual df 8, no warnings. Salmon mapped
+    47.1-84.6% (inner-fjord mean 68.6%, controls 76.2%, unchanged from
+    October).
+    QC: replicate dispersion recomputed over all three comparisons' libraries
+    (replicate_dispersion_qc.tsv): inner fjord 0.212, controls 0.253, 22 C
+    0.087, 32 C 0.087; all pass. Mitochondrial species and sex check and a
+    joint PCA of all 19 libraries are in library_composition_qc.tsv (see
+    species_identity and limitations 7-8). No library excluded.
+    HARMONIZED (2026-12-10): 98,243 records over the three comparisons, all
+    exact against medul_gene_id_crosswalk.tsv; 86,527 carry an orthogroup.
   source_links:
     - "https://www.ebi.ac.uk/ena/browser/view/PRJEB41447"
     - "https://www.ebi.ac.uk/biostudies/arrayexpress/studies/E-MTAB-9786"
