@@ -1,0 +1,46 @@
+{
+  "study_id": "FALLET2022_MICROBIAL_PRIMING_WGBS",
+  "bioproject": "PRJNA609264",
+  "date_generated": "2026-12-11",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA609264&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "isolation_source"
+  ],
+  "n_runs": 47,
+  "n_samples": 47,
+  "library_strategies": [
+    "Bisulfite-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "Exposed": 23,
+    "UV": 24
+  },
+  "min_group_size": 23,
+  "total_fastq_bytes": 856562249928,
+  "fastq_sources": {
+    "fastq_ftp": 47,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/FALLET2022_MICROBIAL_PRIMING_WGBS/samplesheet.tsv": "694e18ac7c2f5c126262b2c35beb754e182c74d231160a6dcaf2a2469a873b92",
+    "data/studies/FALLET2022_MICROBIAL_PRIMING_WGBS/fastq_manifest.tsv": "e0ed5a66ce5cc10e89f0ba412467d7b63475b8586e3decb65608a757f07e0750"
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "Bisulfite-Seq"
+    ],
+    "runs_by_strategy_before_filter": {
+      "AMPLICON": 222,
+      "Bisulfite-Seq": 47,
+      "RNA-Seq": 119,
+      "WGS": 3
+    }
+  }
+}
