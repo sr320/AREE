@@ -1,7 +1,7 @@
 # AREE environmental/experimental stressor ontology
 # `treatment_original` free text is always preserved separately; these terms
 # are the standardized mapping target only.
-version: "0.2.0"
+version: "0.3.0"
 terms:
   - id: temperature
     label: Temperature
@@ -46,3 +46,12 @@ terms:
       mussels and clams, usually with aerial heat and desiccation. Use
       multi_stressor when emersion is crossed with a second stressor class in
       the same arm.
+  - id: microbial_exposure
+    label: Microbial exposure (non-pathogenic)
+    definition: >-
+      Deliberate exposure to a microbial community or microbial product that
+      is not a pathogen challenge, such as rearing larvae in seawater carrying
+      the microbiota of pathogen-free donor oysters, probiotics, or immune
+      priming with a microbial mimic (e.g. poly(I:C)), compared with an
+      unexposed or sterilized-water control. Exposure to a pathogen, or to
+      donors carrying one, is pathogen_challenge.
