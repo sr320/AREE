@@ -1,0 +1,262 @@
+# Pacific oyster (Magallana gigas) embryos and larvae reared at ambient or low
+# aragonite saturation through initial shell formation, sampled every 2-4 h
+# from 6 to 18 h post fertilization (hpf); whole pooled larvae. BioProject
+# PRJNA306408 ("Crassostrea gigas embryonic gene expression"), Hatfield Marine
+# Science Center, Oregon State University, 2014. Published as De Wit et al.
+# 2018, BMC Genomics 19:160 (doi:10.1186/s12864-018-4519-y, PMC5824581).
+#
+# DESIGN, from the paper's Methods and the sample aliases
+# (NET<1|3>_<hpf><C|T><A|B>; eggs NET<1|3>_00<A|B>): Netarts Bay commercial
+# broodstock held at pH 8.0-8.3. Each experiment pooled the fertilized eggs of
+# two females x four (exp 1) or five (exp 2) males, stocked them in sealed 1 L
+# jars at 25-26 C, ambient (C; omega_arag about 2.5-3.0) or low aragonite
+# saturation (T; about 1.2-1.4, pCO2 about 1,250-1,500 uatm), two jars per
+# treatment per time point, sampled at 6, 10, 12, 14, 16 and 18 hpf; about
+# 10,000 (exp 1) or 5,000 (exp 2) larvae per library; poly-A (TruSeq v2), 50
+# bp single-end, HiSeq 2500, 13-77 M reads, 59.5 GB. Unfertilized eggs (00A,
+# 00B) were sampled before treatment. 51 libraries: the 16 h ambient jar A
+# library of one experiment was lost in library preparation.
+#
+# SPAWN LABELS (an inference): the deposit names the two experiments NET1 and
+# NET3, not 1 and 2. NET3 is taken as experiment 1 because the paper's
+# experiment 1 was re-sequenced except 10 h (one C, two T) and 12 h (two C,
+# one T) libraries, and lost its 16 h ambient library; NET3 has the missing
+# 16 h C jar A library, its 10 and 12 h libraries have 13-50 M reads against
+# 46-77 M at 14-18 h, and it holds the paper's minimum (13.2 M, NET3_10TB)
+# and maximum (77.4 M, NET3_16CB) read counts. The analysis does not depend on
+# it (spawn is a covariate), but the per-spawn pCO2 values and larval
+# densities above do.
+#
+# KNOWN LABEL PROBLEM (6 hpf, not used): the paper reports that one
+# experiment-1 ambient 6 h jar (replicate A, so NET3_06CA if NET3 is
+# experiment 1) was filled with low-omega water, and treated it as low omega.
+# 6 hpf precedes shell formation and is not registered.
+#
+# PHENOTYPE (measured on the same jars, cross-polarized light microscopy,
+# calcification index): ambient larvae began calcifying at 14 hpf in both
+# experiments while low-omega larvae had none fully calcified; at 16 hpf 74%
+# vs 22% were fully calcified (exp 2); by 18 hpf the difference had largely
+# closed (exp 1 CI 0.58 vs 0.54; exp 2 97% vs 88% part- or fully calcified).
+# Onset and rate of calcification differed by treatment (GLM, p < 0.05).
+#
+# PUBLISHED RESULT (for the label check, not used as evidence): log-linear
+# time x treatment models fitted per experiment on Ensembl v9 CDS (bwa);
+# 55 transcripts significant in both experiments, all higher in ambient:
+# shell matrix proteins (C-type lectins, chitin-binding protein, carbonic
+# anhydrase/nacrein-like, temptin, EGF-like, thrombospondin) and protease
+# inhibitors (Kunitz, Kazal, cystatin, chymotrypsin-type peptidases,
+# metalloproteinase inhibitor). Unique mapping to CDS was 3-38% (mean 26%),
+# attributed to microbial RNA in the larval samples.
+#
+# Prespecified checks, applied after the run and before harmonizing:
+#   (1) Time labels: in a PCA of all 51 libraries, the leading component
+#       must order each spawn's libraries by hpf (eggs, 6, 10 ... 18 h),
+#       as development dominates expression. Libraries out of order are
+#       treated as mislabelled (curator decision).
+#   (2) Treatment labels (direction): among genes significant at 14 or
+#       16 hpf whose GCF_963853765.1 product names match the paper's shell
+#       matrix and protease inhibitor families (Kunitz, Kazal, cystatin,
+#       temptin, chitin-binding, carbonic anhydrase/nacrein, C-type lectin),
+#       most must be lower at low omega. Disagreement on most of them means
+#       the C/T labels are treated as unverified (curator decision).
+#   (3) Pseudo-replication: libraries are pools of 5,000-10,000 larvae from
+#       one jar, and jars of a spawn share one pooled cross, so dispersion
+#       under the 0.005 floor is expected (as for KAPSENBERG2022_OA_LARVAE)
+#       and a genotype check cannot separate jars. Replicate dispersion
+#       (scripts/check_replicate_dispersion.py) and the share of genes at
+#       padj < 0.05 are reported per comparison; a large DE share with
+#       dispersion under the floor goes to a curator decision. The two
+#       spawns are the independent biological replicates.
+#   (4) Library QC: Salmon mapping rate (the paper's low CDS mapping means
+#       low rates are expected; they are reported, not excluded), rRNA
+#       fraction (GTF transcript_biotype "rRNA") and the PCA above, per
+#       library. No library is excluded without a curator decision recorded
+#       in curation_notes.
+qc_status: "not_started"
+analysis_status: "not_started"
+
+study_id: DEWIT2018_OA_SHELL_TIMECOURSE
+simulated: false
+
+accessions:
+  doi: "10.1186/s12864-018-4519-y"
+  bioproject: "PRJNA306408"
+  geo: null
+  sra: "SRR6150957-SRR6151007 (51 runs)"
+  ena: "PRJNA306408"
+  proteomexchange: null
+  other: "PMID 29471790; PMCID PMC5824581; analysis scripts https://github.com/DeWitP/Bioinformatic_Pipelines"
+
+citation: "De Wit P, Durland E, Ventura A, Langdon CJ (2018). Gene expression correlated with delay in shell formation in larval Pacific oysters (Crassostrea gigas) exposed to experimental ocean acidification provides insights into shell formation mechanisms. BMC Genomics 19:160. https://doi.org/10.1186/s12864-018-4519-y"
+
+species: "Magallana gigas"
+strain_or_population: "Commercial broodstock from Netarts Bay, Oregon, USA (August 2014), held at pH 8.0-8.3 and omega_arag > 2. Each experiment: eggs of 2 females x sperm of 4 (exp 1) or 5 (exp 2) males, crosses pooled; different broodstock in the two experiments."
+
+genome_assembly: "GCF_963853765.1"
+annotation_version: "GCF_963853765.1-RS_2024_06"
+
+assay_type: ["rnaseq"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina HiSeq 2500, 50 bp single-end; poly-A selected TruSeq v2 mRNA libraries of pooled larvae; 13-77 M reads per library (experiment 1 partly re-sequenced and merged per library), 59.5 GB FASTQ for 51 runs."
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw FASTQ for all 51 runs are public in ENA/SRA under PRJNA306408. The paper's results are time x treatment interaction lists on Ensembl v9 CDS IDs, not per-time-point contrasts, and are not harmonized; the study is reanalyzed from raw reads. Sequence data are not committed."
+
+# ---------------------------------------------------------------------------
+# Comparisons, prespecified 2026-12-05 before any read was downloaded.
+#
+# condition = <omega>_<hpf>; spawn (culture: NET1, NET3) is a covariate in
+# every comparison, so each arm has two spawns x two jars. One comparison per
+# time point from 10 hpf, low omega (T) vs ambient (C). 6 hpf (before shell
+# formation, and one jar filled with the wrong water) and the eggs (before
+# treatment) are quantified for the PCA but not registered.
+#
+# Calcification differed at 14 and 16 hpf (delayed onset at low omega), so
+# those carry acidification_tolerance with a decrease, classified
+# resilience: the phenotype was measured on the same jars. 14 hpf is the
+# primary: onset of calcification in both experiments, and the full 4 vs 4
+# design (16 hpf has 3 ambient libraries). 10 and 12 hpf precede
+# calcification and 18 hpf is after the groups converged; they are
+# exposure_only.
+# ---------------------------------------------------------------------------
+comparisons:
+  - comparison_id: "low_omega_vs_ambient_14hpf"
+    tissue: "whole_animal"
+    life_stage: "larva"
+    stressor_original: "Low aragonite saturation (omega_arag about 1.2-1.4, pCO2 about 1,250-1,500 uatm, CO2-bubbled seawater) vs ambient (omega_arag about 2.5-3.0) from 2 h post fertilization; sampled at 14 h post fertilization"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH_T 7.54-7.62 vs 7.92-8.01; omega_arag 1.19-1.44 vs 2.53-2.99 (experiment means)"
+    exposure_duration: "12 h (from 2 to 14 hpf)"
+    exposure_timing: "embryonic and early larval development, through onset of shell formation"
+    control_condition: "Ambient omega_arag, 14 hpf: NET1_14CA/B, NET3_14CA/B"
+    treatment_condition: "Low omega_arag, 14 hpf: NET1_14TA/B, NET3_14TA/B"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "decrease"
+    phenotype_unit: "calcification index (cross-polarized light): at 14 hpf ambient larvae had begun calcifying in both experiments (exp 1 CI 0.13; exp 2 48% fully calcified) while no low-omega larvae were fully calcified"
+    resilience_classification: "resilience"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    meta_analysis_primary: true
+    results_file: null
+
+  - comparison_id: "low_omega_vs_ambient_16hpf"
+    tissue: "whole_animal"
+    life_stage: "larva"
+    stressor_original: "Low aragonite saturation vs ambient, as at 14 hpf; sampled at 16 h post fertilization"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH_T 7.54-7.62 vs 7.92-8.01; omega_arag 1.19-1.44 vs 2.53-2.99 (experiment means)"
+    exposure_duration: "14 h (from 2 to 16 hpf)"
+    exposure_timing: "early larval development, during shell formation"
+    control_condition: "Ambient omega_arag, 16 hpf: NET1_16CA/B, NET3_16CB (NET3_16CA lost in library preparation)"
+    treatment_condition: "Low omega_arag, 16 hpf: NET1_16TA/B, NET3_16TA/B"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "decrease"
+    phenotype_unit: "calcification index: at 16 hpf low-omega larvae had only begun calcifying (exp 1) or were 22% fully calcified against 74% in ambient (exp 2)"
+    resilience_classification: "resilience"
+    contrast_type: "exposure_response"
+    sample_size: 7
+    biological_replicates: 3
+    results_file: null
+
+  - comparison_id: "low_omega_vs_ambient_10hpf"
+    tissue: "whole_animal"
+    life_stage: "embryo"
+    stressor_original: "Low aragonite saturation vs ambient, as at 14 hpf; sampled at 10 h post fertilization, before shell formation"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH_T 7.54-7.62 vs 7.92-8.01; omega_arag 1.19-1.44 vs 2.53-2.99 (experiment means)"
+    exposure_duration: "8 h (from 2 to 10 hpf)"
+    exposure_timing: "embryonic development, before shell formation"
+    control_condition: "Ambient omega_arag, 10 hpf: NET1_10CA/B, NET3_10CA/B"
+    treatment_condition: "Low omega_arag, 10 hpf: NET1_10TA/B, NET3_10TA/B"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "before calcification onset; about 7% partially calcified in both treatments in exp 2, none in exp 1"
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: null
+
+  - comparison_id: "low_omega_vs_ambient_12hpf"
+    tissue: "whole_animal"
+    life_stage: "embryo"
+    stressor_original: "Low aragonite saturation vs ambient, as at 14 hpf; sampled at 12 h post fertilization, before shell formation"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH_T 7.54-7.62 vs 7.92-8.01; omega_arag 1.19-1.44 vs 2.53-2.99 (experiment means)"
+    exposure_duration: "10 h (from 2 to 12 hpf)"
+    exposure_timing: "embryonic development, before shell formation"
+    control_condition: "Ambient omega_arag, 12 hpf: NET1_12CA/B, NET3_12CA/B"
+    treatment_condition: "Low omega_arag, 12 hpf: NET1_12TA/B, NET3_12TA/B"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "before calcification onset; about 7% partially calcified in both treatments in exp 2, none in exp 1"
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: null
+
+  - comparison_id: "low_omega_vs_ambient_18hpf"
+    tissue: "whole_animal"
+    life_stage: "larva"
+    stressor_original: "Low aragonite saturation vs ambient, as at 14 hpf; sampled at 18 h post fertilization"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH_T 7.54-7.62 vs 7.92-8.01; omega_arag 1.19-1.44 vs 2.53-2.99 (experiment means)"
+    exposure_duration: "16 h (from 2 to 18 hpf)"
+    exposure_timing: "early larval development, after the calcification delay had largely closed"
+    control_condition: "Ambient omega_arag, 18 hpf: NET1_18CA/B, NET3_18CA/B"
+    treatment_condition: "Low omega_arag, 18 hpf: NET1_18TA/B, NET3_18TA/B"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "groups converged by 18 hpf: exp 1 CI 0.58 (ambient) vs 0.54 (low omega); exp 2 97% vs 88% part- or fully calcified"
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: null
+
+quality_flags:
+  - raw_data_available
+  - unbalanced_design   # 16 hpf: 3 ambient vs 4 low-omega libraries
+
+limitations: >
+  (1) Each library pools thousands of larvae from one jar, and the jars of a
+  spawn come from one pooled set of crosses: the independent biological
+  replicates are the two spawns, with two jars each. (2) The deposit names
+  the spawns NET1 and NET3; which is the paper's experiment 1 is inferred
+  from read counts and the lost library (see header). (3) Low aragonite
+  saturation delays development, so at a given hpf the treatments differ in
+  developmental stage as well as in the stressor; genes that track stage
+  cannot be separated from a direct acidification response. (4) The
+  calcification phenotype is per jar, not per animal, and is a delay that
+  had largely closed by 18 hpf; it is not survival. (5) The paper reports
+  low mapping (3-38% unique to CDS), attributed to microbial RNA; Salmon
+  mapping rates may be low. (6) Experiment 1 libraries were partly
+  re-sequenced and merged, so depth varies 6-fold across libraries.
+  (7) One ambient 6 hpf jar was filled with low-omega water; 6 hpf is not
+  registered.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-12-05"
+  curation_notes: >
+    Claimed on Hete with `aree start-study --accession PRJNA306408
+    --study-id DEWIT2018_OA_SHELL_TIMECOURSE` (draft PR sr320/AREE#163).
+    Design, water chemistry and calcification phenotype from the paper
+    (PMC5824581: Methods, Results, Table 1, Fig. 1); run and experiment
+    metadata read from ENA on 2026-12-05 (experiment titles give hpf for
+    every library). The sample sheet and FASTQ manifest come from `aree
+    fetch-samplesheet` with the design parsed from the sample alias (command
+    in config/DEWIT2018_OA_SHELL_TIMECOURSE.config); unfertilized eggs have
+    no treatment and get condition NA_00. NET3 is taken as experiment 1
+    (see header). The comparisons, the primary, the label checks and the QC
+    rules were fixed before any FASTQ was downloaded.
+  source_links:
+    - "https://doi.org/10.1186/s12864-018-4519-y"
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC5824581/"
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA306408"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA306408"
