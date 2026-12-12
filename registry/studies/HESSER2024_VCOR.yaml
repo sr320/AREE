@@ -22,7 +22,7 @@ accessions:
   other: "PMC11033467"
 
 citation: "Hesser J, Mueller RS, Langdon C, Schubiger CB (2024). Immunomodulatory effects of a probiotic combination treatment to improve the survival of Pacific oyster (Crassostrea gigas) larvae against infection by Vibrio coralliilyticus. Frontiers in Immunology 15:1380089. https://doi.org/10.3389/fimmu.2024.1380089"
-species: "Crassostrea gigas"
+species: "Magallana gigas"
 strain_or_population: "Hatchery-produced larvae, Oregon State University (broodstock line not specified by the source)"
 # Resolves to the cgigas_uk_roslin_v1 record in data/reference/genome_assemblies.yaml.
 # Note that AREE standardizes identifiers against the *current* NCBI annotation
