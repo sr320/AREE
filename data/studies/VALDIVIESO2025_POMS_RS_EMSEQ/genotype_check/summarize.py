@@ -17,13 +17,18 @@ import sys
 import numpy as np
 
 d = sys.argv[1]
-samples = list(csv.DictReader(open(f"{d}/samples.tsv"), delimiter="\t"))
+with open(f"{d}/samples.tsv") as fh:
+    samples = list(csv.DictReader(fh, delimiter="\t"))
 n = len(samples)
-mism = np.zeros((n, n)); cnt = np.zeros((n, n)); sites = 0
+mism = np.zeros((n, n))
+cnt = np.zeros((n, n))
+sites = 0
 files = sorted(glob.glob(f"{d}/pairs/*.npz"))
 for f in files:
     z = np.load(f)
-    mism += z["mismatch"]; cnt += z["count"]; sites += int(z["n_sites"])
+    mism += z["mismatch"]
+    cnt += z["count"]
+    sites += int(z["n_sites"])
 rate = np.where(cnt > 0, mism / np.maximum(cnt, 1), np.nan)
 animal = [(s["population"], s["code"], s["phenotype_class"]) for s in samples]
 
@@ -48,15 +53,17 @@ with open(f"{d}/pairwise_mismatch.tsv", "w") as fh:
 print(f"{len(files)} chromosome x strand files, {sites} candidate SNP sites")
 print(f"{'relationship':<12} {'pairs':>5} {'min':>7} {'median':>7} {'max':>7}  shared sites (median)")
 for k in ("same_label", "code21_RS", "same_pop", "diff_pop"):
-    v = np.array([r[4] for r in rows if r[2] == k]); c = [r[3] for r in rows if r[2] == k]
+    v = np.array([r[4] for r in rows if r[2] == k])
+    c = [r[3] for r in rows if r[2] == k]
     if len(v):
         print(f"{k:<12} {len(v):>5} {v.min():7.4f} {np.median(v):7.4f} {v.max():7.4f}  {int(np.median(c))}")
 print("\nlibrary -> nearest other library (rate); same animal label?")
 bad = 0
 for i in range(n):
-    r = rate[i].copy(); r[i] = np.inf
+    r = rate[i].copy()
+    r[i] = np.inf
     order = np.argsort(r)
-    near3 = [j for j in order[:3]]
+    near3 = list(order[:3])
     ok = all(animal[j] == animal[i] for j in near3)
     bad += not ok
     print(f"{samples[i]['sample_id']:<16} " + "  ".join(f"{samples[j]['sample_id']}({r[j]:.3f})" for j in near3) + ("" if ok else "   <-- check"))
