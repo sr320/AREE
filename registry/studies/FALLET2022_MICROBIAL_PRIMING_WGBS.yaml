@@ -1,0 +1,143 @@
+# WGBS of Pacific oyster juveniles at day 120, just before a POMS challenge,
+# from larvae reared for their first 10 days in seawater carrying the
+# microbiota of pathogen-free donor oysters, or in filtered, UV-treated
+# seawater. Ifremer Argenton and IHPE Perpignan, F1 made March 2016.
+# Fallet et al. 2022, Microbiome 10:85.
+#
+# In the paper the exposure raised juvenile survival of the POMS challenge in
+# the exposed generation (F1) and in its unexposed offspring (F2), for
+# family 32. The deposit also holds a second family (Family_11) that the
+# paper's text does not describe; see limitations.
+#
+# BioProject PRJNA609264 holds 391 runs (RNA-seq, 16S amplicons, WGS pools
+# and 47 WGBS libraries). AREE reanalyzes ONE block of 12 WGBS libraries:
+# F1, day 120, H0 (library names *_EMP_F1_H0_*). The day-10 larvae and the F2
+# blocks are not run.
+#
+# Registered 2026-12-11 on Chlo; see
+# data/studies/FALLET2022_MICROBIAL_PRIMING_WGBS/mbias_check_2026-12-11.md
+# for the subset test that set the library type and M-bias trims.
+
+study_id: FALLET2022_MICROBIAL_PRIMING_WGBS
+simulated: false
+
+accessions:
+  doi: "10.1186/s40168-022-01280-5"
+  bioproject: "PRJNA609264"
+  geo: null
+  sra: "SRR11244946-SRR11244958 (the 12 EMP_F1_H0 WGBS runs; SRR11244948 is not one of them)"
+  ena: "PRJNA609264"
+  proteomexchange: null
+  other: "PMID 35659369; PMCID PMC9167547. BioSamples carry isolate (Family_11 / Family_32), isolation_source (Exposed / UV), generation, age, dev_stage and replicate."
+
+citation: "Fallet M, Montagnani C, Petton B, Dantan L, de Lorgeril J, Comarmond S, Chaparro C, Toulza E, Boitard S, Escoubas JM, Vergnes A, Le Grand J, Bulla I, Gueguen Y, Vidal-Dupiol J, Grunau C, Mitta G, Cosseau C (2022). Early life microbial exposures shape the Crassostrea gigas immune system for lifelong and intergenerational disease protection. Microbiome 10:85. https://doi.org/10.1186/s40168-022-01280-5"
+
+species: "Magallana gigas"
+strain_or_population: "Ifremer biparental families. Family 32 (Fa.32): one of 15 families from Vidourle river delta parents (a non-farming area), chosen for intermediate POMS sensitivity (56% cumulative mortality); F1 made by multiparental reproduction of about 100 F0 siblings. Family_11 appears only in the deposited BioSamples; its origin is not stated."
+
+# AREE reanalyzes against its current reference. The authors aligned to
+# C. gigas genome v9; their DMR coordinates are not comparable.
+genome_assembly: "GCF_963853765.1"
+annotation_version: "GCF_963853765.1-RS_2024_06"
+
+assay_type: ["methylation"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina HiSeq X Ten, 150 bp paired-end WGBS at Genome Quebec (library kit not stated; directional, with end-repair M-bias, by AREE's subset check). 12 libraries in this block, 107-161 M read pairs each (1,534 M total), 225.9 GB of FASTQ by ENA's sizes."
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 47 WGBS libraries are public in ENA/SRA under PRJNA609264; only the 12 EMP_F1_H0 runs were downloaded. The design is in the BioSample attributes (isolation_source Exposed / UV; isolate Family_11 / Family_32). The authors' DMR tables (DMRseq, genome v9) are in the paper's additional files; AREE does not use them. Sequence data are not committed."
+
+qc_status: "in_progress"
+analysis_status: "in_progress"
+
+# ---------------------------------------------------------------------------
+# One comparison, prespecified 2026-12-11 before any alignment.
+#
+# BLOCK CHOICE. Day 120 (H0) rather than day 10: H0 juveniles were sampled
+# just before the POMS challenge whose survival the exposure improved, so
+# this is the methylation state that preceded the protection. Day-10 larvae
+# were sampled at the end of the exposure itself.
+#
+# REPLICATION. Each library is a pool of whole juveniles (number per pool not
+# stated) from one of 3 rearing units per arm per family. Family holds both
+# arms, so limma is blocked on family: ~ family + treatment, 6 v 6 pools.
+# ---------------------------------------------------------------------------
+comparisons:
+  - comparison_id: "microbial_exposure_vs_uv_d120_f1"
+    tissue: "whole_animal"
+    life_stage: "juvenile"
+    stressor_original: "Larvae exposed from 2 h to 10 days after fertilization to seawater flowing from tanks of pathogen-free donor oysters (NSI, 'Naissains Standardises Ifremer'; held in the Rade de Brest in March 2016 during a POMS-free period at 14 C), versus larvae in filtered, UV-treated seawater; then reared under standard hatchery conditions to day 120 (Fallet et al. 2022, Methods)."
+    stressor_standardized: "microbial_exposure"
+    exposure_intensity: "Donor biomass 1000 g (mean 0.17 g per oyster), replaced 3 times over the exposure"
+    exposure_duration: "10 days (2 h to day 10 post-fertilization)"
+    exposure_timing: "Embryo and larval stages; sampled 110 days after the exposure ended, at day 120, before the POMS challenge (H0)"
+    control_condition: "Filtered, UV-treated seawater (BioSample isolation_source 'UV'); 6 pools: Family_11 x 3, Family_32 x 3"
+    treatment_condition: "Seawater carrying donor-oyster microbiota (BioSample isolation_source 'Exposed', library tag NSI); 6 pools: Family_11 x 3, Family_32 x 3"
+    phenotype: "disease_resistance"
+    phenotype_direction: "increase"
+    phenotype_unit: "survival of the POMS challenge (%)"
+    resilience_classification: "resilience"
+    contrast_type: "exposure_response"
+    sample_size: 12
+    biological_replicates: 6
+    results_file: null
+
+quality_flags:
+  - raw_data_available
+  - single_timepoint
+
+limitations: >
+  (1) The survival phenotype was measured on siblings of the sequenced pools,
+  not on the pools themselves, and is reported for family 32 only: F1
+  juveniles exposed as larvae survived the day-120 cohabitation challenge at
+  66.3% vs 57.4% (log-rank p < 0.05), with lower OsHV-1 load. Family_11 is in
+  the deposit but not in the paper's text, so whether the exposure protected
+  it is unknown; the blocked test assumes the same direction of effect in
+  both families. (2) Libraries are pools of whole juveniles of unstated size,
+  one per rearing unit; the 3 units per arm per family are the replicates.
+  (3) The contrast is an exposure response: the arms differ by a treatment
+  110 days earlier, not by resilience of origin. Differences can reflect the
+  exposure itself, its effect on growth or microbiome, or the protection,
+  and cannot be separated. (4) Protists and viruses in the donor water could
+  not be ruled out by the authors as contributors. (5) The authors found no
+  selection between arms (FLK on 30-animal pools, no SNP at FDR < 0.05), but
+  pools from separate rearing units can still differ genetically. (6) One
+  time point (day 120, H0) of the four WGBS blocks; the day-10 and F2 blocks
+  are not reanalyzed. (7) The authors' DMRs (DMRseq on genome v9: 4,985 at
+  day 120 in F1) are per-region calls on another assembly and are not
+  directly comparable with AREE's gene- and tile-level units.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-12-11"
+  curation_notes: >
+    Claimed on Chlo with `aree start-study --accession PRJNA609264
+    --study-id FALLET2022_MICROBIAL_PRIMING_WGBS` (draft PR #176). Design
+    from the full text (PMC9167547) and the BioSample attributes:
+    isolation_source 'Exposed' = NSI-exposed larvae, 'UV' = control;
+    isolate = family; age '4 months' / dev_stage Juvenile = day 120. Library
+    names encode family, stage (J10 = day 10; EMP_..._H0 = day 120 before
+    challenge), generation, arm (NSI / C) and replicate, and agree with the
+    attributes for all 47 WGBS libraries. Sample sheet from `aree
+    fetch-samplesheet --bioproject PRJNA609264 --study
+    FALLET2022_MICROBIAL_PRIMING_WGBS --library-strategy Bisulfite-Seq
+    --condition-attribute isolation_source --attribute isolate --attribute
+    generation --attribute age --attribute dev_stage --attribute
+    replicate`; methylkit_samplesheet.csv holds the 12 EMP_F1_H0 runs (UV
+    0, Exposed 1). Orientation: exposed is the treatment arm, so positive
+    effects mean higher methylation in exposed pools. Stressor recorded as
+    microbial_exposure (term added for this study, #177) rather than
+    pathogen_challenge, so it does not pool with infection responses.
+    SUBSET TEST (2026-12-11; 1 M pairs of SRR11244958, see
+    mbias_check_2026-12-11.md): directional (58.3% mapping in both modes,
+    0.03% on complementary strands), CHH 0.9%; M-bias R1 positions 1-2 high,
+    R2 positions 1-3 low, R2 position 151 sparse. Run settings in
+    config/FALLET2022_MICROBIAL_PRIMING_WGBS.config. No exclusions.
+  source_links:
+    - "https://doi.org/10.1186/s40168-022-01280-5"
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC9167547/"
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA609264"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA609264"
