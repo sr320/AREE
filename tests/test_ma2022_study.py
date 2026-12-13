@@ -6,7 +6,9 @@ nitrogen challenge (C96), three whole juveniles per cell. These tests pin the
 design decoded from the sample aliases, the four prespecified comparisons
 (one meta_analysis_primary per contrast type), the direction convention of
 the strain contrasts, and the flags that keep the unverified tolerance claim
-visible. Tests on the committed run belong here once it exists.
+visible, then that the committed runs are the registered ones (paired-end
+full-length path, 3 vs 3 each), the NCBI download provenance, the replicate
+and composition QC, and the recorded caveats on the large DE counts.
 """
 from __future__ import annotations
 
@@ -43,6 +45,11 @@ def study():
 def samplesheet():
     with open(STUDY_DIR / "samplesheet.tsv", encoding="utf-8") as fh:
         return list(csv.DictReader(fh, delimiter="\t"))
+
+
+def _tsv(name):
+    with open(STUDY_DIR / name, encoding="utf-8") as fh:
+        return list(csv.DictReader((line for line in fh if not line.startswith("#")), delimiter="\t"))
 
 
 @pytest.fixture(scope="module")
@@ -130,3 +137,73 @@ def test_config_runs_the_full_length_paired_path():
     assert "GCF_026571515.1" in text
     block = re.search(r"rnaseq \{(.*?)\}", text, re.S).group(1)
     assert re.search(r"comparison_id\s*=\s*null", block)
+
+
+def test_every_comparison_is_harmonized_from_a_committed_run(study):
+    assert study["analysis_status"] == "harmonized"
+    assert study["qc_status"] == "passed_with_warnings"
+    for comp in study["comparisons"]:
+        cid = comp["comparison_id"]
+        assert comp["results_file"] == (
+            f"data/studies/{STUDY_ID}/{STUDY_ID}_{cid}_dge_standardized.tsv"
+        )
+        assert (REPO_ROOT / comp["results_file"]).exists()
+
+
+@pytest.mark.parametrize("cid", sorted(COMPARISONS))
+def test_the_committed_run_is_the_one_registered(cid):
+    """Paired-end full-length path, no covariates, 3 vs 3, reference as fetched."""
+    ctrl, trt, _, _ = COMPARISONS[cid]
+    manifest = json.loads((STUDY_DIR / f"{STUDY_ID}_{cid}_workflow_manifest.json").read_text())
+    assert manifest["parameters"]["tag_seq"] is False
+    assert manifest["parameters"]["single_end"] is False
+    assert manifest["parameters"]["control_levels"] == [ctrl]
+    assert manifest["parameters"]["treatment_levels"] == [trt]
+    assert manifest["deseq2_design"]["design"] == "~condition"
+    assert manifest["deseq2_design"]["length_model"].startswith("tximport")
+    assert manifest["deseq2_design"]["n_libraries_or_units"] == 6
+    assert manifest["deseq2_design"]["residual_df"] == 4
+    assert all(f.get("matches_bundle_provenance", True) for f in manifest["reference"]["files"])
+    assert manifest["warnings"] == []
+
+
+def test_every_fastq_was_read_count_verified_from_ncbi(samplesheet):
+    """All 12 paired-end runs came from NCBI fastq-dump, both mates recorded."""
+    rows = _tsv("fastq_ncbi_provenance.tsv")
+    assert len(rows) == 24
+    assert {(r["run_accession"], r["mate"]) for r in rows} == {
+        (r["run_accession"], mate) for r in samplesheet for mate in ("1", "2")
+    }
+    for row in rows:
+        assert row["source"] == "NCBI SRA"
+        assert row["read_count_observed"] == row["read_count_expected"]
+        assert re.fullmatch(r"[0-9a-f]{64}", row["sha256"])
+
+
+def test_replicate_dispersion_qc_passes():
+    rows = {r["condition"]: r for r in _tsv("replicate_dispersion_qc.tsv")}
+    assert set(rows) == {"B_D", "B_C96", "P_D", "P_C96"}
+    assert all(r["passes"] == "True" for r in rows.values())
+    assert all(float(r["median_dispersion"]) > 0.02 for r in rows.values())
+
+
+def test_library_composition_confirms_manila_clam(samplesheet):
+    rows = _tsv("library_composition_qc.tsv")
+    assert {r["run_accession"] for r in rows} == {r["run_accession"] for r in samplesheet}
+    for row in rows:
+        assert float(row["salmon_percent_mapped"]) > 70
+        assert float(row["salmon_percent_mapped"]) + float(row["percent_mitochondrial_200k"]) <= 100
+        assert int(row["philippinarum_specific_mt_kmers"]) > 100 * int(row["variegatus_specific_mt_kmers"]) + 1000
+    # Recorded as limitation (9): ordinary clams carry more mitochondrial reads.
+    mt = {s: [float(r["percent_mitochondrial_200k"]) for r in rows if r["condition"].startswith(s)]
+          for s in ("B_", "P_")}
+    assert max(mt["B_"]) < sum(mt["P_"]) / len(mt["P_"])
+
+
+def test_large_de_counts_and_cell_confound_are_recorded(study):
+    limitations = " ".join(study["limitations"].split())
+    assert "cell-level effects" in limitations and "6,853-7,410" in limitations
+    assert "mitochondrial reads" in limitations
+    notes = study["provenance"]["curation_notes"]
+    for tag in ("DOWNLOAD", "REANALYSIS", "QC", "HARMONIZED", "byte-identical"):
+        assert tag in notes

@@ -41,6 +41,43 @@
 # The strain x TAN interaction (phenotype_by_exposure_interaction) is not fitted:
 # the RNA-seq workflow fits two-level contrasts only. Compare the two exposure
 # responses on the evidence cards instead.
+#
+# RESULTS (reanalysed on Pori 2026-12-12, DESeq2 ~condition, 3 vs 3 clams in
+# every comparison; genes at padj < 0.05 of those with an adjusted p-value):
+#   ordinary_tan96h_vs_ordinary_control  7,410 of 31,503 (3,720 up, 3,690 down)
+#   zebra_tan96h_vs_zebra_control        7,059 of 34,198 (3,584 up, 3,475 down)
+#   zebra_vs_ordinary_control            7,309 of 36,750 (3,436 higher in Zebra II)
+#   zebra_vs_ordinary_tan96h             6,853 of 31,258 (3,442 higher in Zebra II)
+#   About a fifth of tested genes are significant in each contrast, unusually
+#   many for n = 3. They are not driven by one library: on all 12 libraries
+#   (log CPM of Salmon transcript counts) the four cells separate cleanly,
+#   PC1 44% of variance (Zebra II controls at one end, ordinary TAN clams at
+#   the other), PC2 13% (ordinary controls), no library outside its cell;
+#   replicate dispersion is normal (0.026-0.056). Each cell is its own
+#   container-and-handling unit as far as the deposit shows, so cell-level
+#   effects (tank, sampling batch, extraction batch) are inseparable from
+#   strain and treatment and may inflate every count (limitation 8).
+#   EXPOSURE RESPONSES agree partly: log2FC r = 0.39 between the two strains;
+#   2,507 genes are significant in both, 2,307 with the same sign. Shared:
+#   DBH-like monooxygenase protein 2 is the strongest gene in both (+8.3 and
+#   +7.4 log2FC), all 4 Hsp70 genes rise in both strains, the 3 Rh-type
+#   ammonium transporter genes fall in both, and carbamoyl-phosphate
+#   synthetase-related genes rise (3 and 4 of 6). Histone H1-delta-like genes
+#   fall in both. Glutamine synthetase falls only in the ordinary clams (2 of
+#   3 genes).
+#   STRAIN CONTRASTS: log2FC r = 0.42 between control and TAN; 2,359 genes
+#   significant in both, 2,144 with the same sign, so most strain differences
+#   are present without ammonia. Under TAN, Zebra II keeps the three Rh genes
+#   higher than ordinary clams (all 3 significant; none differs at baseline)
+#   and two glutamine synthetase genes higher. Lower in Zebra II in both
+#   conditions: a notch homolog 1-like gene (-7.2 and -5.5 log2FC) and
+#   several uncharacterized genes; 292 baseline genes differ by |log2FC| > 5,
+#   a pattern expected between distinct stocks (presence/absence variation),
+#   so treat those as stock markers rather than regulated expression.
+#   SPECIES CHECK: Salmon maps 74.6-80.1% of reads to the R. philippinarum
+#   RefSeq transcriptome; 7.3-12.8% of reads are mitochondrial and match
+#   R. philippinarum (NC_031332.1), not R. variegatus (NC_065674.1), by
+#   specific 25-mers (287,554-502,117 vs 512-955).
 # ---------------------------------------------------------------------------
 
 study_id: MA2022_AMMONIA_ZEBRA
@@ -76,8 +113,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 12 libraries are public in ENA/SRA under PRJNA733332 (first public 2021-06-02). The design is encoded only in sample aliases. The paper's DEG lists are behind a paywall and were not used. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 comparisons:
   - comparison_id: "ordinary_tan96h_vs_ordinary_control"
@@ -97,7 +134,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/MA2022_AMMONIA_ZEBRA/MA2022_AMMONIA_ZEBRA_ordinary_tan96h_vs_ordinary_control_dge_standardized.tsv"
     meta_analysis_primary: true
 
   - comparison_id: "zebra_tan96h_vs_zebra_control"
@@ -117,7 +154,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/MA2022_AMMONIA_ZEBRA/MA2022_AMMONIA_ZEBRA_zebra_tan96h_vs_zebra_control_dge_standardized.tsv"
     meta_analysis_primary: false
 
   - comparison_id: "zebra_vs_ordinary_control"
@@ -137,7 +174,7 @@ comparisons:
     contrast_type: "baseline_phenotype_difference"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/MA2022_AMMONIA_ZEBRA/MA2022_AMMONIA_ZEBRA_zebra_vs_ordinary_control_dge_standardized.tsv"
     meta_analysis_primary: true
 
   - comparison_id: "zebra_vs_ordinary_tan96h"
@@ -157,7 +194,7 @@ comparisons:
     contrast_type: "phenotype_difference_under_exposure"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/MA2022_AMMONIA_ZEBRA/MA2022_AMMONIA_ZEBRA_zebra_vs_ordinary_tan96h_dge_standardized.tsv"
     meta_analysis_primary: true
 
 quality_flags:
@@ -197,6 +234,15 @@ limitations: >
   here is an aquaculture water-quality stressor (waste accumulation in
   hatcheries and ponds) rather than an external contaminant. The original
   wording is preserved in stressor_original.
+  (8) Each strain x treatment cell is three clams that, as far as the
+  deposit shows, shared a container and were processed together, so
+  cell-level effects cannot be separated from strain or ammonia. This
+  likely contributes to the 6,853-7,410 significant genes per comparison
+  (about a fifth of those tested), and the lfcSE values may understate the
+  true uncertainty.
+  (9) Ordinary-clam libraries carry more mitochondrial reads than Zebra II
+  libraries (8.8-12.8% vs 7.3-9.2%), a composition difference that can shift
+  normalization in the strain contrasts.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -234,6 +280,26 @@ provenance:
     downloaded (see header). Exposure responses are fitted within strain and
     strain contrasts within treatment, each as a two-level DESeq2 contrast on
     its 6 libraries.
+    DOWNLOAD: all 12 paired-end runs re-fetched from NCBI SRA with
+    fastq-dump 3.4.1 in two streams to /Volumes/ST5/aree, 09:38 to 16:48 on
+    2026-12-12, each on the first attempt; read counts per mate match the SRA
+    run report. SHA-256s for both mates of all 12 runs are in
+    fastq_ncbi_provenance.tsv; the 20 files also fetched in October 2026 are
+    byte-identical to this download.
+    REANALYSIS: workflows/rnaseq with config/MA2022_AMMONIA_ZEBRA.config,
+    paired-end full-length path (Salmon with the GCF_026571515.1
+    transcriptome, tximport length offsets), DESeq2 ~condition, four
+    two-level comparisons of 6 libraries each (residual df 4), no warnings;
+    finished 19:19 on 2026-12-12.
+    QC: replicate dispersion passes in all four cells (median 0.026-0.056
+    over 3,439-5,333 genes; replicate_dispersion_qc.tsv). Salmon mapping
+    74.6-80.1%, mitochondrial share 7.3-12.8%, species confirmed by
+    mitochondrial k-mers (library_composition_qc.tsv). PCA on all 12
+    libraries: no outlier, cells cleanly separated (RESULTS). The large DE
+    counts and the cell-level confound are recorded in limitation 8.
+    qc_status passed_with_warnings.
+    HARMONIZED: results_file set for all four comparisons; `aree harmonize
+    --study MA2022_AMMONIA_ZEBRA` on 2026-12-12.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA733332"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA733332"
