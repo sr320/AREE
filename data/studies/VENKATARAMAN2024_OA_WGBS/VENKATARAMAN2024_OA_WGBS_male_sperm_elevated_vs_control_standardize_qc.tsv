@@ -1,0 +1,2 @@
+study_id	comparison_id	source_mode	n_input_rows	n_output_rows	n_dropped_missing_coordinates	n_intergenic_regions_kept	n_hyper	n_hypo
+VENKATARAMAN2024_OA_WGBS	male_sperm_elevated_vs_control	raw_reanalysis	42537	42537	0	25875	22104	20433

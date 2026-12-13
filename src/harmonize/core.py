@@ -1,7 +1,8 @@
 """Dispatch harmonization by assay type and maintain the master evidence table."""
 from __future__ import annotations
 
-import ast
+import os
+import tempfile
 import warnings
 from pathlib import Path
 
@@ -12,6 +13,7 @@ from common import (
     REPO_ROOT,
     REPORTS_DIR,
     load_yaml,
+    parse_flags,
     sha256_file,
     study_yaml_path,
 )
@@ -20,7 +22,7 @@ from .identifiers import (
     active_crosswalk_path,
     crosswalk_for_study,
     retired_table_path,
-    set_crosswalk_path,
+    use_crosswalk,
 )
 from .metabolomics import harmonize_metabolomics
 from .methylation import harmonize_methylation
@@ -51,6 +53,25 @@ def _load_study(study_id: str) -> dict:
     return load_yaml(path)
 
 
+def _comparison_assay_type(study: dict, comparison: dict) -> str:
+    """Resolve the assay_type for a single comparison, failing closed on ambiguous multi-assay studies."""
+    assays = study.get("assay_type") or []
+    comp_assay = comparison.get("assay_type")
+    if comp_assay:
+        if assays and comp_assay not in assays:
+            raise ValueError(
+                f"comparison {comparison['comparison_id']!r} in study {study['study_id']!r} "
+                f"declares assay_type {comp_assay!r}, which is not in study assay_type {assays!r}"
+            )
+        return comp_assay
+    if len(assays) == 1:
+        return assays[0]
+    raise ValueError(
+        f"study {study['study_id']!r} declares multiple assay_types ({assays!r}); "
+        f"comparison {comparison['comparison_id']!r} must declare its own assay_type explicitly"
+    )
+
+
 def _harmonize_comparison(
     study: dict, comparison: dict, date_generated: str, results_override=None
 ) -> pd.DataFrame:
@@ -62,7 +83,7 @@ def _harmonize_comparison(
     raw_reanalysis study — whose `results_file` is null until a workflow run
     produces one — can be harmonized at all.
     """
-    assay_type = study["assay_type"][0]
+    assay_type = _comparison_assay_type(study, comparison)
     harmonizer = ASSAY_HARMONIZERS.get(assay_type)
     if harmonizer is None:
         raise ValueError(f"No harmonizer registered for assay_type {assay_type!r}")
@@ -85,15 +106,14 @@ def _harmonize_comparison(
     # demo crosswalk if simulated), so that simulated and real studies, and real
     # studies of different species, coexist in one evidence table without
     # resolving against each other's identifiers.
-    set_crosswalk_path(crosswalk_for_study(study))
-
-    evidence_df = harmonizer(
-        study, comparison, results_path,
-        workflow_version=WORKFLOW_VERSION,
-        date_generated=date_generated,
-        generated_by=_generated_by(),
-    )
-    _write_harmonize_manifest(study, comparison, results_path, evidence_df, date_generated)
+    with use_crosswalk(crosswalk_for_study(study)):
+        evidence_df = harmonizer(
+            study, comparison, results_path,
+            workflow_version=WORKFLOW_VERSION,
+            date_generated=date_generated,
+            generated_by=_generated_by(),
+        )
+        _write_harmonize_manifest(study, comparison, results_path, evidence_df, date_generated)
     return evidence_df
 
 
@@ -129,7 +149,7 @@ def _write_harmonize_manifest(study: dict, comparison: dict, results_path, evide
     manifest = {
         "study_id": study["study_id"],
         "comparison_id": comparison["comparison_id"],
-        "assay_type": study["assay_type"][0],
+        "assay_type": _comparison_assay_type(study, comparison),
         "analysis_mode": study["analysis_mode"],
         # Workflow output legitimately lives outside the repo (results/, or a
         # staging volume), so fall back to the absolute path rather than raising.
@@ -246,14 +266,42 @@ def harmonize_processed_table(
     return new_rows
 
 
+def harmonize_batch(
+    jobs: list[tuple[str, str, str | Path]],
+    date_generated: str,
+) -> list[tuple[str, str, int]]:
+    """Harmonize many (study_id, comparison_id, input_path) comparisons with one table upsert.
+
+    Writes each comparison's manifest as it runs, then upserts all harmonized
+    records into evidence_table.tsv in a single atomic pass instead of reading
+    and rewriting the growing table once per comparison.
+    """
+    studies: dict[str, dict] = {}
+    frames: list[pd.DataFrame] = []
+    counts: list[tuple[str, str, int]] = []
+    for study_id, comparison_id, input_path in jobs:
+        study = studies.get(study_id)
+        if study is None:
+            study = _load_study(study_id)
+            studies[study_id] = study
+        matches = [c for c in study["comparisons"] if c["comparison_id"] == comparison_id]
+        if not matches:
+            known = [c["comparison_id"] for c in study["comparisons"]]
+            raise ValueError(f"Study {study_id!r} has no comparison {comparison_id!r}. Known: {known}")
+        df = _harmonize_comparison(study, matches[0], date_generated, results_override=Path(input_path))
+        frames.append(df)
+        counts.append((study_id, comparison_id, len(df)))
+    if frames:
+        _upsert_evidence_table(pd.concat(frames, ignore_index=True))
+    return counts
+
+
 def _read_evidence_table() -> pd.DataFrame:
     if not EVIDENCE_TABLE_PATH.exists():
         return pd.DataFrame(columns=EVIDENCE_COLUMNS)
     df = pd.read_csv(EVIDENCE_TABLE_PATH, sep="\t", dtype=str)
     if "quality_flags" in df.columns:
-        df["quality_flags"] = df["quality_flags"].apply(
-            lambda v: ast.literal_eval(v) if isinstance(v, str) and v.startswith("[") else []
-        )
+        df["quality_flags"] = df["quality_flags"].apply(parse_flags)
     for numeric_col in ("effect_size", "standard_error", "ci_lower", "ci_upper", "p_value", "adjusted_p_value", "sample_size"):
         if numeric_col in df.columns:
             df[numeric_col] = pd.to_numeric(df[numeric_col], errors="coerce")
@@ -283,7 +331,15 @@ def _upsert_evidence_table(new_rows: pd.DataFrame) -> None:
             combined = new_rows
     # reindex, not [], so a table written before a column was added still loads.
     combined = combined.reindex(columns=EVIDENCE_COLUMNS)
-    combined.to_csv(EVIDENCE_TABLE_PATH, sep="\t", index=False)
+    fd, tmp = tempfile.mkstemp(dir=EVIDENCE_TABLE_PATH.parent, prefix=".evidence.", suffix=".tsv")
+    try:
+        with os.fdopen(fd, "w") as fh:
+            combined.to_csv(fh, sep="\t", index=False)
+        os.replace(tmp, EVIDENCE_TABLE_PATH)
+    except BaseException:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+        raise
 
 
 def load_evidence_table() -> pd.DataFrame:

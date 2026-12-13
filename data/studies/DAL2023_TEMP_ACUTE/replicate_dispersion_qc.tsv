@@ -1,0 +1,4 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+control	7	TempControl1,TempControl2,TempControl3,TempControl4,TempControl5,TempControl6,TempControl7	9712	0.0521	True
+high	6	TempHigh1,TempHigh3,TempHigh4,TempHigh5,TempHigh7,TempHigh8	9679	0.05996	True
+low	7	TempLow1,TempLow2,TempLow3,TempLow4,TempLow5,TempLow7,TempLow8	9414	0.11469	True

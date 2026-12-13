@@ -1,0 +1,277 @@
+# FIFTH REAL HARD CLAM (Mercenaria mercenaria) STUDY and the second hard
+# clam acidification study, claimed 2026-11-30 on Pori from the WP5 backlog
+# (docs/candidate_studies_mussels_clams.md, "Hard clam acidification, Stony
+# Brook: three separate experiments", corrected in PR #142). Same lab as
+# SCHWANER2022_OA_FLUIDS but a different experiment: that study bought adult
+# clams (sampled 2018-01); this one rears a cohort from fertilization
+# (sampled 2018-06 to 2019-03). PRJNA909768 (22-month mantle, sampled
+# 2016-06) is a third, separate experiment and is not part of this study.
+#
+# PUBLICATION: Schwaner C, Farhat S, Barbosa M, Boutet I, Tanguy A, Pales
+# Espinosa E, Allam B (2023) Mar Biotechnol 25:83-99, doi
+# 10.1007/s10126-022-10183-3 (PubMed 36417051). Paywalled; only the abstract
+# was read. Gametes were fertilized at normal pCO2 and reared under acidified
+# (pH ~7.5, pCO2 ~1200 ppm) or control (pH ~7.9, pCO2 ~600 ppm) conditions,
+# then sampled at 2 days (larvae), 32 days (postsets), 5 and 10 months
+# (juveniles) for RNA-seq and DNA sequencing. The abstract reports shifts in
+# gene expression at every age and, at 10 months, allele-frequency shifts
+# in SNPs (RADseq), i.e. possible selection under acidification.
+#
+# DESIGN AS DEPOSITED (ENA run report and BioSamples, checked 2026-11-30).
+# 32 BioSamples, one per library, aliases C<age><A|E><1-4>, titles
+# "<age> normal <n>" / "<age> OA <n>": A is ambient (normal), E is elevated
+# pCO2 (OA) in all 32. tissue "Whole Animal", dev_stage Larvae (2 d) or
+# Juvenile (32 d to 10 mo), collection dates 2018-06, 2018-07, 2018-10,
+# 2019-03 matching the ages. Not deposited: whether a library is one animal
+# or a pool, which tank or container each replicate came from, and broodstock
+# or family structure.
+#
+# FOUR COMPARISONS, PRESPECIFIED 2026-11-30, BEFORE ANY DATA WERE DOWNLOADED.
+#   oa_vs_ambient_2d_larva (C2dE vs C2dA) is meta_analysis_primary: larval
+#   acidification is the context with the most registered comparisons (six,
+#   all oyster), so a hard clam larval contrast extends it across species.
+#   The 32-day, 5-month and 10-month comparisons are secondary. All four come
+#   from one cohort, so they are not independent of each other, and later
+#   ages are of survivors of earlier ones.
+# RESULTS (reanalysed on Pori 2026-12-01, DESeq2 ~condition, 4 vs 4 per age;
+# genes at padj < 0.05 of genes with an adjusted p-value):
+#   oa_vs_ambient_2d_larva: 437 of 15,177 (48 up under OA; 329 with
+#   |log2FC| > 2).
+#   oa_vs_ambient_32d_spat: 26 of 18,603 (15 up).
+#   oa_vs_ambient_5mo_juvenile: 695 of 11,886 (304 up; 79 with |log2FC| > 2).
+#   oa_vs_ambient_10mo_juvenile: 141 of 17,187 (30 up; 127 with |log2FC| > 2).
+#   MITOCHONDRIAL READS DOMINATE EVERY LIBRARY: 39-89% of reads match the
+#   hard clam mitochondrial genome (NC_048487.1) and only 2-44% map to the
+#   nuclear transcriptome (0.3-9.7 M reads per library; SCHWANER2022 mapped
+#   73-80% with the same index). See library_composition_qc.tsv and
+#   limitations 6-7. Effect sizes are from nuclear genes only.
+#   No age's log2FC tracks SCHWANER2022's adults (r -0.06 to 0.09 over shared
+#   genes); ages agree weakly with each other (2 d vs 5 mo r 0.34, other pairs
+#   -0.18 to 0.14).
+# ---------------------------------------------------------------------------
+
+study_id: SCHWANER2023_OA_EARLY_LIFE
+simulated: false
+
+accessions:
+  doi: "10.1007/s10126-022-10183-3"
+  bioproject: "PRJNA887747"
+  geo: null
+  sra: "SRR21824799-SRR21824830 (32 RNA-seq runs: 4 ages x 2 treatments x 4 replicates)"
+  ena: "PRJNA887747"
+  proteomexchange: null
+  other: "BioSamples SAMN31183563-SAMN31183594 (one per library). PubMed 36417051."
+
+citation: "Schwaner C, Farhat S, Barbosa M, Boutet I, Tanguy A, Pales Espinosa E, Allam B (2023). Molecular features associated with resilience to ocean acidification in the northern quahog, Mercenaria mercenaria. Marine Biotechnology 25(1):83-99. https://doi.org/10.1007/s10126-022-10183-3"
+
+species: "Mercenaria mercenaria"
+strain_or_population: "Hatchery-spawned cohort reared at Stony Brook University (BioSample isolation_source 'Aquaculture'); broodstock origin, number of parents and family structure not deposited, and the paper's methods were not read."
+
+genome_assembly: "MADL_Memer_1"
+annotation_version: "GCF_021730395.1-RS_2023_01"
+
+assay_type: ["rnaseq"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq 6000, paired-end 2 x 150; 48.5 GB FASTQ reported by ENA for all 32 runs, 11.5-22.5 M read pairs per run."
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 32 libraries are public in ENA/SRA under PRJNA887747. No processed results are deposited with the BioProject. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
+
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
+
+comparisons:
+  - comparison_id: "oa_vs_ambient_2d_larva"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Reared from fertilization in acidified seawater (pH ~7.5, pCO2 ~1200 ppm) vs control (pH ~7.9, pCO2 ~600 ppm), per the paper's abstract; gametes fertilized at normal pCO2. Whole animals sampled at 2 days. Aliases C2dE1-4 (BioSample titles '<age> OA <n>') vs C2dA1-4 ('<age> normal <n>')."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH ~7.5 vs ~7.9 (pCO2 ~1200 vs ~600 ppm), abstract values"
+    exposure_duration: "2 days"
+    exposure_timing: "2 days post-fertilization (larvae)"
+    control_condition: "Whole D-stage larvae 2 days after fertilization reared at control pCO2 (C2dA1-4); libraries per animal or pooled not stated in the deposit."
+    treatment_condition: "Whole D-stage larvae 2 days after fertilization reared at elevated pCO2 (C2dE1-4); libraries per animal or pooled not stated in the deposit."
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: "data/studies/SCHWANER2023_OA_EARLY_LIFE/SCHWANER2023_OA_EARLY_LIFE_oa_vs_ambient_2d_larva_dge_standardized.tsv"
+    meta_analysis_primary: true
+  - comparison_id: "oa_vs_ambient_32d_spat"
+    tissue: "whole_animal"
+    life_stage: "spat"
+    stressor_original: "Reared from fertilization in acidified seawater (pH ~7.5, pCO2 ~1200 ppm) vs control (pH ~7.9, pCO2 ~600 ppm), per the paper's abstract; gametes fertilized at normal pCO2. Whole animals sampled at 32 days. Aliases C32dE1-4 (BioSample titles '<age> OA <n>') vs C32dA1-4 ('<age> normal <n>')."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH ~7.5 vs ~7.9 (pCO2 ~1200 vs ~600 ppm), abstract values"
+    exposure_duration: "32 days"
+    exposure_timing: "32 days post-fertilization (postsets)"
+    control_condition: "Whole postset spat 32 days after fertilization reared at control pCO2 (C32dA1-4); libraries per animal or pooled not stated in the deposit."
+    treatment_condition: "Whole postset spat 32 days after fertilization reared at elevated pCO2 (C32dE1-4); libraries per animal or pooled not stated in the deposit."
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: "data/studies/SCHWANER2023_OA_EARLY_LIFE/SCHWANER2023_OA_EARLY_LIFE_oa_vs_ambient_32d_spat_dge_standardized.tsv"
+  - comparison_id: "oa_vs_ambient_5mo_juvenile"
+    tissue: "whole_animal"
+    life_stage: "juvenile"
+    stressor_original: "Reared from fertilization in acidified seawater (pH ~7.5, pCO2 ~1200 ppm) vs control (pH ~7.9, pCO2 ~600 ppm), per the paper's abstract; gametes fertilized at normal pCO2. Whole animals sampled at 5 months. Aliases C5moE1-4 (BioSample titles '<age> OA <n>') vs C5moA1-4 ('<age> normal <n>')."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH ~7.5 vs ~7.9 (pCO2 ~1200 vs ~600 ppm), abstract values"
+    exposure_duration: "5 months"
+    exposure_timing: "5 months post-fertilization (juveniles)"
+    control_condition: "Whole juveniles at 5 months reared at control pCO2 (C5moA1-4); libraries per animal or pooled not stated in the deposit."
+    treatment_condition: "Whole juveniles at 5 months reared at elevated pCO2 (C5moE1-4); libraries per animal or pooled not stated in the deposit."
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: "data/studies/SCHWANER2023_OA_EARLY_LIFE/SCHWANER2023_OA_EARLY_LIFE_oa_vs_ambient_5mo_juvenile_dge_standardized.tsv"
+  - comparison_id: "oa_vs_ambient_10mo_juvenile"
+    tissue: "whole_animal"
+    life_stage: "juvenile"
+    stressor_original: "Reared from fertilization in acidified seawater (pH ~7.5, pCO2 ~1200 ppm) vs control (pH ~7.9, pCO2 ~600 ppm), per the paper's abstract; gametes fertilized at normal pCO2. Whole animals sampled at 10 months. Aliases C10moE1-4 (BioSample titles '<age> OA <n>') vs C10moA1-4 ('<age> normal <n>')."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH ~7.5 vs ~7.9 (pCO2 ~1200 vs ~600 ppm), abstract values"
+    exposure_duration: "10 months"
+    exposure_timing: "10 months post-fertilization (juveniles)"
+    control_condition: "Whole juveniles at 10 months reared at control pCO2 (C10moA1-4); libraries per animal or pooled not stated in the deposit."
+    treatment_condition: "Whole juveniles at 10 months reared at elevated pCO2 (C10moE1-4); libraries per animal or pooled not stated in the deposit."
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: "data/studies/SCHWANER2023_OA_EARLY_LIFE/SCHWANER2023_OA_EARLY_LIFE_oa_vs_ambient_10mo_juvenile_dge_standardized.tsv"
+
+quality_flags:
+  - raw_data_available
+  - low_replication
+  - ambiguous_phenotype_definition
+
+limitations: >
+  (1) Exposure only. The paper links acidification to growth, survival and
+  allele-frequency shifts at the cohort level, but no outcome separates the
+  sequenced libraries, so the comparisons are acidification responses, not
+  tolerance.
+  (2) Replication unknown. Whether each library is one animal or a pool,
+  and whether the 4 replicates per group come from separate tanks or
+  containers, is not deposited and the methods were not read. 2-day larvae
+  are almost certainly pooled. If replicates share a container, add
+  tank_level_replication.
+  (3) One cohort sampled four times. The four comparisons share rearing
+  history and are not independent; only the 2-day comparison is
+  meta_analysis_primary. Later ages are survivors of earlier ones, and the
+  abstract reports allele-frequency shifts at 10 months, so later contrasts
+  mix plastic responses with selection on standing variation.
+  (4) Whole animals. Tissue composition changes with age (larvae to
+  juveniles with shell, gill and digestive gland), so contrasts at
+  different ages are not comparable tissue for tissue.
+  (5) n = 4 per group. Treatment pH and pCO2 values are from the abstract
+  only.
+  (6) Mitochondrial transcripts take most of every library. 39-89% of raw
+  reads (100,000 R1 reads per run) match the M. mercenaria mitochondrial
+  genome NC_048487.1, and every top FastQC overrepresented sequence is
+  mitochondrial; the RefSeq transcriptome has no mitochondrial transcripts,
+  so these reads are unmapped. Nuclear depth is 0.3-1.0 M reads for 2-day
+  ambient larvae, 1.1-2.9 M for 2-day OA larvae and 0.95-9.7 M at later ages;
+  only 510-702 genes per group are expressed well enough for the
+  replicate-dispersion check. Low-count genes carry little information and
+  large fold changes on small counts are common (|log2FC| > 5 in 41, 4, 1
+  and 51 significant genes at 2 d, 32 d, 5 mo and 10 mo).
+  (7) Library composition differs between arms at 5 and 10 months. At 5
+  months OA libraries are 39-63% mitochondrial vs 70-75% for ambient (median
+  nuclear depth 6.7 vs 2.7 M), and PC1 of nuclear expression tracks the
+  mitochondrial share (r = 0.72) as well as treatment. At 10 months the
+  direction reverses (OA 76-80% vs ambient 50-73%). Whether this is biology
+  (mitochondrial transcription under acidification) or library preparation
+  cannot be told from the deposit, which has no batch or lane information,
+  so at these ages treatment cannot be separated from composition.
+  (8) On/off genes at 10 months. 43 of the 51 genes with |log2FC| > 5 have
+  zero reads in one arm; 29 are expressed in all four clams of one arm and
+  absent from all four of the other. That fits genetic differences between
+  arms (presence/absence variation or divergent alleles) more than
+  regulation, consistent with the abstract's allele-frequency shifts at 10
+  months. At 2 days 18 of 41 such genes are on/off, mostly on small counts
+  driven by one or two ambient libraries.
+  (9) One outlying ambient larval library. C2dA2 (SRR21824829) has the
+  lowest nuclear depth (0.31 M, 2.2% mapped) and alone sets PC1 at 2 days
+  (51% of variance). It is kept: every significant gene keeps its sign
+  without it, and 413 of 437 keep a difference over 1 log2 unit.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-11-30"
+  curation_notes: >
+    Claimed on Pori with `aree start-study --accession PRJNA887747 --study-id
+    SCHWANER2023_OA_EARLY_LIFE` (draft PR #143), after PR #142 removed
+    PRJNA887747 from SCHWANER2022_OA_FLUIDS's accessions. Sample sheet and
+    FASTQ manifest generated with `aree fetch-samplesheet --bioproject
+    PRJNA887747 --study SCHWANER2023_OA_EARLY_LIFE --label-field sample_alias
+    --label-pattern '^C(?P<age>2d|32d|5mo|10mo)(?P<treatment>A|E)(?P<rep>[1-4])$'
+    --condition-attribute treatment --condition-attribute age --attribute
+    dev_stage --attribute tissue --attribute collection_date
+    --library-strategy RNA-Seq`. Treatment is first so condition levels
+    (A_2d ... E_10mo) do not start with a digit.
+    LABEL CHECK: for all 32 BioSamples, the alias letter agrees with the
+    title (A = normal, E = OA) and the alias age with the age attribute. 32
+    distinct BioSamples, 4 per age x treatment. Run
+    scripts/check_replicate_dispersion.py after quantification to rule out
+    duplicated libraries.
+    MAPPING: life_stage larva (2 d, dev_stage Larvae), spat (32 d; the
+    abstract calls them postsets, the BioSample says Juvenile), juvenile (5
+    and 10 months). Tissue whole_larva for larvae and whole_animal for the
+    rest. phenotype acidification_tolerance is the axis term for
+    acidification; exposure_only because no outcome separated the sequenced
+    libraries. exposure_duration is the age, since rearing started at
+    fertilization.
+    PRIMARY COMPARISON prespecified on 2026-11-30 before any data were
+    downloaded (see header).
+    STORAGE (Pori): raw FASTQ, Nextflow work and stage are on
+    /Volumes/ST5/aree. The GCF_021730395.1 reference bundle and Salmon index
+    there were built for ZHOU2023_SALINITY_GILL and are reused.
+    DOWNLOAD: all 32 runs fetched from NCBI fastq-dump in two streams by
+    /Volumes/ST5/aree/fetch_then_run_schwaner2023.sh (2026-11-30 16:50 to
+    2026-12-01 05:06), each checked against ENA's read count on the first
+    attempt; 64 FASTQ with sha256 in fastq_ncbi_provenance.tsv.
+    REANALYSIS: run_comparison_st5.sh for the four comparisons, 2026-12-01
+    05:06-07:10, 29 of 29 Nextflow tasks each, Salmon against
+    GCF_021730395.1 (library type IU in all 32), DESeq2 ~condition, 4 vs 4.
+    QC: scripts/check_replicate_dispersion.py over the four salmon
+    directories passes for all 8 groups (median dispersion 0.013-0.141 over
+    510-702 well-expressed genes; replicate_dispersion_qc.tsv). Salmon
+    mapping 2.2-43.5%. The low mapping was traced to mitochondrial reads:
+    FastQC overrepresented sequences are AT-rich with no hit; all six top
+    sequences in C2dA2 match NC_048487.1 (fetched from NCBI 2026-12-02); a
+    25-mer scan of 100,000 R1 reads per run gives 39-89% mitochondrial
+    (library_composition_qc.tsv). GC 33%, fastp duplication about 60%.
+    library_selection is PCR in ENA, so rRNA depletion or poly-A selection is
+    not stated. PCA on log2 CPM (top 2,000 variable genes): 2 d, PC1 51% set
+    by C2dA2 (limitation 9); 32 d, no separation by arm; 5 mo, PC1 41%
+    separates arms and tracks mitochondrial share (r 0.72); 10 mo, no clean
+    separation. With the outlier library in each of 2 d, 5 mo and 10 mo
+    dropped, every significant gene keeps its sign. Cross-study: log2FC r
+    with SCHWANER2022 hemolymph and EPF is -0.06 to 0.09 at every age, with
+    0-3 genes significant in both.
+    HARMONIZED: `aree harmonize --study SCHWANER2023_OA_EARLY_LIFE`, 103,637
+    records (21,472 at 2 d, 25,544 at 32 d, 29,806 at 5 mo, 26,815 at 10
+    mo), all mapping_confidence exact.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA887747"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA887747"
+    - "https://doi.org/10.1007/s10126-022-10183-3"
+    - "https://pubmed.ncbi.nlm.nih.gov/36417051/"

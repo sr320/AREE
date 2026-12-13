@@ -3,10 +3,11 @@
 EM-seq of gill and mantle biopsies taken from the same 10 oysters before (T0)
 and after (T1) an experimental POMS challenge, each oyster classed resistant or
 susceptible by its own outcome (ENA PRJEB81880; Valdivieso et al. 2025).
-Registered before any reanalysis. These tests pin the deposited design and the
-curation decisions that are easy to erode later: individuals (not families) as
-replicates, one resistant and one susceptible animal per population, the
-contrast type of each comparison, and gill as the primary within each type.
+These tests pin the deposited design and the curation decisions that are easy
+to erode later: individuals (not families) as replicates, one resistant and one
+susceptible animal per population, the contrast type of each comparison, gill
+as the primary within each type, population blocking as the pairing, and the
+archived reanalysis (a null in all eight comparisons).
 """
 from __future__ import annotations
 
@@ -120,7 +121,8 @@ def test_comparisons_contrast_types_and_primaries(study):
         assert c["stressor_standardized"] == "pathogen_challenge"
         # Individuals are the replicates: 5 per arm, 10 libraries per comparison.
         assert c["sample_size"] == 10 and c["biological_replicates"] == 5
-        assert c["results_file"] is None
+        assert c["results_file"] == (
+            f"data/studies/{STUDY_ID}/{STUDY_ID}_{cid}_dmr_standardized.tsv.gz")
     # Exactly one primary per contrast type, and it is the gill comparison.
     primaries = Counter(c["contrast_type"] for c in comps.values() if c.get("meta_analysis_primary"))
     assert primaries == Counter({t: 1 for t, _ in EXPECTED_CONTRASTS.values()})
@@ -142,21 +144,49 @@ def test_phenotype_and_classification_by_contrast(study):
             assert "susceptible" in c["control_condition"]
 
 
-def test_registered_but_not_run(study):
+def test_reanalysis_harmonized_with_warnings(study):
     assert study["analysis_mode"] == "raw_reanalysis"
-    assert study["analysis_status"] == "not_started"
-    assert study["qc_status"] == "not_started"
+    assert study["analysis_status"] == "harmonized"
+    # Warnings: the genotype check found two libraries that do not fit their
+    # labels (GT5_17 T0 vs T1, GT3_16_T0_M_R).
+    assert study["qc_status"] == "passed_with_warnings"
+    assert "low_replication" in study["quality_flags"]
     assert study["accessions"]["doi"] == "10.1016/j.scitotenv.2025.178385"
     # The phenotype is individual, not family-level.
     assert "family_level_replication" not in study["quality_flags"]
 
 
-def test_individuals_are_replicates_no_replicate_unit():
+def test_individuals_are_replicates_paired_by_population():
     config = (REPO_ROOT / "config" / f"{STUDY_ID}.config").read_text()
     params = config.split("params {", 1)[1].split("process {", 1)[0]
     assert "replicate_unit" not in params
-    assert "design_sheet" not in params
+    assert "block_by     = 'population'" in params
+    assert "dmr_engine        = 'limma'" in params
     assert "resistant_vs_susceptible_gill_t0" in params
+
+
+@pytest.mark.parametrize("cid", sorted(EXPECTED_CONTRASTS))
+def test_archived_results_are_blocked_limma_nulls(study, cid):
+    import gzip
+
+    comp = next(c for c in study["comparisons"] if c["comparison_id"] == cid)
+    with gzip.open(REPO_ROOT / comp["results_file"], "rt") as fh:
+        rows = list(csv.DictReader(fh, delimiter="\t"))
+    assert len(rows) > 80000
+    genes = [r for r in rows if r["region_id"].startswith("GENE_")]
+    assert len(genes) > 27000 and len({r["gene_id"] for r in genes}) == len(genes)
+    assert {r["analysis_method"] for r in rows} == {"limma_blocked_pooled_genes"}
+    # Poolable: every unit has a standard error and an unadjusted p-value.
+    assert all(r["se_meth_diff_percent"] not in ("", "NA") for r in rows)
+    assert all(r["pvalue"] not in ("", "NA") for r in rows)
+    assert min(float(r["qvalue"]) for r in rows) > 0.05
+    with open(STUDY_DIR / f"{STUDY_ID}_{cid}_dmr_qc.tsv") as fh:
+        qc = next(csv.DictReader(fh, delimiter="\t"))
+    assert qc["block_by"] == "population" and qc["n_blocks"] == "5"
+    assert qc["n_samples"] == "10" and qc["n_significant_regions"] == "0"
+    manifest = json.loads((STUDY_DIR / f"{STUDY_ID}_{cid}_workflow_manifest.json").read_text())
+    assert manifest["warnings"] == []
+    assert manifest["parameters"]["comparison_id"] == cid
 
 
 def test_fastq_manifest_covers_every_run_paired_with_md5s(samplesheet):
@@ -167,3 +197,43 @@ def test_fastq_manifest_covers_every_run_paired_with_md5s(samplesheet):
     assert set(per_run.values()) == {2}
     assert all(len(r["md5"]) == 32 and int(r["bytes"]) > 0 for r in rows)
     assert {r["source"] for r in rows} == {"fastq_ftp"}
+
+
+def _genotype_rates():
+    path = STUDY_DIR / "genotype_check" / "pairwise_mismatch.tsv"
+    with path.open() as fh:
+        rows = list(csv.DictReader(fh, delimiter="\t"))
+    assert len(rows) == 40 * 39 // 2
+    return {frozenset((r["library_a"], r["library_b"])): float(r["mismatch_rate"]) for r in rows}
+
+
+def _animal(lib):
+    pop, code, _t, _tissue, cls = lib.split("_")
+    return f"{pop}_{code}_{cls}"
+
+
+def test_genotype_check_code21_animals_distinct_and_two_discordant_libraries():
+    rates = _genotype_rates()
+    libs = sorted({lib for pair in rates for lib in pair})
+    # Libraries known not to fit their animal label.
+    odd = {"GT3_16_T0_M_R"}
+    gt5_17_t0 = {"GT5_17_T0_G_S", "GT5_17_T0_M_S"}
+    gt5_17_t1 = {"GT5_17_T1_G_S", "GT5_17_T1_M_S"}
+    for pair, rate in rates.items():
+        a, b = sorted(pair)
+        same = _animal(a) == _animal(b)
+        if same and not (pair & odd) and not ({a, b} & gt5_17_t0 and {a, b} & gt5_17_t1):
+            assert rate < 0.14, (a, b, rate)  # one animal
+        else:
+            assert rate > 0.16, (a, b, rate)  # different animals
+    # Code 21: the resistant and the susceptible population-4 animals differ.
+    r21 = [lib for lib in libs if _animal(lib) == "GT4_21_R"]
+    s21 = [lib for lib in libs if _animal(lib) == "GT4_21_S"]
+    assert len(r21) == len(s21) == 4
+    assert min(rates[frozenset((a, b))] for a in r21 for b in s21) > 0.25
+
+
+def test_genotype_discordance_recorded_in_limitations(study):
+    text = study["limitations"]
+    for token in ("GT5_17", "GT3_16_T0_M_R", "duplicate tag, not a mislabel", "genotype_check"):
+        assert token in text

@@ -32,12 +32,17 @@ pip install -e ".[dev,app]"
 
 This installs the packages declared in `pyproject.toml`'s `[tool.setuptools]`
 table — `aree`, `common`, `intake`, `harmonize`, `meta_analysis`, `prioritize`,
-`reporting`, `validation`, `mappings`, `query` — all under the `src/` layout, plus:
+`reporting`, `validation`, `mappings`, `query`, `chat`, `autopilot` — all under
+the `src/` layout, plus:
 
 - core runtime dependencies: `click`, `pyyaml`, `pandas`, `numpy`, `scipy`,
-  `jsonschema`, `tabulate`
-- `dev` extra: `pytest`, `ruff`
+  `jsonschema`, `tabulate`, `duckdb`
+- `dev` extra: `pytest`, `ruff`, `httpx`
 - `app` extra: `streamlit`
+- additional optional extras in `pyproject.toml`: `intake` (`xlrd`, `openpyxl`
+  for `.xls`/`.xlsx` supplementary tables), `site` (`pyarrow` for Parquet
+  exports), `mcp` (MCP server, Python >= 3.10), and `chat` (Ask AREE FastAPI
+  service, Python >= 3.10)
 
 The `aree` console script is registered via `[project.scripts]` and becomes
 available on your `PATH` once the package is installed.

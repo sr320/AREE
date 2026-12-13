@@ -1,0 +1,6 @@
+study_id	comparison_id	annotation_context	n_regions
+VENKATARAMAN2022_OA_GONAD_WGBS	low_ph_vs_ambient	promoter	0
+VENKATARAMAN2022_OA_GONAD_WGBS	low_ph_vs_ambient	exon	0
+VENKATARAMAN2022_OA_GONAD_WGBS	low_ph_vs_ambient	intron	0
+VENKATARAMAN2022_OA_GONAD_WGBS	low_ph_vs_ambient	gene_body	26893
+VENKATARAMAN2022_OA_GONAD_WGBS	low_ph_vs_ambient	intergenic	38820

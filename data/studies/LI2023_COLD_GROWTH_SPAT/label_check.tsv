@@ -1,0 +1,5 @@
+gene_family	published_direction	n_significant	n_higher_at_15C	n_higher_at_25C	agrees
+fatty acid synthase	higher_at_15C	1	1	0	True
+stearoyl-CoA desaturase	higher_at_15C	2	2	0	True
+sequestosome-1	higher_at_15C	1	1	0	True
+calmodulin	higher_at_25C	30	10	20	True

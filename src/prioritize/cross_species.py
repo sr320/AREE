@@ -44,6 +44,7 @@ from .scoring import (
     _clip01,
     _saturating,
     conservative_relevance,
+    penalty_quality_flags,
     significance_p_value,
 )
 
@@ -91,6 +92,35 @@ def _split(value) -> list[str]:
     return [x for x in str(value).split("|") if x]
 
 
+def species_key(row: dict, has_contrast: bool) -> tuple:
+    return (
+        str(row["orthogroup_id"]),
+        row["phenotype"],
+        row["feature_type"],
+        _partition_value(row["simulated"]),
+        row.get("contrast_type") if has_contrast else None,
+    )
+
+
+def index_species_estimates(species_df: pd.DataFrame) -> tuple[dict[tuple, pd.DataFrame], bool]:
+    """Pre-group per-species estimates by orthogroup key for O(1) lookup."""
+    has_contrast = "contrast_type" in species_df.columns
+    if len(species_df) == 0:
+        return {}, has_contrast
+    work = species_df.assign(
+        _og=species_df["orthogroup_id"].astype(str),
+        _sim=species_df["simulated"].map(_partition_value),
+    )
+    cols = ["_og", "phenotype", "feature_type", "_sim"]
+    if has_contrast:
+        cols.append("contrast_type")
+    grouped: dict[tuple, pd.DataFrame] = {}
+    for keys, positions in work.groupby(cols, dropna=False, sort=False).indices.items():
+        key = keys if has_contrast else (*keys, None)
+        grouped[key] = species_df.iloc[positions]
+    return grouped, has_contrast
+
+
 def species_estimates_for(species_df: pd.DataFrame, row: dict) -> pd.DataFrame:
     """The per-species estimates behind one orthogroup result row."""
     sim = _partition_value(row["simulated"])
@@ -112,7 +142,7 @@ def compute_components(row: dict, species: pd.DataFrame, relevance: str) -> dict
     # Quality is judged per species, on that species' own gene-level flags: a
     # union across species grows with every study added and would fail the
     # gate however good each species' evidence was. The weakest species decides.
-    per_species_flags = [len(set(_split(v))) for v in species.get("quality_flags_union", [])]
+    per_species_flags = [len(penalty_quality_flags(_split(v))) for v in species.get("quality_flags_union", [])]
     n = pd.to_numeric(species.get("total_sample_size", pd.Series(dtype=float)), errors="coerce").fillna(0)
     i2 = row.get("i_squared_between_species")
     return {
@@ -189,9 +219,12 @@ def build_cross_species_candidates(
     if "resilience_classification" in evidence.columns:
         classification_by_id = dict(zip(evidence["evidence_id"].astype(str), evidence["resilience_classification"]))
 
+    species_index, has_contrast = index_species_estimates(species_df)
+    empty_species = species_df.iloc[0:0]
+
     rows = []
     for row in og_results.to_dict("records"):
-        species = species_estimates_for(species_df, row)
+        species = species_index.get(species_key(row, has_contrast), empty_species)
         relevance = _relevance(row, species, classification_by_id)
         components = compute_components(row, species, relevance)
         failed = gates_failed(row, components)

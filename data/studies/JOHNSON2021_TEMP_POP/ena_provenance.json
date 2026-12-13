@@ -1,0 +1,47 @@
+{
+  "study_id": "JOHNSON2021_TEMP_POP",
+  "bioproject": "PRJNA719567",
+  "date_generated": "2026-11-28",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA719567&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "population",
+    "temperature"
+  ],
+  "n_runs": 24,
+  "n_samples": 24,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED",
+    "SINGLE"
+  ],
+  "group_sizes": {
+    "LA_t10": 4,
+    "LA_t20": 4,
+    "LA_t30": 4,
+    "NB_t10": 4,
+    "NB_t20": 4,
+    "NB_t30": 4
+  },
+  "min_group_size": 4,
+  "total_fastq_bytes": 96818018261,
+  "fastq_sources": {
+    "fastq_ftp": 24,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/JOHNSON2021_TEMP_POP/samplesheet.tsv": "70d21515bf3611e82a46aa6f44876d904c256b14fd776c4f2e62ec8e9bb8b00a",
+    "data/studies/JOHNSON2021_TEMP_POP/fastq_manifest.tsv": "a0803036a05ab5618db64585a0e584042c86d59288fffcf583560e43d6b0c460"
+  },
+  "design_table": {
+    "path": "data/studies/JOHNSON2021_TEMP_POP/design.tsv",
+    "sha256": "ab86cc7cfcbe49682ef52182bbf9250bdf35d38fd2c9577cd8d234ff3d40c65b",
+    "join_attribute": "_alias",
+    "source": "Parsed from ENA sample_alias (e.g. LA_10_4) and checked against BioSample titles (Louisiana_10C_rep4) and attributes (isolation source, temp, age, tissue), 2026-11-28"
+  }
+}

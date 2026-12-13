@@ -1,0 +1,37 @@
+# Library composition QC, SCHWANER2023_OA_EARLY_LIFE, 2026-12-02 on Pori.
+# salmon_* from aux_info/meta_info.json (GCF_021730395.1 transcriptome, which has no mitochondrial or rRNA transcripts).
+# percent_mitochondrial_R1_100k: share of the first 100,000 raw R1 reads sharing a 25-mer (sampled every 20 bp) with the
+# M. mercenaria mitochondrial genome NC_048487.1, either strand. Top FastQC overrepresented reads all match NC_048487.1.
+comparison_id	condition	sample_id	run_accession	salmon_num_processed	salmon_percent_mapped	salmon_mapped_million	percent_mitochondrial_R1_100k
+oa_vs_ambient_10mo_juvenile	A_10mo	C10moA1	SRR21824813	17716838	30.3	5.37	49.6
+oa_vs_ambient_10mo_juvenile	A_10mo	C10moA2	SRR21824812	14129409	12.4	1.75	71.4
+oa_vs_ambient_10mo_juvenile	A_10mo	C10moA3	SRR21824811	14820985	18.9	2.8	71.7
+oa_vs_ambient_10mo_juvenile	A_10mo	C10moA4	SRR21824810	14373877	17.6	2.53	73.2
+oa_vs_ambient_10mo_juvenile	E_10mo	C10moE1	SRR21824809	13412816	9.7	1.3	80.4
+oa_vs_ambient_10mo_juvenile	E_10mo	C10moE2	SRR21824808	14864613	13.2	1.96	75.9
+oa_vs_ambient_10mo_juvenile	E_10mo	C10moE3	SRR21824806	13156108	12.9	1.7	76.6
+oa_vs_ambient_10mo_juvenile	E_10mo	C10moE4	SRR21824805	11372681	9.7	1.1	77.2
+oa_vs_ambient_2d_larva	A_2d	C2dA1	SRR21824830	14848439	6.0	0.89	78.2
+oa_vs_ambient_2d_larva	A_2d	C2dA2	SRR21824829	13969051	2.2	0.31	88.3
+oa_vs_ambient_2d_larva	A_2d	C2dA3	SRR21824818	16330209	5.8	0.95	84.7
+oa_vs_ambient_2d_larva	A_2d	C2dA4	SRR21824807	16724853	5.2	0.87	79.8
+oa_vs_ambient_2d_larva	E_2d	C2dE1	SRR21824804	16028451	18.1	2.9	68.6
+oa_vs_ambient_2d_larva	E_2d	C2dE2	SRR21824803	16639305	6.6	1.1	85.2
+oa_vs_ambient_2d_larva	E_2d	C2dE3	SRR21824802	13645621	8.3	1.13	81.9
+oa_vs_ambient_2d_larva	E_2d	C2dE4	SRR21824801	20529194	11.0	2.26	79.1
+oa_vs_ambient_32d_spat	A_32d	C32dA1	SRR21824800	14125454	10.6	1.5	79.7
+oa_vs_ambient_32d_spat	A_32d	C32dA2	SRR21824799	16657797	5.7	0.95	83.4
+oa_vs_ambient_32d_spat	A_32d	C32dA3	SRR21824828	18126741	7.7	1.4	80.1
+oa_vs_ambient_32d_spat	A_32d	C32dA4	SRR21824827	17204412	9.9	1.7	76.4
+oa_vs_ambient_32d_spat	E_32d	C32dE1	SRR21824826	17023835	9.5	1.62	87.0
+oa_vs_ambient_32d_spat	E_32d	C32dE2	SRR21824825	17530965	7.7	1.35	88.8
+oa_vs_ambient_32d_spat	E_32d	C32dE3	SRR21824824	16971993	9.0	1.53	85.9
+oa_vs_ambient_32d_spat	E_32d	C32dE4	SRR21824823	15158052	8.6	1.3	86.3
+oa_vs_ambient_5mo_juvenile	A_5mo	C5moA1	SRR21824822	14540648	14.2	2.06	75.3
+oa_vs_ambient_5mo_juvenile	A_5mo	C5moA2	SRR21824821	17372691	17.7	3.07	73.8
+oa_vs_ambient_5mo_juvenile	A_5mo	C5moA3	SRR21824820	14803896	20.2	2.99	70.2
+oa_vs_ambient_5mo_juvenile	A_5mo	C5moA4	SRR21824819	13530465	17.7	2.39	69.6
+oa_vs_ambient_5mo_juvenile	E_5mo	C5moE1	SRR21824817	17465473	34.1	5.96	47.0
+oa_vs_ambient_5mo_juvenile	E_5mo	C5moE2	SRR21824816	15503621	22.3	3.46	62.9
+oa_vs_ambient_5mo_juvenile	E_5mo	C5moE3	SRR21824815	20274219	37.1	7.52	47.9
+oa_vs_ambient_5mo_juvenile	E_5mo	C5moE4	SRR21824814	22254843	43.5	9.68	39.3

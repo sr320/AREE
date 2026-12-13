@@ -59,6 +59,7 @@ def paramsAsJson() {
         replicate_unit       : params.methylation?.replicate_unit ?: null,
         block_by             : params.methylation?.block_by ?: null,
         design_sheet         : params.methylation?.design_sheet ?: null,
+        trim_galore_args     : params.methylation?.trim_galore_args ?: '',
         bismark_align_args   : params.methylation?.bismark_align_args ?: '',
         align_chunk_pairs    : params.methylation?.align_chunk_pairs ?: null,
         extractor_args       : params.methylation?.extractor_args ?: '',

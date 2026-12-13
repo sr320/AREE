@@ -1,4 +1,5 @@
 import pandas as pd
+import pytest
 from conftest import harmonize_all_demo_studies, oyster
 
 from harmonize.core import load_evidence_table
@@ -428,6 +429,51 @@ def test_missing_classification_falls_back_to_the_phenotype_default():
     assert conservative_relevance("acidification_tolerance", []) == "resilience"
     assert conservative_relevance("acidification_tolerance", [None, float("nan")]) == "resilience"
     assert conservative_relevance("acidification_tolerance", [None, "exposure_only"]) == "exposure_only"
+
+
+def test_raw_data_available_is_not_a_quality_penalty():
+    meta_row = {
+        "k_studies": 2, "total_sample_size": 24, "pooled_effect": 1.0,
+        "p_value": 1e-4, "direction_consistency": 1.0, "phenotype": "survival",
+        "distinct_tissues": 1, "distinct_life_stages": 1, "i_squared": 0.0,
+    }
+    clean = compute_components(meta_row, ["exact"], [])["quality_score"]
+    with_raw = compute_components(meta_row, ["exact"], ["raw_data_available"])["quality_score"]
+    assert with_raw == clean == 1.0
+
+
+def test_within_species_quality_gate_evaluates_per_study_not_flag_union():
+    """Two studies each with 2 penalty flags + raw_data_available (4 penalty flags
+    in the union) both pass quality on their own; one study with 4 penalty flags fails."""
+    ev_pass = pd.DataFrame([
+        {"evidence_id": "a", "study_id": "A", "feature_id_standardized": "GENE_NULL",
+         "phenotype": "survival", "feature_type": "gene", "simulated": False,
+         "species_taxid": 29159, "mapping_confidence": "exact",
+         "quality_flags": ["raw_data_available", "low_replication", "single_timepoint"]},
+        {"evidence_id": "b", "study_id": "B", "feature_id_standardized": "GENE_NULL",
+         "phenotype": "survival", "feature_type": "gene", "simulated": False,
+         "species_taxid": 29159, "mapping_confidence": "exact",
+         "quality_flags": ["raw_data_available", "tank_level_replication", "unbalanced_design"]},
+    ])
+    row = _two_study_meta_row(phenotype="survival", p_value=1e-6, adjusted_p_value=1e-4, pooled_effect=1.5)
+    cand_pass = build_candidates(pd.DataFrame([row]), ev_pass).iloc[0]
+    assert cand_pass["component_quality_score"] == pytest.approx(0.6)
+    assert cand_pass["tier"] == "high_priority_cross_study"
+
+    ev_fail = pd.DataFrame([
+        {"evidence_id": "a", "study_id": "A", "feature_id_standardized": "GENE_NULL",
+         "phenotype": "survival", "feature_type": "gene", "simulated": False,
+         "species_taxid": 29159, "mapping_confidence": "exact",
+         "quality_flags": ["raw_data_available", "low_replication", "single_timepoint",
+                           "tank_level_replication", "unbalanced_design"]},
+        {"evidence_id": "b", "study_id": "B", "feature_id_standardized": "GENE_NULL",
+         "phenotype": "survival", "feature_type": "gene", "simulated": False,
+         "species_taxid": 29159, "mapping_confidence": "exact",
+         "quality_flags": ["raw_data_available"]},
+    ])
+    cand_fail = build_candidates(pd.DataFrame([row]), ev_fail).iloc[0]
+    assert cand_fail["component_quality_score"] == pytest.approx(0.2)
+    assert cand_fail["tier"] == "emerging"
 
 
 def test_harmonized_evidence_carries_each_comparisons_classification(isolated_reports):

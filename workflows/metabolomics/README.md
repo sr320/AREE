@@ -132,20 +132,14 @@ Raw mode also writes `lfcSE` (limma's posterior standard error) and
 
 ## Metabolite class/pathway crosswalk
 
-`data/mappings/` currently contains only `gene_id_crosswalk.tsv` (a
-**gene**-identifier crosswalk for NCBI/Ensembl/UniProt/locus/symbol/
-orthogroup, used by RNA-seq and proteomics harmonization) and
-`ambiguous_symbol_map.yaml`. Neither applies to metabolite names or classes,
-and no metabolite-class/pathway crosswalk currently ships in this
-repository. `PATHWAY_MAPPING` therefore requires an explicit
+`data/mappings/` holds the synthetic demo gene crosswalk (`gene_id_crosswalk.tsv`),
+`ambiguous_symbol_map.yaml`, and curated metabolite-to-gene link inputs
+(`metabolite_compound_map.tsv`, `currency_metabolites.yaml`,
+`transporter_substrates.tsv`, `metabolite_gene_links_demo.tsv`), but no
+metabolite-class/pathway crosswalk currently ships in this repository.
+`PATHWAY_MAPPING` therefore requires an explicit
 `--metabolomics.metabolite_class_map` TSV; if omitted, every feature is
 conservatively assigned `metabolite_class = "unknown"` rather than guessed.
-Adding a small illustrative `data/mappings/metabolite_class_map.tsv` (e.g.
-mapping the metabolite names already used in
-`data/demo/metabolomics/*_demo.tsv` to classes like `organic_acid`,
-`amino_acid`, `nucleotide`, `osmolyte`, `carbohydrate`) is listed as
-follow-up work, not implemented in this change (this task was scoped to
-`workflows/metabolomics/` and `modules/metabolomics/` only).
 
 ## Target output schema
 
@@ -193,28 +187,17 @@ produce evidence records in the shared cross-study evidence schema
 
 ## What has and has not been run
 
-**Not run in this build:**
-- `nextflow run workflows/metabolomics/main.nf` (any mode, any profile) —
-  no Nextflow, Docker/Apptainer runtime, or compute budget available here.
-- None of the `container` images listed below have been pulled or verified
-  against these exact process command lines.
-- No raw/unfiltered feature intensity table (real or synthetic) exists in
-  this repository, so `raw_reanalysis` mode has never been exercised
-  end-to-end, only reviewed for syntactic/structural correctness.
+- **Run in CI and locally:** `processed_results_harmonization` on the demo table
+  (`-profile demo,local`); `raw_reanalysis` on the simulated targeted-panel
+  fixture (`tests/fixtures/metabolomics_raw/`, verified by
+  `scripts/check_metabolomics_raw_smoke.py`), including internal-standard
+  normalization, detection filtering, `--replicate_unit`, limma, manifest
+  version checks, and Quarto report; and on the real targeted panel of
+  `DUPERRET2025_POMS_STARVE` (which subsequently failed study QC).
+- **Not run:** any container image; the untargeted TIC raw path on a real
+  dataset; no real metabolomics study has passed QC yet.
 
-**What is real:**
-- Every Python `script:` block is real pandas logic that reads/writes actual
-  files with actual column-name validation, not placeholder echo statements.
-- The R differential-abundance script is real, syntactically valid limma
-  usage (`lmFit` → `eBayes` → `topTable`).
-- The Quarto report template (`assets/report_template.qmd`) is a real
-  parameterized R Markdown/Quarto document using `ggplot2`/`dplyr`/`knitr`.
-- `config/demo.config` already wires `params.metabolomics.processed_results`
-  to `data/demo/metabolomics/GIGAS_GROW06_hypoxia_vs_control_metabolite_features_demo.tsv`,
-  so `-profile demo` (or `-c ../../config/demo.config`) demonstrates correct
-  wiring of `processed_results_harmonization` mode, if actually run.
-
-## Running (once a real environment is available)
+## Running
 
 ```bash
 # processed_results_harmonization mode against the repo's demo table

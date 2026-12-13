@@ -1,0 +1,13 @@
+# Library composition QC, SHI2026_HEAT_POPULATIONS, 2026-12-04 on Pori.
+# salmon_* from aux_info/meta_info.json (GCF_026571515.1 RefSeq transcriptome, which has no mitochondrial or rRNA transcripts).
+# percent_mitochondrial_200k: share of the first 200,000 read-1 sequences sharing a 25-mer (sampled every 5 bp) with the
+# R. philippinarum (NC_031332.1) or R. variegatus (NC_065674.1) mitochondrial genome, either strand.
+# *_specific_mt_kmers: 25-mer hits in those reads unique to one of the two mitogenomes; all six libraries are R. philippinarum.
+# Southern_3 (SRR31486801) is the PC1 outlier (see YAML RESULTS); its mitochondrial share is not unusual.
+run_accession	sample_id	condition	salmon_num_processed	salmon_percent_mapped	salmon_mapped_million	percent_mitochondrial_200k	philippinarum_specific_mt_kmers	variegatus_specific_mt_kmers
+SRR31486798	Northern_3	Northern	33977936	66.08	22.45	4.9	9772	1
+SRR31486799	Northern_2	Northern	27354180	67.77	18.54	4.2	8469	1
+SRR31486800	Northern_1	Northern	25354740	64.27	16.30	3.5	6905	0
+SRR31486801	Southern_3	Southern	23709938	72.61	17.21	3.8	7635	0
+SRR31486802	Southern_2	Southern	23226778	68.12	15.82	4.5	8922	1
+SRR31486803	Southern_1	Southern	22927684	71.39	16.37	4.8	9627	2

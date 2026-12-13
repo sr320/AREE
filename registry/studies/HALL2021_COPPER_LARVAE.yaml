@@ -1,0 +1,306 @@
+# California mussel (Mytilus californianus) larvae exposed 48 h to copper
+# (0, 3, 6 ug/L), hand-sorted into normal (D-hinge) and abnormal pools of
+# ~50 larvae, poly(A) RNA-seq of each pool. Hall & Gracey 2021, Front Physiol
+# 12:647482 (Trial 1; the single-larva 3' libraries of Trial 2 are not in
+# this BioProject). BioProject PRJNA688298, cited in the paper's data
+# availability statement.
+#
+# DESIGN. The BioSamples carry a Plant template with wrong values (tissue
+# "leaf", individual "Cr10"); the design is in the sample alias
+# (<dose>-<Normal|Abnormal>-Rep<n>), and each alias agrees with its
+# experiment title. design.tsv parses the alias. 19 pools: cu00 normal 4 /
+# abnormal 3; cu03 3 / 3; cu06 3 / 3. Single-end 50 bp, HiSeq 4000, 14-24 M
+# reads per run (368 M in all).
+#
+# From the paper (Methods, Trial 1, May/June 2015): broodstock from Will
+# Rogers State Beach, CA; one spawning; embryos into one 1-L container per
+# dose (0, 3, 6, 9, 12, 15 ug/L) at 17 C for 48 h; at 48 h larvae were sorted
+# by hand into normal (D-hinge) and abnormal (not yet D-hinge, after His et
+# al. 1997) and pooled (~50 per pool). Only 0, 3 and 6 ug/L were sequenced.
+# Normal development in controls ~69%; EC50 5.87 ug/L. ERCC spike-ins.
+#
+# THREE PROBLEMS.
+#   Replication: one container per dose. Pools are subsamples of one
+#   container, so any dose comparison has an effective n of 1 per arm and
+#   confounds copper with container. Normal vs abnormal within a dose shares
+#   the container and is the cleaner contrast.
+#   Stage: abnormal larvae are, by definition, not yet D-hinge. A normal vs
+#   abnormal difference mixes developmental stage with the outcome, and may
+#   be its consequence rather than its cause.
+#   Outliers: the paper drops two pools, one 0-Normal and one 3-Normal (PCA
+#   and ERCC PCA), without naming them.
+#
+# The paper's analysis (de novo transcriptome, mitochondrial reads removed
+# with BBMap, featureCounts, DESeq2 padj < 0.1 and FC > 2.3) found 564
+# copper-exposure markers shared by 3 and 6 ug/L (469 up), 230 only at 3 and
+# 746 only at 6 ug/L, and 1,240 genes between normal and abnormal larvae at
+# 0 ug/L. PCA: 0-abnormal apart; 0-normal with 3-normal; 3-abnormal with all
+# 6 ug/L pools. Morphology separates larvae at 0 and 3 ug/L but not at 6.
+#
+# NOT REGISTERED: normal vs abnormal at 0 ug/L (natural abnormality). It is
+# an outcome contrast without an exposure, which no contrast type fits; it
+# is the paper's reference for natural developmental failure.
+#
+# RESULTS (reanalysed on Hete 2026-12-05; Salmon 2.3.4 on RefSeq
+# GCF_021869535.1, DESeq2 1.42.1; 0-Normal-Rep2 and 3-Normal-Rep1 excluded
+# by the prespecified outlier rule; DESeq2 ~morphology + condition for the
+# dose comparisons):
+#   abn_vs_norm_3ug (2 vs 3): 1,257 of 15,194 tested genes at padj < 0.05
+#                             (822 up in abnormal larvae).
+#   abn_vs_norm_6ug (3 vs 3): 297 of 5,228 (179 up).
+#   cu3_vs_cu0      (6 vs 6): 423 of 12,980 (222 up at 3 ug/L).
+#   cu6_vs_cu0      (6 vs 6): 1,182 of 15,518 (659 up at 6 ug/L).
+#   No rRNA gene is among the significant genes of any comparison.
+# LIBRARY QUALITY (the QC warning). rRNA is 24-99% of Salmon-quantified
+# reads (rrna_fraction_qc.tsv), leaving 0.16-5.0 M non-rRNA reads per pool;
+# mapping 18-92%, inflated by rRNA. PC1 of the non-rRNA counts (25.5% of
+# variance after the exclusion) tracks library quality (r = 0.75 with rRNA
+# fraction, -0.85 with log depth; library_quality_pca.tsv), and five of the
+# six 0 ug/L pools kept are the worst libraries (70-91% rRNA, 0.5-1.2 M
+# reads). The dose comparisons are therefore confounded with library quality
+# as well as container. At 3 ug/L the normal pools are shallower than the
+# abnormal ones (1.7-1.9 vs 3.3-4.2 M); at 6 ug/L the arms are similar.
+# Replicate dispersion after the exclusion: 0.023-0.109 per group, except
+# 0 ug/L normal at 0.335 (replicate_dispersion_qc.tsv).
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
+
+study_id: HALL2021_COPPER_LARVAE
+simulated: false
+
+accessions:
+  doi: "10.3389/fphys.2021.647482"
+  bioproject: "PRJNA688298"
+  geo: null
+  sra: "SRR13318465-SRR13318483 (19 runs)"
+  ena: "PRJNA688298"
+  proteomexchange: null
+  other: "PMID 34955868; PMC8696127; 19 BioSamples SAMN17172190-SAMN17172208 (design in sample alias only; BioSample attributes are a mis-filled Plant template)"
+
+citation: "Hall MR, Gracey AY (2021). Single-Larva RNA Sequencing Identifies Markers of Copper Toxicity and Exposure in Early Mytilus californianus Larvae. Frontiers in Physiology 12:647482. https://doi.org/10.3389/fphys.2021.647482"
+
+species: "Mytilus californianus"
+strain_or_population: "Wild broodstock from Will Rogers State Beach, California; larvae from one spawning (Trial 1, May/June 2015)."
+
+genome_assembly: "GCF_021869535.1"
+# NCBI's pre-2023 release naming: the GTF header reads "NCBI RefSeq Mytilus
+# californianus Annotation Release 100" (2022-11-09), as in
+# data/reference/genome_assemblies.yaml. There is no RS_YYYY_MM label.
+annotation_version: "NCBI Mytilus californianus Annotation Release 100"
+
+assay_type: ["rnaseq"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina HiSeq 4000, single-end 50 bp, NEBNext poly(A) libraries with ERCC spike-ins; 14-24 M reads per pool, 8.8 GB FASTQ for 19 runs"
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw FASTQ for all 19 runs are public in ENA/SRA under PRJNA688298. The paper's DESeq2 tables are against a de novo transcriptome and were not used. Sequence data are not committed."
+
+# ---------------------------------------------------------------------------
+# Comparisons, prespecified 2026-12-04 before any read was downloaded.
+#
+# condition = copper_morphology (e.g. cu03_abnormal).
+#
+# abn_vs_norm_3ug is meta_analysis_primary for phenotype_difference_under_
+# exposure: both arms share one container and one dose, and at 3 ug/L the
+# paper still sees morphology separate the larvae. At 6 ug/L (near the
+# EC50) it does not, so abn_vs_norm_6ug is secondary. The two dose
+# comparisons are exposure_response, kept out of pooling because each dose
+# is one container (effective n = 1 per arm).
+#
+# Prespecified QC, applied after the run and before harmonizing:
+#   - Salmon mapping rate and the fraction of quantified reads on the 436
+#     rRNA transcripts of GCF_021869535.1 (GTF transcript_biotype "rRNA"),
+#     per library. Mitochondrial transcripts are not in rna.fna, so the
+#     ~half of reads that are mitochondrial (pilot BLAST) lower mapping but
+#     do not enter counts.
+#   - Outliers: if PCA of the counts and replicate dispersion show one
+#     0-Normal and one 3-Normal pool apart from their groups, as the paper
+#     reports, they are excluded from every comparison containing them,
+#     named and documented under excluded_samples. No other exclusion
+#     without a curator decision recorded in curation_notes.
+# ---------------------------------------------------------------------------
+comparisons:
+  - comparison_id: "abn_vs_norm_3ug"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Copper 3 ug/L (nominal) for 48 h from early embryo; larvae sorted at 48 h into normal (D-hinge) and abnormal pools"
+    stressor_standardized: "pollutant_exposure"
+    exposure_intensity: "3 ug/L Cu (nominal)"
+    exposure_duration: "48 h"
+    exposure_timing: "early embryo to 48 h post-fertilization, 17 C; one 1-L container"
+    control_condition: "Normal (D-hinge) larvae at 3 ug/L Cu, pools of ~50 (2 analysed of 3; 3-Normal-Rep1 excluded)"
+    treatment_condition: "Abnormal (not yet D-hinge) larvae at 3 ug/L Cu, pools of ~50 (3)"
+    phenotype: "larval_viability"
+    phenotype_direction: "decrease"
+    phenotype_unit: "normal (D-hinge) vs abnormal morphology at 48 h"
+    resilience_classification: "resilience"
+    contrast_type: "phenotype_difference_under_exposure"
+    sample_size: 5
+    biological_replicates: 2
+    excluded_samples:
+      - sample_id: "3-Normal-Rep1"
+        reason: "Outlier pool removed by the prespecified rule (the paper's excluded 3-Normal pool)."
+        evidence: "95.7% of Salmon-quantified reads on rRNA, 0.46 M non-rRNA reads; alone on PC1 (28.5% of variance) of the non-rRNA counts of all 19 pools, at 293 against -61 to 58 for every other pool (rrna_fraction_qc.tsv, library_quality_pca.tsv, 2026-12-05). The paper excludes one 3-Normal pool on PCA without naming it."
+    meta_analysis_primary: true   # one container, both arms; morphology still separates at 3 ug/L
+    results_file: "data/studies/HALL2021_COPPER_LARVAE/HALL2021_COPPER_LARVAE_abn_vs_norm_3ug_dge_standardized.tsv"
+
+  - comparison_id: "abn_vs_norm_6ug"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Copper 6 ug/L (nominal) for 48 h from early embryo; larvae sorted at 48 h into normal (D-hinge) and abnormal pools"
+    stressor_standardized: "pollutant_exposure"
+    exposure_intensity: "6 ug/L Cu (nominal), near the trial EC50 of 5.87 ug/L"
+    exposure_duration: "48 h"
+    exposure_timing: "early embryo to 48 h post-fertilization, 17 C; one 1-L container"
+    control_condition: "Normal (D-hinge) larvae at 6 ug/L Cu, pools of ~50 (3)"
+    treatment_condition: "Abnormal (not yet D-hinge) larvae at 6 ug/L Cu, pools of ~50 (3)"
+    phenotype: "larval_viability"
+    phenotype_direction: "decrease"
+    phenotype_unit: "normal (D-hinge) vs abnormal morphology at 48 h"
+    resilience_classification: "resilience"
+    contrast_type: "phenotype_difference_under_exposure"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: "data/studies/HALL2021_COPPER_LARVAE/HALL2021_COPPER_LARVAE_abn_vs_norm_6ug_dge_standardized.tsv"
+
+  - comparison_id: "cu3_vs_cu0"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Copper 3 ug/L vs no added copper, 48 h from early embryo; normal and abnormal pools together"
+    stressor_standardized: "pollutant_exposure"
+    exposure_intensity: "3 ug/L vs 0 ug/L Cu (nominal)"
+    exposure_duration: "48 h"
+    exposure_timing: "early embryo to 48 h post-fertilization, 17 C; morphology fitted as a covariate"
+    control_condition: "0 ug/L Cu, normal (3 analysed of 4; 0-Normal-Rep2 excluded) and abnormal (3) pools, one container"
+    treatment_condition: "3 ug/L Cu, normal (2 analysed of 3; 3-Normal-Rep1 excluded) and abnormal (3) pools, one container"
+    phenotype: "toxicant_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 11
+    biological_replicates: 5
+    excluded_samples:
+      - sample_id: "0-Normal-Rep2"
+        reason: "Outlier pool removed by the prespecified rule (the paper's excluded 0-Normal pool)."
+        evidence: "99.2% of Salmon-quantified reads on the 436 rRNA transcripts of GCF_021869535.1, leaving 0.16 M non-rRNA reads (next lowest 0.46 M); alone on PC3 of the non-rRNA counts of all 19 pools (rrna_fraction_qc.tsv, library_quality_pca.tsv, 2026-12-05). The paper excludes one 0-Normal pool on PCA without naming it."
+      - sample_id: "3-Normal-Rep1"
+        reason: "Outlier pool removed by the prespecified rule (the paper's excluded 3-Normal pool)."
+        evidence: "95.7% of Salmon-quantified reads on rRNA, 0.46 M non-rRNA reads; alone on PC1 (28.5% of variance) of the non-rRNA counts of all 19 pools, at 293 against -61 to 58 for every other pool (rrna_fraction_qc.tsv, library_quality_pca.tsv, 2026-12-05). The paper excludes one 3-Normal pool on PCA without naming it."
+    exclude_from_meta_analysis:
+      reason: "One 1-L container per dose: pools are subsamples of one container, so copper is confounded with container (effective n = 1 per arm) and, in this deposit, with library quality (0 ug/L pools are the most rRNA-rich)."
+    results_file: "data/studies/HALL2021_COPPER_LARVAE/HALL2021_COPPER_LARVAE_cu3_vs_cu0_dge_standardized.tsv"
+
+  - comparison_id: "cu6_vs_cu0"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "Copper 6 ug/L vs no added copper, 48 h from early embryo; normal and abnormal pools together"
+    stressor_standardized: "pollutant_exposure"
+    exposure_intensity: "6 ug/L vs 0 ug/L Cu (nominal)"
+    exposure_duration: "48 h"
+    exposure_timing: "early embryo to 48 h post-fertilization, 17 C; morphology fitted as a covariate"
+    control_condition: "0 ug/L Cu, normal (3 analysed of 4; 0-Normal-Rep2 excluded) and abnormal (3) pools, one container"
+    treatment_condition: "6 ug/L Cu, normal (3) and abnormal (3) pools, one container"
+    phenotype: "toxicant_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 12
+    biological_replicates: 6
+    excluded_samples:
+      - sample_id: "0-Normal-Rep2"
+        reason: "Outlier pool removed by the prespecified rule (the paper's excluded 0-Normal pool)."
+        evidence: "99.2% of Salmon-quantified reads on the 436 rRNA transcripts of GCF_021869535.1, leaving 0.16 M non-rRNA reads (next lowest 0.46 M); alone on PC3 of the non-rRNA counts of all 19 pools (rrna_fraction_qc.tsv, library_quality_pca.tsv, 2026-12-05). The paper excludes one 0-Normal pool on PCA without naming it."
+    exclude_from_meta_analysis:
+      reason: "One 1-L container per dose: pools are subsamples of one container, so copper is confounded with container (effective n = 1 per arm) and, in this deposit, with library quality (0 ug/L pools are the most rRNA-rich)."
+    results_file: "data/studies/HALL2021_COPPER_LARVAE/HALL2021_COPPER_LARVAE_cu6_vs_cu0_dge_standardized.tsv"
+
+quality_flags:
+  - raw_data_available
+  - tank_level_replication          # one container per dose; pools are within-container subsamples
+  - single_timepoint
+  - low_replication                 # 3 pools per arm in the primary
+  - ambiguous_phenotype_definition  # abnormal = not yet D-hinge: stage and outcome confounded
+  - batch_confounded                # library quality (rRNA, depth) differs by group, worst at 0 ug/L
+
+limitations: >
+  (1) One 1-L container per copper dose and one spawning: the pools within
+  a dose are subsamples of one container, so the dose comparisons confound
+  copper with container (effective n = 1 per arm) and stay out of pooling.
+  The normal vs abnormal comparisons share a container and are cleaner,
+  but their replicates are still pools from one culture. (2) Abnormal
+  larvae are defined as not yet D-hinge, so the morphology contrast mixes
+  developmental stage with the outcome; differences may be a consequence of
+  failed or delayed development rather than its cause. (3) Each library is
+  a pool of ~50 larvae, which averages over individuals. (4) The paper
+  excluded one 0-Normal and one 3-Normal pool as outliers without naming
+  them; the prespecified outlier check here removed 0-Normal-Rep2 and
+  3-Normal-Rep1 (95-99% rRNA, each alone on a principal component), which
+  leaves the primary at 2 normal vs 3 abnormal pools. (5) The
+  BioSample attributes are a mis-filled Plant template (tissue "leaf");
+  the design comes from the sample alias and experiment title. (6) About
+  half of reads are mitochondrial (pilot BLAST of 30 reads), and the
+  paper's analysis used a de novo transcriptome; this reanalysis uses
+  RefSeq GCF_021869535.1 (Annotation Release 100), so gene sets will not
+  match the paper's one to one. (7) Copper concentrations are nominal.
+  (8) Library quality is poor and uneven: 24-99% of quantified reads are
+  rRNA, leaving 0.16-5.0 M non-rRNA reads per pool, and PC1 follows rRNA
+  fraction and depth. The 0 ug/L pools are the worst, so the dose
+  comparisons are confounded with library quality (batch_confounded); at
+  3 ug/L the normal pools are about half the depth of the abnormal ones.
+  The 0 ug/L normal group keeps high replicate dispersion (0.33) after the
+  exclusion. (9) The species is M. californianus, not C. gigas: evidence pools across
+  species only through orthology.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-12-04"
+  curation_notes: >
+    Claimed on Hete with `aree start-study --accession PRJNA688298 --study-id
+    HALL2021_COPPER_LARVAE` (draft PR sr320/AREE#155). Publication matched
+    through the paper's data availability statement, which cites
+    PRJNA688298; design, sorting, dosing and the outlier pools read from the
+    open-access full text (PMC8696127). Sample sheet and FASTQ manifest from
+    live ENA metadata with `aree fetch-samplesheet`, joining design.tsv on
+    the sample alias: 19 runs, 19 samples, each alias checked against its
+    experiment title. The comparisons, the primary and the QC and outlier
+    rules were fixed before any FASTQ was downloaded. A pilot BLAST of 30
+    reads (one run) hit Mytilus for 24, about half of them mitochondrial,
+    with a few bacterial hits.
+    DOWNLOAD (Hete, 2026-12-05): all 19 runs (8.8 GB) mirrored from NCBI's
+    .sra with `aree mirror-fastq` to /Volumes/Monarch/AREE/mirror (finished
+    05:04; a second pass found nothing missing), then staged into data/raw
+    with `aree fetch-fastq --mirror-url file://...`, each file accepted on
+    the mirror ledger's MD5 (fastq_staged.tsv, 19 downloaded, 0 failed).
+    REANALYSIS (Hete, 2026-12-05): -profile local,workstation, --single_end,
+    work directory on /Volumes/ugreen-2TB. abn_vs_norm_3ug ran every task
+    (05:07-05:43, including the Salmon index); the other three reused them
+    with -resume. No failures. Salmon 2.3.4, fastp 1.3.6, FastQC 0.12.1,
+    DESeq2 1.42.1 / tximport 1.30.0 on R 4.3.2, MultiQC 1.9.
+    QC (prespecified): rRNA fraction and mapping per library
+    (rrna_fraction_qc.tsv), PCA of non-rRNA gene counts
+    (library_quality_pca.tsv) and replicate dispersion
+    (replicate_dispersion_qc.tsv, computed without the two excluded pools).
+    The outlier rule matched as the paper reports: one 0-Normal pool
+    (0-Normal-Rep2) and one 3-Normal pool (3-Normal-Rep1), the two most
+    rRNA-rich libraries, each alone on a principal component. They were
+    excluded from abn_vs_norm_3ug, cu3_vs_cu0 and cu6_vs_cu0, rerun with
+    --exclude_samples (DESeq2 only, Salmon cached); the manifests record it.
+    CURATION DECISION (2026-12-05, after the run, before harmonizing): the
+    curator set qc_status passed_with_warnings rather than failed. The reads
+    are M. californianus and the outliers behave as published, but library
+    quality is poor and confounded with dose (see limitations 8); the study
+    carries batch_confounded and the dose comparisons stay out of pooling.
+    The prespecified primary (abn_vs_norm_3ug) is kept at 2 vs 3.
+    HARMONIZED (2026-12-05): `aree harmonize --study HALL2021_COPPER_LARVAE`
+    over all four comparisons.
+  source_links:
+    - "https://doi.org/10.3389/fphys.2021.647482"
+    - "https://pubmed.ncbi.nlm.nih.gov/34955868"
+    - "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8696127"
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA688298"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA688298"

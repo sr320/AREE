@@ -1,0 +1,7 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+cu00_abnormal	3	0-Abnormal-Rep1,0-Abnormal-Rep2,0-Abnormal-Rep3	297	0.08947	True
+cu00_normal	3	0-Normal-Rep1,0-Normal-Rep3,0-Normal-Rep4	951	0.33496	True
+cu03_abnormal	3	3-Abnormal-Rep1,3-Abnormal-Rep2,3-Abnormal-Rep3	1142	0.02309	True
+cu03_normal	2	3-Normal-Rep2,3-Normal-Rep3	567	0.02547	True
+cu06_abnormal	3	6-Abnormal-Rep1,6-Abnormal-Rep2,6-Abnormal-Rep3	935	0.05585	True
+cu06_normal	3	6-Normal-Rep1,6-Normal-Rep2,6-Normal-Rep3	796	0.10867	True

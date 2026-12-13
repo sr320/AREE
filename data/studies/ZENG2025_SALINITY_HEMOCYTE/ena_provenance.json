@@ -1,0 +1,67 @@
+{
+  "study_id": "ZENG2025_SALINITY_HEMOCYTE",
+  "bioproject": "PRJNA1288005",
+  "date_generated": "2026-11-28",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1288005&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format,library_name",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "group"
+  ],
+  "n_runs": 15,
+  "n_samples": 15,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "S15": 3,
+    "S25": 3,
+    "S35": 3,
+    "S45": 3,
+    "S5": 3
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 102146283391,
+  "fastq_sources": {
+    "fastq_ftp": 15,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/ZENG2025_SALINITY_HEMOCYTE/samplesheet.tsv": "cefdb7648b2e042b4c7b3b628d2b69dc2f98841ac09f65c09b0a0c725787a5f9",
+    "data/studies/ZENG2025_SALINITY_HEMOCYTE/fastq_manifest.tsv": "7b0d816e93712a457509e8c489cbb832cbf9f65a56103ec0130944eca1d7c398"
+  },
+  "run_labels": {
+    "field": "library_name",
+    "pattern": "^(?P<group>S(?:5|15|25|35|45))_(?P<rep>[0-9])$",
+    "labels": {
+      "SRR34408593": "S35_1",
+      "SRR34408594": "S25_4",
+      "SRR34408595": "S25_2",
+      "SRR34408596": "S25_1",
+      "SRR34408597": "S15_4",
+      "SRR34408598": "S15_3",
+      "SRR34408599": "S15_1",
+      "SRR34408600": "S5_4",
+      "SRR34408601": "S45_4",
+      "SRR34408602": "S45_2",
+      "SRR34408603": "S45_1",
+      "SRR34408604": "S35_4",
+      "SRR34408605": "S35_2",
+      "SRR34408606": "S5_3",
+      "SRR34408607": "S5_2"
+    }
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "RNA-Seq"
+    ],
+    "runs_by_strategy_before_filter": {
+      "RNA-Seq": 15
+    }
+  }
+}

@@ -1,0 +1,11 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+120h_OsHV_1	3	120h_inj1,120h_inj2,120h_inj3	2385	0.029	True
+120h_control	3	120h_SW1,120h_SW2,120h_SW3	2157	0.02548	True
+12h_OsHV_1	3	12h_inj1,12h_inj2,12h_inj3	2139	0.0388	True
+12h_control	3	12h_SW1,12h_SW2,12h_SW3	2236	0.04865	True
+24h_OsHV_1	3	24h_inj1,24h_inj2,24h_inj3	2252	0.08164	True
+24h_control	3	24h_SW1,24h_SW2,24h_SW3	2184	0.01541	True
+48h_OsHV_1	3	48h_inj1,48h_inj2,48h_inj3	2328	0.05397	True
+48h_control	3	48h_SW1,48h_SW2,48h_SW3	2201	0.01991	True
+6h_OsHV_1	3	6h_inj1,6h_inj2,6h_inj3	2168	0.02269	True
+6h_control	3	6h_control1,6h_control2,6h_control3	2146	0.01318	True

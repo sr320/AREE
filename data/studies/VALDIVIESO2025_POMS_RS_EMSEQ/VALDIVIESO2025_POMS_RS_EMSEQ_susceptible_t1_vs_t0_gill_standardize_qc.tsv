@@ -1,0 +1,2 @@
+study_id	comparison_id	source_mode	n_input_rows	n_output_rows	n_dropped_missing_coordinates	n_intergenic_regions_kept	n_hyper	n_hypo
+VALDIVIESO2025_POMS_RS_EMSEQ	susceptible_t1_vs_t0_gill	raw_reanalysis	91404	91404	0	63161	47536	43868

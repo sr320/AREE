@@ -1,0 +1,13 @@
+run_accession	sample_id	condition	percent_mapped	percent_rrna_of_quantified	excluded
+SRR16641572	LK-1	ph74_stable	51.35	5.13	False
+SRR16641571	LK-2	ph74_stable	60.66	3.00	False
+SRR16641568	LK-3	ph74_stable	50.25	9.94	False
+SRR16641564	LK-7	ph74_var	54.26	6.93	False
+SRR16641563	LK-8	ph74_var	55.97	4.94	False
+SRR16641562	LK-9	ph74_var	53.46	3.38	False
+SRR16641567	LK-4	ph81_stable	56.81	5.11	False
+SRR16641566	LK-5	ph81_stable	48.66	7.19	False
+SRR16641565	LK-6	ph81_stable	54.65	5.47	False
+SRR16641561	LK-10	ph81_var	57.16	3.13	False
+SRR16641570	LK-11	ph81_var	48.19	6.76	False
+SRR16641569	LK-12	ph81_var	50.90	8.11	False

@@ -1,11 +1,14 @@
 # AREE methylation / WGBS / EM-seq workflow
 
-STATUS: **`processed_results_harmonization` mode is executed, verified, and
-covered by current-version CI; the Bismark/methylKit raw path is not.** It did
-not run before 2026-08-28; see `../../docs/first_raw_reanalysis.md` for the
-defects that prevented it. No container has been pulled. The raw branch contains
-real DSL2 wiring and tool commands, but no bisulfite FASTQ fixture or real raw
-study has exercised them.
+STATUS: **`processed_results_harmonization` mode is verified in CI, and the
+Bismark + pooled-limma `raw_reanalysis` path has completed at full depth on real
+data** (`CIBNOR2021_HEAT_RRSS`, 132,587 harmonized regions, 2026-10-16). Chunked
+alignment (`methylation.align_chunk_pairs`) has also been checked against
+unchunked alignment on Klone (`-profile apptainer,klone`) using 400k-pair EM-seq
+subsamples from `VALDIVIESO2025_POMS_RS_EMSEQ`. The default `methylKit`
+unpooled raw path has no CI bisulfite FASTQ fixture yet. See
+`../../docs/first_raw_reanalysis.md` for the defects that kept processed mode
+from running before 2026-08-28.
 
 ## What this workflow does
 
@@ -67,12 +70,13 @@ Required inputs:
   methylKit's `sample.id`/`treatment` vectors
 - `params.methylation.study_id`, `params.methylation.comparison_id`
 
-**This mode has never been run.** There is no synthetic bisulfite FASTQ
-fixture in this repository to smoke-test it against (see
-`config/demo.config` header). A future contributor adding a raw-data smoke
-test should generate a small synthetic bisulfite-converted FASTQ pair (e.g.
-via `Sherman` or a hand-rolled converter) plus a toy genome/GTF, per the
-roadmap in `docs/roadmap.md`.
+**CI coverage note.** While the Bismark + `DMR_POOLED_TILES` (`dmr_engine = 'limma'`)
+raw path has run at full depth on `CIBNOR2021_HEAT_RRSS` (and chunked alignment
+has been checked on Klone), there is still no synthetic bisulfite FASTQ fixture
+in this repository to smoke-test the raw path in CI (see `config/demo.config`
+header). A future contributor adding a raw-data CI smoke test should generate a
+small synthetic bisulfite-converted FASTQ pair (e.g. via `Sherman` or a
+hand-rolled converter) plus a toy genome/GTF, per `docs/roadmap.md`.
 
 #### Alignment and extraction options
 

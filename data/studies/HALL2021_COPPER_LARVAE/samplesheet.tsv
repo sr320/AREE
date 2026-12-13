@@ -1,0 +1,20 @@
+sample_id	run_accession	sample_accession	sample_alias	condition	copper	morphology	replicate	copper_ug_per_l	deposited_title	library_layout	instrument_model	read_count
+6-Abnormal-Rep1	SRR13318465	SAMN17172199	6-Abnormal-Rep1	cu06_abnormal	cu06	abnormal	1	6	RNAseq of Mytilus californianus: abnormal larvae exposed to 6 ug/L copper, replicate 1	SINGLE	Illumina HiSeq 4000	22430416
+6-Normal-Rep3	SRR13318466	SAMN17172198	6-Normal-Rep3	cu06_normal	cu06	normal	3	6	RNAseq of Mytilus californianus: normal larvae exposed to 6 ug/L copper, replicate 3	SINGLE	Illumina HiSeq 4000	17947684
+6-Normal-Rep2	SRR13318467	SAMN17172197	6-Normal-Rep2	cu06_normal	cu06	normal	2	6	RNAseq of Mytilus californianus: normal larvae exposed to 6 ug/L copper, replicate 2	SINGLE	Illumina HiSeq 4000	18027655
+6-Normal-Rep1	SRR13318468	SAMN17172196	6-Normal-Rep1	cu06_normal	cu06	normal	1	6	RNAseq of Mytilus californianus: normal larvae exposed to 6 ug/L copper, replicate 1	SINGLE	Illumina HiSeq 4000	18178547
+3-Abnormal-Rep3	SRR13318469	SAMN17172195	3-Abnormal-Rep3	cu03_abnormal	cu03	abnormal	3	3	RNAseq of Mytilus californianus: abnormal larvae exposed to 3 ug/L copper, replicate 3	SINGLE	Illumina HiSeq 4000	21192383
+3-Abnormal-Rep2	SRR13318470	SAMN17172194	3-Abnormal-Rep2	cu03_abnormal	cu03	abnormal	2	3	RNAseq of Mytilus californianus: abnormal larvae exposed to 3 ug/L copper, replicate 2	SINGLE	Illumina HiSeq 4000	18669394
+3-Abnormal-Rep1	SRR13318471	SAMN17172193	3-Abnormal-Rep1	cu03_abnormal	cu03	abnormal	1	3	RNAseq of Mytilus californianus: abnormal larvae exposed to 3 ug/L copper, replicate 1	SINGLE	Illumina HiSeq 4000	19248498
+3-Normal-Rep3	SRR13318472	SAMN17172192	3-Normal-Rep3	cu03_normal	cu03	normal	3	3	RNAseq of Mytilus californianus: normal larvae exposed to 3 ug/L copper, replicate 3	SINGLE	Illumina HiSeq 4000	18942505
+0-Abnormal-Rep3	SRR13318473	SAMN17172208	0-Abnormal-Rep3	cu00_abnormal	cu00	abnormal	3	0	RNAseq of Mytilus californianus: abnormal larvae exposed to 0 ug/L copper, replicate 3	SINGLE	Illumina HiSeq 4000	18272758
+0-Abnormal-Rep2	SRR13318474	SAMN17172207	0-Abnormal-Rep2	cu00_abnormal	cu00	abnormal	2	0	RNAseq of Mytilus californianus: abnormal larvae exposed to 0 ug/L copper, replicate 2	SINGLE	Illumina HiSeq 4000	23694842
+0-Abnormal-Rep1	SRR13318475	SAMN17172206	0-Abnormal-Rep1	cu00_abnormal	cu00	abnormal	1	0	RNAseq of Mytilus californianus: abnormal larvae exposed to 0 ug/L copper, replicate 1	SINGLE	Illumina HiSeq 4000	14167444
+0-Normal-Rep4	SRR13318476	SAMN17172205	0-Normal-Rep4	cu00_normal	cu00	normal	4	0	RNAseq of Mytilus californianus: normal larvae exposed to 0 ug/L copper, replicate 4	SINGLE	Illumina HiSeq 4000	20087061
+0-Normal-Rep3	SRR13318477	SAMN17172204	0-Normal-Rep3	cu00_normal	cu00	normal	3	0	RNAseq of Mytilus californianus: normal larvae exposed to 0 ug/L copper, replicate 3	SINGLE	Illumina HiSeq 4000	18655243
+0-Normal-Rep2	SRR13318478	SAMN17172203	0-Normal-Rep2	cu00_normal	cu00	normal	2	0	RNAseq of Mytilus californianus: normal larvae exposed to 0 ug/L copper, replicate 2	SINGLE	Illumina HiSeq 4000	22118998
+0-Normal-Rep1	SRR13318479	SAMN17172202	0-Normal-Rep1	cu00_normal	cu00	normal	1	0	RNAseq of Mytilus californianus: normal larvae exposed to 0 ug/L copper, replicate 1	SINGLE	Illumina HiSeq 4000	19278156
+6-Abnormal-Rep3	SRR13318480	SAMN17172201	6-Abnormal-Rep3	cu06_abnormal	cu06	abnormal	3	6	RNAseq of Mytilus californianus: abnormal larvae exposed to 6 ug/L copper, replicate 3	SINGLE	Illumina HiSeq 4000	18099969
+6-Abnormal-Rep2	SRR13318481	SAMN17172200	6-Abnormal-Rep2	cu06_abnormal	cu06	abnormal	2	6	RNAseq of Mytilus californianus: abnormal larvae exposed to 6 ug/L copper, replicate 2	SINGLE	Illumina HiSeq 4000	19700841
+3-Normal-Rep2	SRR13318482	SAMN17172191	3-Normal-Rep2	cu03_normal	cu03	normal	2	3	RNAseq of Mytilus californianus: normal larvae exposed to 3 ug/L copper, replicate 2	SINGLE	Illumina HiSeq 4000	21824367
+3-Normal-Rep1	SRR13318483	SAMN17172190	3-Normal-Rep1	cu03_normal	cu03	normal	1	3	RNAseq of Mytilus californianus: normal larvae exposed to 3 ug/L copper, replicate 1	SINGLE	Illumina HiSeq 4000	17665040

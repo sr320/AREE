@@ -1,0 +1,7 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+t20_s07	4	oyster1_C_L,oyster2_C_L,oyster3_C_L,oyster4_C_L	9109	0.0386	True
+t20_s15	4	oyster13_C_M,oyster14_C_M,oyster22_C_M,oyster4_C_M	9277	0.08945	True
+t20_s25	4	oyster10_C_H,oyster20_C_H,oyster2_C_H,oyster8_C_H	9675	0.06487	True
+t30_s07	4	oyster5_W_L,oyster6_W_L,oyster7_W_L,oyster8_W_L	9287	0.03457	True
+t30_s15	3	oyster11_W_M,oyster12_W_M,oyster3_W_M	9292	0.09273	True
+t30_s25	4	oyster10_W_H,oyster21_W_H,oyster7_W_H,oyster9_W_H	9011	0.1094	True

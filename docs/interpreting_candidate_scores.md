@@ -29,16 +29,9 @@ positive components:
 | `assay_diversity_score` | 10 | molecular layers with a significant record for this feature under this phenotype (`n_supporting_layers / 3`, capped) | `feature_type` → `molecular_layer`, `adjusted_p_value` |
 | `context_breadth_score` | 5 | spread across tissues × life stages (`c / (c + 3)`) | distinct `tissue` × `life_stage` |
 | `mapping_confidence_score` | 3 | trust in identifier harmonization (worst mapping among contributing records) | `mapping_confidence` |
-| `quality_score` | 2 | study/data quality (`1 - n_quality_flags/5`, floored at 0) | `quality_flags` |
+| `quality_score` | 2 | study/data quality (`1 - n_penalty_flags/5`, floored at 0; weakest contributing study decides) | `quality_flags` |
 
-Every quality flag counts the same in `quality_score`: `batch_confounded`
-(treatment fully confounded with a sequencing run, MS acquisition batch, or
-extraction batch) removes the same 0.2 as `low_replication`, and counts
-toward the `quality_score >= 0.4` high-priority gate the same way. Adding the
-term (2026-10-16) did not change any existing score, because no registered
-study declared it yet. Once a study declares it, every candidate with a
-record from that study loses 0.2 `quality_score` (0.4 points of the 0-100
-score) unless the flag was already in its union.
+Informational flags such as `raw_data_available` do not count as quality penalties. Within-species pools evaluate quality per contributing study (so adding studies does not shrink `quality_score` via flag union), and every penalty flag counts the same (`batch_confounded` — treatment fully confounded with a sequencing run, MS acquisition batch, or extraction batch — removes the same 0.2 as `low_replication`, and counts toward the `quality_score >= 0.4` high-priority gate the same way). Adding the term (2026-10-16) did not change any existing score, because no registered study declared it yet. Once a study declares it, every candidate with a record from that study loses 0.2 `quality_score` (0.4 points of the 0-100 score) unless that study already carried it.
 
 ### Why the unbounded components saturate instead of clipping
 
@@ -355,6 +348,16 @@ exposure-only) and quality (each species' own flags exceed the gene-level
 limit, as they do for its single-species candidates). With one clam study
 (2026-10-16) the same pool had 5,681 rows, 64 emerging and 6 discordant; the
 discordant rows did not survive the second clam study.
+
+Those figures are from the first orthogroup run. Under
+`orthofinder3.1.5_2026-11-26`, which adds the eastern oyster, and with more
+studies harmonized (2026-11-26: five oyster studies and three clam studies,
+adding NORTHSOUTH2024_TEMP_GILL), the pool has 6,060 rows: 71 emerging, 5,988
+unsupported, 1 discordant and none convergent. The replication gate is met in
+5,755 rows. All 71 emerging rows fail only phenotype relevance and quality.
+The discordant row (OG0012244) is below the replication gate. Both the run
+and the study set changed, so the differences from 2026-10-17 cannot be
+assigned to either one.
 
 **On the dashboard.** The home page shows cross-species tiers, rows and cards
 only for a phenotype past the WP6 gate: at least two species each with a

@@ -32,6 +32,8 @@ never merges any of them.
 | `data/mappings/gene_id_crosswalk.tsv` | 21 synthetic genes backing `data/demo/*` | Every study with `simulated: true`. Keeps `make demo` and the test suite self-contained. |
 | `data/reference/crosswalk/mgigas_gene_id_crosswalk.tsv` | 33,356 real *Magallana gigas* genes from NCBI Gene + UniProtKB | Real studies on either oyster assembly. |
 | `data/reference/crosswalk/{mgall,medul,mtros,mcali,mmerc,rphil}_gene_id_crosswalk.tsv` | Real genes for six mussel and clam species, same sources and builder (see below) | Real studies on that species' assemblies. |
+| `data/reference/crosswalk/mcoru_gene_id_crosswalk.tsv` | 58,540 *Mytilus coruscus* genes built via the GFF + DIAMOND route (see below) | Real studies on MCOR1.1 (`GCA_011752425.2`). |
+| `data/reference/crosswalk/cvirg_gene_id_crosswalk.tsv` | 35,740 real *Crassostrea virginica* genes, same sources and builder (see below) | Real studies on either eastern oyster assembly. |
 
 **The study decides, through its genome assembly.** Each entry in
 `data/reference/genome_assemblies.yaml` names its `identifier_crosswalk`.
@@ -153,20 +155,35 @@ those are the families stress studies report most. A `multi_copy` orthogroup
 links a gene to all of its paralogs in another species, not to one
 counterpart, so cross-species comparisons must say which class they rest on.
 
-The active run, `orthofinder3.1.5_2026-10-13` (OrthoFinder 3.1.5, 7 species,
-228,833 proteins):
+The active run, `orthofinder3.1.5_2026-11-26` (OrthoFinder 3.1.5, 8 species,
+257,482 proteins):
 
 | Copy class | Orthogroups |
 |---|---|
-| `single_copy_all` | 5,552 |
-| `single_copy` | 7,031 |
-| `multi_copy` | 11,877 |
-| `species_specific` | 14,047 |
+| `single_copy_all` | 5,292 |
+| `single_copy` | 8,267 |
+| `multi_copy` | 12,752 |
+| `species_specific` | 13,175 |
+
+It replaced the first run, `orthofinder3.1.5_2026-10-13` (7 species), when the
+eastern oyster was added. The seven earlier proteomes are byte-identical in
+both runs. Orthogroups are inferred jointly, so a new run renumbers every
+orthogroup: an `orthogroup_id` means something only together with its run, and
+evidence harmonized under the old run must be re-harmonized (`make real-pool`)
+before it is pooled with anything new. The old run stays in the repository so
+that earlier manifests still point at something.
+
+A second oyster changed the Pacific oyster's picture most. The share of its
+genes in an orthogroup shared with another species rose from 77% (20,159 of
+26,073) to 93% (24,136), because 23,173 of them now share an orthogroup with
+an eastern oyster gene. The two oysters share 14,851 orthogroups, 11,766 of
+them with one gene in each oyster, and 2,122 found in no other species.
 
 On a real oyster study (HESSER2024_VCOR), 274 of 306 resolved genes received
-an orthogroup (the rest are non-coding genes, which have no protein), and 190
-of those 274 are in `multi_copy` orthogroups. Expect most cross-species links
-for stress-response genes to be one-to-many.
+an orthogroup (the rest are non-coding genes, which have no protein), and 220
+of those 274 are in `multi_copy` orthogroups, 37 in single-copy ones and 17 in
+oyster-only ones. Expect most cross-species links for stress-response genes to
+be one-to-many.
 
 What the run is used for:
 
@@ -220,6 +237,35 @@ What this means in practice:
   `data/reference/genome_assemblies.yaml`.
 - **No retirement history yet** for most mussels: their RefSeq annotations are
   first releases, so there are no older GeneIDs to remap.
+
+### Eastern oyster crosswalk
+
+Built 2026-11-25 (`aree build-crosswalk --taxid 6565 --slug cvirg`) against
+the current NCBI reference annotation, GCF_053477285.1-RS_2025_12.
+
+| Crosswalk | Species | Genes | Ensembl xref | Named symbol | UniProt-linked genes | Retired GeneIDs remapped / dead |
+|---|---|---|---|---|---|---|
+| `cvirg` | *Crassostrea virginica* | 35,740 | 99.9% | 1.2% | 3,194 | 9,068 / 5,186 |
+
+- **The reference changed under the literature.** Until the end of 2025 the
+  only annotated assembly was C_virginica-3.0 (GCF_002022765.2, Annotation
+  Release 100), and existing studies report its GeneIDs. NCBI re-annotated the
+  species on a new reference (ASM5347728v1) and discontinued a third of the
+  old GeneIDs in January 2026. Of the 39,505 GeneIDs on C_virginica-3.0,
+  25,276 are still live, 9,068 remap through `cvirg_retired_gene_ids.tsv`
+  (mapping confidence `inferred`), and 5,161 have no replacement and stay
+  `unresolved`. Expect about 13% of a C_virginica-3.0 study's genes to be
+  unresolved.
+- **The remaps merge genes.** 1,063 current genes each absorb more than one
+  retired GeneID, so a study on the old annotation can carry several rows for
+  one current gene. Nothing collapses them; check for it before pooling.
+- **UniProt is usable, unlike the mussels and clams**: 3,194 genes (8.9%)
+  carry a UniProt accession with a GeneID cross-reference.
+- **In the orthogroup run since 2026-11-26.** The reference annotation's
+  28,649 protein-coding genes are in `orthofinder3.1.5_2026-11-26`, and 26,262
+  of them (92%) share an orthogroup with another species. A gene retired from
+  C_virginica-3.0 reaches an orthogroup only through its remap to a current
+  GeneID.
 
 ### Genomes without NCBI Gene records (GFF route, WP7)
 
@@ -464,7 +510,8 @@ annotations.
 ## Why this matters for scoring and meta-analysis
 
 - Meta-analysis groups evidence by `(feature_id_standardized, phenotype,
-  feature_type)` — a `many_to_one_ortholog` or `one_to_many_ortholog` mapping
+  feature_type, simulated, species_taxid, contrast_type)` — a
+  `many_to_one_ortholog` or `one_to_many_ortholog` mapping
   means two source symbols may end up pooled as "the same" feature. This is
   the deliberate trade-off documented above, and it is visible in the
   candidate's `mapping_confidences` field, not hidden.

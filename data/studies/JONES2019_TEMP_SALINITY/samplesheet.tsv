@@ -1,0 +1,25 @@
+sample_id	run_accession	sample_accession	sample_alias	condition	temperature	salinity	cohort	oyster_label	layout	deposited_group	tissue	isolation_source	library_layout	instrument_model	read_count
+oyster6_W_L	SRR8274872	SAMN10518380	oyster6_W_L	t30_s07	t30	s07	c2017	oyster6	SINGLE	WL	gill	Sister Lake, LA	SINGLE	Illumina HiSeq 3000	34012995
+oyster7_W_L	SRR8274873	SAMN10518381	oyster7_W_L	t30_s07	t30	s07	c2017	oyster7	SINGLE	WL	gill	Sister Lake, LA	SINGLE	Illumina HiSeq 3000	40142751
+oyster4_C_M	SRR8274874	SAMN10518378	oyster4_C_M	t20_s15	t20	s15	c2015	oyster4	PAIRED	CM	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	13840793
+oyster5_W_L	SRR8274875	SAMN10518379	oyster5_W_L	t30_s07	t30	s07	c2017	oyster5	SINGLE	WL	gill	Sister Lake, LA	SINGLE	Illumina HiSeq 3000	24016608
+oyster3_W_M	SRR8274876	SAMN10518376	oyster3_W_M	t30_s15	t30	s15	c2015	oyster3	PAIRED	WM	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	23772827
+oyster4_C_L	SRR8274877	SAMN10518377	oyster4_C_L	t20_s07	t20	s07	c2017	oyster4	SINGLE	CL	gill	Sister Lake, LA	SINGLE	Illumina HiSeq 3000	48602424
+oyster22_C_M	SRR8274878	SAMN10518374	oyster22_C_M	t20_s15	t20	s15	c2015	oyster22	PAIRED	CM	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	24038420
+oyster3_C_L	SRR8274879	SAMN10518375	oyster3_C_L	t20_s07	t20	s07	c2017	oyster3	SINGLE	CL	gill	Sister Lake, LA	SINGLE	Illumina HiSeq 3000	56022057
+oyster20_C_H	SRR8274880	SAMN10518372	oyster20_C_H	t20_s25	t20	s25	c2015	oyster20	PAIRED	CH	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	28129635
+oyster21_W_H	SRR8274881	SAMN10518373	oyster21_W_H	t30_s25	t30	s25	c2015	oyster21	PAIRED	WH	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	26131254
+oyster13_C_M	SRR8274882	SAMN10518368	oyster13_C_M	t20_s15	t20	s15	c2015	oyster13	PAIRED	CM	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	35256845
+oyster14_C_M	SRR8274883	SAMN10518369	oyster14_C_M	t20_s15	t20	s15	c2015	oyster14	PAIRED	CM	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	16119688
+oyster11_W_M	SRR8274884	SAMN10518366	oyster11_W_M	t30_s15	t30	s15	c2015	oyster11	PAIRED	WM	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	30373652
+oyster12_W_M	SRR8274885	SAMN10518367	oyster12_W_M	t30_s15	t30	s15	c2015	oyster12	PAIRED	WM	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	53031896
+oyster10_W_H	SRR8274886	SAMN10518364	oyster10_W_H	t30_s25	t30	s25	c2015	oyster10	PAIRED	WH	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	71104574
+oyster10_C_H	SRR8274887	SAMN10518365	oyster10_C_H	t20_s25	t20	s25	c2015	oyster10	PAIRED	CH	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	27511370
+oyster1_C_L	SRR8274888	SAMN10518362	oyster1_C_L	t20_s07	t20	s07	c2017	oyster1	SINGLE	CL	gill	Sister Lake, LA	SINGLE	Illumina HiSeq 3000	46523908
+oyster1_W_H	SRR8274889	SAMN10518363	oyster1_W_H	t30_s25	t30	s25	c2015	oyster1	PAIRED	WH	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	25361580
+oyster2_C_L	SRR8274890	SAMN10518370	oyster2_C_L	t20_s07	t20	s07	c2017	oyster2	SINGLE	CL	gill	Sister Lake, LA	SINGLE	Illumina HiSeq 3000	56783277
+oyster2_C_H	SRR8274891	SAMN10518371	oyster2_C_H	t20_s25	t20	s25	c2015	oyster2	PAIRED	CH	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	89082356
+oyster9_W_H	SRR8274892	SAMN10518385	oyster9_W_H	t30_s25	t30	s25	c2015	oyster9	PAIRED	WH	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	45529445
+oyster8_C_H	SRR8274893	SAMN10518384	oyster8_C_H	t20_s25	t20	s25	c2015	oyster8	PAIRED	CH	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	17685877
+oyster8_W_L	SRR8274894	SAMN10518383	oyster8_W_L	t30_s07	t30	s07	c2017	oyster8	SINGLE	WL	gill	Sister Lake, LA	SINGLE	Illumina HiSeq 3000	43182288
+oyster7_W_H	SRR8274895	SAMN10518382	oyster7_W_H	t30_s25	t30	s25	c2015	oyster7	PAIRED	WH	gill	Sister Lake, LA	PAIRED	Illumina HiSeq 3000	20656561

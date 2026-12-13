@@ -1,0 +1,2 @@
+study_id	comparison_id	n_samples	n_candidate_regions	n_significant_regions	dmr_mode	tile_size	min_coverage	qvalue_cutoff	meth_diff_cutoff	replicate_unit	n_replicate_units	overdispersion	test
+VENKATARAMAN2024_OA_WGBS	female_gonad_elevated_vs_control_cpg_methylkit	16	4091822	89	base	NA	10	0.01	50	NA	16	none	Chisq

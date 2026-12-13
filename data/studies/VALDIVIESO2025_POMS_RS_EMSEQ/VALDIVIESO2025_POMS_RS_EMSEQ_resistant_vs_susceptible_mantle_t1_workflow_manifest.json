@@ -1,0 +1,103 @@
+{
+  "workflow_name": "aree-methylation",
+  "workflow_version": "0.1.0-scaffold",
+  "study_id": "VALDIVIESO2025_POMS_RS_EMSEQ",
+  "comparison_id": "resistant_vs_susceptible_mantle_t1",
+  "mode": "raw_reanalysis",
+  "date_generated": "2026-11-28T14:40:50.033712043-08:00",
+  "generated_by": "automated:aree-methylation@0.1.0-scaffold",
+  "parameters": {
+    "mode": "raw_reanalysis",
+    "study_id": "VALDIVIESO2025_POMS_RS_EMSEQ",
+    "comparison_id": "resistant_vs_susceptible_mantle_t1",
+    "min_coverage": 1,
+    "qvalue_cutoff": 0.05,
+    "meth_diff_cutoff": 10.0,
+    "dmr_mode": "tile",
+    "tile_size": 1000,
+    "tile_step": 1000,
+    "dmr_engine": "limma",
+    "dmr_features": "genes",
+    "unit_min_coverage": 10,
+    "tile_min_cpgs": 10,
+    "replicate_unit": null,
+    "block_by": "population",
+    "design_sheet": "data/studies/VALDIVIESO2025_POMS_RS_EMSEQ/samplesheet.tsv",
+    "bismark_align_args": "--score_min L,0,-0.6",
+    "align_chunk_pairs": 20000000,
+    "extractor_args": "--ignore 2 --ignore_r2 20 --ignore_3prime 1 --ignore_3prime_r2 1",
+    "promoter_upstream_bp": 1500,
+    "genome_assembly": "GCF_963853765.1"
+  },
+  "input_checksums": {
+    "VALDIVIESO2025_POMS_RS_EMSEQ_resistant_vs_susceptible_mantle_t1_dmr_standardized.tsv": "sha256:b7e4f523f2120b9e1fe4f1e48c1f3edf7898756e2ec8e5067ecab414f8638c11",
+    "VALDIVIESO2025_POMS_RS_EMSEQ_resistant_vs_susceptible_mantle_t1_methylkit_qc.tsv": "sha256:4f55fa04095694f357329600bd97dd4c4410111adde013b3e9fa927a041fa5a6",
+    "VALDIVIESO2025_POMS_RS_EMSEQ_resistant_vs_susceptible_mantle_t1_annotation_qc.tsv": "sha256:1899f04123c5c9595d9f5293c431351b0e1093836d9209db0a859b2ba9d40d2c",
+    "VALDIVIESO2025_POMS_RS_EMSEQ_resistant_vs_susceptible_mantle_t1_standardize_qc.tsv": "sha256:4d75f43fe506680fc32a20472027120cd170ba7fd17f1e001140a0e080aa2460"
+  },
+  "software_versions": {
+    "ANNOTATE_REGIONS": {
+      "bioconductor-genomicranges": "1.62.1",
+      "bioconductor-rtracklayer": "1.70.1",
+      "r-base": "4.5.2"
+    },
+    "BISMARK_GENOME_PREPARATION": {
+      "bismark": "0.24.2"
+    },
+    "BISMARK_METHYLATION_EXTRACTOR": {
+      "bismark": "0.24.2"
+    },
+    "COVERAGE_FILTER": {
+      "awk": "awk: unrecognized option '--version"
+    },
+    "DMR_POOLED_TILES": {
+      "bioconductor-bsseq": "1.46.0",
+      "bioconductor-dss": "2.58.0",
+      "bioconductor-limma": "3.66.0",
+      "r-base": "4.5.2",
+      "r-data.table": "1.17.8"
+    },
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "MERGE_DEDUP_CHUNKS": {
+      "bismark": "0.24.2",
+      "samtools": "1.18"
+    },
+    "STANDARDIZE_OUTPUT": {
+      "python": "3.12.12"
+    },
+    "TRIM_ALIGN_CHUNK": {
+      "bismark": "0.24.2",
+      "cutadapt": "5.2",
+      "trim_galore": "0.6.10"
+    },
+    "EMIT_MANIFEST": {
+      "python": "3.12.12"
+    }
+  },
+  "software_versions_not_captured": {
+    "RENDER_REPORT": "renders this manifest, so it runs afterwards; its versions.yml is published to methylation/report/"
+  },
+  "container_engine": "apptainer",
+  "qc_metrics": {
+    "n_standardized_regions": 83589,
+    "n_hyper": 31499,
+    "n_hypo": 52090,
+    "mean_coverage": null,
+    "pct_regions_passing_coverage_filter": null
+  },
+  "warnings": [],
+  "output_schema": [
+    "region_id",
+    "chrom",
+    "start",
+    "end",
+    "gene_id",
+    "annotation_context",
+    "meth_diff_percent",
+    "qvalue",
+    "direction"
+  ],
+  "harmonize_command": "aree harmonize --study VALDIVIESO2025_POMS_RS_EMSEQ --input VALDIVIESO2025_POMS_RS_EMSEQ_resistant_vs_susceptible_mantle_t1_dmr_standardized.tsv"
+}

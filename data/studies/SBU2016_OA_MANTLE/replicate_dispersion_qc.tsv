@@ -1,0 +1,3 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+A	6	C22moA1a,C22moA1b,C22moA1c,C22moA2a,C22moA2b,C22moA2c	2358	0.02907	True
+E	6	C22moE1a,C22moE1b,C22moE1c,C22moE2a,C22moE2b,C22moE2c	2444	0.03376	True

@@ -14,7 +14,7 @@ every evidence record carries:
 - input file name(s) and checksum(s) — evidence records store this as
   `source_file`, a relative path plus a sha256 checksum
   (`schemas/evidence.schema.json` documents the convention
-  `'path#sha256:...'`; `src/common/sha256_file` computes it)
+  `'path#sha256:...'`; `sha256_file` in `src/common/__init__.py` computes it)
 - parameter set (explicit key/value, not "defaults")
 - workflow name and semantic version (`workflow_version` on every evidence
   record)

@@ -1,0 +1,3 @@
+comparison_id	sample_sheet
+female_gonad_elevated_vs_control	data/studies/VENKATARAMAN2024_OA_WGBS/methylkit_samplesheet.csv
+male_sperm_elevated_vs_control	data/studies/VENKATARAMAN2024_OA_WGBS/methylkit_samplesheet_male_sperm_elevated_vs_control.csv

@@ -1,0 +1,47 @@
+{
+  "study_id": "DONG2023_HEAT_HARDENING",
+  "bioproject": "PRJNA955399",
+  "date_generated": "2026-12-06",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA955399&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "group"
+  ],
+  "n_runs": 6,
+  "n_samples": 6,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "H": 3,
+    "W": 3
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 13746686141,
+  "fastq_sources": {
+    "fastq_ftp": 6,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/DONG2023_HEAT_HARDENING/samplesheet.tsv": "3b930497944643b52a54f153b3b762b96d6a3d9744f39cf6000a4f93b7fd8b97",
+    "data/studies/DONG2023_HEAT_HARDENING/fastq_manifest.tsv": "08f544e1e13c71f96ea1283ee7cd54eb7afa006d677b93ccdca6f46f90ce4662"
+  },
+  "run_labels": {
+    "field": "sample_alias",
+    "pattern": "(?P<group>[HW])(?P<replicate>[123])",
+    "labels": {
+      "SRR24174392": "W3",
+      "SRR24174393": "W2",
+      "SRR24174394": "W1",
+      "SRR24174395": "H3",
+      "SRR24174396": "H2",
+      "SRR24174397": "H1"
+    }
+  }
+}

@@ -51,7 +51,7 @@ INTERPRETATION_NOTE = (
 # Columns returned for an evidence record: identity, effect, context, and provenance.
 EVIDENCE_COLUMNS = [
     "evidence_id", "study_id", "comparison_id", "contrast_type", "simulated", "species",
-    "feature_id_original", "feature_id_standardized", "feature_type", "orthogroup_id",
+    "species_taxid", "feature_id_original", "feature_id_standardized", "feature_type", "orthogroup_id",
     "mapping_confidence", "molecular_direction", "effect_size", "effect_size_type",
     "standard_error", "ci_lower", "ci_upper", "p_value", "adjusted_p_value", "sample_size",
     "tissue", "life_stage", "stressor", "phenotype", "phenotype_direction",
@@ -60,7 +60,8 @@ EVIDENCE_COLUMNS = [
 ]
 
 CANDIDATE_COLUMNS = [
-    "feature_id_standardized", "feature_type", "phenotype", "simulated", "species_taxid",
+    "feature_id_standardized", "gene_symbol", "gene_description",
+    "feature_type", "phenotype", "simulated", "species_taxid",
     "tier", "evidence_class", "contrast_type", "is_predictive_baseline", "context_replication",
     "score", "k_studies",
     "n_supporting_layers", "direction_consistency", "pooled_effect", "i_squared",
@@ -115,6 +116,13 @@ def _attach(con: duckdb.DuckDBPyConnection, name: str, path: Path) -> None:
                     f"file_row_number AS _row FROM read_parquet({_sql_literal(path)}, file_row_number = true)")
         return
     frame = _read_tsv(path)
+    if name == "candidates" and "gene_symbol" not in frame.columns:
+        if {"feature_id_standardized", "feature_type"} <= set(frame.columns):
+            from query.site_export import _with_gene_names
+
+            frame = _with_gene_names(frame)
+        else:
+            frame = frame.assign(gene_symbol=None, gene_description=None)
     frame["_row"] = range(len(frame))
     con.register("_frame", frame)
     con.execute(f"CREATE TABLE {name} AS SELECT * FROM _frame")
@@ -177,10 +185,16 @@ class Sources:
     def _read(self, path: Path) -> pd.DataFrame:
         if not path.exists():
             return pd.DataFrame()
-        key = (str(path), path.stat().st_mtime_ns)
-        if key not in self._cache:
-            self._cache[key] = pd.read_parquet(path) if path.suffix == ".parquet" else _read_tsv(path)
-        return self._cache[key]
+        key = str(path)
+        mtime = path.stat().st_mtime_ns
+        with self._lock:
+            cached = self._cache.get(key)
+            if cached is not None and cached[0] == mtime:
+                return cached[1]
+        frame = pd.read_parquet(path) if path.suffix == ".parquet" else _read_tsv(path)
+        with self._lock:
+            self._cache[key] = (mtime, frame)
+        return frame
 
     def evidence(self) -> pd.DataFrame:
         """The whole evidence table as a DataFrame (for export; queries use `db`)."""
@@ -276,6 +290,41 @@ def _number(column: str) -> str:
     return f"TRY_CAST({column} AS DOUBLE)"
 
 
+def _species_filter_terms(value: str) -> tuple[set[int], set[str]]:
+    """Return (matching ncbi_taxids, lowercased scientific names and synonyms) for a species query."""
+    needle = value.strip().casefold()
+    if not needle:
+        return set(), set()
+    resolved = resolve_species(value)
+    terms = [load_vocab("species")[resolved.term_id]] if resolved is not None else [
+        term for term in load_vocab("species").values()
+        if any(
+            needle in str(candidate).casefold()
+            for candidate in (
+                term.get("scientific_name"),
+                term.get("label"),
+                term.get("id"),
+                *(term.get("accepted_synonyms") or []),
+            )
+            if candidate
+        )
+    ]
+    taxids: set[int] = set()
+    names: set[str] = set()
+    for term in terms:
+        if term.get("ncbi_taxid") is not None:
+            taxids.add(int(term["ncbi_taxid"]))
+        for name in (term.get("scientific_name"), *(term.get("accepted_synonyms") or [])):
+            if name:
+                names.add(str(name).strip().casefold())
+    return taxids, names
+
+
+def _canonical_species_name(name: str) -> str:
+    resolved = resolve_species(name)
+    return resolved.scientific_name if resolved is not None else name
+
+
 class _Table:
     """One queryable table: its columns, and a WHERE clause built up with bound parameters."""
 
@@ -305,10 +354,36 @@ class _Table:
     def contains(self, column: str, value) -> _Table:
         return self.where(f"contains({_text(column)}, lower(?))", str(value))
 
+    def species_matches(self, value: str) -> _Table:
+        """Match species by substring, canonical accepted name, or synonym/taxid."""
+        raw = value.strip()
+        clauses: list[str] = []
+        params: list = []
+        if "species" in self.columns:
+            clauses.append(f"contains({_text('species')}, lower(?))")
+            params.append(raw)
+        if "species_accepted" in self.columns:
+            clauses.append(f"contains({_text('species_accepted')}, lower(?))")
+            params.append(raw)
+        taxids, names = _species_filter_terms(raw)
+        if taxids and "species_taxid" in self.columns:
+            placeholders = ", ".join("?" for _ in taxids)
+            clauses.append(f"TRY_CAST(species_taxid AS BIGINT) IN ({placeholders})")
+            params.extend(sorted(taxids))
+        if names and "species" in self.columns:
+            placeholders = ", ".join("?" for _ in names)
+            clauses.append(f"{_text('species')} IN ({placeholders})")
+            params.extend(sorted(names))
+        if not clauses:
+            return self.where("FALSE")
+        return self.where("(" + " OR ".join(clauses) + ")", *params)
+
     def feature(self, value: str, exact: bool) -> _Table:
         """Match a standardized or original identifier, or an orthogroup."""
         cols = [c for c in ("feature_id_standardized", "feature_id_original", "orthogroup_id")
                 if c in self.columns]
+        if not cols:
+            return self.where("FALSE")
         test = "{} = lower(?)" if exact else "contains({}, lower(?))"
         return self.where("(" + " OR ".join(test.format(_text(c)) for c in cols) + ")",
                           *[value] * len(cols))
@@ -538,7 +613,7 @@ def get_evidence(feature: str | None = None, study_id: str | None = None,
         if value:
             evidence.equals(column, value)
     if species:
-        evidence.contains("species", species)
+        evidence.species_matches(species)
     if max_adjusted_p is not None:
         evidence.where(f"{_number('adjusted_p_value')} <= ?", float(max_adjusted_p))
     evidence.real_only(include_simulated)
@@ -587,7 +662,7 @@ def find_replicated_features(phenotype: str | None = None, stressor: str | None 
         if value:
             evidence.equals(column, value)
     if species:
-        evidence.contains("species", species)
+        evidence.species_matches(species)
     evidence.where(f"{_number('adjusted_p_value')} <= ?", float(max_adjusted_p))
     evidence.where("feature_id_standardized IS NOT NULL")
     evidence.real_only(include_simulated)
@@ -688,7 +763,16 @@ def list_candidates(phenotype: str | None = None, tier: str | None = None,
         if value:
             candidates.equals(column, value)
     if feature:
-        candidates.contains("feature_id_standardized", feature.strip())
+        needle = feature.strip()
+        cols = [c for c in ("feature_id_standardized", "gene_symbol", "gene_description")
+                if c in candidates.columns]
+        if not cols:
+            candidates.where("FALSE")
+        else:
+            candidates.where(
+                "(" + " OR ".join(f"contains({_text(c)}, lower(?))" for c in cols) + ")",
+                *[needle] * len(cols),
+            )
     if species_taxid is not None:
         candidates.where(f"{_number('species_taxid')} = ?", int(species_taxid))
     candidates.real_only(include_simulated)
@@ -792,11 +876,11 @@ def list_vocabulary(name: str) -> dict:
     return {"vocabulary": stem, "n_terms": len(terms), "terms": terms}
 
 
-def overview(sources: Sources = DEFAULT_SOURCES) -> dict:
+def overview(sources: Sources = DEFAULT_SOURCES, include_simulated: bool = True) -> dict:
     """Counts of what AREE currently holds, split real vs simulated."""
-    studies = study_table(sources)
-    evidence = _Table(sources, "evidence")
-    candidates = _Table(sources, "candidates")
+    studies = _filter_simulated(study_table(sources), include_simulated)
+    evidence = _Table(sources, "evidence").real_only(include_simulated)
+    candidates = _Table(sources, "candidates").real_only(include_simulated)
 
     if studies.empty:
         study_split = {"real": 0, "simulated": 0}
@@ -804,18 +888,20 @@ def overview(sources: Sources = DEFAULT_SOURCES) -> dict:
         sim = _as_bool_series(studies["simulated"])
         study_split = {"real": int((~sim).sum()), "simulated": int(sim.sum())}
 
+    evidence_split = evidence.split()
+    candidates_split = candidates.split()
     out = {
         "studies": study_split,
-        "evidence_records": evidence.split(),
-        "candidates": candidates.split(),
+        "evidence_records": evidence_split,
+        "candidates": candidates_split,
         "artifacts": artifacts(sources),
         "note": INTERPRETATION_NOTE,
     }
-    if evidence.n_rows:
+    if evidence_split["real"] + evidence_split["simulated"]:
         out["phenotypes_with_evidence"] = evidence.distinct("phenotype")
         out["stressors_with_evidence"] = evidence.distinct("stressor")
         out["feature_types"] = evidence.distinct("feature_type")
-        out["species_with_evidence"] = evidence.distinct("species")
-    if candidates.n_rows and "tier" in candidates.columns:
+        out["species_with_evidence"] = sorted({_canonical_species_name(s) for s in evidence.distinct("species")})
+    if (candidates_split["real"] + candidates_split["simulated"]) and "tier" in candidates.columns:
         out["candidate_tiers"] = candidates.count_by("tier")
     return out

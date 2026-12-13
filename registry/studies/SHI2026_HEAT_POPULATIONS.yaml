@@ -1,0 +1,219 @@
+# FIFTH REAL MANILA CLAM STUDY and the first Manila clam population contrast
+# with a measured tolerance difference, claimed 2026-12-03 on Pori from the
+# WP5 backlog (docs/candidate_studies_mussels_clams.md, "Update 2026-11-27:
+# new projects for single-workstation runs").
+#
+# PUBLICATION: Shi W, Fan X, Li D, et al. (2026). BMC Genomics 27,
+# https://doi.org/10.1186/s12864-026-12617-x (PMID 41673561, PMC12997834),
+# which names PRJNA1190343 in its methods. Read in full on 2026-12-03.
+#   Clams from Lianjiang, Fujian (26.2 N, "southern") and Laizhou, Shandong
+#   (37.2 N, "northern"), shell length ~33-34 mm, acclimated 7 days at 24 C
+#   in Dalian, then 33 C for 24 h. Survival at 33 C (separate clams, 30 per
+#   group, triplicate): southern 84.4 +/- 1.6% vs northern 71.1 +/- 1.3% at
+#   96 h, and higher in the south at 30 and 33 C after 24 h. Each RNA-seq
+#   library is the pooled gills of 5 clams from one tank; 3 tanks per
+#   population. The authors report 1,022 DEGs (HISAT2 + StringTie + DESeq2,
+#   |FC| >= 1.5, padj <= 0.05; 383 up in the south). No 24 C libraries were
+#   sequenced (24 C appears only in qPCR), so there is no exposure contrast.
+#
+# DESIGN AS DEPOSITED (ENA run report and BioSamples, checked 2026-12-03).
+# 6 BioSamples, aliases Southern_1-3 and Northern_1-3, one paired-end run
+# each (2 x 150, 23.0-34.1 M read pairs). geo_loc_name agrees with the paper
+# (Lianjiang, Fujian / LaiZhou, Shandong); tissue gill; collection_date
+# 2020-12; age "2years"; isolate "Cultured clam1-6"; isolation_source
+# "Dalian" (where the experiment ran).
+#
+# DISCREPANCIES BETWEEN PAPER AND DEPOSIT, recorded, not resolved:
+#   (a) The paper says NovaSeq 6000 in its methods and HiSeq 2500 in its
+#       results; the deposit says HiSeq 2500.
+#   (b) Paper Table 4 raw reads equal 2 x the deposited read pairs exactly for
+#       Southern_2 and Southern_3, but not for Southern_1 (45.74 M vs 45.94 M)
+#       or the three northern libraries (45.8-47.6 M vs 50.8-68.1 M deposited).
+#   (c) The paper calls the populations wild; the BioSamples say "Cultured
+#       clam".
+#
+# NOT A DUPLICATE OF NORTHSOUTH2024_TEMP_GILL (PRJNA738278), the same
+# university's earlier north/south gill heat deposit: different populations
+# (Jinshitan/Guangxi, wild, 2019-01 there), different read counts, and the
+# first 200,000 reads of three runs here share no more exact sequences with
+# four 28 C runs there than unrelated libraries share with each other
+# (checked 2026-12-03).
+#
+# ONE COMPARISON, PRESPECIFIED 2026-12-03, BEFORE ANY DATA WERE DOWNLOADED.
+#   southern_vs_northern_33c_gill (3 vs 3 tanks), DESeq2 ~condition,
+#   meta_analysis_primary within phenotype_difference_under_exposure. The
+#   more tolerant southern population is the treatment arm, so positive
+#   log2FC means higher in the more tolerant clams. Population is also
+#   every other difference between the two sources (site, history,
+#   husbandry, genetics): one population per arm.
+#
+# RESULTS (reanalysed on Pori 2026-12-04, DESeq2 ~condition, 3 vs 3 tanks):
+#   southern_vs_northern_33c_gill: 2,030 genes at padj < 0.05 of 31,363
+#   with an adjusted p-value (915 higher in the southern clams, 1,115
+#   lower; 254 with |log2FC| > 5). Every one of them also passes the
+#   authors' |FC| >= 1.5 cutoff, so the cutoff does not explain the gap to
+#   their 1,022 DEGs; their HISAT2 + StringTie pipeline and annotation
+#   differ from this Salmon + RefSeq run. Higher in the south: C1q-related
+#   factors, two perlucin-like lectins (off or nearly off in every northern
+#   pool), calmodulin, maleylacetoacetate isomerase and phosphoserine
+#   aminotransferase. Lower in the south: a notch homolog, procathepsin L,
+#   chitin synthase, autophagy-related protein 11 and serum amyloid A-5
+#   (on in all three northern pools, zero in all three southern). 96
+#   significant genes are zero in every library of one arm, a pattern
+#   expected from presence/absence variation between populations; treat
+#   these as population markers, not as regulated expression. No coherent
+#   heat-shock signal separates the populations at 33 C: 13 Hsp70-12 and
+#   IAP genes are significant, 4 higher and 9 lower in the south.
+#   SOUTHERN_3 OUTLIER (checked after quantification, design unchanged):
+#   PC1 (36% of variance) separates Southern_3 (SRR31486801) from the other
+#   five libraries; PC2 (28%) separates populations. Southern_3 carries
+#   high DNA-repair/replication transcripts (RAD51, uracil-DNA glycosylase),
+#   dual oxidases and several genes off in every other library, and lacks
+#   genes on in all others; its mapping (72.6%) and mitochondrial share
+#   (3.8%) are normal. Replicate dispersion is 0.032 for Northern and 0.094
+#   for Southern (0.020 without Southern_3). As a sensitivity check only,
+#   DESeq2 on 3 vs 2 without Southern_3 gives 2,802 genes and keeps 1,590 of
+#   the 2,030, every one with the same sign. The committed results are the
+#   prespecified 3 vs 3 run.
+#   SPECIES CHECK: Salmon maps 64-73% of reads to the R. philippinarum
+#   RefSeq transcriptome; 3.5-4.9% of reads are mitochondrial and match
+#   R. philippinarum (NC_031332.1), not R. variegatus (NC_065674.1), by
+#   specific 25-mers (6,905-9,772 vs 0-2).
+#   CROSS-STUDY: NORTHSOUTH2024_TEMP_GILL registers only exposure contrasts
+#   (28 vs 12 C), not a population contrast, so no like-for-like comparison
+#   exists in the registry; log2FC r with its heat contrast is -0.05.
+# ---------------------------------------------------------------------------
+
+study_id: SHI2026_HEAT_POPULATIONS
+simulated: false
+
+accessions:
+  doi: "10.1186/s12864-026-12617-x"
+  bioproject: "PRJNA1190343"
+  geo: null
+  sra: "SRR31486798-SRR31486803 (6 RNA-seq runs, one per tank pool)"
+  ena: "PRJNA1190343"
+  proteomexchange: null
+  other: "BioSamples SAMN45032504-SAMN45032509; PMID 41673561; PMC12997834"
+
+citation: "Shi W, Fan X, Li D, Chen J, Tan Y, Yu X, Tian Y, Liu Y, Fang L, Huo Z, Yan X (2026). Energy metabolism and the transcriptome provide new insights into the response mechanism of Manila clam (Rudiatapes philippinarum) between Southern and Northern China populations under high-temperature stress. BMC Genomics 27. https://doi.org/10.1186/s12864-026-12617-x"
+
+species: "Ruditapes philippinarum"
+strain_or_population: "Two populations: Lianjiang, Fujian (26.2 N; 'southern', more heat tolerant) and Laizhou, Shandong (37.2 N; 'northern'). Wild per the paper, 'Cultured clam' per the BioSamples; age 2 years (deposit); shell length 33.5 and 33.9 mm (paper)."
+
+genome_assembly: "ASM2657151v2"
+annotation_version: "GCF_026571515.1-RS_2023_10"
+
+assay_type: ["rnaseq"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina HiSeq 2500 per the deposit (the paper also says NovaSeq 6000), paired-end 2 x 150; 22.2 GB FASTQ reported by ENA for the 6 runs, 23.0-34.1 M read pairs per run."
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 6 libraries are public in ENA/SRA under PRJNA1190343. The paper gives no gene-level results table. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
+
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
+
+comparisons:
+  - comparison_id: "southern_vs_northern_33c_gill"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "Southern (Lianjiang) vs northern (Laizhou) population, both after 33 C for 24 h following 7 days at 24 C (Shi et al. 2026, 'Biological material'). BioProject: 'Transcriptome of gills from Ruditapes philippinarum under high temperature stress'."
+    stressor_standardized: "temperature"
+    exposure_intensity: "33 C (acclimation 24 C, so +9 C)"
+    exposure_duration: "24 h"
+    exposure_timing: "Sampled at the end of 24 h at 33 C"
+    control_condition: "Northern (Laizhou, Shandong) clams after 24 h at 33 C: 3 tanks, each library the pooled gills of 5 clams."
+    treatment_condition: "Southern (Lianjiang, Fujian) clams after 24 h at 33 C: 3 tanks, each library the pooled gills of 5 clams."
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "increase"
+    phenotype_unit: "percent survival at 33 C, 96 h: southern 84.4 +/- 1.6% vs northern 71.1 +/- 1.3% (paper Fig. 2B; measured on other clams of the same populations, not the sequenced ones)"
+    resilience_classification: "resilience"
+    contrast_type: "phenotype_difference_under_exposure"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: "data/studies/SHI2026_HEAT_POPULATIONS/SHI2026_HEAT_POPULATIONS_southern_vs_northern_33c_gill_dge_standardized.tsv"
+    meta_analysis_primary: true
+
+quality_flags:
+  - raw_data_available
+  - low_replication
+  - single_timepoint
+
+limitations: >
+  (1) One population per arm. The southern and northern clams differ in
+  site, history and probably husbandry as well as genetics, so genes that
+  differ are associated with the population, not shown to cause its higher
+  survival.
+  (2) No unheated libraries. Both arms were sequenced only after 33 C, so
+  baseline population differences cannot be separated from differences in
+  the heat response.
+  (3) Pooled libraries. Each library pools 5 clams' gills from one tank,
+  so n = 3 tanks per population and variation between individual clams is
+  averaged out.
+  (4) Tolerance was measured on other clams of the same populations, not on
+  the sequenced ones.
+  (5) The paper and deposit disagree on the sequencer, on four of six read
+  counts and on wild versus cultured origin (see header).
+  (6) One southern library (Southern_3) is an outlier that dominates PC1
+  and triples the southern replicate dispersion; 1,590 of the 2,030
+  significant genes remain without it, all in the same direction (see
+  RESULTS).
+  (7) 96 significant genes are zero in every library of one population,
+  consistent with presence/absence variation; these mark the populations
+  rather than regulated expression.
+  (8) The reanalysis finds 2,030 genes against the authors' 1,022 with the
+  same cutoffs; the pipelines and annotations differ and the authors' gene
+  list is not deposited, so the two sets cannot be compared gene by gene.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-12-03"
+  curation_notes: >
+    Claimed on Pori with `aree start-study --accession PRJNA1190343 --study-id
+    SHI2026_HEAT_POPULATIONS` (draft PR #152). Sample sheet and FASTQ
+    manifest generated with `aree fetch-samplesheet --bioproject PRJNA1190343
+    --study SHI2026_HEAT_POPULATIONS --label-field sample_alias
+    --label-pattern '^(?P<population>Southern|Northern)_(?P<rep>[123])$'
+    --condition-attribute population --attribute tissue --attribute
+    collection_date --attribute isolate --attribute geo_loc_name --attribute
+    age --library-strategy RNA-Seq`.
+    LABEL CHECK: for all 6 runs the alias population agrees with
+    geo_loc_name (Southern = Lianjiang, Fujian; Northern = LaiZhou,
+    Shandong) and with the paper's Table 4 sample IDs. 6 distinct
+    BioSamples, 3 per population. Run scripts/check_replicate_dispersion.py
+    after quantification to rule out duplicated libraries; pooled libraries
+    are expected to sit at the low end of real-replicate dispersion.
+    MAPPING: tissue gill; life_stage adult (2 years, ~34 mm); phenotype
+    thermal_tolerance with the more tolerant southern population as the
+    treatment arm, as in LSU2024_HYPOX_POP; resilience because survival at
+    33 C was measured and differs between the populations.
+    PRIMARY COMPARISON prespecified on 2026-12-03 before any data were
+    downloaded (see header).
+    STORAGE (Pori): raw FASTQ, Nextflow work and stage are on
+    /Volumes/ST5/aree. The GCF_026571515.1 reference bundle and Salmon index
+    there are reused.
+    DOWNLOAD: all 6 paired-end runs fetched from NCBI SRA with fastq-dump
+    3.4.1 in two streams, 19:34 on 2026-12-03 to 00:56 on 2026-12-04, each
+    on the first attempt; read counts per mate match the SRA run report and
+    SHA-256s are in fastq_ncbi_provenance.tsv (mates 1 and 2).
+    REANALYSIS: workflows/rnaseq with config/SHI2026_HEAT_POPULATIONS.config,
+    paired-end full-length path (Salmon with GCF_026571515.1 transcriptome,
+    library type IU, tximport length offsets), DESeq2 ~condition, 6
+    libraries and residual df 4, no warnings; finished 01:45 on 2026-12-04.
+    QC: replicate dispersion passes (median 0.032 Northern, 0.094 Southern
+    over 5,726-5,786 genes; replicate_dispersion_qc.tsv); the southern value
+    reflects the Southern_3 outlier, not duplicated libraries. Salmon
+    mapping 64-73%, mitochondrial share 3.5-4.9%, species confirmed by
+    mitochondrial k-mers (library_composition_qc.tsv). Outlier and
+    sensitivity check recorded in RESULTS and limitation 6. qc_status
+    passed_with_warnings.
+    HARMONIZED: results_file set; `aree harmonize --study
+    SHI2026_HEAT_POPULATIONS` on 2026-12-04.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1190343"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1190343"
+    - "https://doi.org/10.1186/s12864-026-12617-x"

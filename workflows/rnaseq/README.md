@@ -5,23 +5,23 @@ trimming, pseudoalignment/quantification, sample QC, differential
 expression, effect-size calculation, and a standardized, enrichment-ready
 result table plus a human-readable report.
 
-**Status: executed end to end against real public FASTQ.** On 2026-08-28 this
-workflow ran the full `raw_reanalysis` path — FASTQC → fastp → Salmon index →
-Salmon quant → MultiQC → DESeq2 → standardize → manifest → report, 38 processes
-green — on 11 libraries from BioProject PRJNA1329250 (`CALLA2026_OSHV`), and
-produced 22,301 genes with real `lfcSE`. `processed_results_harmonization` mode
-also runs end to end.
+**Status: executed at full depth against real public FASTQ and harmonized across
+multiple species.** Both `raw_reanalysis` (FastQC → fastp → Salmon index/quant →
+MultiQC → DESeq2 → standardize → optional viral read QC → manifest → report) and
+`processed_results_harmonization` run end to end. Real full-depth runs have been
+completed and harmonized across Pacific oyster, eastern oyster, Manila clam,
+hard clam, and Mediterranean mussel (see `registry/studies/` and the
+[progress dashboard](../../docs/index.qmd)); CI also exercises processed mode
+and stubbed paired-end, single-end, and 3′ Tag-seq raw DAGs on Nextflow 26.04.
 
-Two important qualifications:
+Qualification:
 
-* the run used **subsampled reads** (first 1M pairs per library) and covered one
-  of six comparisons, so it validates the pipeline, not the biology, and its
-  output has not been harmonized into the evidence table;
-* it ran **natively** via `-profile local` with Homebrew-installed tools. **No
-  container has ever been pulled**, so every image tag below remains unverified.
+* real runs so far executed **natively** via `-profile local` (with
+  `workstation` where applicable). The declared Docker/Apptainer container
+  tags remain unverified against this workflow.
 
-Getting there required fixing sixteen defects, several of which prevented this
-workflow from compiling at all on Nextflow 26.04. They are catalogued in
+The first pilot run (2026-08-28, subsampled 1M pairs on `CALLA2026_OSHV`) and
+the sixteen defects fixed to get compiling on Nextflow 26.04 are catalogued in
 `../../docs/first_raw_reanalysis.md`.
 
 ## Two modes

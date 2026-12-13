@@ -20,9 +20,9 @@ Any contribution that weakens these guarantees will be asked to change.
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
-pip install -e ".[dev,app]"
+pip install -e ".[dev,app,intake,site,mcp]"
 pytest -q
-ruff check src tests
+ruff check src tests scripts app modules/shared
 ```
 
 ## Contributing a curated dataset
@@ -63,7 +63,7 @@ classify a study's phenotype relevance correctly.
 1. Open an issue describing the change first for anything non-trivial.
 2. Add or update tests under `tests/` — new logic without a test will not be
    merged. The suite must stay green (`pytest -q`) and lint-clean
-   (`ruff check src tests`).
+   (`ruff check src tests scripts app modules/shared`).
 3. Keep the scoring formula transparent: any change to candidate scoring must
    go through the named, documented components in
    `src/prioritize/scoring.py` — no opaque or per-candidate special-casing.

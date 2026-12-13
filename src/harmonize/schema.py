@@ -7,8 +7,9 @@ stable and makes it obvious in code review when the two definitions diverge.
 from __future__ import annotations
 
 import re
+from pathlib import Path
 
-from common import resolve_species, sha256_file
+from common import REPO_ROOT, resolve_species, sha256_file
 
 from .identifiers import active_crosswalk_path, crosswalk_annotation_release
 
@@ -56,7 +57,14 @@ def compute_quality_flags(study: dict, comparison: dict, mapping_confidence: str
 
 
 def source_file_ref(path) -> str:
-    return f"{path}#sha256:{sha256_file(path)}"
+    p = Path(path)
+    try:
+        resolved = p.resolve()
+        repo_root = REPO_ROOT.resolve()
+        display = resolved.relative_to(repo_root).as_posix() if resolved.is_relative_to(repo_root) else str(path)
+    except OSError:
+        display = str(path)
+    return f"{display}#sha256:{sha256_file(path)}"
 
 
 def molecular_direction_from_effect(effect_size: float | None, up_label="up", down_label="down") -> str:

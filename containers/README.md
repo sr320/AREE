@@ -26,26 +26,28 @@ not asserting that we built/tested it here.
 
 ### RNA-seq (`workflows/rnaseq/`, `modules/rnaseq/`)
 
-| Step | Image (illustrative tag) |
+| Step | Image |
 |---|---|
 | FastQC | `quay.io/biocontainers/fastqc:0.12.1--hdfd78af_0` |
 | fastp | `quay.io/biocontainers/fastp:0.23.4--h5f740d0_0` |
-| Salmon (pseudoalignment + quant) | `combinelab/salmon:1.10.3` |
-| STAR (alternative alignment) | `quay.io/biocontainers/star:2.7.11b--h43eeafb_0` |
+| Salmon (pseudoalignment, quant, viral read QC) | `combinelab/salmon:1.10.3` |
 | Sample QC / MultiQC | `quay.io/biocontainers/multiqc:1.21--pyhdfd78af_0` |
 | DESeq2 differential expression | `bioconductor/bioconductor_docker:RELEASE_3_18` |
+| Standardize / manifest / viral summary (Python) | `python:3.11-slim` |
 | Report render (Quarto) | `ghcr.io/quarto-dev/quarto:1.5.57` |
 
 ### Methylation / WGBS / EM-seq (`workflows/methylation/`, `modules/methylation/`)
 
-| Step | Image (illustrative tag) |
+| Step | Image |
 |---|---|
 | FastQC | `quay.io/biocontainers/fastqc:0.12.1--hdfd78af_0` |
 | Trim Galore | `quay.io/biocontainers/trim-galore:0.6.10--hdfd78af_0` |
-| Bismark (genome prep + align + dedup) | `quay.io/biocontainers/bismark:0.24.2--hdfd78af_0` |
-| Bismark methylation extractor | `quay.io/biocontainers/bismark:0.24.2--hdfd78af_0` |
-| methylKit DML/DMR + annotation (R/Bioconductor) | `bioconductor/bioconductor_docker:RELEASE_3_18` |
-| Report render (Quarto) | `ghcr.io/quarto-dev/quarto:1.5.57` |
+| Bismark (genome prep, align, dedup, extractor, coverage filter, chunk merge) | `quay.io/biocontainers/bismark:0.24.2--hdfd78af_0` |
+| Chunked trim + align (`TRIM_ALIGN_CHUNK`) | pinned conda env (Bismark 0.24.2, Trim Galore 0.6.10, samtools 1.18) |
+| methylKit DML/DMR + region annotation | `quay.io/biocontainers/bioconductor-methylkit:1.36.0--r45ha27e39d_0` |
+| Pooled-tiles DMR (`limma` / `DSS`) | `quay.io/biocontainers/bioconductor-dss:2.58.0--r45h01b2380_0` |
+| Standardize / manifest (Python) | `quay.io/biocontainers/python:3.12.12` |
+| Report render (Quarto/R) | `rocker/verse:4.5.2` |
 
 ### Proteomics (`workflows/proteomics/`, `modules/proteomics/`)
 
@@ -77,14 +79,16 @@ exact `requirements.txt` lock — tracked as future work, not implemented here.
 Every `nextflow.config` in `workflows/*/` includes an `apptainer` profile that
 reuses the same image references (Apptainer can pull Docker Hub / `quay.io`
 images directly via the `docker://` URI scheme), for HPC environments where
-Docker is unavailable. This has not been tested against a real Apptainer
-installation in this build.
+Docker is unavailable. On Klone (UW Hyak), `-profile apptainer,klone` has been
+exercised for the methylation workflow (`docs/running_on_klone.md`); the
+RNA-seq, proteomics, and metabolomics container images remain unverified.
 
-## What is real vs. aspirational here
+## What is real vs. unverified here
 
-- Real: the process-level `container` directives are syntactically valid
-  Nextflow and reference images that exist upstream (tags may need bumping to
-  whatever is current when actually run).
-- Aspirational: nobody has pulled, run, or verified compatibility of these
-  images against the exact process command lines in this repository. Version
-  pins should be re-verified before first real execution.
+- Real: `containers/chat/Dockerfile` is built and health-checked in CI and
+  deployed to Cloud Run; the methylation workflow's Apptainer containers have
+  been exercised on Klone; all process-level `container` directives are
+  syntactically valid Nextflow.
+- Unverified: the RNA-seq, proteomics, and metabolomics workflow container
+  images have not yet been pulled or verified in CI or on real runs (which
+  currently execute natively via `-profile local`).

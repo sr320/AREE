@@ -1,0 +1,7 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+DG_0	3	DG_0_1,DG_0_2,DG_0_3	6323	0.13518	True
+DG_12	3	DG_12_1,DG_12_2,DG_12_3	7495	0.19345	True
+DG_24	3	DG_24_1,DG_24_2,DG_24_3	7208	0.07564	True
+M_0	3	M_0_1,M_0_2,M_0_3	6793	0.03508	True
+M_12	3	M_12_1,M_12_2,M_12_3	6617	0.05333	True
+M_24	3	M_24_1,M_24_2,M_24_3	6285	0.02809	True

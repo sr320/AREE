@@ -1,0 +1,321 @@
+# Eastern oyster (Crassostrea virginica) mantle 7 days after injection with
+# Perkinsus marinus (Dermo) at four doses, in four full-sib families that
+# differ in Dermo tolerance: ABC/VIMS 2017 families 84 and 89 (tolerant) and
+# 90 and 120 (sensitive). Proestou et al. 2023, Frontiers in Genetics
+# 14:1054558 (USDA ARS NCWMAC, Kingston RI). BioProject PRJNA894694, public
+# 2023-02-27. Listed in docs/candidate_studies.md (eastern oyster section) as
+# the Dermo tolerance study for a cluster.
+#
+# DESIGN, all from the deposit. Each BioSample's title gives dose and family
+# ("Dose 1x10^6: biological replicate for family 120"); its attributes give
+# breed (ABC_VIMS_Family_2017084/089/090/120), Treatment (Control, Dose
+# 1x10^6/7/8), tissue (mantle) and collection_date (2018-06-20). design.tsv
+# cross-checks title against attributes and against the alias prefix (A =
+# family 84, B = 89, C = 90, I = 120). 4 families x 4 doses, 3 controls and
+# 4 (one cell 5) dosed oysters per family, one library per oyster (61
+# BioSamples, 61 runs), 1-year-old seed oysters, sampled at day 7.
+#
+# TOLERANCE LABEL. Not in the deposit; from the paper (Results 3.1, read from
+# the PMC full text 2026-12-05): end-of-experiment survival exceeded 0.70 in
+# families 84 and 89 with no dose effect, and was lower at 10^8 in families
+# 90 (0.33) and 120 (0.58), whose 10^8 oysters were 3.5-7.6 times more likely
+# to die than at lower doses; day-7 parasite loads at 10^8 were similar
+# across families (5.18-5.97 log spores per g). The authors therefore class
+# 84 and 89 as tolerant and 90 and 120 as sensitive. Similar loads with
+# different survival is tolerance in the strict sense; AREE has no tolerance
+# term separate from resistance, so the family contrasts use
+# disease_resistance and record the distinction in the limitations.
+#
+# CONTROLS ARE NOT PARASITE-FREE. Oysters arrived with light to very light
+# natural (field) infections; 0-dose animals are field-infected only, and
+# family 90 controls gained two orders of magnitude in load over the
+# experiment. "Control" here means not injected.
+#
+# RUN AND QC (Klone, 2026-12-06). Fetch job 43882310 (122 FASTQ, 317 GB, every
+# file MD5-checked against ENA) and run job 43882311: Salmon against
+# GCF_053477285.1 on all 61 libraries, then DESeq2 per comparison (exposure
+# responses ~ family + condition). Mapping 56.7-84.9% (median 79.6%); rRNA
+# 0.3-9.0% of quantified reads (poly-A libraries, so no gene exclusion);
+# every one of the 16 family x dose groups passes the replicate-dispersion
+# check (median 0.030-0.181); no library is a PCA outlier (|z| > 3 on PCs
+# 1-3, none correlated with depth or mapping rate). PC1 (35%) separates
+# family 90 from the others and controls from injected oysters. No library
+# excluded.
+#
+# RESULT (padj < 0.05, genes): tolerant vs sensitive 1,421 at 10^8 and 1,087
+# among controls (338 shared, all same sign); 91-93% have both tolerant
+# families above (or below) both sensitive families; about 8% are
+# presence/absence-like (one family at < 0.5 CPM in every oyster). Exposure
+# responses are large: 9,213 genes in the sensitive and 7,602 in the
+# tolerant families, 5,568 shared (5,565 same sign). Paper reproduction:
+# family 84 vs 90 gives 3,156 genes (paper 1,820 transcripts) and 89 vs 90
+# gives 2,474 (paper 2,446); as in the paper, most hits have |log2FC| > 1
+# (92%, 97%) and more are up than down in the tolerant family.
+
+study_id: PROESTOU2023_DERMO_TOLERANCE
+simulated: false
+
+accessions:
+  doi: "10.3389/fgene.2023.1054558"
+  bioproject: "PRJNA894694"
+  geo: null
+  sra: "SRR22059127-SRR22059187 (61 runs)"
+  ena: "PRJNA894694"
+  proteomexchange: null
+  other: "PMID 36741318; PMC9892467. 61 BioSamples (design in sample title and attributes)."
+
+citation: "Proestou DA, Sullivan ME, Lundgren KM, Ben-Horin T, Witkop EM, Hart KM (2023). Understanding Crassostrea virginica tolerance of Perkinsus marinus through global gene expression analysis. Frontiers in Genetics 14:1054558. https://doi.org/10.3389/fgene.2023.1054558"
+
+species: "Crassostrea virginica"
+strain_or_population: "Four pedigreed full-sib families (single-pair spawns) from the ABC/VIMS eastern oyster breeding program, 2017 year class: 2017084 and 2017089 (Dermo tolerant) and 2017090 and 2017120 (sensitive), per the paper; 1-year-old seed oysters (20-64 mm shell height), chosen from twelve challenged families to span the phenotypic range. Not the 2014 families of PROESTOU2020_DERMO_FAM."
+
+# As for the other C. virginica studies, AREE uses its current reference. The
+# authors mapped with CLC Genomics Workbench to a haplotig-masked
+# C_virginica-3.0 (GCA_002022765.4).
+genome_assembly: "GCF_053477285.1"
+annotation_version: "GCF_053477285.1-RS_2025_12"
+
+assay_type: ["rnaseq"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina HiSeq X Ten, 150 bp paired-end, TruSeq Stranded mRNA (poly(A) selected), sequenced by Admera Health on eight lanes with replicates spread across pools; 61 libraries, 44 M read pairs each on average (2.71 G pairs in all, per ENA); 339.7 GB FASTQ reported by ENA."
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 61 runs are public in ENA/SRA under PRJNA894694. The paper's DESeq2 tables (Supplementary Material S4, against CLC transcripts on C_virginica-3.0) were not used. design.tsv parses family and dose from the BioSample titles and checks them against the attributes; phenotype_group comes from the paper. Survival and per-animal parasite loads are not in the deposit. Sequence data are not committed."
+
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
+
+# ---------------------------------------------------------------------------
+# Comparisons, prespecified 2026-12-05 before any read was downloaded.
+#
+# condition = family_dose (e.g. F084_d8; doses ctl, d6, d7, d8 = 0, 10^6,
+# 10^7, 10^8 cells per g wet weight). The exposure responses pool two
+# families per arm and fit ~ family + condition; the tolerant-vs-sensitive
+# contrasts cannot fit family, which is nested in phenotype group.
+#
+# Phenotype-group contrasts (tolerant 84 + 89 as treatment arm, sensitive
+# 90 + 120 as control arm): at 10^8, the dose at which survival separates the
+# groups and the dose the paper tested (phenotype_difference_under_exposure,
+# primary), and among non-injected controls (baseline_phenotype_difference,
+# primary). Two families per arm, so a group difference must hold across
+# two families, unlike a one-family-per-arm design; still family-level
+# replication (n = 2 per arm).
+#
+# Exposure responses (10^8 vs non-injected control, family fitted), within
+# each phenotype group. As in PROESTOU2020_DERMO_FAM, the exposure_response
+# primary is the SENSITIVE group's response, the group whose disease outcome
+# the challenge produces.
+#
+# Paper reproduction: the paper's own DESeq2 tests were each family vs the
+# most sensitive family (90) at 10^8; the two tolerant-family tests are kept
+# as a check that the reanalysis recovers a large family signal (paper:
+# 1,820 and 2,446 DE transcripts). They share contrast type with the primary
+# and so never pool.
+#
+# Replicates are oysters. Tank layout is in Peterson et al. 2020, not the
+# deposit; it is not modelled.
+# ---------------------------------------------------------------------------
+comparisons:
+  - comparison_id: "tolerant_vs_sensitive_d8"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "Injection with 10^8 cultured log-phase Perkinsus marinus cells (ATCC 50509, DBNJ) per g wet tissue weight; mantle sampled 7 days post-injection"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: "10^8 P. marinus cells per g wet tissue weight (day-7 load 5.18-5.97 log spores per g across families)"
+    exposure_duration: "7 days after a single injection"
+    exposure_timing: "day 7 post-injection, the paper's peak-infection time point"
+    control_condition: "Sensitive families 90 and 120 at 10^8 (sample-sheet levels F090_d8, F120_d8); 4 + 4 oysters"
+    treatment_condition: "Tolerant families 84 and 89 at 10^8 (sample-sheet levels F084_d8, F089_d8); 4 + 4 oysters"
+    phenotype: "disease_resistance"
+    phenotype_direction: "increase"   # treatment arm (84, 89) is the tolerant group
+    phenotype_unit: "end-of-challenge (63 d) survival probability at 10^8: >0.70 in families 84 and 89 vs 0.33 (90) and 0.58 (120), per the paper"
+    resilience_classification: "resilience"
+    contrast_type: "phenotype_difference_under_exposure"
+    sample_size: 16
+    biological_replicates: 8
+    meta_analysis_primary: true   # the dose that separates the phenotypes; the paper's DE dose
+    results_file: "data/studies/PROESTOU2023_DERMO_TOLERANCE/PROESTOU2023_DERMO_TOLERANCE_tolerant_vs_sensitive_d8_dge_standardized.tsv"
+
+  - comparison_id: "tolerant_vs_sensitive_control"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "No injection (0 dose); oysters carried light natural field infections of P. marinus; mantle sampled at day 7 of the experiment"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: "0 (not injected; field-infected background)"
+    exposure_duration: null
+    exposure_timing: "day 7 of the challenge experiment"
+    control_condition: "Sensitive families 90 and 120, not injected (F090_ctl, F120_ctl); 3 + 3 oysters"
+    treatment_condition: "Tolerant families 84 and 89, not injected (F084_ctl, F089_ctl); 3 + 3 oysters"
+    phenotype: "disease_resistance"
+    phenotype_direction: "increase"   # treatment arm (84, 89) is the tolerant group
+    phenotype_unit: "end-of-challenge (63 d) survival probability at 10^8: >0.70 in families 84 and 89 vs 0.33 (90) and 0.58 (120), per the paper"
+    resilience_classification: "resilience"
+    contrast_type: "baseline_phenotype_difference"
+    sample_size: 12
+    biological_replicates: 6
+    meta_analysis_primary: true
+    results_file: "data/studies/PROESTOU2023_DERMO_TOLERANCE/PROESTOU2023_DERMO_TOLERANCE_tolerant_vs_sensitive_control_dge_standardized.tsv"
+
+  - comparison_id: "sensitive_d8_vs_control"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "Injection with 10^8 P. marinus cells per g wet tissue weight vs no injection, sensitive families 90 and 120, day 7 post-injection; family fitted"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: "10^8 vs 0 P. marinus cells per g wet tissue weight"
+    exposure_duration: "7 days after a single injection"
+    exposure_timing: "day 7 post-injection"
+    control_condition: "Sensitive families 90 and 120, not injected (F090_ctl, F120_ctl); 3 + 3 oysters, field-infected background"
+    treatment_condition: "Sensitive families 90 and 120 at 10^8 (F090_d8, F120_d8); 4 + 4 oysters"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: null
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 14
+    biological_replicates: 6
+    meta_analysis_primary: true   # sensitive group's response
+    results_file: "data/studies/PROESTOU2023_DERMO_TOLERANCE/PROESTOU2023_DERMO_TOLERANCE_sensitive_d8_vs_control_dge_standardized.tsv"
+
+  - comparison_id: "tolerant_d8_vs_control"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "Injection with 10^8 P. marinus cells per g wet tissue weight vs no injection, tolerant families 84 and 89, day 7 post-injection; family fitted"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: "10^8 vs 0 P. marinus cells per g wet tissue weight"
+    exposure_duration: "7 days after a single injection"
+    exposure_timing: "day 7 post-injection"
+    control_condition: "Tolerant families 84 and 89, not injected (F084_ctl, F089_ctl); 3 + 3 oysters, field-infected background"
+    treatment_condition: "Tolerant families 84 and 89 at 10^8 (F084_d8, F089_d8); 4 + 4 oysters"
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "increase"
+    phenotype_unit: null
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 14
+    biological_replicates: 6
+    results_file: "data/studies/PROESTOU2023_DERMO_TOLERANCE/PROESTOU2023_DERMO_TOLERANCE_tolerant_d8_vs_control_dge_standardized.tsv"
+
+  - comparison_id: "f084_vs_f090_d8"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "Injection with 10^8 P. marinus cells per g wet tissue weight, day 7; tolerant family 84 vs the most sensitive family 90 (the paper's family_84_vs_90 test)"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: "10^8 P. marinus cells per g wet tissue weight"
+    exposure_duration: "7 days after a single injection"
+    exposure_timing: "day 7 post-injection"
+    control_condition: "Family 90 at 10^8 (F090_d8); 4 oysters"
+    treatment_condition: "Family 84 at 10^8 (F084_d8); 4 oysters"
+    phenotype: "disease_resistance"
+    phenotype_direction: "increase"
+    phenotype_unit: "end-of-challenge survival probability at 10^8: >0.70 (84) vs 0.33 (90), per the paper"
+    resilience_classification: "resilience"
+    contrast_type: "phenotype_difference_under_exposure"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: "data/studies/PROESTOU2023_DERMO_TOLERANCE/PROESTOU2023_DERMO_TOLERANCE_f084_vs_f090_d8_dge_standardized.tsv"
+
+  - comparison_id: "f089_vs_f090_d8"
+    tissue: "mantle"
+    life_stage: "juvenile"
+    stressor_original: "Injection with 10^8 P. marinus cells per g wet tissue weight, day 7; tolerant family 89 vs the most sensitive family 90 (the paper's family_89_vs_90 test)"
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: "10^8 P. marinus cells per g wet tissue weight"
+    exposure_duration: "7 days after a single injection"
+    exposure_timing: "day 7 post-injection"
+    control_condition: "Family 90 at 10^8 (F090_d8); 4 oysters"
+    treatment_condition: "Family 89 at 10^8 (F089_d8); 4 oysters"
+    phenotype: "disease_resistance"
+    phenotype_direction: "increase"
+    phenotype_unit: "end-of-challenge survival probability at 10^8: >0.70 (89) vs 0.33 (90), per the paper"
+    resilience_classification: "resilience"
+    contrast_type: "phenotype_difference_under_exposure"
+    sample_size: 8
+    biological_replicates: 4
+    results_file: "data/studies/PROESTOU2023_DERMO_TOLERANCE/PROESTOU2023_DERMO_TOLERANCE_f089_vs_f090_d8_dge_standardized.tsv"
+
+quality_flags:
+  - raw_data_available
+  - single_timepoint
+  - family_level_replication   # phenotype contrasts: two full-sib families per arm
+  - low_replication            # 3 controls per family; 4 per family per dose
+
+limitations: >
+  (1) Tolerance is a family-level label from survival in the authors'
+  challenge of the same cohort, not measured on the sequenced oysters,
+  which were censored at day 7. With two families per arm, a
+  tolerant-vs-sensitive difference must hold across families, but every
+  genetic and rearing difference between the four families remains
+  confounded with tolerance: these are associations, not mechanisms. (2)
+  The paper's phenotype is tolerance (similar day-7 parasite loads,
+  different survival); AREE records it as disease_resistance, having no
+  separate tolerance term. (3) Controls are not parasite-free: all oysters
+  carried light natural infections, and family 90 controls gained two
+  orders of magnitude in load during the experiment, so the exposure
+  responses compare injected with field-infected oysters. (4) Sequenced
+  oysters were chosen near each group's median day-7 parasite load, which
+  narrows within-group variation by design. (5) One time point (day 7). (6)
+  Three controls per family and four dosed oysters per family and dose
+  (five in one cell); tank layout is not in the deposit and is not
+  modelled. (7) AREE quantifies with Salmon against GCF_053477285.1 and
+  tests genes with DESeq2; the authors mapped with CLC Genomics Workbench to
+  a haplotig-masked C_virginica-3.0 and tested transcripts, so identifiers
+  and counts differ from the paper's. (8) Same laboratory, institution and
+  challenge protocol as PROESTOU2020_DERMO_FAM, but a different year class
+  and different families: cross-study agreement is replication across
+  families, not across laboratories. (9) Family 84 vs 90 gives 3,156 DE
+  genes against the paper's 1,820 DE transcripts (89 vs 90: 2,474 vs
+  2,446); with different quantification, reference and unit of test the
+  counts are not expected to match, and the direction pattern does (most
+  hits |log2FC| > 1, more up than down in the tolerant family). (10) About
+  8% of the tolerant-vs-sensitive genes are presence/absence-like, zero in
+  every oyster of at least one family: C. virginica carries extensive gene
+  presence/absence variation, so these are more likely family genotype
+  than regulated expression, and 338 genes differ in the same direction
+  among non-injected controls as at 10^8, i.e. a baseline family
+  difference rather than a challenge response. (11) The exposure responses
+  (7,602-9,213 genes) are large and mostly shared between the tolerant and
+  sensitive families; they compare injected with field-infected oysters,
+  include the injection itself, and are disease-context evidence, not
+  resilience evidence.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-12-05"
+  curation_notes: >
+    Claimed for Klone with `aree start-study --accession PRJNA894694
+    --study-id PROESTOU2023_DERMO_TOLERANCE --machine Klone` (draft PR
+    #165). design.tsv built from each BioSample's title and its breed and
+    Treatment attributes (ENA, 2026-12-05), every title agreeing with its
+    attributes and every alias prefix with its family; phenotype_group from
+    the paper's Results 3.1 (PMC full text). Sample sheet and FASTQ manifest
+    from live ENA metadata with `aree fetch-samplesheet --bioproject
+    PRJNA894694 --study PROESTOU2023_DERMO_TOLERANCE --design-table
+    data/studies/PROESTOU2023_DERMO_TOLERANCE/design.tsv --design-join
+    _alias --condition-attribute family --condition-attribute dose
+    --attribute phenotype_group --attribute collection_date --attribute
+    tissue`: 61 runs, 61 samples, matching the paper's Table 1 cell by cell
+    (3 controls per family; 4 per family and dose, 5 for family 89 at
+    10^7). The comparisons, the primaries, the family covariate and the
+    reproduction checks were fixed before any FASTQ was downloaded. The
+    10^6 and 10^7 groups (33 libraries) are quantified with the rest but
+    enter no prespecified comparison: the paper found their loads did not
+    differ and the dose that separates survival is 10^8.
+    Run 2026-12-06 on Klone (fetch job 43882310, run job 43882311; FASTQ and
+    work directory on /gscratch/srlab because scrubbed was 99% full), results
+    harvested with run/harvest.sh. QC before harmonizing:
+    replicate_dispersion_qc.tsv (scripts/check_replicate_dispersion.py, all
+    16 groups pass), rrna_fraction_qc.tsv and library_quality_pca.tsv
+    (rRNA genes from GCF_053477285.1-RS_2025_12_rRNA.txt, the list built for
+    VENKATARAMAN2024_OA_RNASEQ on the same annotation; PCA on the 500 most
+    variable non-rRNA genes over all 61 libraries). No library excluded;
+    curator decision: the lowest mapping rate (C-104, 56.7%) still gives 13.4M
+    quantified reads and C-104 is not a PCA outlier, so it is kept. qc_status
+    passed_with_warnings for the family-level replication and low n.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA894694"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA894694"
+    - "https://doi.org/10.3389/fgene.2023.1054558"
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC9892467/"

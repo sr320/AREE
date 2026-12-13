@@ -1,0 +1,187 @@
+# Eastern oyster (Crassostrea virginica) whole-animal RNA-seq of acute
+# temperature stress: control, high and low temperature. Dalhousie University,
+# BioProject PRJNA1052297 ("Oyster temperature stress 2013"), oysters collected
+# 2013-04-05 from aquaculture in the Gulf of St. Lawrence, Canada; public
+# 2023-12. Listed in docs/candidate_studies.md (2026-11-27 update).
+#
+# NO PUBLICATION. PubMed, the BioProject's PubMed links and a web search
+# (2026-11-30) found none, so the study_id follows the institution + year
+# convention for unpublished deposits (cf. LSU2024_HYPOX_POP). Everything below
+# is read from the deposit: the temperatures, the exposure length and the
+# holding conditions are NOT deposited.
+#
+# DESIGN. The sample aliases give the group: TempControlN, TempHighN, TempLowN.
+# 20 BioSamples, one oyster each: 7 control (1-7), 6 high (1, 3, 4, 5, 7, 8)
+# and 7 low (1-5, 7, 8). The gaps suggest 8 oysters per group were sampled.
+#
+# DUPLICATE RUNS. Each BioSample has two runs with the same library name (e.g.
+# TC1). The first (SRR27203*, 2023-12) holds raw reads with Illumina names
+# (flowcell D246VACXX, lane 4), all 100 bp. The second (SRR27673*, submitted
+# about a month later) holds 97-100 bp reads without names and 97.8-99.1% as
+# many reads. It is a trimmed re-upload, not a second lane: 4.48% of
+# TempControl1's run-1 read pairs (80-bp prefixes of both mates) occur in a
+# 1.72M-pair sample of its second run, against 5.02% expected for a copy and
+# 0.07% for another oyster. Summing both would count every read twice, so only
+# the first run per oyster is used (duplicate_runs_dropped.tsv).
+#
+# COMPARISONS, prespecified 2026-11-30 before any read was downloaded:
+#   high_vs_control  meta_analysis_primary; pools with the other eastern
+#                    oyster heat contrasts (JOHNSON2021_TEMP_POP,
+#                    JONES2019_TEMP_SALINITY heat_30c_vs_20c), which are gill
+#                    acclimations, not acute whole-animal exposures.
+#   low_vs_control   cold.
+# PHENOTYPE. No tolerance was measured: both are exposure_only.
+#
+# RESULTS (reanalysed on Hete 2026-12-01; DESeq2 ~condition):
+#   high_vs_control (6 vs 7): 173 of 30,761 tested genes at padj < 0.05
+#                             (94 up in high), residual df 11.
+#   low_vs_control (7 vs 7):   73 of 30,980 (35 up in low), residual df 12.
+#   Salmon mapping 84-90%; rRNA 0.1-1.6% of quantified reads
+#   (rrna_fraction_qc.tsv); replicate dispersion control 0.05, high 0.06,
+#   low 0.11 (replicate_dispersion_qc.tsv).
+#   WEAK, UNEVEN RESPONSE. Few genes respond, and the high group shows no
+#   group-wide heat-shock response: summed HSP70/HSP27 expression (146 genes,
+#   hsp_expression_qc.tsv) has a median of 3,588 CPM in high vs 3,189 in
+#   control, and only 2 HSP genes are significant. Three high oysters (4, 5,
+#   7) separate from the rest on PC2. The strongest heat-shock signatures are
+#   in two LOW oysters, TempLow5 (18,424 CPM) and TempLow7 (7,569), which
+#   alone make PC1 (27% of variance) and raise the low group's dispersion.
+#   Whether the exposures were mild, the sampling late, or labels wrong cannot
+#   be told from the deposit. No oyster was excluded: none fails a measure
+#   independent of the comparison's result (curator decision 2026-12-01).
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
+
+study_id: DAL2023_TEMP_ACUTE
+simulated: false
+
+accessions:
+  doi: null
+  bioproject: "PRJNA1052297"
+  geo: null
+  sra: "SRR27203672-SRR27203691 (20 runs used); SRR27673737-SRR27673756 (20 duplicate runs, not used)"
+  ena: "PRJNA1052297"
+  proteomexchange: null
+  other: "20 BioSamples SAMN38816246-SAMN38816265; no publication found (2026-11-30)"
+
+citation: "Dalhousie University (2023). Oyster temperature stress 2013: gene expression analysis of acute temperature stress using RNA-seq of eastern oysters. NCBI BioProject PRJNA1052297 (unpublished deposit). https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1052297"
+
+species: "Crassostrea virginica"
+strain_or_population: "Aquaculture oysters from the Gulf of St. Lawrence, Canada, collected 2013-04-05 (BioSample isolation_source Ocean_aquaculture); site, size and age not deposited."
+
+genome_assembly: "GCF_053477285.1"
+annotation_version: "GCF_053477285.1-RS_2025_12"
+
+assay_type: ["rnaseq"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina HiSeq 2500, paired-end 100 bp, 28-45 M pairs per oyster (first deposited run); RNeasy with on-column DNase, whole oyster homogenized in RNAlater"
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw FASTQ public in ENA/SRA under PRJNA1052297: 40 runs for 20 oysters, of which the 20 first runs (60.7 GB) are used and the 20 trimmed re-uploads are not. No processed results or publication. Sequence data are not committed."
+
+comparisons:
+  - comparison_id: "high_vs_control"
+    tissue: "whole_animal"
+    life_stage: "adult"
+    stressor_original: "TempHigh vs TempControl (acute temperature stress); temperatures and duration not deposited"
+    stressor_standardized: "temperature"
+    exposure_intensity: "not deposited (high vs control temperature)"
+    exposure_duration: "not deposited (described as acute)"
+    exposure_timing: null
+    control_condition: "TempControl (7 oysters)"
+    treatment_condition: "TempHigh (6 oysters)"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 13
+    biological_replicates: 6
+    meta_analysis_primary: true   # the heat contrast; pools with the other eastern oyster heat comparisons
+    results_file: "data/studies/DAL2023_TEMP_ACUTE/DAL2023_TEMP_ACUTE_high_vs_control_dge_standardized.tsv"
+
+  - comparison_id: "low_vs_control"
+    tissue: "whole_animal"
+    life_stage: "adult"
+    stressor_original: "TempLow vs TempControl (acute temperature stress); temperatures and duration not deposited"
+    stressor_standardized: "temperature"
+    exposure_intensity: "not deposited (low vs control temperature)"
+    exposure_duration: "not deposited (described as acute)"
+    exposure_timing: null
+    control_condition: "TempControl (7 oysters)"
+    treatment_condition: "TempLow (7 oysters)"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 14
+    biological_replicates: 7
+    results_file: "data/studies/DAL2023_TEMP_ACUTE/DAL2023_TEMP_ACUTE_low_vs_control_dge_standardized.tsv"
+
+quality_flags:
+  - raw_data_available
+  - ambiguous_phenotype_definition   # temperatures, duration and holding not deposited
+  - single_timepoint
+  - unbalanced_design                # 7 / 6 / 7 of an apparent 8 per group
+
+limitations: >
+  (1) Unpublished deposit: the control, high and low temperatures, the
+  exposure duration, the acclimation, holding and sampling times, and the
+  oysters' size and age are not deposited, so effect sizes cannot be tied to a
+  temperature difference and the intensity of exposure is unknown. (2) Every
+  oyster has a second run that is a trimmed copy of the first; only the first
+  is used, and the evidence is recorded in the header and
+  duplicate_runs_dropped.tsv. (3) Whole-animal tissue, unlike the gill in the
+  other eastern oyster temperature studies; pooled estimates mix tissues.
+  (4) Gaps in the oyster numbering (High 2 and 6, Low 6, Control 8) suggest
+  8 per group were sampled and some were not sequenced or deposited; the
+  reason is unknown. (5) No tolerance phenotype was measured: both
+  comparisons are exposure_only. (6) Tanks and the unit of treatment are not
+  deposited, so oysters are treated as independent replicates. (7) The
+  response is weak and uneven: no group-wide HSP70/HSP27 induction in the
+  high group, while two low oysters (TempLow5, TempLow7) carry the strongest
+  heat-shock signature in the study (hsp_expression_qc.tsv). The pooled heat
+  estimate should be read with this study as a likely source of
+  heterogeneity, not as evidence against a heat response.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-11-30"
+  curation_notes: >
+    Claimed on Hete with `aree start-study --accession PRJNA1052297
+    --study-id DAL2023_TEMP_ACUTE` (draft PR sr320/AREE#144). No publication
+    found in PubMed, in the BioProject's links or by web search. Sample sheet
+    and FASTQ manifest from live ENA metadata with `aree fetch-samplesheet`,
+    joining design.tsv (parsed from the sample aliases) on the alias: 40 runs,
+    20 samples. The duplicate second runs were identified from read lengths,
+    read names, read counts and a read-pair overlap test on the first 40 MB of
+    each FASTQ, and removed from samplesheet.tsv and fastq_manifest.tsv after
+    fetch-samplesheet (ena_provenance.json curation_note). The comparisons, the
+    primary and the duplicate-run rule were fixed before any FASTQ was
+    downloaded.
+    DOWNLOAD (Hete, 2026-11-30/12-01): the 20 first runs (40 FASTQ, 60.7 GB)
+    mirrored from NCBI's .sra with `aree mirror-fastq` to
+    /Volumes/Monarch/AREE/mirror (finished 05:07; the 20 duplicate runs are in
+    no manifest and were not mirrored), then staged into data/raw with `aree
+    fetch-fastq --mirror-url file://...`, each file accepted on the mirror
+    ledger's MD5 (fastq_staged.tsv, 0 failed).
+    REANALYSIS (Hete, 2026-12-01): -profile local,workstation, work
+    directory on /Volumes/ugreen-2TB. high_vs_control ran every task
+    (05:41-09:58, including the Salmon index); low_vs_control reused them
+    with -resume. No failures and no manifest warnings. Salmon 2.3.4, fastp
+    1.3.6, FastQC 0.12.1, DESeq2 1.42.1 / tximport 1.30.0 on R 4.3.2,
+    MultiQC 1.9. QC tables: rrna_fraction_qc.tsv (reads on the 176 rRNA
+    transcripts of rna.fna), replicate_dispersion_qc.tsv
+    (scripts/check_replicate_dispersion.py, every group passes) and
+    hsp_expression_qc.tsv (summed CPM of 146 HSP70/HSP27/small HSP genes,
+    from the feature table names). The curator chose to harmonize without
+    exclusions after reviewing the weak response.
+    HARMONIZED (2026-12-01): `aree harmonize --study DAL2023_TEMP_ACUTE` over
+    both comparisons.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1052297"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1052297"

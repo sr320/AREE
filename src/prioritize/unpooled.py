@@ -22,7 +22,8 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from meta_analysis.run import _non_primary_comparisons, effective_standard_errors
+from common import parse_flags
+from meta_analysis.run import _study_pooling_rules, effective_standard_errors
 
 from .rank import (
     CANDIDATE_GROUP_COLUMNS,
@@ -42,15 +43,6 @@ POOLING_STATUS_UNPOOLED = "unpooled"
 UNPOOLED_REASON = "no_standard_error_or_unadjusted_p"
 
 
-def _parse_flags(value) -> list:
-    if isinstance(value, list):
-        return value
-    if isinstance(value, str) and value.startswith("["):
-        import ast
-        return ast.literal_eval(value)
-    return []
-
-
 def unpoolable_records(evidence_df: pd.DataFrame) -> pd.DataFrame:
     """Records eligible for pooling in every respect except a usable standard error.
 
@@ -67,14 +59,29 @@ def unpoolable_records(evidence_df: pd.DataFrame) -> pd.DataFrame:
         return evidence
     se = effective_standard_errors(evidence)
     unpoolable = ~(np.isfinite(se) & (se > 0))
-    non_primary = _non_primary_comparisons()
+    non_primary, opted_out = _study_pooling_rules()
+    excluded = non_primary | opted_out
     primary = np.array(
-        [(s, c) not in non_primary for s, c in zip(evidence["study_id"], evidence["comparison_id"])],
+        [(s, c) not in excluded for s, c in zip(evidence["study_id"], evidence["comparison_id"])],
         dtype=bool,
     )
     out = evidence[unpoolable & primary].copy()
     out["feature_id_standardized"] = out["feature_id_standardized"].astype(str)
     return out
+
+
+def _as_bool(value) -> bool:
+    """`simulated` is text when the evidence table comes from its TSV; pooled
+    candidates carry a bool (meta_analysis/run.py), and so must these."""
+    if isinstance(value, (bool, np.bool_)):
+        return bool(value)
+    return str(value).strip().lower() in {"true", "1", "yes"}
+
+
+def _as_taxid(value):
+    """An int where the taxid is numeric, as on pooled candidates; otherwise unchanged."""
+    number = pd.to_numeric(value, errors="coerce")
+    return int(number) if pd.notna(number) and float(number).is_integer() else value
 
 
 def build_unpooled_candidates(evidence_df: pd.DataFrame, pooled_candidates: pd.DataFrame,
@@ -101,8 +108,8 @@ def build_unpooled_candidates(evidence_df: pd.DataFrame, pooled_candidates: pd.D
             "feature_id_standardized": first["feature_id_standardized"],
             "phenotype": first["phenotype"],
             "feature_type": first["feature_type"],
-            "simulated": first["simulated"],
-            "species_taxid": first["species_taxid"],
+            "simulated": _as_bool(first["simulated"]),
+            "species_taxid": _as_taxid(first["species_taxid"]),
             "contrast_type": contrast_type_of(first),
         }
         if candidate_key(meta_like) in pooled_keys:
@@ -112,7 +119,7 @@ def build_unpooled_candidates(evidence_df: pd.DataFrame, pooled_candidates: pd.D
         relevance = conservative_relevance(first["phenotype"], classifications)
         effects = pd.to_numeric(group["effect_size"], errors="coerce")
         signs = np.sign(effects[effects != 0])
-        flags = sorted({f for v in group["quality_flags"] for f in _parse_flags(v)})
+        flags = sorted({f for v in group["quality_flags"] for f in parse_flags(v)})
         studies = "|".join(sorted(set(group["study_id"].astype(str))))
         rows.append({
             **meta_like,

@@ -1,0 +1,552 @@
+{
+  "workflow_name": "aree-rnaseq",
+  "workflow_version": "0.1.0-scaffold",
+  "mode": "raw_reanalysis",
+  "study_id": "CALLA2026_OSHV",
+  "comparison_id": "miyagi_oshv1_france_vs_control",
+  "input_files": [
+    {
+      "name": "CALLA2026_OSHV_miyagi_oshv1_france_vs_control_dge_standardized.tsv",
+      "sha256": "62311937382af765464c211a8cacf117985b9fc69bdf49ebc3096b7526c9b3b9"
+    }
+  ],
+  "parameters": {
+    "mode": "raw_reanalysis",
+    "study_id": "CALLA2026_OSHV",
+    "comparison_id": "miyagi_oshv1_france_vs_control",
+    "outdir": "results/rnaseq/CALLA2026_OSHV/miyagi_oshv1_france_vs_control",
+    "exclude_samples": [],
+    "control_levels": [
+      "Myagi_Control"
+    ],
+    "treatment_levels": [
+      "Myagi_France"
+    ],
+    "replicate_unit": null,
+    "covariates": [],
+    "single_end": false,
+    "se_adapter": null,
+    "tag_seq": false,
+    "viral_reference": "data/reference/pathogens/OsHV-1/NC_005881.2.fasta",
+    "exclude_genes": null
+  },
+  "deseq2_design": {
+    "design": "~condition",
+    "covariates_requested": [],
+    "covariates_used": [],
+    "covariates_dropped_constant": [],
+    "tag_seq": false,
+    "length_model": "tximport average transcript length offsets",
+    "exclude_genes": null,
+    "n_libraries_or_units": 11,
+    "residual_df": 9
+  },
+  "software_versions": {
+    "DIFFERENTIAL_EXPRESSION_DESEQ2": {
+      "bioconductor-deseq2": "1.50.2",
+      "bioconductor-tximport": "1.38.2",
+      "r-base": "4.5.1"
+    },
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "SALMON_QUANT": {
+      "salmon": "2.6.0"
+    },
+    "SAMPLE_QC": {
+      "multiqc": "1.21"
+    },
+    "STANDARDIZE_OUTPUT": {
+      "pandas": "3.0.6",
+      "python": "3.11.14"
+    },
+    "TRIM_FASTP": {
+      "fastp": "1.3.6"
+    },
+    "VIRAL_INDEX": {
+      "salmon": "2.6.0"
+    },
+    "VIRAL_QUANT": {
+      "salmon": "2.6.0"
+    },
+    "VIRAL_SUMMARY": {
+      "python": "3.11.14"
+    },
+    "EMIT_MANIFEST": {
+      "python": "3.11.14"
+    }
+  },
+  "software_versions_not_captured": {
+    "RENDER_REPORT": "renders this manifest, so it runs afterwards; its versions.yml is published to rnaseq/reports/"
+  },
+  "container_engine": null,
+  "reference": {
+    "genome_assembly": "GCF_963853765.1",
+    "annotation_version": "GCF_963853765.1-RS_2024_06",
+    "transcript_fasta": "data/reference/GCF_963853765.1/rna.fna",
+    "gtf": "data/reference/GCF_963853765.1/genomic.gtf",
+    "tx2gene": "data/reference/GCF_963853765.1/tx2gene.tsv",
+    "salmon_index": "data/reference/GCF_963853765.1/salmon_index",
+    "files": [
+      {
+        "name": "genomic.gtf",
+        "sha256": "ab5443f889932ef3e860d47e23801dd94a2b6a4a508f807e0349dfaccea79600"
+      },
+      {
+        "name": "rna.fna",
+        "sha256": "297d49baac2fd3187db957c3dcd150e58ed2a61c3867b61dbdd83ba9b683c386"
+      },
+      {
+        "name": "tx2gene.tsv",
+        "sha256": "01e33df829eb4a89ddfee8b9e6b0555c3338c800f67e4d27b26886e91b2d7d91"
+      }
+    ],
+    "bundle": null
+  },
+  "workflow_start": "2026-12-01T03:00:58.798722-08:00",
+  "qc_metrics": {
+    "mean_reads_per_sample": null,
+    "mean_mapping_rate_percent": null,
+    "n_samples": null,
+    "note": "QC metrics are not populated in processed_results_harmonization mode or in this unexecuted scaffold run."
+  },
+  "viral_load": {
+    "reference": {
+      "file": "NC_005881.2.fasta",
+      "sha256": "cdd9a92f3db33d3f09ffdfd759c677b9296f87aff2eb6d3580546a0f910f98d9",
+      "header": "NC_005881.2 Ostreid herpesvirus 1, complete genome"
+    },
+    "threshold_viral_pairs_per_million": 100.0,
+    "samples": [
+      {
+        "sample_id": "DO_CT_5",
+        "library_id": "SRR35422866",
+        "condition": "Midori_Control",
+        "pairs_processed": 34115396,
+        "viral_pairs": 3,
+        "viral_per_million": 0.09,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_CT_4",
+        "library_id": "SRR35422867",
+        "condition": "Midori_Control",
+        "pairs_processed": 31310792,
+        "viral_pairs": 363118,
+        "viral_per_million": 11597.22,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_CT_3",
+        "library_id": "SRR35422868",
+        "condition": "Midori_Control",
+        "pairs_processed": 39295375,
+        "viral_pairs": 2,
+        "viral_per_million": 0.05,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_CT_2",
+        "library_id": "SRR35422869",
+        "condition": "Midori_Control",
+        "pairs_processed": 33469718,
+        "viral_pairs": 8,
+        "viral_per_million": 0.24,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_CT_1",
+        "library_id": "SRR35422870",
+        "condition": "Midori_Control",
+        "pairs_processed": 33335168,
+        "viral_pairs": 0,
+        "viral_per_million": 0.0,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_SD_5",
+        "library_id": "SRR35422871",
+        "condition": "Myagi_USA",
+        "pairs_processed": 44152802,
+        "viral_pairs": 1024353,
+        "viral_per_million": 23200.18,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_SD_4",
+        "library_id": "SRR35422872",
+        "condition": "Myagi_USA",
+        "pairs_processed": 37928882,
+        "viral_pairs": 607413,
+        "viral_per_million": 16014.52,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_AU_5",
+        "library_id": "SRR35422873",
+        "condition": "Midori_Australia",
+        "pairs_processed": 37547282,
+        "viral_pairs": 1040022,
+        "viral_per_million": 27699.0,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_SD_3",
+        "library_id": "SRR35422874",
+        "condition": "Myagi_USA",
+        "pairs_processed": 35435124,
+        "viral_pairs": 730470,
+        "viral_per_million": 20614.29,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_SD_2",
+        "library_id": "SRR35422875",
+        "condition": "Myagi_USA",
+        "pairs_processed": 37849262,
+        "viral_pairs": 615198,
+        "viral_per_million": 16253.9,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_SD_1",
+        "library_id": "SRR35422876",
+        "condition": "Myagi_USA",
+        "pairs_processed": 37690214,
+        "viral_pairs": 324482,
+        "viral_per_million": 8609.18,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_FR_5",
+        "library_id": "SRR35422877",
+        "condition": "Myagi_France",
+        "pairs_processed": 38880158,
+        "viral_pairs": 684620,
+        "viral_per_million": 17608.47,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_FR_4",
+        "library_id": "SRR35422878",
+        "condition": "Myagi_France",
+        "pairs_processed": 34421934,
+        "viral_pairs": 222164,
+        "viral_per_million": 6454.14,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_FR_3",
+        "library_id": "SRR35422879",
+        "condition": "Myagi_France",
+        "pairs_processed": 35547776,
+        "viral_pairs": 26,
+        "viral_per_million": 0.73,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_FR_2",
+        "library_id": "SRR35422880",
+        "condition": "Myagi_France",
+        "pairs_processed": 37747894,
+        "viral_pairs": 147395,
+        "viral_per_million": 3904.72,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_FR_1",
+        "library_id": "SRR35422881",
+        "condition": "Myagi_France",
+        "pairs_processed": 37831158,
+        "viral_pairs": 7,
+        "viral_per_million": 0.19,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_CT_6",
+        "library_id": "SRR35422882",
+        "condition": "Myagi_Control",
+        "pairs_processed": 37390392,
+        "viral_pairs": 3,
+        "viral_per_million": 0.08,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_CT_5",
+        "library_id": "SRR35422883",
+        "condition": "Myagi_Control",
+        "pairs_processed": 34779912,
+        "viral_pairs": 46,
+        "viral_per_million": 1.32,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_AU_4",
+        "library_id": "SRR35422884",
+        "condition": "Midori_Australia",
+        "pairs_processed": 36867977,
+        "viral_pairs": 526066,
+        "viral_per_million": 14268.91,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_CT_4",
+        "library_id": "SRR35422885",
+        "condition": "Myagi_Control",
+        "pairs_processed": 28962076,
+        "viral_pairs": 4,
+        "viral_per_million": 0.14,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_CT_3",
+        "library_id": "SRR35422886",
+        "condition": "Myagi_Control",
+        "pairs_processed": 40513255,
+        "viral_pairs": 1,
+        "viral_per_million": 0.02,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_CT_2",
+        "library_id": "SRR35422887",
+        "condition": "Myagi_Control",
+        "pairs_processed": 34518987,
+        "viral_pairs": 0,
+        "viral_per_million": 0.0,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_CT_1",
+        "library_id": "SRR35422888",
+        "condition": "Myagi_Control",
+        "pairs_processed": 30472243,
+        "viral_pairs": 3,
+        "viral_per_million": 0.1,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_AU_5",
+        "library_id": "SRR35422889",
+        "condition": "Myagi_Australia",
+        "pairs_processed": 33842201,
+        "viral_pairs": 157135,
+        "viral_per_million": 4643.17,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_AU_4",
+        "library_id": "SRR35422890",
+        "condition": "Myagi_Australia",
+        "pairs_processed": 34399044,
+        "viral_pairs": 102109,
+        "viral_per_million": 2968.37,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_AU_3",
+        "library_id": "SRR35422891",
+        "condition": "Myagi_Australia",
+        "pairs_processed": 32889536,
+        "viral_pairs": 372296,
+        "viral_per_million": 11319.59,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_AU_2",
+        "library_id": "SRR35422892",
+        "condition": "Myagi_Australia",
+        "pairs_processed": 37145931,
+        "viral_pairs": 1394608,
+        "viral_per_million": 37544.03,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "YA_AU_1",
+        "library_id": "SRR35422893",
+        "condition": "Myagi_Australia",
+        "pairs_processed": 36145696,
+        "viral_pairs": 522052,
+        "viral_per_million": 14442.99,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_SD_5",
+        "library_id": "SRR35422894",
+        "condition": "Midori_USA",
+        "pairs_processed": 41234327,
+        "viral_pairs": 575512,
+        "viral_per_million": 13957.11,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_AU_3",
+        "library_id": "SRR35422895",
+        "condition": "Midori_Australia",
+        "pairs_processed": 38060300,
+        "viral_pairs": 3074671,
+        "viral_per_million": 80784.2,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_SD_4",
+        "library_id": "SRR35422896",
+        "condition": "Midori_USA",
+        "pairs_processed": 37851435,
+        "viral_pairs": 22,
+        "viral_per_million": 0.58,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_SD_3",
+        "library_id": "SRR35422897",
+        "condition": "Midori_USA",
+        "pairs_processed": 39582953,
+        "viral_pairs": 1,
+        "viral_per_million": 0.03,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_SD_2",
+        "library_id": "SRR35422898",
+        "condition": "Midori_USA",
+        "pairs_processed": 27984029,
+        "viral_pairs": 1325865,
+        "viral_per_million": 47379.35,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_SD_1",
+        "library_id": "SRR35422899",
+        "condition": "Midori_USA",
+        "pairs_processed": 35029285,
+        "viral_pairs": 272870,
+        "viral_per_million": 7789.77,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_FR_5",
+        "library_id": "SRR35422900",
+        "condition": "Midori_France",
+        "pairs_processed": 38271754,
+        "viral_pairs": 12,
+        "viral_per_million": 0.31,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_FR_4",
+        "library_id": "SRR35422901",
+        "condition": "Midori_France",
+        "pairs_processed": 43738295,
+        "viral_pairs": 1690,
+        "viral_per_million": 38.64,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_FR_3",
+        "library_id": "SRR35422902",
+        "condition": "Midori_France",
+        "pairs_processed": 34449447,
+        "viral_pairs": 1997309,
+        "viral_per_million": 57977.97,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_FR_2",
+        "library_id": "SRR35422903",
+        "condition": "Midori_France",
+        "pairs_processed": 36731037,
+        "viral_pairs": 407553,
+        "viral_per_million": 11095.6,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_FR_1",
+        "library_id": "SRR35422904",
+        "condition": "Midori_France",
+        "pairs_processed": 41595571,
+        "viral_pairs": 0,
+        "viral_per_million": 0.0,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_CT_6",
+        "library_id": "SRR35422905",
+        "condition": "Midori_Control",
+        "pairs_processed": 32875578,
+        "viral_pairs": 4,
+        "viral_per_million": 0.12,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_AU_2",
+        "library_id": "SRR35422906",
+        "condition": "Midori_Australia",
+        "pairs_processed": 27768696,
+        "viral_pairs": 589776,
+        "viral_per_million": 21238.88,
+        "virus_detected": true,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "DO_AU_1",
+        "library_id": "SRR35422907",
+        "condition": "Midori_Australia",
+        "pairs_processed": 33047604,
+        "viral_pairs": 775742,
+        "viral_per_million": 23473.47,
+        "virus_detected": true,
+        "excluded_from_de": false
+      }
+    ],
+    "warnings": [
+      "no_viral_reads_in_challenged_sample: YA_FR_3 (Myagi_France) has 0.7 viral pairs per million, below the 100 threshold",
+      "no_viral_reads_in_challenged_sample: YA_FR_1 (Myagi_France) has 0.2 viral pairs per million, below the 100 threshold"
+    ]
+  },
+  "warnings": [
+    "no_viral_reads_in_challenged_sample: YA_FR_3 (Myagi_France) has 0.7 viral pairs per million, below the 100 threshold",
+    "no_viral_reads_in_challenged_sample: YA_FR_1 (Myagi_France) has 0.2 viral pairs per million, below the 100 threshold",
+    "reference_bundle_provenance_missing: no reference_provenance.json beside the reference files; fetch them with `aree fetch-reference` to record where they came from"
+  ]
+}

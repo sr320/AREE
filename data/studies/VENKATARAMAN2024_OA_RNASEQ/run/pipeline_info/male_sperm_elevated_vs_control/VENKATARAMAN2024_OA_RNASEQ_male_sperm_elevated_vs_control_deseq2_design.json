@@ -1,0 +1,11 @@
+{
+  "design": "~condition",
+  "covariates_requested": [],
+  "covariates_used": [],
+  "covariates_dropped_constant": [],
+  "tag_seq": false,
+  "length_model": "tximport average transcript length offsets",
+  "exclude_genes": {"file": "GCF_053477285.1-RS_2025_12_rRNA.txt", "md5": "dc307ff9fa55ecae8e506f6b5df5ff83", "n_listed": 176, "n_excluded": 15, "count_fraction_min": 0.004234, "count_fraction_median": 0.01104, "count_fraction_max": 0.4346},
+  "n_libraries_or_units": 10,
+  "residual_df": 8
+}

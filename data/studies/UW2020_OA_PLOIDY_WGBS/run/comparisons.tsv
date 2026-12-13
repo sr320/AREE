@@ -1,0 +1,3 @@
+comparison_id	sample_sheet
+diploid_ph7_7_vs_ph8_2	data/studies/UW2020_OA_PLOIDY_WGBS/methylkit_samplesheet.csv
+triploid_ph7_7_vs_ph8_2	data/studies/UW2020_OA_PLOIDY_WGBS/methylkit_samplesheet_triploid_ph7_7_vs_ph8_2.csv

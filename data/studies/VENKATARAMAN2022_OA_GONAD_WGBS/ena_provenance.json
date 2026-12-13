@@ -1,0 +1,48 @@
+{
+  "study_id": "VENKATARAMAN2022_OA_GONAD_WGBS",
+  "bioproject": "PRJNA806944",
+  "date_generated": "2026-12-03",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA806944&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "ph_treatment"
+  ],
+  "n_runs": 8,
+  "n_samples": 8,
+  "library_strategies": [
+    "Bisulfite-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "ambient": 4,
+    "low": 4
+  },
+  "min_group_size": 4,
+  "total_fastq_bytes": 139245541767,
+  "fastq_sources": {
+    "fastq_ftp": 8,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/VENKATARAMAN2022_OA_GONAD_WGBS/samplesheet.tsv": "cdfbcd78683f67f7d162285ec1c1588528a30dce7ae519284f3ebca302637779",
+    "data/studies/VENKATARAMAN2022_OA_GONAD_WGBS/fastq_manifest.tsv": "8f68efc18a61abcc0b4db8d8b51f08c234ab4495b89f2442aac38f021c57d9d9",
+    "data/studies/VENKATARAMAN2022_OA_GONAD_WGBS/methylkit_samplesheet.csv": "5c16d9b326914bee3ae3b8e6ca34df1433074ce619c9cd07bc1f1d1f29126e61"
+  },
+  "design_table": {
+    "path": "data/studies/VENKATARAMAN2022_OA_GONAD_WGBS/design_table.tsv",
+    "sha256": "e10e72ba5a03dae24dab4dc5862791944a0885ce2794d493c5ad0de395e9b7e8",
+    "join_attribute": "isolate",
+    "source": "RobertsLab/project-oyster-oa data/Manchester/2018-02-27-Gigas-Histology-Classification.csv (slide, sex, stage); RobertsLab/project-gigas-oa-meth code/06-methylKit.Rmd (treatment key: 1 = low, 0 = ambient)"
+  },
+  "methylkit_samplesheet": {
+    "control_level": "ambient",
+    "treatment_level": "low",
+    "n_control": 4,
+    "n_treatment": 4
+  }
+}

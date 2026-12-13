@@ -30,7 +30,9 @@
 #
 # Mussel and clam terms (added 2026-10-11) were checked against NCBI Taxonomy
 # (E-utilities efetch) on that date. See docs/mussel_clam_integration_plan.md.
-version: "0.2.0"
+# The basket cockle (added 2026-10-21) was checked the same way on that date.
+# The eastern oyster (added 2026-11-25) was checked the same way on that date.
+version: "0.4.0"
 terms:
   - id: magallana_gigas
     label: Pacific oyster
@@ -46,6 +48,24 @@ terms:
       taxonomy lists Magallana gigas as the scientific name and Crassostrea
       gigas as a synonym under the same taxid, so both resolve here. AREE's
       reference crosswalk is built from NCBI Gene for this taxid.
+
+  - id: crassostrea_virginica
+    label: Eastern oyster
+    scientific_name: "Crassostrea virginica"
+    accepted_synonyms:
+      - "Ostrea virginica"
+    common_names:
+      - "eastern oyster"
+      - "American oyster"
+    ncbi_taxid: 6565
+    notes: >-
+      Added 2026-11-25. "Ostrea virginica" (Gmelin, 1791), the original
+      combination, is the only synonym NCBI Taxonomy lists for this taxid.
+      Unlike the Pacific oyster it stays in Crassostrea, so "Crassostrea" in a
+      deposit is not enough to tell the two apart: this is taxid 6565, the
+      Pacific oyster 29159, and the two never pool except through orthogroups.
+      Two RefSeq-annotated assemblies are registered; see
+      data/reference/genome_assemblies.yaml.
 
   # ------------------------------------------------------------------------- #
   # Mussels
@@ -158,3 +178,25 @@ terms:
       taxid. NCBI has also merged four older taxids into this one (430757,
       152465, 104384, 55422); a deposit carrying one of them is still this
       species.
+
+  # ------------------------------------------------------------------------- #
+  # Cockles
+  # ------------------------------------------------------------------------- #
+
+  - id: clinocardium_nuttallii
+    label: Basket cockle
+    scientific_name: "Clinocardium nuttallii"
+    accepted_synonyms:
+      - "Cardium nuttallii"
+    common_names:
+      - "basket cockle"
+      - "heart cockle"
+      - "Nuttall's cockle"
+    ncbi_taxid: 410350
+    notes: >-
+      Registered ahead of any study (2026-10-21) so that a Pacific Northwest
+      dataset can be registered as soon as one is deposited. "Cardium
+      nuttallii" (Conrad, 1837), the original combination, is the only synonym
+      NCBI Taxonomy lists for this taxid. Its only chromosome-level assembly
+      has no gene annotation yet, so no crosswalk exists: studies can be
+      registered but not harmonized. See docs/candidate_studies_mussels_clams.md.

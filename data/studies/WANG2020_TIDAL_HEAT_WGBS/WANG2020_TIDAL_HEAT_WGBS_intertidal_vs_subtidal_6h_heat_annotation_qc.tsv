@@ -1,0 +1,6 @@
+study_id	comparison_id	annotation_context	n_regions
+WANG2020_TIDAL_HEAT_WGBS	intertidal_vs_subtidal_6h_heat	promoter	0
+WANG2020_TIDAL_HEAT_WGBS	intertidal_vs_subtidal_6h_heat	exon	0
+WANG2020_TIDAL_HEAT_WGBS	intertidal_vs_subtidal_6h_heat	intron	0
+WANG2020_TIDAL_HEAT_WGBS	intertidal_vs_subtidal_6h_heat	gene_body	28418
+WANG2020_TIDAL_HEAT_WGBS	intertidal_vs_subtidal_6h_heat	intergenic	58237

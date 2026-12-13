@@ -1,0 +1,46 @@
+{
+  "study_id": "HALL2021_COPPER_LARVAE",
+  "bioproject": "PRJNA688298",
+  "date_generated": "2026-12-04",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA688298&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "copper",
+    "morphology"
+  ],
+  "n_runs": 19,
+  "n_samples": 19,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "group_sizes": {
+    "cu00_abnormal": 3,
+    "cu00_normal": 4,
+    "cu03_abnormal": 3,
+    "cu03_normal": 3,
+    "cu06_abnormal": 3,
+    "cu06_normal": 3
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 8817736237,
+  "fastq_sources": {
+    "fastq_ftp": 19,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/HALL2021_COPPER_LARVAE/samplesheet.tsv": "a08db489bab53fd04020f2634e2b1a021597275f4b35aded8833bb88a5abc51f",
+    "data/studies/HALL2021_COPPER_LARVAE/fastq_manifest.tsv": "43d8814ae82fd50aa40e6cb4a08fc053febce9445d019c68752066b0b6d4897e"
+  },
+  "design_table": {
+    "path": "data/studies/HALL2021_COPPER_LARVAE/design.tsv",
+    "sha256": "3b3753f1d3e0f8255bd2d863bfd6bfa34593e4f7088277b054533a9bf9c2261c",
+    "join_attribute": "_alias",
+    "source": "Sample aliases <dose>-<Normal|Abnormal>-Rep<n>, checked against the deposited experiment titles ('<normal|abnormal> larvae exposed to <dose> ug/L copper'), ENA run report for PRJNA688298, 2026-12-04; design matches Hall & Gracey 2021 Front Physiol (Trial 1 pooled larvae)"
+  }
+}

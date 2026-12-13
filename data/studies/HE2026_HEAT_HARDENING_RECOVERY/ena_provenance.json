@@ -1,0 +1,146 @@
+{
+  "study_id": "HE2026_HEAT_HARDENING_RECOVERY",
+  "bioproject": "PRJNA1510489",
+  "date_generated": "2026-12-08",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1510489&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "day",
+    "arm"
+  ],
+  "n_runs": 24,
+  "n_samples": 24,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "11_C": 3,
+    "11_T": 3,
+    "1_C": 3,
+    "1_T": 3,
+    "3_C": 3,
+    "3_T": 3,
+    "7_C": 3,
+    "7_T": 3
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 64755673864,
+  "fastq_sources": {
+    "fastq_ftp": 24,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/HE2026_HEAT_HARDENING_RECOVERY/samplesheet.tsv": "3804f28300954f7a18ee4de248d72af89a2194bda3d957ad218271218fcba42b",
+    "data/studies/HE2026_HEAT_HARDENING_RECOVERY/fastq_manifest.tsv": "08f9e032fcde172e5205f07461236523d853aa1b56d23ef827c024b07f4ad21e"
+  },
+  "run_labels": {
+    "field": "sample_alias",
+    "pattern": "D(?P<day>\\d+)_(?P<replicate>[123])_(?P<arm>[CT])",
+    "labels": {
+      "SRR40183410": "D11_1_T",
+      "SRR40183411": "D7_3_T",
+      "SRR40183412": "D7_2_T",
+      "SRR40183413": "D7_1_T",
+      "SRR40183414": "D3_3_T",
+      "SRR40183415": "D3_2_T",
+      "SRR40183416": "D3_1_T",
+      "SRR40183417": "D11_3_C",
+      "SRR40183418": "D11_2_C",
+      "SRR40183419": "D11_1_C",
+      "SRR40183420": "D7_3_C",
+      "SRR40183421": "D1_3_T",
+      "SRR40183422": "D7_2_C",
+      "SRR40183423": "D7_1_C",
+      "SRR40183424": "D3_3_C",
+      "SRR40183425": "D3_2_C",
+      "SRR40183426": "D3_1_C",
+      "SRR40183427": "D1_3_C",
+      "SRR40183428": "D1_2_C",
+      "SRR40183429": "D1_1_C",
+      "SRR40183430": "D11_3_T",
+      "SRR40183431": "D11_2_T",
+      "SRR40183432": "D1_2_T",
+      "SRR40183433": "D1_1_T"
+    }
+  },
+  "unpaired_files_dropped": {
+    "SRR40183410": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/010/SRR40183410/SRR40183410.fastq.gz"
+    ],
+    "SRR40183411": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/011/SRR40183411/SRR40183411.fastq.gz"
+    ],
+    "SRR40183412": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/012/SRR40183412/SRR40183412.fastq.gz"
+    ],
+    "SRR40183413": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/013/SRR40183413/SRR40183413.fastq.gz"
+    ],
+    "SRR40183414": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/014/SRR40183414/SRR40183414.fastq.gz"
+    ],
+    "SRR40183415": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/015/SRR40183415/SRR40183415.fastq.gz"
+    ],
+    "SRR40183416": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/016/SRR40183416/SRR40183416.fastq.gz"
+    ],
+    "SRR40183417": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/017/SRR40183417/SRR40183417.fastq.gz"
+    ],
+    "SRR40183418": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/018/SRR40183418/SRR40183418.fastq.gz"
+    ],
+    "SRR40183419": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/019/SRR40183419/SRR40183419.fastq.gz"
+    ],
+    "SRR40183420": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/020/SRR40183420/SRR40183420.fastq.gz"
+    ],
+    "SRR40183421": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/021/SRR40183421/SRR40183421.fastq.gz"
+    ],
+    "SRR40183422": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/022/SRR40183422/SRR40183422.fastq.gz"
+    ],
+    "SRR40183423": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/023/SRR40183423/SRR40183423.fastq.gz"
+    ],
+    "SRR40183424": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/024/SRR40183424/SRR40183424.fastq.gz"
+    ],
+    "SRR40183425": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/025/SRR40183425/SRR40183425.fastq.gz"
+    ],
+    "SRR40183426": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/026/SRR40183426/SRR40183426.fastq.gz"
+    ],
+    "SRR40183427": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/027/SRR40183427/SRR40183427.fastq.gz"
+    ],
+    "SRR40183428": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/028/SRR40183428/SRR40183428.fastq.gz"
+    ],
+    "SRR40183429": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/029/SRR40183429/SRR40183429.fastq.gz"
+    ],
+    "SRR40183430": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/030/SRR40183430/SRR40183430.fastq.gz"
+    ],
+    "SRR40183431": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/031/SRR40183431/SRR40183431.fastq.gz"
+    ],
+    "SRR40183432": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/032/SRR40183432/SRR40183432.fastq.gz"
+    ],
+    "SRR40183433": [
+      "ftp://ftp.sra.ebi.ac.uk/vol1/fastq/SRR401/033/SRR40183433/SRR40183433.fastq.gz"
+    ]
+  }
+}

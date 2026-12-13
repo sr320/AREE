@@ -43,6 +43,55 @@ def _load_study_schema() -> dict:
     return load_json(SCHEMAS_DIR / "study.schema.json")
 
 
+def _within_study_pool_collisions(study: dict) -> list[str]:
+    """Comparisons from one study that meta-analysis would put in the same pool.
+
+    Mirrors the pooling rules in src/meta_analysis/run.py: within a contrast
+    type, only meta_analysis_primary comparisons pool if any is flagged,
+    otherwise all of them do; exclude_from_meta_analysis drops a comparison
+    from every pool. Pools are keyed by phenotype and feature type, and each
+    assay yields one feature type. Meta-analysis refuses two contrasts from
+    one study in one pool (they share samples or controls), so catching it
+    here stops a study PR from breaking the Pages build after merge.
+
+    Only comparisons with a results_file count: one without results adds no
+    evidence to any pool.
+    """
+    study_assays = study.get("assay_type") or []
+    if isinstance(study_assays, str):
+        study_assays = [study_assays]
+    by_type: dict = {}
+    for comp in study.get("comparisons") or []:
+        by_type.setdefault(comp.get("contrast_type"), []).append(comp)
+
+    errors = []
+    for contrast_type, comps in by_type.items():
+        primaries = [c for c in comps if c.get("meta_analysis_primary")]
+        pooled = [
+            c for c in (primaries or comps)
+            if c.get("results_file") and not c.get("exclude_from_meta_analysis")
+        ]
+        groups: dict = {}
+        for c in pooled:
+            assay = c.get("assay_type") or "|".join(study_assays)
+            groups.setdefault((c.get("phenotype"), assay), []).append(c.get("comparison_id"))
+        for (phenotype, assay), cids in sorted(groups.items(), key=lambda kv: str(kv[0])):
+            if len(cids) < 2:
+                continue
+            fix = (
+                "Flag only one of them meta_analysis_primary"
+                if primaries else
+                "Flag one meta_analysis_primary (chosen before examining results)"
+            )
+            errors.append(
+                f"comparisons {', '.join(repr(c) for c in cids)} would all pool in one "
+                f"meta-analysis group (contrast_type {contrast_type!r}, phenotype {phenotype!r}, "
+                f"assay {assay!r}), and meta-analysis refuses multiple contrasts from one study "
+                f"in one pool. {fix}, or give the others exclude_from_meta_analysis with a reason."
+            )
+    return errors
+
+
 def validate_study_file(path) -> ValidationResult:
     path = Path(path)
     errors: list[str] = []
@@ -233,6 +282,8 @@ def validate_study_file(path) -> ValidationResult:
                 "contrast compares groups that differ in resilience; if the groups differ by a "
                 "treatment, use 'exposure_response' (docs/contrast_types.md)."
             )
+
+    errors.extend(_within_study_pool_collisions(study))
 
     # If a sample sheet was generated for this study, the BioProject it was
     # generated from must be the one the study claims. This catches a study

@@ -1,0 +1,7 @@
+sample_id	run_accession	sample_accession	sample_alias	condition	group	tissue	isolate	dev_stage	temp	library_layout	instrument_model	read_count
+W3	SRR24174392	SAMN34176855	W3	W	W	Gill	The wild Mytilus coruscus No.3	adult	18℃	PAIRED	BGISEQ-500	21355630
+W2	SRR24174393	SAMN34176854	W2	W	W	Gill	The wild Mytilus coruscus No.2	adult	18℃	PAIRED	BGISEQ-500	21521278
+W1	SRR24174394	SAMN34176853	W1	W	W	Gill	The wild Mytilus coruscus No.1	adult	18℃	PAIRED	BGISEQ-500	21395217
+H3	SRR24174395	SAMN34176852	H3	H	H	Gill	The heat-harden Mytilus coruscus No.3	adult	18℃	PAIRED	BGISEQ-500	21430938
+H2	SRR24174396	SAMN34176851	H2	H	H	Gill	The heat-harden Mytilus coruscus No.2	adult	18℃	PAIRED	BGISEQ-500	21418398
+H1	SRR24174397	SAMN34176850	H1	H	H	Gill	The heat-harden Mytilus coruscus No.1	adult	18℃	PAIRED	BGISEQ-500	21447002

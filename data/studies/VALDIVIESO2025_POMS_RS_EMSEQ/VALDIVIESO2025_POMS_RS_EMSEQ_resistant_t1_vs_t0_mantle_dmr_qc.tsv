@@ -1,0 +1,2 @@
+study_id	comparison_id	n_samples	n_candidate_regions	n_significant_regions	dmr_mode	tile_size	min_coverage	qvalue_cutoff	meth_diff_cutoff	replicate_unit	n_replicate_units	block_by	n_blocks	overdispersion	test	engine	df_prior	destranded	tile_min_cpgs	n_cpgs_all_units
+VALDIVIESO2025_POMS_RS_EMSEQ	resistant_t1_vs_t0_mantle	10	92194	0	genes	1000	10	0.05	10	NA	10	population	5	empirical-Bayes moderated variance	limma moderated t on unit M-values, ~ population + treatment, BH	limma	1.66234596370554	TRUE	10	5208752

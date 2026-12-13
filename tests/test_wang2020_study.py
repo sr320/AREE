@@ -17,7 +17,7 @@ import json
 import pytest
 import yaml
 
-from common import DATA_DIR, STUDIES_DIR
+from common import DATA_DIR, REPO_ROOT, STUDIES_DIR
 
 STUDY_PATH = STUDIES_DIR / "WANG2020_TIDAL_HEAT_WGBS.yaml"
 STUDY_DIR = DATA_DIR / "studies" / "WANG2020_TIDAL_HEAT_WGBS"
@@ -145,11 +145,40 @@ def test_one_primary_per_shared_contrast_type(comparisons):
     assert primaries == {"heat_35c_6h_vs_0h_subtidal"}
 
 
-def test_registered_with_run_pending(study, comparisons):
+def test_all_comparisons_run_and_harmonized(study, comparisons):
     assert study["analysis_mode"] == "raw_reanalysis"
-    assert study["analysis_status"] == "not_started"
-    assert study["qc_status"] == "not_started"
-    assert all(c["results_file"] is None for c in comparisons.values())
+    assert study["analysis_status"] == "harmonized"
+    assert study["qc_status"] == "passed_with_warnings"
+    for cid, comp in comparisons.items():
+        assert comp["results_file"], cid
+        assert (REPO_ROOT / comp["results_file"]).exists()
+        assert (STUDY_DIR / f"WANG2020_TIDAL_HEAT_WGBS_{cid}_workflow_manifest.json").exists()
+
+
+def test_methylkit_sheets_code_the_registered_arms(samplesheet):
+    """Each comparison's sheet codes exactly its two groups, reference = 0."""
+    arms = {
+        "": ("Sub_C", "In_C"),
+        "_intertidal_vs_subtidal_6h_heat": ("Sub_H", "In_H"),
+        "_heat_35c_6h_vs_0h_subtidal": ("Sub_C", "Sub_H"),
+        "_heat_35c_6h_vs_0h_intertidal": ("In_C", "In_H"),
+    }
+    condition = {r["run_accession"]: r["condition"] for r in samplesheet}
+    for suffix, (ref, trt) in arms.items():
+        with open(STUDY_DIR / f"methylkit_samplesheet{suffix}.csv") as fh:
+            rows = list(csv.DictReader(fh))
+        assert len(rows) == 6
+        for r in rows:
+            assert condition[r["sample_id"]] == (trt if r["treatment"] == "1" else ref)
+
+
+def test_library_qc_covers_every_run(samplesheet):
+    with open(STUDY_DIR / "library_qc.tsv") as fh:
+        qc = list(csv.DictReader(fh, delimiter="\t"))
+    assert {r["run_accession"] for r in qc} == {r["run_accession"] for r in samplesheet}
+    for r in qc:
+        assert 40 < float(r["unique_mapping_pct"]) < 70
+        assert float(r["chh_methylation_pct"]) < 1.0
 
 
 def test_not_independent_of_li2018_is_recorded(study):

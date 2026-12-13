@@ -31,11 +31,12 @@ would silently misattribute results whenever locus definitions shift between
 annotation releases. Keeping `genome_assembly` + `annotation_version` on
 every record means:
 
-- identifier harmonization (`src/harmonize/identifiers.py`) can be extended
-  to select the correct crosswalk for the assembly/annotation actually used,
-  rather than assuming one crosswalk fits everything (see
-  [adding_a_species.md](adding_a_species.md) for the current single-crosswalk
-  limitation), and
+- identifier harmonization (`src/harmonize/identifiers.py`) selects the
+  crosswalk registered for each study's `genome_assembly` in
+  `data/reference/genome_assemblies.yaml`, rather than assuming one crosswalk
+  fits every species or assembly (see
+  [identifier_mapping.md](identifier_mapping.md#which-crosswalk-is-in-force)),
+  and
 - a reviewer can immediately see if two "matching" identifiers across studies
   were actually called against different annotation versions, which is a
   legitimate reason to treat a match with more caution even at
@@ -50,8 +51,9 @@ caught at registration rather than surfacing later as evidence that cannot be
 compared. It also cross-checks the assembly's taxid against the study's species.
 
 Every accession in the file was verified against the NCBI Datasets API on the
-date recorded in its `verified_against` header. Two assemblies are registered
-for the Pacific oyster:
+date recorded in its `verified_against` header. Thirteen assemblies across ten
+species are registered (oysters, mussels, clams, and basket cockle); for the
+Pacific oyster, two assemblies are registered:
 
 | assembly_id | accession | role |
 |---|---|---|

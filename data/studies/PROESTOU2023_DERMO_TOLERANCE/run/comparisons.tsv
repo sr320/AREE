@@ -1,0 +1,7 @@
+comparison_id	control_level	treatment_level	covariates
+tolerant_vs_sensitive_d8	F090_d8,F120_d8	F084_d8,F089_d8	
+tolerant_vs_sensitive_control	F090_ctl,F120_ctl	F084_ctl,F089_ctl	
+sensitive_d8_vs_control	F090_ctl,F120_ctl	F090_d8,F120_d8	family
+tolerant_d8_vs_control	F084_ctl,F089_ctl	F084_d8,F089_d8	family
+f084_vs_f090_d8	F090_d8	F084_d8	
+f089_vs_f090_d8	F090_d8	F089_d8	

@@ -1,0 +1,9 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+11_C	3	D11_1_C,D11_2_C,D11_3_C	4779	0.02863	True
+11_T	3	D11_1_T,D11_2_T,D11_3_T	4462	0.01281	True
+1_C	3	D1_1_C,D1_2_C,D1_3_C	4554	0.02648	True
+1_T	3	D1_1_T,D1_2_T,D1_3_T	4919	0.01886	True
+3_C	3	D3_1_C,D3_2_C,D3_3_C	4520	0.02849	True
+3_T	3	D3_1_T,D3_2_T,D3_3_T	4680	0.01131	True
+7_C	3	D7_1_C,D7_2_C,D7_3_C	4499	0.01899	True
+7_T	3	D7_1_T,D7_2_T,D7_3_T	4429	0.00871	True

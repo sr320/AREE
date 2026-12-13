@@ -118,7 +118,8 @@ def build_server(sources: query.Sources = query.DEFAULT_SOURCES):
                         include_simulated: bool = True, limit: int = 25,
                         contrast_type: str | None = None) -> dict:
         """Ranked candidate biomarkers with transparent score components (k_studies, direction
-        consistency, I-squared, pooled effect, adjusted p). tier: high_priority_cross_study,
+        consistency, I-squared, pooled effect, adjusted p). feature matches standardized ID,
+        gene symbol, or gene description. tier: high_priority_cross_study,
         multi_omics_convergence, metabolite_linked_convergence, emerging. evidence_class:
         resilience_associated, stress_response, disease_associated, exposure_only. contrast_type:
         baseline_phenotype_difference (resilient vs susceptible groups under unstressed conditions,

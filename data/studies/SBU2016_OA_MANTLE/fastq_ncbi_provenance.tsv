@@ -1,0 +1,25 @@
+run_accession	mate	file	source	tool	read_count_expected	read_count_observed	sha256
+SRR22561751	1	SRR22561751_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	16821799	16821799	19c8c5964d0f356db814bf16eb87c15c716ff7d089de1bf7bfaf374e0fcdaffa
+SRR22561751	2	SRR22561751_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	16821799	16821799	045e97c43120e1cfe21e927274a5aa028e6450fdcf56c03aa01a7693ef8f109b
+SRR22561755	1	SRR22561755_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	17313719	17313719	6b466fa9c3d516ab09601dfdc7a5b0e524706a0b07e42ca7bfb99bff2bdb180f
+SRR22561755	2	SRR22561755_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	17313719	17313719	f8bb1142f5997cd43b25e2fbc10aa7fa040de79081b96ee364c4bc796d638852
+SRR22561752	1	SRR22561752_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	16619379	16619379	3b9608639650cd04b26acae06aa4ea955573c87cb761f23f3badc0c3ccd16268
+SRR22561752	2	SRR22561752_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	16619379	16619379	7cc44a71541b14e9d2f5896957695f4030de5970603c2b82443e8e61a89a4150
+SRR22561756	1	SRR22561756_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	16220660	16220660	d3712fa3e5c7ba30ab6566fbd4dc40aa15070d1b15d62f976eebe10fc6875c09
+SRR22561756	2	SRR22561756_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	16220660	16220660	3f927db2becedbbddb9a967c0392960843e18a7c62b983442ab9465601f1af9a
+SRR22561757	1	SRR22561757_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	5478932	5478932	7c580af220c4f03af10ddd2e4a21ba976f5772426894a872f9c0d794ab08e363
+SRR22561757	2	SRR22561757_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	5478932	5478932	34a231eee7cb6740f5be794d8a85aa391845b8ed46e3e8aa865c2020f28cc7cf
+SRR22561753	1	SRR22561753_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	16817548	16817548	36e76085f98f7f9aef387e323398fe2c2bab11a69bae66388590bdf0d530c65a
+SRR22561753	2	SRR22561753_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	16817548	16817548	72ed34518116113d2831f76af3b7b0ee54ac0851066f59cdadc2138d5c98bef9
+SRR22561758	1	SRR22561758_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	15713787	15713787	1c1fc795104dcdcd1d5038caaff45201a8240d684ee235f90ee823f869476811
+SRR22561758	2	SRR22561758_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	15713787	15713787	13e381970ce6b47b691c5d9c3e3d6621df80a903d415c645c7d64c2844436371
+SRR22561754	1	SRR22561754_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	16058007	16058007	46c96e3e0a3f2727bfa8f0e12da7f23bb8bb22c37fd9a1a54834f2e904e2b609
+SRR22561754	2	SRR22561754_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	16058007	16058007	72a2d4b177a8fddba97679e6392679e48b69eafa684ee0191cbd960e63e7ad60
+SRR22561761	1	SRR22561761_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	17083861	17083861	50277fbff09e57d714cf4ab8f7f4405d4cf611e5f358ad517b664f631795ab8c
+SRR22561761	2	SRR22561761_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	17083861	17083861	be4b9157f5eea8a34af58a70d03ab21c7dbb2aee416e40b317a54c866295d224
+SRR22561759	1	SRR22561759_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	16513216	16513216	9593d18e13dad4029ae11f364399c64708c429060de770bc1f9529d4a2c166c7
+SRR22561759	2	SRR22561759_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	16513216	16513216	1c0e76ea4e747e127f88701ff6dd0c1da27257909952667200957f604ac7eb96
+SRR22561762	1	SRR22561762_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	17277047	17277047	0440c21c3a90a088b34260cdc53604c3195b96614510a649d03d379a5b166934
+SRR22561762	2	SRR22561762_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	17277047	17277047	509208e72f8278dcc28881afe0e11cff313f58bb2ade4b53cd3f5ede9a81b732
+SRR22561760	1	SRR22561760_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	17219089	17219089	c1acbfa54c0c7c6416badda797b9ece5913fdf99ab14e02eedc47a6846294115
+SRR22561760	2	SRR22561760_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical	17219089	17219089	5dc1d3cdd3acd52277e41fb0158c318c3d44ceef34a40ac521cec14744033334

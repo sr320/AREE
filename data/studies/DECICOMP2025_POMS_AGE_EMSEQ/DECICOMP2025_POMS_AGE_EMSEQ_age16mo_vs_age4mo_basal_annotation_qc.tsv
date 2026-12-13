@@ -1,0 +1,6 @@
+study_id	comparison_id	annotation_context	n_regions
+DECICOMP2025_POMS_AGE_EMSEQ	age16mo_vs_age4mo_basal	promoter	0
+DECICOMP2025_POMS_AGE_EMSEQ	age16mo_vs_age4mo_basal	exon	0
+DECICOMP2025_POMS_AGE_EMSEQ	age16mo_vs_age4mo_basal	intron	0
+DECICOMP2025_POMS_AGE_EMSEQ	age16mo_vs_age4mo_basal	gene_body	25347
+DECICOMP2025_POMS_AGE_EMSEQ	age16mo_vs_age4mo_basal	intergenic	37537
