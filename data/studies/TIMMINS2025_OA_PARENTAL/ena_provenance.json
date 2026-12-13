@@ -1,0 +1,79 @@
+{
+  "study_id": "TIMMINS2025_OA_PARENTAL",
+  "bioproject": "PRJNA1289209",
+  "date_generated": "2026-12-12",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1289209&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format,sample_title",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "ph"
+  ],
+  "n_runs": 30,
+  "n_samples": 30,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "ambientpH": 15,
+    "lowpH": 15
+  },
+  "min_group_size": 15,
+  "total_fastq_bytes": 144218499850,
+  "fastq_sources": {
+    "fastq_ftp": 30,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/TIMMINS2025_OA_PARENTAL/samplesheet.tsv": "4c581532158cbad3c7093298a347b57ae7f2aa2946335f1e73b18d1560a01af0",
+    "data/studies/TIMMINS2025_OA_PARENTAL/fastq_manifest.tsv": "78358f9c320d146c587a9fe8cb8126dbf2ab5907501469574a138773359a628e"
+  },
+  "run_labels": {
+    "field": "sample_title",
+    "pattern": "^Manila_(?P<ph>ambientpH|lowpH)_(?P<female>[0-9]+)$",
+    "labels": {
+      "SRR34449887": "Manila_ambientpH_360",
+      "SRR34449888": "Manila_ambientpH_358",
+      "SRR34449889": "Manila_ambientpH_339",
+      "SRR34449890": "Manila_ambientpH_337",
+      "SRR34449891": "Manila_ambientpH_334",
+      "SRR34449892": "Manila_ambientpH_329",
+      "SRR34449893": "Manila_ambientpH_306",
+      "SRR34449894": "Manila_lowpH_83",
+      "SRR34449895": "Manila_lowpH_8",
+      "SRR34449896": "Manila_lowpH_7",
+      "SRR34449897": "Manila_lowpH_500",
+      "SRR34449898": "Manila_lowpH_44",
+      "SRR34449899": "Manila_lowpH_43",
+      "SRR34449900": "Manila_lowpH_399",
+      "SRR34449901": "Manila_lowpH_32",
+      "SRR34449902": "Manila_lowpH_31",
+      "SRR34449903": "Manila_lowpH_29",
+      "SRR34449904": "Manila_ambientpH_226",
+      "SRR34449905": "Manila_lowpH_245",
+      "SRR34449906": "Manila_lowpH_235",
+      "SRR34449907": "Manila_lowpH_22",
+      "SRR34449908": "Manila_lowpH_20",
+      "SRR34449909": "Manila_ambientpH_193",
+      "SRR34449910": "Manila_lowpH_18",
+      "SRR34449911": "Manila_ambientpH_488",
+      "SRR34449912": "Manila_ambientpH_482",
+      "SRR34449913": "Manila_ambientpH_373",
+      "SRR34449914": "Manila_ambientpH_363",
+      "SRR34449915": "Manila_ambientpH_218",
+      "SRR34449916": "Manila_ambientpH_216"
+    }
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "RNA-Seq"
+    ],
+    "runs_by_strategy_before_filter": {
+      "RNA-Seq": 30
+    }
+  }
+}
