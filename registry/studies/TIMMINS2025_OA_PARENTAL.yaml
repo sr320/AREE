@@ -29,6 +29,32 @@
 #     Positive log2FC = higher in eggs of low-pH-primed mothers. Classified
 #     exposure_only: the deposit measures no tolerance phenotype on these
 #     eggs or their larvae, only that larval phenotypes differed.
+#
+# RESULTS (reanalysed on Pori 2026-12-14, DESeq2 ~condition, 15 vs 15 eggs,
+# residual df 28; genes at padj < 0.05 of those with an adjusted p-value):
+#   lowph_vs_ambient_maternal_eggs   102 of 24,693 (36 up, 66 down in eggs of
+#   low-pH-primed mothers). A WEAK SIGNAL:
+#   - Half the hits are low-count genes (53 of 102 with baseMean < 50; 44 with
+#     |log2FC| > 2), most are uncharacterized LOCs, and they form no obvious
+#     pathway. Among the annotated: FYVE and coiled-coil domain protein 1-like,
+#     phospholipase D1-like, golgin A1-like and ATRX-like lower; GTP-binding
+#     nuclear protein Ran (baseMean 12,751) slightly higher (log2FC +0.56).
+#   - No hit rests on one egg: dropping the most extreme egg removes more than
+#     half the effect for only 1 hit, and none is detected in 5 or fewer
+#     libraries.
+#   - PCA (top 2,000 variable genes, all 30 libraries): no structure and no
+#     outlier, PC1 5.6% of variance; pH separates neither PC1 nor PC2.
+#   - Leave-one-out: refitting without each egg and scoring the held-out egg
+#     against the resulting signature (r of its centred VST profile with the
+#     log2FC of the refit's DE genes) gives mean r 0.06 for lowpH eggs and
+#     0.00 for ambientpH eggs, ranges overlapping almost completely
+#     (-0.13 to 0.31 vs -0.21 to 0.20). The signature does not predict
+#     held-out eggs, so it is a weak, poorly replicable difference (limitation 6).
+#   - M-T-193 (limitation 3) is not resolved by the data: its held-out score
+#     (0.095) lies inside the ambient range. Dropping it raises the DE count
+#     to 180, and recoding it as lowpH to 212, but dropping ambient egg 373
+#     raises it to 183 as well, so that rise is not specific to M-T-193. The
+#     committed run keeps the sample sheet as registered (title reading).
 # ---------------------------------------------------------------------------
 
 study_id: TIMMINS2025_OA_PARENTAL
@@ -61,8 +87,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 30 libraries are public in ENA/SRA under PRJNA1289209 (first public 2025-07-11). No processed results or publication. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 comparisons:
   - comparison_id: "lowph_vs_ambient_maternal_eggs"
@@ -82,7 +108,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 30
     biological_replicates: 15
-    results_file: null
+    results_file: "data/studies/TIMMINS2025_OA_PARENTAL/TIMMINS2025_OA_PARENTAL_lowph_vs_ambient_maternal_eggs_dge_standardized.tsv"
     meta_analysis_primary: true
 
 quality_flags:
@@ -106,6 +132,15 @@ limitations: >
   pH.
   (5) All samples were collected on one day (2023-01-18), so spawning date
   does not separate the arms, but spawning order within the day is unknown.
+  (6) The egg response is weak: 102 of 24,693 genes at padj < 0.05, half of
+  them low-count, and the signature does not predict held-out eggs in
+  leave-one-out refits (mean r 0.06 vs 0.00). Treat single genes from this
+  study as emerging at best, and weight it lightly until replicated.
+  (7) Eggs are mitochondria-rich: 27-47% of reads are mitochondrial, so only
+  32-48% map to the nuclear transcriptome (11-21 M mapped reads per egg
+  library). Ambient-pH eggs carry slightly more mitochondrial reads (mean
+  37.5% vs 34.3%, Mann-Whitney p = 0.034); this may be maternal
+  provisioning itself or a handling difference between the arms.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -135,6 +170,28 @@ provenance:
     used for the other Manila clam studies are on /Volumes/ST5/aree.
     PRIMARY COMPARISON prespecified 2026-12-12 before any data were
     downloaded.
+    DOWNLOAD: all 30 paired-end runs fetched from NCBI SRA with fastq-dump
+    3.4.1 in three streams to /Volumes/ST5/aree, 05:05 on 2026-12-13 to
+    about 08:40 on 2026-12-14. Three runs (SRR34449893, SRR34449896,
+    SRR34449899) failed four attempts in the first pass with NCBI's "Failed
+    to call external services" and succeeded on the retry pass. Read counts
+    per mate match the SRA run report for all 60 files; SHA-256s are in
+    fastq_ncbi_provenance.tsv.
+    REANALYSIS: workflows/rnaseq with config/TIMMINS2025_OA_PARENTAL.config,
+    paired-end full-length path (Salmon with the GCF_026571515.1
+    transcriptome, tximport length offsets), DESeq2 ~condition, 15 vs 15
+    (residual df 28), no warnings; 95 tasks, 6 h 5 min, finished 14:57 on
+    2026-12-14.
+    QC: replicate dispersion passes in both arms (median 0.100 ambient,
+    0.084 lowpH over about 5,150 genes; replicate_dispersion_qc.tsv), higher
+    than the 0.03-0.06 of family or clonal designs, as expected for eggs of
+    30 unrelated females. Library composition and species check in
+    library_composition_qc.tsv (limitation 7). PCA, single-egg influence,
+    leave-one-out and M-T-193 sensitivity refits in RESULTS (header).
+    qc_status passed_with_warnings for the weak signal (limitation 6) and the
+    unresolved label (limitation 3).
+    HARMONIZED: results_file set; `aree harmonize --study
+    TIMMINS2025_OA_PARENTAL` on 2026-12-14.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1289209"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1289209"
