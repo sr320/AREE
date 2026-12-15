@@ -1,71 +1,192 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# SECOND MEDITERRANEAN MUSSEL (Mytilus galloprovincialis) ACIDIFICATION
+# STUDY, and the first adult one. Claimed 2026-12-15 on Pori from the WP5
+# backlog (docs/candidate_studies_mussels_clams.md, Tier 2: PRJNA611904,
+# "Carbamazepine x low pH, n = 5, single-end"). It pairs with
+# KAPSENBERG2022_OA_LARVAE (M. galloprovincialis larvae, pH 7.4 vs 8.1) on
+# the acidification axis, although life stage and tissue differ.
+#
+# PUBLICATION: Mezzelani et al. 2021, Environment International 146:106269,
+# doi 10.1016/j.envint.2020.106269 (PMID 33248345), linked from the
+# BioProject. Not in PMC. Only the PubMed abstract was read: the publisher
+# page refused automated access on 2026-12-15, so exposure duration, tank
+# layout, acclimation and measured carbonate chemistry are left null here
+# and must be filled from the methods before merge.
+# From the abstract: pH 7.6 as the acidification scenario; carbamazepine
+# (CBZ) at 1 ug/L; digestive gland transcriptome plus biomarkers; a weight-
+# of-evidence model rated CBZ x acidification as more hazardous than either
+# stressor alone.
+#
+# DESIGN AS DEPOSITED (BioSample attributes and aliases, checked 2026-12-15).
+# 20 single-end HiSeq 4000 libraries, one BioSample each, digestive gland,
+# collected 2019-03, Central Adriatic Sea. Every BioSample has isolate
+# "Pool from 5 animals", so each library is a pool of five mussels and the
+# replicate unit is the pool (biological_replicate Replicate1-5).
+#   CTL_171-175  control           (treatment CTL)
+#   PH_191-195   low pH            (treatment ACD)
+#   CBZ_181-185  carbamazepine     (treatment CBZ)
+#   CBZ_plusPH_201-205  CBZ + low pH (treatment CBZ+ACD)
+# The sample sheet's condition is the alias prefix (CTL, PH, CBZ,
+# CBZ_plusPH). Read depth is uneven: 4.9 M (CBZ_183) to 54.6 M
+# (CBZ_plusPH_202).
+#
+# THREE COMPARISONS, PRESPECIFIED 2026-12-15, BEFORE ANY DATA WERE RUN.
+#   lowph_vs_control_dg (PH vs CTL) is meta_analysis_primary: the clean
+#   acidification contrast, the one AREE pools.
+#   lowph_under_cbz_dg (CBZ_plusPH vs CBZ) is secondary: acidification on a
+#   carbamazepine background, i.e. whether the pH response holds in a
+#   contaminated setting.
+#   cbz_vs_control_dg (CBZ vs CTL) is secondary and opens pollutant_exposure
+#   for mussels.
+# Each comparison is fitted on its own two groups (~ condition, 5 vs 5
+# pools, residual df 8). The 2x2 interaction is not fitted.
+# ---------------------------------------------------------------------------
 
 study_id: MEZZELANI2021_OA_CBZ
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.1016/j.envint.2020.106269"
   bioproject: "PRJNA611904"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR11285766-SRR11285785 (20 RNA-seq runs)"
+  ena: "PRJNA611904"
   proteomexchange: null
-  other: null
+  other: "BioSamples SAMN14351944-SAMN14351963 (one per library). PMID 33248345. First public 2020-11-27."
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
-species: "Magallana gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+citation: "Mezzelani M, Nardi A, Bernardini I, Milan M, Peruzza L, d'Errico G, Fattorini D, Gorbi S, Patarnello T, Regoli F (2021). Environmental pharmaceuticals and climate change: The case study of carbamazepine in M. galloprovincialis under ocean acidification scenario. Environment International 146:106269. https://doi.org/10.1016/j.envint.2020.106269"
+
+species: "Mytilus galloprovincialis"
+species_identity:
+  basis: collection_site
+  notes: "Deposited as Mytilus galloprovincialis, collected in the Central Adriatic Sea (Italy), where M. galloprovincialis is the native Mytilus and the M. edulis hybrid zones of the Atlantic are absent. No genotyping is described in the deposit. Salmon mapping rate against the M. galloprovincialis RefSeq transcriptome is recorded after the run as a coarse check."
+strain_or_population: "Central Adriatic Sea, Italy (BioSample geo_loc_name); collected 2019-03. Wild or farmed origin, size and sex not deposited."
+
+genome_assembly: "xbMytGall1.hap1.1"
+annotation_version: "GCF_965363235.1-RS_2025_08"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "Illumina HiSeq 4000, single-end; 20.3 GB FASTQ reported by ENA for all 20 runs."
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw single-end FASTQ for all 20 libraries are public in ENA/SRA under PRJNA611904. No processed results are deposited. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
 qc_status: "not_started"
 analysis_status: "not_started"
 
 comparisons:
-  - comparison_id: "comp1"
-    tissue: "gill"
+  - comparison_id: "lowph_vs_control_dg"
+    tissue: "digestive_gland"
     life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
-    stressor_standardized: "temperature"
-    exposure_intensity: null
+    stressor_original: "'Simulated ocean acidification scenario (pH = 7.6)' (abstract); BioSample treatment ACD vs CTL; aliases PH_191-195 vs CTL_171-175."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH 7.6 vs ambient (control pH not yet read from the methods)"
     exposure_duration: null
     exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
-    phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
+    control_condition: "Digestive gland of control mussels, ambient seawater, no carbamazepine (CTL; 5 pools of 5)."
+    treatment_condition: "Digestive gland of mussels at pH 7.6, no carbamazepine (ACD; 5 pools of 5)."
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
     phenotype_unit: null
-    resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
+    resilience_classification: "exposure_only"
     contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
+    sample_size: 10
+    biological_replicates: 5
+    results_file: null
+    meta_analysis_primary: true
+  - comparison_id: "lowph_under_cbz_dg"
+    tissue: "digestive_gland"
+    life_stage: "adult"
+    stressor_original: "pH 7.6 combined with carbamazepine 1 ug/L vs carbamazepine alone (abstract); BioSample treatment CBZ+ACD vs CBZ; aliases CBZ_plusPH_201-205 vs CBZ_181-185."
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pH 7.6 vs ambient, both arms with carbamazepine 1 ug/L (nominal)"
+    exposure_duration: null
+    exposure_timing: null
+    control_condition: "Digestive gland of mussels exposed to carbamazepine 1 ug/L at ambient pH (CBZ; 5 pools of 5)."
+    treatment_condition: "Digestive gland of mussels exposed to carbamazepine 1 ug/L at pH 7.6 (CBZ+ACD; 5 pools of 5)."
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 10
+    biological_replicates: 5
+    results_file: null
+  - comparison_id: "cbz_vs_control_dg"
+    tissue: "digestive_gland"
+    life_stage: "adult"
+    stressor_original: "Carbamazepine (CBZ), 1 ug/L (abstract); BioSample treatment CBZ vs CTL; aliases CBZ_181-185 vs CTL_171-175."
+    stressor_standardized: "pollutant_exposure"
+    exposure_intensity: "Carbamazepine 1 ug/L nominal (measured concentration not yet read from the methods)"
+    exposure_duration: null
+    exposure_timing: null
+    control_condition: "Digestive gland of control mussels, ambient seawater, no carbamazepine (CTL; 5 pools of 5)."
+    treatment_condition: "Digestive gland of mussels exposed to carbamazepine 1 ug/L at ambient pH (CBZ; 5 pools of 5)."
+    phenotype: "toxicant_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 10
+    biological_replicates: 5
     results_file: null
 
-quality_flags: []
-limitations: null
+quality_flags:
+  - raw_data_available
+  - single_timepoint
+  - ambiguous_phenotype_definition
+  - species_assignment_unverified
+
+limitations: >
+  (1) Methods not yet read. The publisher page refused automated access, so
+  exposure duration, control pH, measured carbonate chemistry, measured
+  carbamazepine, acclimation and tank layout are null. Fill them from the
+  paper before merge.
+  (2) Each library is a pool of five digestive glands. Pooling averages
+  individual variation, so dispersion is lower than for single animals and
+  significance is not comparable one-to-one with single-animal studies.
+  (3) Housing is not deposited. If each treatment was one tank, treatment is
+  confounded with tank and significance is an upper bound; add
+  tank_level_replication if the methods show this.
+  (4) Exposure only. No survival or tolerance outcome is deposited; the
+  paper's biomarkers and weight-of-evidence hazard index are not
+  individual outcomes linked to libraries.
+  (5) Uneven depth: 4.9 M reads (CBZ_183) to 54.6 M (CBZ_plusPH_202).
+  (6) Species identity rests on the submitters' label and the collection
+  site (see species_identity).
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-12-15"
-  curation_notes: null
-  source_links: []
+  curation_notes: >
+    Claimed on Pori with `aree start-study --accession PRJNA611904 --study-id
+    MEZZELANI2021_OA_CBZ` (draft PR #182). Sample sheet and FASTQ manifest
+    generated with `aree fetch-samplesheet --bioproject PRJNA611904 --study
+    MEZZELANI2021_OA_CBZ --label-field sample_alias --label-pattern
+    '^(?P<group>CTL|PH|CBZ|CBZ_plusPH)_(?P<animal_pool>[0-9]+)$'
+    --condition-attribute group --attribute tissue --attribute treatment
+    --attribute biological_replicate --attribute isolate --library-strategy
+    RNA-Seq`.
+    ALIAS CHECK: every alias prefix agrees with its BioSample treatment
+    attribute (CTL = CTL, PH = ACD, CBZ = CBZ, CBZ_plusPH = CBZ+ACD) and
+    sample title; every alias has its own BioSample and biological_replicate
+    1-5.
+    REPLICATION CHECK: 20 distinct BioSamples, 5 per group, each isolate
+    "Pool from 5 animals". Distinct names do not prove distinct pools: run
+    scripts/check_replicate_dispersion.py after quantification.
+    MAPPING: stressor ocean_acidification with phenotype
+    acidification_tolerance for the two pH contrasts; pollutant_exposure with
+    toxicant_tolerance for carbamazepine. All exposure_only.
+    PRIMARY COMPARISON prespecified on 2026-12-15 before any data were
+    downloaded (see header).
+    STORAGE (Pori): raw FASTQ, Nextflow work, stage and the GCF_965363235.1
+    reference bundle (with its Salmon index, from ZJOU2023_HEAT) are on
+    /Volumes/ST5/aree.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA611904"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA611904"
+    - "https://doi.org/10.1016/j.envint.2020.106269"
+    - "https://pubmed.ncbi.nlm.nih.gov/33248345/"
