@@ -1,0 +1,168 @@
+<!--
+  ~ Copyright 2013-2024, Seqera Labs
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<html>
+<head>
+<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1, maximum-scale=1">
+</head>
+<body>
+<pre class="mermaid" style="text-align: center;">
+%%{
+  init: {
+    'theme': 'base',
+    'themeVariables': {
+      'primaryColor': '#B6ECE2',
+      'primaryTextColor': '#160F26',
+      'primaryBorderColor': '#065647',
+      'lineColor': '#545555',
+      'clusterBkg': '#BABCBD22',
+      'clusterBorder': '#DDDEDE',
+      'fontFamily': 'arial'
+    }
+  }
+}%%
+flowchart TB
+    subgraph " "
+    v0["Channel.fromFilePairs"]
+    v5["Channel.fromPath"]
+    v6["Channel.fromPath"]
+    v10["Channel.fromPath"]
+    v28["Channel.fromPath"]
+    v29["Channel.fromPath"]
+    v30["Channel.fromPath"]
+    v32["study_id"]
+    v33["comparison_id"]
+    v34["control_level"]
+    v35["treatment_level"]
+    v36["exclude_samples"]
+    v37["replicate_unit"]
+    v38["covariates"]
+    v39["tag_seq"]
+    v44["study_id"]
+    v45["comparison_id"]
+    v50["study_id"]
+    v51["comparison_id"]
+    v52["mode"]
+    v53["workflow_start_iso"]
+    v54["extra_warnings"]
+    v55["viral_summary_ch"]
+    v56["reference_files_ch"]
+    v57["collect_versions_py"]
+    v60["study_id"]
+    v61["comparison_id"]
+    v62["mode"]
+    v63["report_template"]
+    end
+    v1(["FASTQC"])
+    subgraph " "
+    v2[" "]
+    v4[" "]
+    v14[" "]
+    v22[" "]
+    v23[" "]
+    v41[" "]
+    v59[" "]
+    v65[" "]
+    v66[" "]
+    end
+    v3(["TRIM_FASTP"])
+    v7(["SALMON_INDEX"])
+    v13(["SALMON_QUANT"])
+    v21(["SAMPLE_QC"])
+    v40(["DIFFERENTIAL_EXPRESSION_DESEQ2"])
+    v46(["STANDARDIZE_OUTPUT"])
+    v58(["EMIT_MANIFEST"])
+    v64(["RENDER_REPORT"])
+    v8(( ))
+    v11(( ))
+    v12(( ))
+    v15(( ))
+    v26(( ))
+    v31(( ))
+    v42(( ))
+    v47(( ))
+    v0 --> v1
+    v0 --> v3
+    v1 --> v2
+    v1 --> v8
+    v1 --> v15
+    v3 --> v13
+    v3 --> v4
+    v3 --> v8
+    v3 --> v15
+    v5 --> v7
+    v6 --> v7
+    v7 --> v8
+    v7 --> v11
+    v10 --> v12
+    v11 --> v13
+    v12 --> v13
+    v13 --> v14
+    v13 --> v8
+    v13 --> v15
+    v13 --> v26
+    v15 --> v21
+    v21 --> v23
+    v21 --> v22
+    v21 --> v8
+    v28 --> v40
+    v29 --> v40
+    v30 --> v31
+    v32 --> v40
+    v33 --> v40
+    v34 --> v40
+    v35 --> v40
+    v36 --> v40
+    v37 --> v40
+    v38 --> v40
+    v39 --> v40
+    v26 --> v40
+    v31 --> v40
+    v40 --> v41
+    v40 --> v58
+    v40 --> v8
+    v40 --> v42
+    v44 --> v46
+    v45 --> v46
+    v42 --> v46
+    v46 --> v8
+    v46 --> v47
+    v50 --> v58
+    v51 --> v58
+    v52 --> v58
+    v53 --> v58
+    v54 --> v58
+    v55 --> v58
+    v56 --> v58
+    v57 --> v58
+    v8 --> v58
+    v47 --> v58
+    v58 --> v64
+    v58 --> v59
+    v60 --> v64
+    v61 --> v64
+    v62 --> v64
+    v63 --> v64
+    v47 --> v64
+    v64 --> v66
+    v64 --> v65
+
+</pre>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: true, maxTextSize: Number.MAX_SAFE_INTEGER, maxEdges: Number.MAX_SAFE_INTEGER });
+</script>
+</body>
+</html>

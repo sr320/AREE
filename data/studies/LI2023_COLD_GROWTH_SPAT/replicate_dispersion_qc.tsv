@@ -1,0 +1,3 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+NG	3	C1-NG-RNAseq,C2-NG-RNAseq,C3-NG-RNAseq	10137	0.00636	True
+SG	3	T1-SG-RNAseq,T2-SG-RNAseq,T3-SG-RNAseq	7340	0.00457	False

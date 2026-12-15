@@ -1,0 +1,208 @@
+{
+  "workflow_name": "aree-rnaseq",
+  "workflow_version": "0.1.0-scaffold",
+  "mode": "raw_reanalysis",
+  "study_id": "HE2015_OSHV_TIMECOURSE",
+  "comparison_id": "oshv1_vs_seawater_120h_gill",
+  "input_files": [
+    {
+      "name": "HE2015_OSHV_TIMECOURSE_oshv1_vs_seawater_120h_gill_dge_standardized.tsv",
+      "sha256": "bbbb49952a437653fccdf0619fbc24fcb1d058cc2c1f26edb44f52235c4b48ba"
+    }
+  ],
+  "parameters": {
+    "mode": "raw_reanalysis",
+    "study_id": "HE2015_OSHV_TIMECOURSE",
+    "comparison_id": "oshv1_vs_seawater_120h_gill",
+    "outdir": "results/rnaseq/HE2015_OSHV_TIMECOURSE/oshv1_vs_seawater_120h_gill",
+    "exclude_samples": [],
+    "control_levels": [
+      "120h_control"
+    ],
+    "treatment_levels": [
+      "120h_OsHV_1"
+    ],
+    "replicate_unit": null,
+    "covariates": [],
+    "single_end": true,
+    "se_adapter": "AGATCGGAAGAGCACACGTCTGAACTCCAGTCA",
+    "tag_seq": false,
+    "viral_reference": "data/reference/pathogens/OsHV-1/NC_005881.2.fasta",
+    "exclude_genes": null
+  },
+  "deseq2_design": {
+    "design": "~condition",
+    "covariates_requested": [],
+    "covariates_used": [],
+    "covariates_dropped_constant": [],
+    "tag_seq": false,
+    "length_model": "tximport average transcript length offsets",
+    "exclude_genes": null,
+    "n_libraries_or_units": 6,
+    "residual_df": 4
+  },
+  "software_versions": {
+    "DIFFERENTIAL_EXPRESSION_DESEQ2": {
+      "bioconductor-deseq2": "1.50.2",
+      "bioconductor-tximport": "1.38.2",
+      "r-base": "4.5.3"
+    },
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "SALMON_QUANT": {
+      "salmon": "2.8.0"
+    },
+    "SAMPLE_QC": {
+      "multiqc": "1.35"
+    },
+    "STANDARDIZE_OUTPUT": {
+      "pandas": "3.0.6",
+      "python": "3.11.17"
+    },
+    "TRIM_FASTP": {
+      "fastp": "1.4.0"
+    },
+    "VIRAL_INDEX": {
+      "salmon": "2.8.0"
+    },
+    "VIRAL_QUANT": {
+      "salmon": "2.8.0"
+    },
+    "VIRAL_SUMMARY": {
+      "python": "3.11.17"
+    },
+    "EMIT_MANIFEST": {
+      "python": "3.11.17"
+    }
+  },
+  "software_versions_not_captured": {
+    "RENDER_REPORT": "renders this manifest, so it runs afterwards; its versions.yml is published to rnaseq/reports/"
+  },
+  "container_engine": null,
+  "reference": {
+    "genome_assembly": "GCF_963853765.1",
+    "annotation_version": "GCF_963853765.1-RS_2024_06",
+    "transcript_fasta": "data/reference/GCF_963853765.1/rna.fna",
+    "gtf": "data/reference/GCF_963853765.1/genomic.gtf",
+    "tx2gene": "data/reference/GCF_963853765.1/tx2gene.tsv",
+    "salmon_index": "/Volumes/ST5/aree/reference/GCF_963853765.1/salmon_index",
+    "files": [
+      {
+        "name": "genomic.gtf",
+        "sha256": "ab5443f889932ef3e860d47e23801dd94a2b6a4a508f807e0349dfaccea79600",
+        "matches_bundle_provenance": true
+      },
+      {
+        "name": "reference_provenance.json",
+        "sha256": "f4ff85feb55eda14d6840384ccace23cb6a092777db57d394b5a716a7a9da491"
+      },
+      {
+        "name": "rna.fna",
+        "sha256": "297d49baac2fd3187db957c3dcd150e58ed2a61c3867b61dbdd83ba9b683c386",
+        "matches_bundle_provenance": true
+      },
+      {
+        "name": "tx2gene.tsv",
+        "sha256": "170cae75beb05c1afd9b7b3dbed4bdeb4225c16f9aab757ccc00c2b449092d18",
+        "matches_bundle_provenance": true
+      }
+    ],
+    "bundle": {
+      "bundle": "GCF_963853765.1",
+      "assembly_id": "xbMagGiga1.1",
+      "ncbi_assembly_accession": "GCF_963853765.1",
+      "annotation_source": "NCBI RefSeq GCF_963853765.1-RS_2024_06",
+      "annotation_release_matches_registry": true,
+      "date_generated": "2026-12-04",
+      "bundler_version": "1.0.0"
+    }
+  },
+  "workflow_start": "2026-12-06T05:43:42.265858-08:00",
+  "qc_metrics": {
+    "mean_reads_per_sample": null,
+    "mean_mapping_rate_percent": null,
+    "n_samples": null,
+    "note": "QC metrics are not populated in processed_results_harmonization mode or in this unexecuted scaffold run."
+  },
+  "viral_load": {
+    "reference": {
+      "file": "NC_005881.2.fasta",
+      "sha256": "cdd9a92f3db33d3f09ffdfd759c677b9296f87aff2eb6d3580546a0f910f98d9",
+      "header": "NC_005881.2 Ostreid herpesvirus 1, complete genome"
+    },
+    "threshold_viral_pairs_per_million": 100.0,
+    "samples": [
+      {
+        "sample_id": "120h_SW1",
+        "library_id": "SRR2002956",
+        "condition": "120h_control",
+        "pairs_processed": 7704192,
+        "viral_pairs": 2,
+        "viral_per_million": 0.26,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "120h_SW2",
+        "library_id": "SRR2002957",
+        "condition": "120h_control",
+        "pairs_processed": 7488795,
+        "viral_pairs": 35,
+        "viral_per_million": 4.67,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "120h_SW3",
+        "library_id": "SRR2002958",
+        "condition": "120h_control",
+        "pairs_processed": 9462328,
+        "viral_pairs": 0,
+        "viral_per_million": 0.0,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "120h_inj1",
+        "library_id": "SRR2002959",
+        "condition": "120h_OsHV_1",
+        "pairs_processed": 10114899,
+        "viral_pairs": 126,
+        "viral_per_million": 12.46,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "120h_inj2",
+        "library_id": "SRR2002961",
+        "condition": "120h_OsHV_1",
+        "pairs_processed": 12110579,
+        "viral_pairs": 6,
+        "viral_per_million": 0.5,
+        "virus_detected": false,
+        "excluded_from_de": false
+      },
+      {
+        "sample_id": "120h_inj3",
+        "library_id": "SRR2002962",
+        "condition": "120h_OsHV_1",
+        "pairs_processed": 7616555,
+        "viral_pairs": 40,
+        "viral_per_million": 5.25,
+        "virus_detected": false,
+        "excluded_from_de": false
+      }
+    ],
+    "warnings": [
+      "no_viral_reads_in_challenged_sample: 120h_inj1 (120h_OsHV_1) has 12.5 viral pairs per million, below the 100 threshold",
+      "no_viral_reads_in_challenged_sample: 120h_inj2 (120h_OsHV_1) has 0.5 viral pairs per million, below the 100 threshold",
+      "no_viral_reads_in_challenged_sample: 120h_inj3 (120h_OsHV_1) has 5.3 viral pairs per million, below the 100 threshold"
+    ]
+  },
+  "warnings": [
+    "no_viral_reads_in_challenged_sample: 120h_inj1 (120h_OsHV_1) has 12.5 viral pairs per million, below the 100 threshold",
+    "no_viral_reads_in_challenged_sample: 120h_inj2 (120h_OsHV_1) has 0.5 viral pairs per million, below the 100 threshold",
+    "no_viral_reads_in_challenged_sample: 120h_inj3 (120h_OsHV_1) has 5.3 viral pairs per million, below the 100 threshold"
+  ]
+}

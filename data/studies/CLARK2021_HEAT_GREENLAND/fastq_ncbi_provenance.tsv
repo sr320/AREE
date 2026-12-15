@@ -1,0 +1,21 @@
+run_accession	mate	file	source	tool	read_count_expected	read_count_observed	sha256
+ERR4859139	1	ERR4859139_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	45471734	22735867	42f88eb39b14c3a3e333ee52d45d8f3513aa45bbc0be1f0d8dd3eefe43507a40
+ERR4859139	2	ERR4859139_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	45471734	22735867	38d139b7548101924f83c873b3c5f8b5d5a83a83145e941691a127bdcc60ee30
+ERR4859141	1	ERR4859141_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	62409234	31204617	420dccdf111af0a84f2760a4c9270ae7e936356d6f696d94bceff78d1a17b33d
+ERR4859141	2	ERR4859141_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	62409234	31204617	a572109f5b7a5c5a9725cd296180ca34dc13a90b146eae41f6dcd6342d568475
+ERR4859143	1	ERR4859143_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	49525108	24762554	16cc6e437cbd4127ca07029a56e4cae86cbf77055f940c68a7dede29f57332ca
+ERR4859143	2	ERR4859143_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	49525108	24762554	45d3273eadf369c7a2e52e8b779f4fa8ead87679cae883ab709cf8c69f04a42c
+ERR4859145	1	ERR4859145_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	51147292	25573646	1555f8b0ca09af18f6fe4d4dbbe42d1f018da72be5aab4d37bc5fb333333425c
+ERR4859145	2	ERR4859145_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	51147292	25573646	c0aa570f7b021b46a9cb4ba333e24e217acfc75d8a34fc24786d5e7c6b8be950
+ERR4859147	1	ERR4859147_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	51274400	25637200	3e3130f8a3052e049dbb5d67ef763414077f6a91a386b98ad40e38f40da9d50b
+ERR4859147	2	ERR4859147_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	51274400	25637200	a0396a11500b8d0f04c64233331d3ae7acc45b7803d9507769515eef123ac988
+ERR4859140	1	ERR4859140_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	44769650	22384825	4cf18eec40401a41108b219edc5b9e88a4c41d96f2588033bdd397134989cb72
+ERR4859140	2	ERR4859140_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	44769650	22384825	3d32090c4207d5e2092f28391a325ef191fbb8f9fe10de8b834baf8761ba09c2
+ERR4859142	1	ERR4859142_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	47091326	23545663	9247ec32e75d3c6233382b57f9b8ad4279ca982ef673e3fcd2a374f74d78c735
+ERR4859142	2	ERR4859142_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	47091326	23545663	1513bd8857262d0be7a82c72202d58bb28ce99415e085eb024ad20606e66804f
+ERR4859144	1	ERR4859144_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	43638198	21819099	59e74ecdaba14a71a1b0782935df6fae74cac4f07038efb630aaf06c3901c2db
+ERR4859144	2	ERR4859144_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	43638198	21819099	6449bc1331fa8f1df9d58842c93e798842aadc94167ff6ed0043d5b1d68e2759
+ERR4859146	1	ERR4859146_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	49389068	24694534	c3839793b14a26eeadb65564b2d1e9763fda3cd561c6b9875926fef208379990
+ERR4859146	2	ERR4859146_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	49389068	24694534	8f08ed232bda6a43b23444f012d2fb334ed2c6700c831fda1b3b81f35100ab5d
+ERR4859148	1	ERR4859148_1.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	50442198	25221099	fded21a3649b5ead15d1c511a10384cc5c6f7e48c7b24ea76f5f97e00f0beb7b
+ERR4859148	2	ERR4859148_2.fastq.gz	NCBI SRA	fastq-dump 3.4.1 --gzip --split-files --skip-technical; ENA read_count = 2 x pairs	50442198	25221099	fa74942f8c425e4840e805b129eeb4bfeed0d130162022e7d7545908e2d2b49c

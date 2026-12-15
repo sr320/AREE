@@ -1,0 +1,94 @@
+{
+  "study_id": "HE2015_OSHV_TIMECOURSE",
+  "bioproject": "PRJNA282703",
+  "date_generated": "2026-12-05",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA282703&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format,experiment_title",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "_alias"
+  ],
+  "n_runs": 33,
+  "n_samples": 11,
+  "library_strategies": [
+    "RNA-Seq",
+    "WXS"
+  ],
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "group_sizes": {
+    "120h_OsHV_1": 3,
+    "120h_control": 3,
+    "12h_OsHV_1": 3,
+    "12h_control": 3,
+    "24h_OsHV_1": 3,
+    "24h_control": 3,
+    "48h_OsHV_1": 3,
+    "48h_control": 3,
+    "6h_OsHV_1": 3,
+    "6h_control": 3,
+    "Time0": 3
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 21540455333,
+  "fastq_sources": {
+    "fastq_ftp": 33,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/HE2015_OSHV_TIMECOURSE/samplesheet.tsv": "05b212b35c27f9e17ccbdb5e84cc8782bdfedd2736394ec7f07312565ebf2638",
+    "data/studies/HE2015_OSHV_TIMECOURSE/fastq_manifest.tsv": "6252c2871b622db4e47be9a53f1f3d033cf6905e5683405e50abeaee0e58ae84"
+  },
+  "run_labels": {
+    "field": "experiment_title",
+    "pattern": "(?<=: )(?:T0|Time0|\\d+h)_(?:control|SW|inj)?(?P<replicate>[123])$",
+    "labels": {
+      "SRR2002821": "T0_1",
+      "SRR2002822": "Time0_2",
+      "SRR2002823": "Time0_3",
+      "SRR2002844": "6h_control1",
+      "SRR2002845": "6h_control2",
+      "SRR2002846": "6h_control3",
+      "SRR2002864": "6h_inj1",
+      "SRR2002934": "6h_inj2",
+      "SRR2002935": "6h_inj3",
+      "SRR2002936": "12h_SW1",
+      "SRR2002938": "12h_SW2",
+      "SRR2002939": "12h_SW3",
+      "SRR2002940": "12h_inj1",
+      "SRR2002941": "12h_inj2",
+      "SRR2002942": "12h_inj3",
+      "SRR2002943": "24h_SW1",
+      "SRR2002944": "24h_SW2",
+      "SRR2002945": "24h_SW3",
+      "SRR2002947": "24h_inj1",
+      "SRR2002948": "24h_inj2",
+      "SRR2002949": "24h_inj3",
+      "SRR2002950": "48h_SW1",
+      "SRR2002951": "48h_SW2",
+      "SRR2002952": "48h_SW3",
+      "SRR2002953": "48h_inj1",
+      "SRR2002954": "48h_inj2",
+      "SRR2002955": "48h_inj3",
+      "SRR2002956": "120h_SW1",
+      "SRR2002957": "120h_SW2",
+      "SRR2002958": "120h_SW3",
+      "SRR2002959": "120h_inj1",
+      "SRR2002961": "120h_inj2",
+      "SRR2002962": "120h_inj3"
+    }
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "RNA-Seq",
+      "WXS"
+    ],
+    "runs_by_strategy_before_filter": {
+      "RNA-Seq": 32,
+      "WXS": 1
+    }
+  }
+}

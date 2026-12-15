@@ -17,11 +17,13 @@ from __future__ import annotations
 
 import datetime as _dt
 import json
+import math
 import re
 import subprocess
 from collections import Counter
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import yaml
 
@@ -1000,8 +1002,27 @@ def build_dashboard_data(out_path: Path | None = None, include_simulated: bool =
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open(out_path, "w") as fh:
-        json.dump(data, fh, indent=1, default=_json_default)
+        # Strict JSON: a bare NaN/Infinity token makes browsers reject the whole
+        # file (Safari: "The string did not match the expected pattern"), which
+        # breaks every cell on the dashboard. Non-finite numbers become null.
+        json.dump(_finite(data), fh, indent=1, default=_json_default, allow_nan=False)
     return data
+
+
+def _finite(obj):
+    """Recursively replace NaN/Infinity (Python or NumPy, pd.NA/NaT) with None."""
+    if isinstance(obj, dict):
+        return {k: _finite(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple, set)):
+        items = sorted(obj) if isinstance(obj, set) else obj
+        return [_finite(v) for v in items]
+    if obj is pd.NA or obj is pd.NaT:
+        return None
+    if isinstance(obj, np.floating):
+        obj = float(obj)
+    if isinstance(obj, float) and not math.isfinite(obj):
+        return None
+    return obj
 
 
 def _json_default(obj):

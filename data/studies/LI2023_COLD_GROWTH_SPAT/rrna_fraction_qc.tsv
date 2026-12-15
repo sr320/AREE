@@ -1,0 +1,7 @@
+run_accession	sample_id	condition	percent_mapped	percent_rrna_of_quantified	excluded
+SRR24058836	C1-NG-RNAseq	NG	61.44	6.89	False
+SRR24058835	C2-NG-RNAseq	NG	62.93	2.06	False
+SRR24058834	C3-NG-RNAseq	NG	55.61	7.86	False
+SRR24058833	T1-SG-RNAseq	SG	42.69	6.94	False
+SRR24058832	T2-SG-RNAseq	SG	40.89	15.26	False
+SRR24058831	T3-SG-RNAseq	SG	42.37	14.34	False

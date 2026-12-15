@@ -1,4 +1,4 @@
-"""Fetch and verify a reference bundle for a registered NCBI RefSeq assembly.
+"""Fetch and verify a reference bundle for a registered NCBI assembly.
 
 A *reference bundle* is what the raw-reanalysis workflows read from
 ``data/reference/<ACCESSION>/``:
@@ -23,6 +23,23 @@ checksums, and two consistency checks that matter downstream:
 * the share of tx2gene GeneIDs found in the species' identifier crosswalk. The
   workflow's gene IDs are what ``aree harmonize`` resolves, so a bundle whose
   genes the crosswalk does not know would produce ``unresolved`` evidence.
+
+Two routes, chosen from the assembly's registry entry:
+
+* **RefSeq** (``GCF_`` with an annotation release): NCBI's ``rna.fna`` and
+  GTF; tx2gene maps each transcript to its NCBI GeneID.
+* **GenBank** (``GCA_`` carrying its authors' annotation, registered with an
+  annotation release and a GFF-route crosswalk, e.g. *Mytilus coruscus*
+  MCOR1.1): NCBI publishes no RefSeq transcriptome, but it does publish
+  ``rna_from_genomic.fna`` (one sequence per annotated mRNA) and a GTF built
+  from the authors' annotation. tx2gene maps each transcript (the first word
+  of its FASTA header, which is what Salmon reports) to the ``locus_tag`` in
+  its header, the gene ID the GFF-route crosswalk is anchored on. The GTF's
+  transcript IDs (``unassigned_transcript_<n>``) are not used. The
+  annotation check compares the GTF's genome-build accession with the
+  registered one, since a GenBank annotation changes only with a new
+  assembly version. ``--proteins`` is RefSeq-only: the primary proteome is
+  keyed by NCBI GeneID, which a GenBank annotation does not have.
 
 This generalizes the curl/awk recipe that built the first oyster bundle (see
 docs/first_raw_reanalysis.md); ``build_tx2gene`` reproduces that awk exactly.
@@ -49,10 +66,11 @@ from common import (
 NCBI_GENOMES_BASE = "https://ftp.ncbi.nlm.nih.gov/genomes/all"
 TIMEOUT = 120
 PROVENANCE_NAME = "reference_provenance.json"
-BUNDLER_VERSION = "1.0.0"
+BUNDLER_VERSION = "1.1.0"
 
 # NCBI file suffix -> name of the decompressed file the workflows read.
 CORE_FILES = {"_rna.fna.gz": "rna.fna", "_genomic.gtf.gz": "genomic.gtf"}
+GENBANK_CORE_FILES = {"_rna_from_genomic.fna.gz": "rna.fna", "_genomic.gtf.gz": "genomic.gtf"}
 GENOME_FILE = {"_genomic.fna.gz": "genomic.fna"}
 PROTEIN_FILES = {"_protein.faa.gz": "protein.faa", "_feature_table.txt.gz": "feature_table.txt"}
 PRIMARY_PROTEOME_RULE = (
@@ -153,6 +171,46 @@ def build_tx2gene(gtf_path: Path) -> list[tuple[str, str]]:
     return sorted(pairs)
 
 
+_LOCUS_TAG_RE = re.compile(r"\[locus_tag=([^\]]+)\]")
+
+
+def build_tx2gene_from_fasta(fasta_path: Path) -> list[tuple[str, str]]:
+    """(transcript, locus_tag) for every sequence in a GenBank ``rna_from_genomic`` FASTA.
+
+    The transcript is the header's first word (``lcl|<seqid>_mrna_<n>``), the
+    name Salmon reports; the gene is its ``[locus_tag=...]``. Every sequence
+    must carry a locus tag: a transcript without a gene would silently drop
+    out of the gene-level counts.
+    """
+    pairs, untagged = set(), []
+    with open(fasta_path) as fh:
+        for line in fh:
+            if not line.startswith(">"):
+                continue
+            name = line[1:].split()[0]
+            m = _LOCUS_TAG_RE.search(line)
+            if not m:
+                untagged.append(name)
+                continue
+            pairs.add((name, m.group(1)))
+    if untagged:
+        raise ReferenceBundleError(
+            f"{len(untagged)} sequence(s) in {fasta_path} have no locus_tag: {untagged[:5]}")
+    return sorted(pairs)
+
+
+def gtf_transcript_count(gtf_path: Path) -> int:
+    """Number of ``transcript`` features in a GTF."""
+    n = 0
+    with open(gtf_path) as fh:
+        for line in fh:
+            if not line.startswith("#"):
+                fields = line.split("\t", 3)
+                if len(fields) > 2 and fields[2] == "transcript":
+                    n += 1
+    return n
+
+
 def write_tx2gene(pairs: list[tuple[str, str]], path: Path) -> None:
     with open(path, "w") as fh:
         for tx, gene in pairs:
@@ -192,8 +250,14 @@ def annotation_release_matches(registered: str | None, annotation_source: str | 
     return norm(registered) in norm(annotation_source)
 
 
-def crosswalk_coverage(gene_ids: set[str], crosswalk_path: Path | None) -> dict:
-    """How many of the bundle's GeneIDs the species' crosswalk knows."""
+def crosswalk_coverage(gene_ids: set[str], crosswalk_path: Path | None,
+                       key: str = "ncbi_gene_id") -> dict:
+    """How many of the bundle's gene IDs the species' crosswalk knows.
+
+    ``key`` is the crosswalk column the bundle's gene IDs live in:
+    ``ncbi_gene_id`` for RefSeq bundles, ``gene_id`` (the authors' locus tag)
+    for GenBank bundles checked against a GFF-route crosswalk.
+    """
     if crosswalk_path is None or not crosswalk_path.exists():
         return {"crosswalk": str(crosswalk_path) if crosswalk_path else None, "checked": False}
     known = set()
@@ -204,13 +268,14 @@ def crosswalk_coverage(gene_ids: set[str], crosswalk_path: Path | None) -> dict:
                 continue
             fields = line.rstrip("\n").split("\t")
             if header is None:
-                header = fields.index("ncbi_gene_id")
+                header = fields.index(key)
                 continue
             known.add(fields[header])
     found = len(gene_ids & known)
     return {
         "crosswalk": crosswalk_path.name,
         "checked": True,
+        "key": key,
         "bundle_genes": len(gene_ids),
         "found_in_crosswalk": found,
         "pct": round(100 * found / len(gene_ids), 2) if gene_ids else 0.0,
@@ -292,19 +357,34 @@ def default_bundle_dir(accession: str) -> Path:
     return DATA_DIR / "reference" / accession
 
 
-def _resolve_refseq_assembly(assembly_value: str) -> dict:
+def bundle_route(record: dict) -> str:
+    """``refseq`` or ``genbank``; raises if the assembly cannot have a bundle."""
+    accession = record.get("ncbi_assembly_accession", "")
+    if accession.startswith("GCF_") and record.get("annotation_release"):
+        return "refseq"
+    if accession.startswith("GCA_") and record.get("annotation_release") and record.get("identifier_crosswalk"):
+        return "genbank"
+    if accession.startswith("GCA_"):
+        raise ReferenceBundleError(
+            f"{record['assembly_id']} is a GenBank assembly with no registered annotation "
+            "(annotation_release and a GFF-route identifier_crosswalk), so there are no gene "
+            "models to quantify against. Register the annotation first (docs/adding_a_species.md)."
+        )
+    raise ReferenceBundleError(
+        f"{record['assembly_id']} has no NCBI RefSeq annotation, so NCBI publishes no "
+        "transcriptome or GTF for it. Raw reanalysis needs a RefSeq-annotated assembly, "
+        "or a GenBank assembly registered with its authors' annotation."
+    )
+
+
+def _resolve_bundle_assembly(assembly_value: str) -> dict:
     record = resolve_assembly(assembly_value)
     if record is None:
         raise ReferenceBundleError(
             f"{assembly_value!r} is not in data/reference/genome_assemblies.yaml; "
             "register the assembly first (docs/adding_a_species.md)."
         )
-    accession = record.get("ncbi_assembly_accession", "")
-    if not accession.startswith("GCF_") or not record.get("annotation_release"):
-        raise ReferenceBundleError(
-            f"{record['assembly_id']} has no NCBI RefSeq annotation, so NCBI publishes no "
-            "transcriptome or GTF for it. Raw reanalysis needs a RefSeq-annotated assembly."
-        )
+    bundle_route(record)
     return record
 
 
@@ -314,13 +394,20 @@ def plan_bundle(assembly_value: str, with_genome: bool = False,
 
     Reads only the NCBI directory listing and ``md5checksums.txt``.
     """
-    record = _resolve_refseq_assembly(assembly_value)
+    record = _resolve_bundle_assembly(assembly_value)
+    route = bundle_route(record)
+    if route == "genbank" and with_proteins:
+        raise ReferenceBundleError(
+            f"--proteins needs a RefSeq assembly: the primary proteome is keyed by NCBI GeneID, "
+            f"which the GenBank annotation of {record['assembly_id']} does not have."
+        )
     accession = record["ncbi_assembly_accession"]
     parent = accession_dir_url(accession)
     folder = find_assembly_folder(get_text(parent), accession)
     base = f"{parent}{folder}/"
     md5s = parse_md5_listing(get_text(f"{base}md5checksums.txt"))
-    wanted = {**CORE_FILES, **(GENOME_FILE if with_genome else {}),
+    core = GENBANK_CORE_FILES if route == "genbank" else CORE_FILES
+    wanted = {**core, **(GENOME_FILE if with_genome else {}),
               **(PROTEIN_FILES if with_proteins else {})}
     files = []
     for suffix, local_name in wanted.items():
@@ -329,8 +416,8 @@ def plan_bundle(assembly_value: str, with_genome: bool = False,
             raise ReferenceBundleError(f"{remote} is not listed in {base}md5checksums.txt")
         files.append({"remote": remote, "url": f"{base}{remote}", "ncbi_md5": md5s[remote],
                       "local": local_name})
-    return {"assembly": record, "base_url": base, "folder": folder, "files": files,
-            "md5_listing": md5s}
+    return {"assembly": record, "route": route, "base_url": base, "folder": folder,
+            "files": files, "md5_listing": md5s}
 
 
 def fetch_bundle(assembly_value: str, dest: Path | None = None, with_genome: bool = False,
@@ -369,14 +456,25 @@ def fetch_bundle(assembly_value: str, dest: Path | None = None, with_genome: boo
             "source_md5_ncbi": f["ncbi_md5"], "source_sha256": sha256_file(gz),
         })
 
+    route = plan["route"]
     gtf = dest / "genomic.gtf"
-    pairs = build_tx2gene(gtf)
+    if route == "genbank":
+        pairs = build_tx2gene_from_fasta(dest / "rna.fna")
+        n_gtf = gtf_transcript_count(gtf)
+        if n_gtf != len(pairs):
+            raise ReferenceBundleError(
+                f"rna.fna has {len(pairs)} transcripts but genomic.gtf has {n_gtf}; "
+                "the two NCBI files do not describe the same annotation")
+        derived_from, derivation = "rna.fna", "intake.reference_bundle.build_tx2gene_from_fasta"
+    else:
+        pairs = build_tx2gene(gtf)
+        derived_from, derivation = "genomic.gtf", "intake.reference_bundle.build_tx2gene"
     if not pairs:
-        raise ReferenceBundleError(f"no transcript -> GeneID pairs found in {gtf}")
+        raise ReferenceBundleError(f"no transcript -> gene pairs found for {dest}")
     tx2gene = dest / "tx2gene.tsv"
     write_tx2gene(pairs, tx2gene)
     files.append({"file": "tx2gene.tsv", "sha256": sha256_file(tx2gene),
-                  "derived_from": "genomic.gtf", "derivation": "intake.reference_bundle.build_tx2gene"})
+                  "derived_from": derived_from, "derivation": derivation})
 
     primary = None
     if with_proteins:
@@ -391,8 +489,16 @@ def fetch_bundle(assembly_value: str, dest: Path | None = None, with_genome: boo
                                                             assembly_crosswalk_path(record))}
 
     header = gtf_header(gtf)
-    source = header.get("annotation-source")
     gene_ids = {g for _, g in pairs}
+    if route == "genbank":
+        # A GenBank GTF names no annotation release; its annotation is fixed to
+        # the assembly version, so the build accession is what is checked.
+        release_matches = header.get("genome-build-accession") == f"NCBI_Assembly:{record['ncbi_assembly_accession']}"
+        coverage_key = "gene_id"
+    else:
+        release_matches = annotation_release_matches(record.get("annotation_release"),
+                                                     header.get("annotation-source"))
+        coverage_key = "ncbi_gene_id"
     provenance = {
         "bundle": str(dest.name),
         "bundler": "src/intake/reference_bundle.py",
@@ -402,15 +508,16 @@ def fetch_bundle(assembly_value: str, dest: Path | None = None, with_genome: boo
         "species": record.get("species"),
         "ncbi_taxid": record.get("ncbi_taxid"),
         "ncbi_assembly_accession": record["ncbi_assembly_accession"],
+        "route": route,
         "registered_annotation_release": record.get("annotation_release"),
         "gtf_header": header,
-        "annotation_release_matches_registry": annotation_release_matches(
-            record.get("annotation_release"), source),
+        "annotation_release_matches_registry": release_matches,
         "source_base_url": plan["base_url"],
         "md5checksums_sha256": sha256_file(md5_path),
         "files": files,
         "tx2gene": {"transcripts": len(pairs), "genes": len(gene_ids)},
-        "crosswalk_coverage": crosswalk_coverage(gene_ids, assembly_crosswalk_path(record)),
+        "crosswalk_coverage": crosswalk_coverage(gene_ids, assembly_crosswalk_path(record),
+                                                 key=coverage_key),
         **({"primary_proteome": primary} if primary else {}),
         "not_included": "Salmon and Bismark indexes; the workflows build them from these files.",
     }
@@ -432,7 +539,13 @@ def check_bundle(dest: Path) -> list[str]:
             problems.append(f"{entry['file']}: missing")
         elif sha256_file(path) != entry["sha256"]:
             problems.append(f"{entry['file']}: SHA-256 differs from {PROVENANCE_NAME}")
-    if not provenance.get("annotation_release_matches_registry"):
+    if not provenance.get("annotation_release_matches_registry") and provenance.get("route") == "genbank":
+        problems.append(
+            "GTF genome-build-accession "
+            f"{provenance.get('gtf_header', {}).get('genome-build-accession')!r} does not name "
+            f"the registered assembly {provenance.get('ncbi_assembly_accession')!r}"
+        )
+    elif not provenance.get("annotation_release_matches_registry"):
         problems.append(
             "GTF annotation-source "
             f"{provenance.get('gtf_header', {}).get('annotation-source')!r} does not name the "

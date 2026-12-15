@@ -284,3 +284,19 @@ def test_publish_card_adds_nav_and_humanizes_tokens(tmp_path):
     assert "low replication, raw data available" in published
     assert "aree build-cross-species-cards" not in published
     assert "Other molecular layers:\n\n| study | layer |" in published
+
+
+def test_non_finite_numbers_become_null_so_browsers_can_parse_data_json():
+    """A bare NaN in data.json makes Safari/Chrome reject the whole file, which
+    broke every cell on the published dashboard."""
+    import math
+
+    import numpy as np
+
+    from reporting.dashboard import _finite
+
+    raw = {"a": float("nan"), "b": [np.float64("inf"), 1.5, -math.inf], "c": {"d": pd.NA, "e": "x"},
+           "f": np.float32(2.0), "g": {3, 1}}
+    clean = _finite(raw)
+    assert clean == {"a": None, "b": [None, 1.5, None], "c": {"d": None, "e": "x"}, "f": 2.0, "g": [1, 3]}
+    json.loads(json.dumps(clean, allow_nan=False))  # strict JSON round-trips

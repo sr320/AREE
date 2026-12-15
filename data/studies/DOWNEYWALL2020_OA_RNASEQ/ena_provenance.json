@@ -1,0 +1,53 @@
+{
+  "study_id": "DOWNEYWALL2020_OA_RNASEQ",
+  "bioproject": "PRJNA594029",
+  "date_generated": "2026-12-06",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA594029&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "pco2_group",
+    "day"
+  ],
+  "n_runs": 24,
+  "n_samples": 24,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "control_d80": 6,
+    "control_d9": 6,
+    "oa_d80": 6,
+    "oa_d9": 6
+  },
+  "min_group_size": 6,
+  "total_fastq_bytes": 147701864216,
+  "fastq_sources": {
+    "fastq_ftp": 24,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/DOWNEYWALL2020_OA_RNASEQ/samplesheet.tsv": "54c8b26542e5a91103dc1fa621fad649b6f152afd71466ca990614d95157208c",
+    "data/studies/DOWNEYWALL2020_OA_RNASEQ/fastq_manifest.tsv": "26ef9462d02a3efa4dd877cc12fff83589057215a220bf7fb8e147d3fcd6b43c"
+  },
+  "design_table": {
+    "path": "data/studies/DOWNEYWALL2020_OA_RNASEQ/design.tsv",
+    "sha256": "8b2c4b3f255ca4e18d903ed056fb4f3a17a5d7f67f5d56b9abff76a6c7ec79e3",
+    "join_attribute": "isolate",
+    "source": "https://github.com/epigeneticstoocean/AE17_Cvirginica_MolecularResponse/blob/bf3a14efb76d4f7df3ce86eb64e285927c639730/data/Phenotype/AE17_metadata_ExperimentalExposureSamples_Simple.csv"
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "RNA-Seq"
+    ],
+    "runs_by_strategy_before_filter": {
+      "Bisulfite-Seq": 23,
+      "RNA-Seq": 24
+    }
+  }
+}

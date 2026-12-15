@@ -53,6 +53,7 @@ docs/explore/data/
 # No trailing slash: on most machines these are symlinks to a drive, and a
 # pattern ending in / does not match a symlink.
 data/reference/GCF_*
+data/reference/GCA_*
 
 # Flat study indexes, generated from registry/studies/*.yaml and
 # registry/demo_studies/*.yaml by `aree build-registry`.

@@ -1,0 +1,38 @@
+# Library composition QC, TIMMINS2025_OA_PARENTAL, 2026-12-14 on Pori.
+# salmon_* from aux_info/meta_info.json (GCF_026571515.1 RefSeq transcriptome, which has no mitochondrial or rRNA transcripts).
+# percent_mitochondrial_200k: share of the first 200,000 read-1 sequences sharing a 25-mer (sampled every 5 bp) with the
+# R. philippinarum (NC_031332.1) or R. variegatus (NC_065674.1) mitochondrial genome, either strand.
+# *_specific_mt_kmers: 25-mer hits in those reads unique to one of the two mitogenomes; all thirty libraries are R. philippinarum.
+# Eggs are mitochondria-rich: 27.2-47.3% of reads are mitochondrial, so only 32.5-47.7% map to the nuclear transcriptome.
+# Ambient-pH eggs carry slightly more mitochondrial reads (mean 37.5% vs 34.3%, Mann-Whitney p = 0.034); see YAML limitation (7).
+run_accession	sample_id	condition	salmon_num_processed	salmon_percent_mapped	salmon_mapped_million	percent_mitochondrial_200k	philippinarum_specific_mt_kmers	variegatus_specific_mt_kmers
+SRR34449887	Manila_ambientpH_360	ambientpH	49154128	38.11	18.73	31.9	1116292	5388
+SRR34449888	Manila_ambientpH_358	ambientpH	33932397	40.16	13.63	36.2	1261208	5025
+SRR34449889	Manila_ambientpH_339	ambientpH	30925237	45.91	14.20	28.5	964661	5778
+SRR34449890	Manila_ambientpH_337	ambientpH	36780790	42.96	15.80	36.4	1281743	6979
+SRR34449891	Manila_ambientpH_334	ambientpH	31780409	39.35	12.51	39.0	1338229	8151
+SRR34449892	Manila_ambientpH_329	ambientpH	34907461	32.46	11.33	47.3	1630900	998
+SRR34449893	Manila_ambientpH_306	ambientpH	34686309	39.13	13.57	41.6	1388874	7667
+SRR34449894	Manila_lowpH_83	lowpH	37853265	39.78	15.06	36.5	1197115	6937
+SRR34449895	Manila_lowpH_8	lowpH	32154710	40.13	12.91	34.6	1111095	6954
+SRR34449896	Manila_lowpH_7	lowpH	41763304	43.94	18.35	30.2	974763	4635
+SRR34449897	Manila_lowpH_500	lowpH	36951332	40.44	14.94	34.3	1166814	6248
+SRR34449898	Manila_lowpH_44	lowpH	36151376	43.37	15.68	31.9	1029282	4955
+SRR34449899	Manila_lowpH_43	lowpH	49857138	41.65	20.77	34.4	1204877	5545
+SRR34449900	Manila_lowpH_399	lowpH	39083074	43.12	16.85	32.7	1090036	7376
+SRR34449901	Manila_lowpH_32	lowpH	37523599	45.19	16.96	29.1	912957	6392
+SRR34449902	Manila_lowpH_31	lowpH	31526624	43.15	13.60	31.1	1096070	3733
+SRR34449903	Manila_lowpH_29	lowpH	35846018	39.75	14.25	36.6	1221932	7226
+SRR34449904	Manila_ambientpH_226	ambientpH	47646190	42.41	20.21	37.3	1334940	6406
+SRR34449905	Manila_lowpH_245	lowpH	29696228	36.66	10.89	45.6	1563808	9565
+SRR34449906	Manila_lowpH_235	lowpH	35653329	36.98	13.18	44.0	1542790	8015
+SRR34449907	Manila_lowpH_22	lowpH	33200740	42.25	14.03	33.9	1136710	7338
+SRR34449908	Manila_lowpH_20	lowpH	37011184	43.90	16.25	32.1	1010707	6814
+SRR34449909	Manila_ambientpH_193	ambientpH	36480433	43.70	15.94	32.8	1103045	5025
+SRR34449910	Manila_lowpH_18	lowpH	32949199	47.65	15.70	27.2	903535	5659
+SRR34449911	Manila_ambientpH_488	ambientpH	33573804	39.32	13.20	36.6	1261904	6944
+SRR34449912	Manila_ambientpH_482	ambientpH	33096368	37.21	12.32	39.0	1297903	9096
+SRR34449913	Manila_ambientpH_373	ambientpH	35608672	39.37	14.02	35.9	1213723	7536
+SRR34449914	Manila_ambientpH_363	ambientpH	36916030	36.34	13.42	40.2	1256050	9107
+SRR34449915	Manila_ambientpH_218	ambientpH	33720275	36.99	12.47	40.7	1369040	7789
+SRR34449916	Manila_ambientpH_216	ambientpH	34247833	38.14	13.06	38.4	1290003	7420

@@ -1,0 +1,11 @@
+{
+  "design": "~family + condition",
+  "covariates_requested": ["family"],
+  "covariates_used": ["family"],
+  "covariates_dropped_constant": [],
+  "tag_seq": false,
+  "length_model": "tximport average transcript length offsets",
+  "exclude_genes": null,
+  "n_libraries_or_units": 14,
+  "residual_df": 11
+}

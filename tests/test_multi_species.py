@@ -245,6 +245,7 @@ def assembly_without_crosswalk(monkeypatch):
         ("tissue_types", "extrapallial_fluid_cells"),
         ("tissue_types", "nerve_ganglia"),
         ("stressor_ontology", "emersion_desiccation"),
+        ("stressor_ontology", "microbial_exposure"),
         ("phenotype_ontology", "byssal_attachment"),
         ("phenotype_ontology", "burrowing_performance"),
         ("quality_flags", "species_assignment_unverified"),

@@ -46,7 +46,7 @@ STUDY_PR_TEMPLATE = Path(".github/PULL_REQUEST_TEMPLATE/study.md")
 
 # Gitignored symlinks that point a checkout at this machine's data drives.
 # A new worktree does not get them from git, so they are copied across.
-DRIVE_LINK_GLOBS = ["data/raw", "data/reference/GCF_*"]
+DRIVE_LINK_GLOBS = ["data/raw", "data/reference/GCF_*", "data/reference/GCA_*"]
 
 
 class ClaimError(RuntimeError):

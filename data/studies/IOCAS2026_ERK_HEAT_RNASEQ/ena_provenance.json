@@ -1,0 +1,56 @@
+{
+  "study_id": "IOCAS2026_ERK_HEAT_RNASEQ",
+  "bioproject": "PRJNA1244231",
+  "date_generated": "2026-12-05",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1244231&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "injection",
+    "heat_h"
+  ],
+  "n_runs": 12,
+  "n_samples": 12,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "ERK_0": 3,
+    "ERK_12": 3,
+    "SW_0": 3,
+    "SW_12": 3
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 36475280806,
+  "fastq_sources": {
+    "fastq_ftp": 12,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/IOCAS2026_ERK_HEAT_RNASEQ/samplesheet.tsv": "ea621036d0cb5007fdd88a85b69b27864b335c653fc324d85a18cd1994361f60",
+    "data/studies/IOCAS2026_ERK_HEAT_RNASEQ/fastq_manifest.tsv": "0a83a7bd2e44f3bf5b288343e2f41b0a4b1e0485cd1df286c46189189ac5952a"
+  },
+  "run_labels": {
+    "field": "sample_alias",
+    "pattern": "(?P<injection>ERK|SW)-(?P<heat_h>0|12)-(?P<replicate>[123])",
+    "labels": {
+      "SRR32943319": "ERK-12-1",
+      "SRR32943320": "ERK-0-3",
+      "SRR32943321": "ERK-0-2",
+      "SRR32943322": "ERK-0-1",
+      "SRR32943323": "SW-12-3",
+      "SRR32943324": "SW-12-2",
+      "SRR32943325": "SW-12-1",
+      "SRR32943326": "SW-0-3",
+      "SRR32943327": "ERK-12-3",
+      "SRR32943328": "ERK-12-2",
+      "SRR32943329": "SW-0-2",
+      "SRR32943330": "SW-0-1"
+    }
+  }
+}

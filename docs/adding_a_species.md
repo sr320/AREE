@@ -218,8 +218,12 @@ What the example teaches:
 assembly, MCOR1.1 (GCA_011752425.2), carries a GenBank annotation from its
 authors. It was registered with `is_ncbi_reference: false` and its crosswalk
 built by the GFF route (step 3 above): 58,540 genes anchored on the authors'
-locus tags, and 9,877 with a Swiss-Prot hit from a recorded DIAMOND search. It
-is not in an orthogroup run yet, and no study is registered.
+locus tags, and 9,877 with a Swiss-Prot hit from a recorded DIAMOND search.
+`aree fetch-reference` bundles it by the GenBank route (see
+[reference_bundles.md](reference_bundles.md#genbank-annotated-assemblies)):
+tx2gene maps each transcript to its locus tag, so a raw reanalysis reports the
+same gene IDs the crosswalk is keyed on. It is not in an orthogroup run yet,
+and no study is registered.
 
 ## What you do not need to change
 

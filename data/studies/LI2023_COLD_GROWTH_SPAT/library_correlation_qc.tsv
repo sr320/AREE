@@ -1,0 +1,4 @@
+group_a	group_b	n_pairs	min_r	median_r	max_r
+NG	NG	3	0.98766	0.98767	0.99717
+NG	SG	9	0.87204	0.87372	0.92368
+SG	SG	3	0.9941	0.99577	0.99598

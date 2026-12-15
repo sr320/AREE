@@ -30,6 +30,7 @@ process TRIM_GALORE {
         --cores ${task.cpus} \\
         --basename ${sample_id} \\
         --output_dir . \\
+        ${params.methylation?.trim_galore_args ?: ''} \\
         ${reads[0]} ${reads[1]}
 
     cat <<-END_VERSIONS > versions.yml
