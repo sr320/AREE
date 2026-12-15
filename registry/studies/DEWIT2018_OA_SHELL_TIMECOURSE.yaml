@@ -72,8 +72,68 @@
 #       fraction (GTF transcript_biotype "rRNA") and the PCA above, per
 #       library. No library is excluded without a curator decision recorded
 #       in curation_notes.
-qc_status: "not_started"
-analysis_status: "not_started"
+#
+# RESULTS (reanalysed on Pori/ST5 2026-12-14/15; fastp 1.4.0, Salmon 2.8.0 on
+# RefSeq GCF_963853765.1, DESeq2 1.50.2, ~culture + condition, no library
+# excluded). Genes at padj < 0.05 (higher / lower at low omega):
+#   14 hpf (primary) 913 (350 / 563) of 17,831 with padj; 16 hpf 24 (5 / 19);
+#   10 hpf 147 (44 / 103) of only 4,655 with padj; 12 hpf 91 (19 / 72);
+#   18 hpf 380 (189 / 191). |log2FC| above 20 at 12, 16 and 18 hpf are genes
+#   near zero in one arm. The strongest 14 hpf genes are all lower at low
+#   omega and include developmental regulators (homeobox Hox-A1, estrogen
+#   receptor beta, protein giant) plus collagen and mucin.
+#   Leave-one-library-out (DESeq2 refit, default threshold): 14 hpf keeps
+#   463-703 of its 913 genes (log2FC r 0.82-0.89 with the full fit); 16 hpf
+#   keeps only 5-15 of 24, and 10 hpf 11-113 of 133. Only 14 and 18 hpf are
+#   stable. Between time points, genes significant in both share sign (14 and
+#   18 hpf: 136 genes, 85%; 14 and 16 hpf: 11, all), but genome-wide log2FC
+#   correlations are near zero (r -0.02 to 0.16).
+#   CHECK 1, TIME LABELS: passed. PC1 of all 51 libraries (54.3% of variance)
+#   orders each spawn by hpf (Spearman 0.95 NET1, 0.99 NET3). Libraries whose
+#   PC1 is nearest another time point's median are all one step away, where
+#   PC1 flattens (eggs/6 h, 14-18 h in NET1), except NET1_10CA, which sits
+#   past every NET1 12 h library (and correlates best with 12 h ambient).
+#   No NET1 12 h library looks like 10 h, so there is no swap partner, and
+#   both 10 h ambient jars are ahead of both 10 h low-omega jars. Curator
+#   decision (2026-12-15): NET1_10CA kept with its registered label, read as
+#   a fast-developing jar; dropping it changes 10 hpf no more than dropping
+#   any other library. Low-omega libraries sit behind ambient on PC1 at every
+#   time point from 6 to 16 hpf in both spawns, reproducing the paper's
+#   developmental delay; by 18 hpf the order is mixed.
+#   DEVELOPMENTAL DELAY (limitation 3, quantified): of the 14 hpf genes, 77%
+#   change in the direction opposite to the ambient 14 -> 16 h trajectory
+#   (r = -0.33), i.e. low-omega larvae look younger; 69% at 12 hpf. Much of the
+#   primary signal therefore tracks developmental stage, not acidification
+#   alone.
+#   CHECK 2, TREATMENT DIRECTION: passed. Of the 13 genes significant at 14 or
+#   16 hpf in the paper's shell matrix / protease inhibitor families, 12 are
+#   lower at low omega (all 11 cystatins and the temptin; one Kunitz gene is
+#   higher). Carbonic anhydrase, C-type lectin and chitin-binding genes are
+#   not significant at either time point.
+#   CHECK 3, PSEUDO-REPLICATION: per-condition dispersion 0.015-0.043 (all
+#   ten groups pass, replicate_dispersion_qc.tsv), but that mixes spawns;
+#   between the two jars of one spawn dispersion is 0.0005-0.036, under the
+#   0.005 floor in 12 of 19 pairs (jar_dispersion_qc.tsv). The DE share is
+#   small (3.3% of tested genes at 14 hpf, at most 1.4% elsewhere) and the
+#   two spawns agree in sign for 100% of 14, 10 and 18 hpf genes, 99% at 12 hpf
+#   and 79% at 16 hpf. Curator decision (2026-12-15): kept, flagged
+#   family_level_replication. The effective n is two spawns, so p-values and
+#   lfcSE overstate precision (14 hpf padj reaches 1e-212).
+#   CHECK 4, LIBRARY QC (library_composition_qc.tsv): Salmon mapping 5.5-67.5%.
+#   Eight NET1 libraries map 5.5-28.6% (NET1_06TA, 10CB, 10TA, 10TB, 14CA,
+#   14TB, 16CA, 18CA; down to 1.83 M mapped reads, NET1_10TB) against 40.2-67.5%
+#   for all NET3 libraries. They are high-GC (49-53% vs about 43%), 78-92%
+#   duplicated and full of bacterial 16S rRNA (3,200-5,100 conserved-motif
+#   reads per 100,000 vs 0-25 in NET3; Spearman with mapping -0.76), the
+#   microbial RNA the paper reported. Annotated rRNA is 2.1-30.6% of mapped
+#   reads; mitochondrial reads 1.2-23.3% (eggs 25.1-43.6%). No library
+#   excluded (curator decision): the reads that map are oyster, so the
+#   contamination costs depth, not identity. At 14 hpf one contaminated
+#   library sits in each arm; three of four NET1 10 hpf libraries are
+#   contaminated, which explains why so few 10 hpf genes pass independent
+#   filtering.
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 study_id: DEWIT2018_OA_SHELL_TIMECOURSE
 simulated: false
@@ -141,7 +201,7 @@ comparisons:
     sample_size: 8
     biological_replicates: 4
     meta_analysis_primary: true
-    results_file: null
+    results_file: "data/studies/DEWIT2018_OA_SHELL_TIMECOURSE/DEWIT2018_OA_SHELL_TIMECOURSE_low_omega_vs_ambient_14hpf_dge_standardized.tsv"
 
   - comparison_id: "low_omega_vs_ambient_16hpf"
     tissue: "whole_animal"
@@ -160,7 +220,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 7
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/DEWIT2018_OA_SHELL_TIMECOURSE/DEWIT2018_OA_SHELL_TIMECOURSE_low_omega_vs_ambient_16hpf_dge_standardized.tsv"
 
   - comparison_id: "low_omega_vs_ambient_10hpf"
     tissue: "whole_animal"
@@ -179,7 +239,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 8
     biological_replicates: 4
-    results_file: null
+    results_file: "data/studies/DEWIT2018_OA_SHELL_TIMECOURSE/DEWIT2018_OA_SHELL_TIMECOURSE_low_omega_vs_ambient_10hpf_dge_standardized.tsv"
 
   - comparison_id: "low_omega_vs_ambient_12hpf"
     tissue: "whole_animal"
@@ -198,7 +258,7 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 8
     biological_replicates: 4
-    results_file: null
+    results_file: "data/studies/DEWIT2018_OA_SHELL_TIMECOURSE/DEWIT2018_OA_SHELL_TIMECOURSE_low_omega_vs_ambient_12hpf_dge_standardized.tsv"
 
   - comparison_id: "low_omega_vs_ambient_18hpf"
     tissue: "whole_animal"
@@ -217,11 +277,12 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 8
     biological_replicates: 4
-    results_file: null
+    results_file: "data/studies/DEWIT2018_OA_SHELL_TIMECOURSE/DEWIT2018_OA_SHELL_TIMECOURSE_low_omega_vs_ambient_18hpf_dge_standardized.tsv"
 
 quality_flags:
   - raw_data_available
   - unbalanced_design   # 16 hpf: 3 ambient vs 4 low-omega libraries
+  - family_level_replication   # libraries are jars of two pooled spawns; effective n = 2 spawns
 
 limitations: >
   (1) Each library pools thousands of larvae from one jar, and the jars of a
@@ -238,7 +299,13 @@ limitations: >
   mapping rates may be low. (6) Experiment 1 libraries were partly
   re-sequenced and merged, so depth varies 6-fold across libraries.
   (7) One ambient 6 hpf jar was filled with low-omega water; 6 hpf is not
-  registered.
+  registered. (8) Eight experiment NET1 libraries carry abundant bacterial
+  RNA (16S rRNA, high GC) and map only 5.5-28.6% to the oyster
+  transcriptome, down to 1.8 M mapped reads; no library was excluded.
+  (9) Libraries within a spawn are near technical replicates (jar
+  dispersion under 0.005 in 12 of 19 pairs), so p-values overstate
+  precision; only the 14 and 18 hpf results are stable to dropping one
+  library, and 16 hpf (24 genes) is not.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -255,6 +322,20 @@ provenance:
     no treatment and get condition NA_00. NET3 is taken as experiment 1
     (see header). The comparisons, the primary, the label checks and the QC
     rules were fixed before any FASTQ was downloaded.
+    DOWNLOAD (ST5, 2026-12-14 17:24 to 2026-12-15 01:11): 51 single-end
+    runs (64 GB) from NCBI SRA with fastq-dump 3.4.1 in three streams, all in
+    one pass; every read count matches SRA, sha256 in
+    fastq_ncbi_provenance.tsv. REANALYSIS: the five comparisons ran on ST5
+    01:11-02:16 with the shared GCF_963853765.1 Salmon index, culture as a
+    covariate, work directories cleared. The 6 hpf and egg libraries (12)
+    were quantified separately with the workflow's fastp and Salmon
+    settings for the PCA only (not registered, no DE). QC: checks 1-4 as
+    prespecified (results in the header); replicate_dispersion_qc.tsv,
+    jar_dispersion_qc.tsv and library_composition_qc.tsv added, two curator
+    decisions recorded (NET1_10CA kept; no library excluded despite
+    bacterial RNA); quality flag family_level_replication added; qc_status
+    passed_with_warnings. HARMONIZED: results_file set for all five
+    comparisons; `aree harmonize --study DEWIT2018_OA_SHELL_TIMECOURSE`.
   source_links:
     - "https://doi.org/10.1186/s12864-018-4519-y"
     - "https://pmc.ncbi.nlm.nih.gov/articles/PMC5824581/"
