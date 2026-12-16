@@ -101,9 +101,13 @@ def test_species_label_is_flagged_as_unverified(study):
     assert "species_assignment_unverified" in study["quality_flags"]
 
 
-def test_unread_methods_stay_missing(study):
+def test_exposure_and_tank_layout_come_from_the_paper(study):
     for comp in study["comparisons"]:
-        assert comp["exposure_duration"] is None
+        assert comp["exposure_duration"] == "28 days"
+        if comp["stressor_standardized"] == "ocean_acidification":
+            assert "pH 7.6" in comp["exposure_intensity"] and "pH 8.10" in comp["exposure_intensity"]
+    assert "tank_level_replication" in study["quality_flags"]
+    assert "effective n is 2" in " ".join(study["limitations"].split())
     assert study["accessions"]["doi"] == "10.1016/j.envint.2020.106269"
 
 
@@ -194,6 +198,6 @@ def test_replicate_dispersion_passes_and_is_highest_at_low_ph():
 
 def test_caveats_are_recorded(study):
     limitations = " ".join(study["limitations"].split())
-    assert "Testis confound" in limitations and "Methods not yet read" in limitations
+    assert "Testis confound" in limitations and "Tank-level replication" in limitations
     for tag in ("DOWNLOAD", "REANALYSIS", "QC", "CURATOR DECISIONS", "HARMONIZED"):
         assert tag in study["provenance"]["curation_notes"]

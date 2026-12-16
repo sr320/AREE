@@ -7,10 +7,24 @@
 #
 # PUBLICATION: Mezzelani et al. 2021, Environment International 146:106269,
 # doi 10.1016/j.envint.2020.106269 (PMID 33248345), linked from the
-# BioProject. Not in PMC. Only the PubMed abstract was read: the publisher
-# page refused automated access on 2026-12-15, so exposure duration, tank
-# layout, acclimation and measured carbonate chemistry are left null here
-# and must be filled from the methods before merge.
+# BioProject. Not in PMC; full text read 2026-12-16 from a PDF supplied by
+# the curator. The supplements (SM1 seawater chemistry, SM2 DEG lists, SM3
+# enrichment) were not read.
+# METHODS (2.1, 2.4): farmed mussels, 6.0 +/- 0.5 cm shell, Central Adriatic,
+# March 2019; 10 d acclimation in eight 20 L aquaria (57 mussels each),
+# artificial seawater, salinity 35, 13 C, pH 8.10. Then 28 d exposure in
+# DUPLICATE TANKS per treatment: CTL and CBZ at pH 8.10 (pCO2 ~400 uatm),
+# ACD and ACD+CBZ at pH 7.6 (~1700 uatm, CO2 bubbling, pH-stat); CBZ 1 ug/L
+# re-dosed at each water change, every other day. Digestive glands sampled
+# at day 28. Poly(A) strand-specific libraries, 1 x 100 bp.
+# PUBLISHED RESULT (not used as evidence): Kallisto on the Moreira et al.
+# 2015 transcriptome, RUVs with k = 9 factors, edgeR; 972 DEGs ACD vs CTL
+# (802 up), 697 CBZ vs CTL (542 up), 666 ACD+CBZ vs CTL (512 up). Those
+# counts remove nine factors of unwanted variation from 20 libraries and
+# are not comparable with the plain ~condition fits here. The paper does
+# not report sex, gonad stage or gonad carry-over; it reports vitelline
+# envelope and vitellogenin-like genes down and "Reproduction" enriched in
+# ACD+CBZ, which a sex imbalance between pools could also produce.
 # From the abstract: pH 7.6 as the acidification scenario; carbamazepine
 # (CBZ) at 1 ug/L; digestive gland transcriptome plus biomarkers; a weight-
 # of-evidence model rated CBZ x acidification as more hazardous than either
@@ -92,7 +106,7 @@ species: "Mytilus galloprovincialis"
 species_identity:
   basis: collection_site
   notes: "Deposited as Mytilus galloprovincialis, collected in the Central Adriatic Sea (Italy), where M. galloprovincialis is the native Mytilus and the M. edulis hybrid zones of the Atlantic are absent. No genotyping is described in the deposit. Salmon mapping rate is not informative here because most reads are mitochondrial rRNA (see header); 43-95% of reads match the M. galloprovincialis maternal mitogenome, which does not rule out M. edulis ancestry."
-strain_or_population: "Central Adriatic Sea, Italy (BioSample geo_loc_name); collected 2019-03. Wild or farmed origin, size and sex not deposited."
+strain_or_population: "Central Adriatic Sea, Italy (BioSample geo_loc_name); collected 2019-03. Farmed (shellfish farm, unpolluted area), 6.0 +/- 0.5 cm shell length; sex not reported."
 
 genome_assembly: "xbMytGall1.hap1.1"
 annotation_version: "GCF_965363235.1-RS_2025_08"
@@ -116,9 +130,9 @@ comparisons:
     life_stage: "adult"
     stressor_original: "'Simulated ocean acidification scenario (pH = 7.6)' (abstract); BioSample treatment ACD vs CTL; aliases PH_191-195 vs CTL_171-175."
     stressor_standardized: "ocean_acidification"
-    exposure_intensity: "pH 7.6 vs ambient (control pH not yet read from the methods)"
-    exposure_duration: null
-    exposure_timing: null
+    exposure_intensity: "pH 7.6 (pCO2 ~1700 uatm) vs pH 8.10 (~400 uatm)"
+    exposure_duration: "28 days"
+    exposure_timing: "Adults, after 10 days of acclimation; sampled at day 28, the end of exposure (before the 10-day depuration)"
     control_condition: "Digestive gland of control mussels, ambient seawater, no carbamazepine (CTL; 5 pools of 5)."
     treatment_condition: "Digestive gland of mussels at pH 7.6, no carbamazepine (ACD; 5 pools of 5)."
     phenotype: "acidification_tolerance"
@@ -137,9 +151,9 @@ comparisons:
     life_stage: "adult"
     stressor_original: "pH 7.6 combined with carbamazepine 1 ug/L vs carbamazepine alone (abstract); BioSample treatment CBZ+ACD vs CBZ; aliases CBZ_plusPH_201-205 vs CBZ_181-185."
     stressor_standardized: "ocean_acidification"
-    exposure_intensity: "pH 7.6 vs ambient, both arms with carbamazepine 1 ug/L (nominal)"
-    exposure_duration: null
-    exposure_timing: null
+    exposure_intensity: "pH 7.6 (pCO2 ~1700 uatm) vs pH 8.10 (~400 uatm), both arms with carbamazepine 1 ug/L (nominal)"
+    exposure_duration: "28 days"
+    exposure_timing: "Adults, after 10 days of acclimation; sampled at day 28, the end of exposure (before the 10-day depuration)"
     control_condition: "Digestive gland of mussels exposed to carbamazepine 1 ug/L at ambient pH (CBZ; 5 pools of 5)."
     treatment_condition: "Digestive gland of mussels exposed to carbamazepine 1 ug/L at pH 7.6 (CBZ+ACD; 5 pools of 5)."
     phenotype: "acidification_tolerance"
@@ -158,9 +172,9 @@ comparisons:
     life_stage: "adult"
     stressor_original: "Carbamazepine (CBZ), 1 ug/L (abstract); BioSample treatment CBZ vs CTL; aliases CBZ_181-185 vs CTL_171-175."
     stressor_standardized: "pollutant_exposure"
-    exposure_intensity: "Carbamazepine 1 ug/L nominal (measured concentration not yet read from the methods)"
-    exposure_duration: null
-    exposure_timing: null
+    exposure_intensity: "Carbamazepine 1 ug/L nominal, re-dosed every other day at pH 8.10; uptake confirmed in whole tissues"
+    exposure_duration: "28 days"
+    exposure_timing: "Adults, after 10 days of acclimation; sampled at day 28, the end of exposure (before the 10-day depuration)"
     control_condition: "Digestive gland of control mussels, ambient seawater, no carbamazepine (CTL; 5 pools of 5)."
     treatment_condition: "Digestive gland of mussels exposed to carbamazepine 1 ug/L at ambient pH (CBZ; 5 pools of 5)."
     phenotype: "toxicant_tolerance"
@@ -180,18 +194,22 @@ quality_flags:
   - single_timepoint
   - ambiguous_phenotype_definition
   - species_assignment_unverified
+  - tank_level_replication   # duplicate tanks per treatment; pool-to-tank assignment not reported
 
 limitations: >
-  (1) Methods not yet read. The publisher page refused automated access, so
-  exposure duration, control pH, measured carbonate chemistry, measured
-  carbamazepine, acclimation and tank layout are null. Fill them from the
-  paper before merge.
+  (1) Supplements not read. Measured seawater chemistry (SM1) was not
+  checked; pH and pCO2 here are the values given in the main text. The
+  paper reports 673.7 M reads, the deposit holds 531.6 M; the difference is
+  not explained.
   (2) Each library is a pool of five digestive glands. Pooling averages
   individual variation, so dispersion is lower than for single animals and
   significance is not comparable one-to-one with single-animal studies.
-  (3) Housing is not deposited. If each treatment was one tank, treatment is
-  confounded with tank and significance is an upper bound; add
-  tank_level_replication if the methods show this.
+  (3) Tank-level replication. Each treatment had two tanks, so the five
+  pools per group come from two tanks and effective n is 2. Which pool came
+  from which tank is not reported, so tank cannot be modelled and
+  significance is an upper bound. Carbamazepine was dosed from a methanol
+  stock and no solvent control is described, so cbz_vs_control_dg may
+  include a solvent effect.
   (4) Exposure only. No survival or tolerance outcome is deposited; the
   paper's biomarkers and weight-of-evidence hazard index are not
   individual outcomes linked to libraries.
@@ -199,7 +217,7 @@ limitations: >
   clear testis RNA, by sperm-gene expression and by paternal (M-type)
   mitochondrial reads (26-28% against 16% or less elsewhere). 148 of the 176 genes higher at low pH follow testis
   content, and 2 of 224 genes remain without those two pools. Sex of the
-  pooled mussels is not deposited. Treat the low-pH genes as unreliable
+  pooled mussels is not reported. Treat the low-pH genes as unreliable
   acidification markers.
   (6) Low usable depth. Most reads are mitochondrial rRNA; 0.42 M to 17.1 M
   reads map per library (raw depth 4.9 M to 54.6 M), so few significant
@@ -249,6 +267,9 @@ provenance:
     removed and all three comparisons opted out of pooling, following
     OUC2022_VPARA_CHALLENGE; no library was excluded, because dropping
     PH_192 and PH_195 after seeing the results would be post hoc.
+    METHODS (2026-12-16): duration, pH, pCO2, origin, acclimation and tank
+    layout filled from the paper's full text; tank_level_replication added.
+    The pooling opt-outs are unchanged.
     HARMONIZED: results_file set for all three comparisons; `aree harmonize
     --study MEZZELANI2021_OA_CBZ`.
     STORAGE (Pori): raw FASTQ, Nextflow work, stage and the GCF_965363235.1
