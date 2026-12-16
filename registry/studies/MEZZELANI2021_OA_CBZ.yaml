@@ -30,8 +30,10 @@
 # (CBZ_plusPH_202).
 #
 # THREE COMPARISONS, PRESPECIFIED 2026-12-15, BEFORE ANY DATA WERE RUN.
-#   lowph_vs_control_dg (PH vs CTL) is meta_analysis_primary: the clean
-#   acidification contrast, the one AREE pools.
+#   lowph_vs_control_dg (PH vs CTL) was prespecified as
+#   meta_analysis_primary: the clean acidification contrast. The flag was
+#   removed 2026-12-15, after the run, when it failed composition QC (see
+#   RESULTS); no other comparison was promoted.
 #   lowph_under_cbz_dg (CBZ_plusPH vs CBZ) is secondary: acidification on a
 #   carbamazepine background, i.e. whether the pH response holds in a
 #   contaminated setting.
@@ -39,6 +41,37 @@
 #   for mussels.
 # Each comparison is fitted on its own two groups (~ condition, 5 vs 5
 # pools, residual df 8). The 2x2 interaction is not fitted.
+#
+# RESULTS (reanalysed on Pori 2026-12-15, DESeq2 ~condition, 5 vs 5 pools):
+#   genes at padj < 0.05 (up / down / of those with padj):
+#     lowph_vs_control_dg   224 (176 / 48 / 14,864)
+#     lowph_under_cbz_dg     31 (22 / 9 / 12,658)
+#     cbz_vs_control_dg      24 (5 / 19 / 15,668)
+#   None of the three is reliable evidence for its stressor.
+#   TESTIS CONFOUND (primary). The top low-pH genes are sperm genes (outer
+#   dynein arm docking complex, axonemal dynein, testis-specific kinase,
+#   CFAP97D1-like). Two independent measures find high testis RNA in two
+#   low-pH pools, PH_192 and PH_195: a 76-gene testis panel picked by
+#   product name (+1.97 and +1.13 log2; CBZ_plusPH_205 ties PH_195), and
+#   the share of paternal (M-type)
+#   mitochondrial reads (27.6% and 26.3%, against 5.3-16.1% in the other 18
+#   libraries). In Mytilus the M-type mitogenome is concentrated in testis,
+#   and the gonad lies against the digestive gland. 148 of the 176 up genes
+#   follow the testis panel across all 20 libraries (r > 0.7), 136 of them
+#   also within the ten CBZ libraries. Full result 224 genes; without
+#   PH_195 13, without PH_192 41, without both 2. With the testis panel or
+#   the M-type share as a covariate, 4 and 1 genes remain. Sex of the pools
+#   is therefore confounded with low pH; a real pH response is neither shown
+#   nor excluded.
+#   SECONDARIES. lowph_under_cbz_dg: 3-168 genes when one library is
+#   dropped, 13 of 22 up genes follow the testis panel (CBZ_plusPH_204 and
+#   _205 carry testis RNA too). cbz_vs_control_dg: 2 genes without CTL_173
+#   or CBZ_185; several down genes are muscle genes (myosin, paramyosin,
+#   troponin T), which suggests muscle carry-over in controls. The two pH
+#   contrasts share 5 significant genes (log2FC rho = 0.20).
+#   LOW USABLE DEPTH. 43-95% of reads are mitochondrial, mostly mt-rRNA, so
+#   Salmon maps 3.0-43.9% and 0.42 M (CTL_171) to 17.1 M (PH_195) reads;
+#   in PH_191 83% of those are nuclear rRNA.
 # ---------------------------------------------------------------------------
 
 study_id: MEZZELANI2021_OA_CBZ
@@ -58,7 +91,7 @@ citation: "Mezzelani M, Nardi A, Bernardini I, Milan M, Peruzza L, d'Errico G, F
 species: "Mytilus galloprovincialis"
 species_identity:
   basis: collection_site
-  notes: "Deposited as Mytilus galloprovincialis, collected in the Central Adriatic Sea (Italy), where M. galloprovincialis is the native Mytilus and the M. edulis hybrid zones of the Atlantic are absent. No genotyping is described in the deposit. Salmon mapping rate against the M. galloprovincialis RefSeq transcriptome is recorded after the run as a coarse check."
+  notes: "Deposited as Mytilus galloprovincialis, collected in the Central Adriatic Sea (Italy), where M. galloprovincialis is the native Mytilus and the M. edulis hybrid zones of the Atlantic are absent. No genotyping is described in the deposit. Salmon mapping rate is not informative here because most reads are mitochondrial rRNA (see header); 43-95% of reads match the M. galloprovincialis maternal mitogenome, which does not rule out M. edulis ancestry."
 strain_or_population: "Central Adriatic Sea, Italy (BioSample geo_loc_name); collected 2019-03. Wild or farmed origin, size and sex not deposited."
 
 genome_assembly: "xbMytGall1.hap1.1"
@@ -74,8 +107,8 @@ data_availability:
   status: "available"
   access_notes: "Raw single-end FASTQ for all 20 libraries are public in ENA/SRA under PRJNA611904. No processed results are deposited. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 comparisons:
   - comparison_id: "lowph_vs_control_dg"
@@ -95,8 +128,10 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 10
     biological_replicates: 5
-    results_file: null
-    meta_analysis_primary: true
+    results_file: "data/studies/MEZZELANI2021_OA_CBZ/MEZZELANI2021_OA_CBZ_lowph_vs_control_dg_dge_standardized.tsv"
+    meta_analysis_primary: false
+    exclude_from_meta_analysis:
+      reason: "The prespecified primary failed composition QC (testis RNA in two low-pH pools) and no comparison was promoted after results were seen (limitation 9), so no contrast from this study pools."
   - comparison_id: "lowph_under_cbz_dg"
     tissue: "digestive_gland"
     life_stage: "adult"
@@ -114,7 +149,10 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 10
     biological_replicates: 5
-    results_file: null
+    results_file: "data/studies/MEZZELANI2021_OA_CBZ/MEZZELANI2021_OA_CBZ_lowph_under_cbz_dg_dge_standardized.tsv"
+    meta_analysis_primary: false
+    exclude_from_meta_analysis:
+      reason: "The prespecified primary failed composition QC (testis RNA in two low-pH pools) and no comparison was promoted after results were seen (limitation 9), so no contrast from this study pools."
   - comparison_id: "cbz_vs_control_dg"
     tissue: "digestive_gland"
     life_stage: "adult"
@@ -132,7 +170,10 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 10
     biological_replicates: 5
-    results_file: null
+    results_file: "data/studies/MEZZELANI2021_OA_CBZ/MEZZELANI2021_OA_CBZ_cbz_vs_control_dg_dge_standardized.tsv"
+    meta_analysis_primary: false
+    exclude_from_meta_analysis:
+      reason: "The prespecified primary failed composition QC (testis RNA in two low-pH pools) and no comparison was promoted after results were seen (limitation 9), so no contrast from this study pools."
 
 quality_flags:
   - raw_data_available
@@ -154,9 +195,23 @@ limitations: >
   (4) Exposure only. No survival or tolerance outcome is deposited; the
   paper's biomarkers and weight-of-evidence hazard index are not
   individual outcomes linked to libraries.
-  (5) Uneven depth: 4.9 M reads (CBZ_183) to 54.6 M (CBZ_plusPH_202).
-  (6) Species identity rests on the submitters' label and the collection
+  (5) Testis confound. Two of the five low-pH pools (PH_192, PH_195) carry
+  clear testis RNA, by sperm-gene expression and by paternal (M-type)
+  mitochondrial reads (26-28% against 16% or less elsewhere). 148 of the 176 genes higher at low pH follow testis
+  content, and 2 of 224 genes remain without those two pools. Sex of the
+  pooled mussels is not deposited. Treat the low-pH genes as unreliable
+  acidification markers.
+  (6) Low usable depth. Most reads are mitochondrial rRNA; 0.42 M to 17.1 M
+  reads map per library (raw depth 4.9 M to 54.6 M), so few significant
+  genes is not evidence of no response.
+  (7) Unstable secondaries. Dropping one library leaves as few as 3 genes
+  (lowph_under_cbz_dg) or 2 genes (cbz_vs_control_dg).
+  (8) Species identity rests on the submitters' label and the collection
   site (see species_identity).
+  (9) No primary comparison. The prespecified primary failed composition QC
+  and none was promoted after results were seen, so this study contributes
+  nothing to pooled estimates. The opt-out was decided after seeing the
+  results.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -182,6 +237,20 @@ provenance:
     toxicant_tolerance for carbamazepine. All exposure_only.
     PRIMARY COMPARISON prespecified on 2026-12-15 before any data were
     downloaded (see header).
+    DOWNLOAD (ST5, 2026-12-15 05:16 to 08:37): 20 single-end runs (21 GB)
+    from NCBI SRA with fastq-dump 3.4.1 in two streams, one pass; every read
+    count matches ENA, sha256 in fastq_ncbi_provenance.tsv.
+    REANALYSIS: three comparisons on ST5, done 09:20, shared
+    GCF_965363235.1 Salmon index, no failed task and no manifest warning.
+    QC: replicate_dispersion_qc.tsv (all groups above the 0.005 floor; PH
+    0.432 against 0.100-0.120 in the others, from the composition
+    differences), library_composition_qc.tsv and leave_one_out_qc.tsv.
+    CURATOR DECISIONS (2026-12-15, after results): the primary flag was
+    removed and all three comparisons opted out of pooling, following
+    OUC2022_VPARA_CHALLENGE; no library was excluded, because dropping
+    PH_192 and PH_195 after seeing the results would be post hoc.
+    HARMONIZED: results_file set for all three comparisons; `aree harmonize
+    --study MEZZELANI2021_OA_CBZ`.
     STORAGE (Pori): raw FASTQ, Nextflow work, stage and the GCF_965363235.1
     reference bundle (with its Salmon index, from ZJOU2023_HEAT) are on
     /Volumes/ST5/aree.
@@ -190,3 +259,4 @@ provenance:
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA611904"
     - "https://doi.org/10.1016/j.envint.2020.106269"
     - "https://pubmed.ncbi.nlm.nih.gov/33248345/"
+    - "https://www.ncbi.nlm.nih.gov/nuccore/AY363687.1"
