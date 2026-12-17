@@ -181,7 +181,7 @@ Curation notes:
 | `PRJEB91723`, `PRJEB91724` | *M. edulis* | Noise exposure, then *Vibrio splendidus*, 24 runs each | Pathogen challenge | Infection arm n = 6 vs 18 controls across noise groups; two projects to reconcile. |
 | `PRJNA1149726` | *M. edulis* | *Francisella halioticida* low- vs high-virulence strain vs sterile broth, hemocytes, 24 h | Pathogen challenge | Libraries are pools of animals, 4 per strain. |
 | `PRJNA914271` | *M. edulis* | Hypoxia, low salinity, food × two sites × adult and seed, 112 runs | Multi-stressor | Design is in neither attributes nor aliases; 343 GB. |
-| `PRJNA748538` | Manila clam | Low salinity vs control at 12 h, n = 3 | Salinity | Aliases (C123, T456) suggest each library pools three animals. **Ruled out 2026-12-16:** control library C789 (SRR15218231) holds only 2,689 reads, leaving n = 2 controls. |
+| `PRJNA748538` | Manila clam | Low salinity vs control at 12 h, n = 3 | Salinity | Aliases (C123, T456) suggest each library pools three animals. |
 
 ## Update 2026-11-27: new projects for single-workstation runs
 

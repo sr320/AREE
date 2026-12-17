@@ -1,7 +1,7 @@
 # AREE environmental/experimental stressor ontology
 # `treatment_original` free text is always preserved separately; these terms
 # are the standardized mapping target only.
-version: "0.4.0"
+version: "0.3.0"
 terms:
   - id: temperature
     label: Temperature
@@ -55,12 +55,3 @@ terms:
       priming with a microbial mimic (e.g. poly(I:C)), compared with an
       unexposed or sterilized-water control. Exposure to a pathogen, or to
       donors carrying one, is pathogen_challenge.
-  - id: no_applied_stressor
-    label: No applied stressor
-    definition: >-
-      Animals reared or held under standard conditions with no experimental
-      stressor, and the phenotype measured under those same conditions, such
-      as larval survival of different crosses in routine hatchery culture.
-      Only for baseline_phenotype_difference contrasts. A baseline contrast
-      between groups that differ in tolerance of a named stressor keeps that
-      stressor's term.
