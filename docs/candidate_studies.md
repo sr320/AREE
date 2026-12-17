@@ -553,7 +553,7 @@ the paper before registering.
 
 | BioProject | Runs, size | Design (from deposit) | Context | Caveat |
 |---|---|---|---|---|
-| `PRJNA900427` | 9, 65 GB | Intraspecific hybrid (OH1–3) vs maternal (OO1–3) and paternal (HH1–3) lines, selected for nine generations | Survival heterosis (description: hybrid shows higher survival and stress resistance) | No stressor in the sequenced experiment; replicates are labelled as families, so n may be families, not oysters. |
+| `PRJNA900427` | 9, 65 GB | Intraspecific hybrid (OH1–3) vs maternal (OO1–3) and paternal (HH1–3) lines, selected for nine generations | Survival heterosis (description: hybrid shows higher survival and stress resistance) | No stressor in the sequenced experiment; **Claimed 2026-12-16 as `YANG2024_HETEROSIS_LARVAE`.** The paper (Yang & Li 2024) shows one pair mating per cross, each split over three incubators, so n = 1 family per arm; FASTQ is 28.9 GB. |
 | `PRJNA1329333` | 16, 66 GB | Poly(I:C) immune priming of spat before OsHV-1 cohabitation; 16 libraries of pooled whole spat (`cg_01`–`cg_16`) | Disease resistance (POMS), Australian industry | Group labels are not deposited; recover them from the paper or submitter. Libraries are pools. |
 | `PRJNA748527` | 18, 139 GB | *Vibrio parahaemolyticus*, digestive gland and mantle × 0/12/24 h, n = 3 | Pathogen challenge (exposure) | Exposure only. |
 | `PRJNA282703` | 33, 26 GB | OsHV-1 injection vs seawater, 6/12/24/48/120 h plus T0 | Pathogen challenge time course | **33 runs, only 11 BioSamples**: the three runs per sample (`SW1`–`SW3`, `inj1`–`inj3`) may be pools or repeat sequencing. This is the `IOCAS2024_OA_TRANSGEN` failure mode; check replicate dispersion before trusting n = 3. |
