@@ -1,0 +1,59 @@
+{
+  "study_id": "YANG2024_HETEROSIS_LARVAE",
+  "bioproject": "PRJNA900427",
+  "date_generated": "2026-12-16",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA900427&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "cross"
+  ],
+  "n_runs": 9,
+  "n_samples": 9,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "HH": 3,
+    "OH": 3,
+    "OO": 3
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 28902569274,
+  "fastq_sources": {
+    "fastq_ftp": 9,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/YANG2024_HETEROSIS_LARVAE/samplesheet.tsv": "678bfb810cd647431c752a4b0adec2ea6baa2353918467a76d4302882313aa6d",
+    "data/studies/YANG2024_HETEROSIS_LARVAE/fastq_manifest.tsv": "318a465d892db1cae38434c205d2dfd5890dea523cbfa7470eff553223b3fc82"
+  },
+  "run_labels": {
+    "field": "sample_alias",
+    "pattern": "^(?P<cross>OH|OO|HH)(?P<rep>[123])$",
+    "labels": {
+      "SRR22261907": "OO3",
+      "SRR22261908": "OO2",
+      "SRR22261909": "OO1",
+      "SRR22261910": "OH3",
+      "SRR22261911": "OH2",
+      "SRR22261912": "OH1",
+      "SRR22261913": "HH3",
+      "SRR22261914": "HH2",
+      "SRR22261915": "HH1"
+    }
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "RNA-Seq"
+    ],
+    "runs_by_strategy_before_filter": {
+      "RNA-Seq": 9
+    }
+  }
+}

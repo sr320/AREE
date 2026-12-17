@@ -1,0 +1,10 @@
+sample_id	run_accession	sample_accession	sample_alias	condition	cross	tissue	collection_date	geo_loc_name	replication	library_layout	instrument_model	read_count
+OO3	SRR22261907	SAMN31691761	OO3	OO	OO	eyespots	2021-05	China:Laizhou	OO-RNAseq Replication 3	PAIRED	Illumina NovaSeq 6000	27441436
+OO2	SRR22261908	SAMN31691760	OO2	OO	OO	eyespots	2021-05	China:Laizhou	OO-RNAseq Replication 2	PAIRED	Illumina NovaSeq 6000	22433282
+OO1	SRR22261909	SAMN31691759	OO1	OO	OO	eyespots	2021-05	China:Laizhou	OO-RNAseq Replication 1	PAIRED	Illumina NovaSeq 6000	25293411
+OH3	SRR22261910	SAMN31691758	OH3	OH	OH	eyespots	2021-05	China:Laizhou	OH-RNAseq Replication 3	PAIRED	Illumina NovaSeq 6000	23696193
+OH2	SRR22261911	SAMN31691757	OH2	OH	OH	eyespots	2021-05	China:Laizhou	OH-RNAseq Replication 2	PAIRED	Illumina NovaSeq 6000	24050991
+OH1	SRR22261912	SAMN31691756	OH1	OH	OH	eyespots	2021-05	China:Laizhou	OH-RNAseq Replication 1	PAIRED	Illumina NovaSeq 6000	23191251
+HH3	SRR22261913	SAMN31691755	HH3	HH	HH	eyespots	2021-05	China:Laizhou	HH-RNAseq Replication 3	PAIRED	Illumina NovaSeq 6000	24144091
+HH2	SRR22261914	SAMN31691754	HH2	HH	HH	eyespots	2021-05	China:Laizhou	HH-RNAseq Replication 2	PAIRED	Illumina NovaSeq 6000	25036402
+HH1	SRR22261915	SAMN31691753	HH1	HH	HH	eyespots	2021-05	China:Laizhou	HH-RNAseq Replication 1	PAIRED	Illumina NovaSeq 6000	21415239
