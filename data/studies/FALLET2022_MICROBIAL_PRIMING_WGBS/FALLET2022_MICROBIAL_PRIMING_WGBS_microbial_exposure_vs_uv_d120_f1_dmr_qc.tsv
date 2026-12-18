@@ -1,0 +1,2 @@
+study_id	comparison_id	n_samples	n_candidate_regions	n_significant_regions	dmr_mode	tile_size	min_coverage	qvalue_cutoff	meth_diff_cutoff	replicate_unit	n_replicate_units	block_by	n_blocks	overdispersion	test	engine	df_prior	destranded	tile_min_cpgs	n_cpgs_all_units
+FALLET2022_MICROBIAL_PRIMING_WGBS	microbial_exposure_vs_uv_d120_f1	12	120842	0	genes	1000	10	0.05	10	NA	12	isolate	2	empirical-Bayes moderated variance	limma moderated t on unit M-values, ~ isolate + treatment, BH	limma	2.04918275626961	TRUE	10	6716899
