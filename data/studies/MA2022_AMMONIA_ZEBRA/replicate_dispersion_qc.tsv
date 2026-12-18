@@ -1,0 +1,5 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+B_C96	3	BC96_1,BC96_2,BC96_3	4150	0.03382	True
+B_D	3	BD_1,BD_2,BD_3	5333	0.03296	True
+P_C96	3	PC96_1,PC96_2,PC96_3	3439	0.02563	True
+P_D	3	PD_1,PD_2,PD_3	3847	0.05614	True

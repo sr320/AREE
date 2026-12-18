@@ -1,0 +1,21 @@
+sample_id	run_accession	sample_accession	sample_alias	condition	group	tissue	treatment	biological_replicate	isolate	library_layout	instrument_model	read_count
+CBZ_plusPH_205	SRR11285766	SAMN14351953	CBZ_plusPH_205	CBZ_plusPH	CBZ_plusPH	digestive gland	CBZ+ACD	Replicate5	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	39579191
+CBZ_plusPH_204	SRR11285767	SAMN14351952	CBZ_plusPH_204	CBZ_plusPH	CBZ_plusPH	digestive gland	CBZ+ACD	Replicate4	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	16495150
+CBZ_plusPH_203	SRR11285768	SAMN14351951	CBZ_plusPH_203	CBZ_plusPH	CBZ_plusPH	digestive gland	CBZ+ACD	Replicate3	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	29440789
+CBZ_plusPH_202	SRR11285769	SAMN14351950	CBZ_plusPH_202	CBZ_plusPH	CBZ_plusPH	digestive gland	CBZ+ACD	Replicate2	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	54600540
+CBZ_plusPH_201	SRR11285770	SAMN14351949	CBZ_plusPH_201	CBZ_plusPH	CBZ_plusPH	digestive gland	CBZ+ACD	Replicate1	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	7092696
+CBZ_185	SRR11285771	SAMN14351948	CBZ_185	CBZ	CBZ	digestive gland	CBZ	Replicate5	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	19439401
+CBZ_184	SRR11285772	SAMN14351947	CBZ_184	CBZ	CBZ	digestive gland	CBZ	Replicate4	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	26781149
+CBZ_183	SRR11285773	SAMN14351946	CBZ_183	CBZ	CBZ	digestive gland	CBZ	Replicate3	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	4895254
+CTL_175	SRR11285774	SAMN14351963	CTL_175	CTL	CTL	digestive gland	CTL	Replicate5	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	16298485
+CTL_174	SRR11285775	SAMN14351962	CTL_174	CTL	CTL	digestive gland	CTL	Replicate4	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	32270695
+CTL_173	SRR11285776	SAMN14351961	CTL_173	CTL	CTL	digestive gland	CTL	Replicate3	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	31722460
+CTL_172	SRR11285777	SAMN14351960	CTL_172	CTL	CTL	digestive gland	CTL	Replicate2	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	16827297
+CTL_171	SRR11285778	SAMN14351959	CTL_171	CTL	CTL	digestive gland	CTL	Replicate1	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	13888237
+PH_195	SRR11285779	SAMN14351958	PH_195	PH	PH	digestive gland	ACD	Replicate5	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	39344543
+PH_194	SRR11285780	SAMN14351957	PH_194	PH	PH	digestive gland	ACD	Replicate4	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	26734158
+PH_193	SRR11285781	SAMN14351956	PH_193	PH	PH	digestive gland	ACD	Replicate3	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	36867250
+PH_192	SRR11285782	SAMN14351955	PH_192	PH	PH	digestive gland	ACD	Replicate2	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	35114926
+PH_191	SRR11285783	SAMN14351954	PH_191	PH	PH	digestive gland	ACD	Replicate1	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	11727489
+CBZ_182	SRR11285784	SAMN14351945	CBZ_182	CBZ	CBZ	digestive gland	CBZ	Replicate2	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	35566345
+CBZ_181	SRR11285785	SAMN14351944	CBZ_181	CBZ	CBZ	digestive gland	CBZ	Replicate1	Pool from 5 animals	SINGLE	Illumina HiSeq 4000	36880820
