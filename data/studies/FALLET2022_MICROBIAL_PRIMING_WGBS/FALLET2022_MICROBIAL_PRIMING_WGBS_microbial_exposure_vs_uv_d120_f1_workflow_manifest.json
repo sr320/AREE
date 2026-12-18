@@ -1,0 +1,104 @@
+{
+  "workflow_name": "aree-methylation",
+  "workflow_version": "0.1.0-scaffold",
+  "study_id": "FALLET2022_MICROBIAL_PRIMING_WGBS",
+  "comparison_id": "microbial_exposure_vs_uv_d120_f1",
+  "mode": "raw_reanalysis",
+  "date_generated": "2026-12-17T14:23:16.281823-08:00",
+  "generated_by": "automated:aree-methylation@0.1.0-scaffold",
+  "parameters": {
+    "mode": "raw_reanalysis",
+    "study_id": "FALLET2022_MICROBIAL_PRIMING_WGBS",
+    "comparison_id": "microbial_exposure_vs_uv_d120_f1",
+    "min_coverage": 1,
+    "qvalue_cutoff": 0.05,
+    "meth_diff_cutoff": 10.0,
+    "dmr_mode": "tile",
+    "tile_size": 1000,
+    "tile_step": 1000,
+    "dmr_engine": "limma",
+    "dmr_features": "genes",
+    "unit_min_coverage": 10,
+    "tile_min_cpgs": 10,
+    "replicate_unit": null,
+    "block_by": "isolate",
+    "design_sheet": "data/studies/FALLET2022_MICROBIAL_PRIMING_WGBS/samplesheet.tsv",
+    "trim_galore_args": "",
+    "bismark_align_args": "--score_min L,0,-0.6",
+    "align_chunk_pairs": null,
+    "extractor_args": "--ignore 2 --ignore_r2 3 --ignore_3prime_r2 1",
+    "promoter_upstream_bp": 1500,
+    "genome_assembly": "GCF_963853765.1"
+  },
+  "input_checksums": {
+    "FALLET2022_MICROBIAL_PRIMING_WGBS_microbial_exposure_vs_uv_d120_f1_dmr_standardized.tsv": "sha256:6222c9de3abbe04878d6033c1419bf87c824a65338004ae249fe5e71d5e593af",
+    "FALLET2022_MICROBIAL_PRIMING_WGBS_microbial_exposure_vs_uv_d120_f1_methylkit_qc.tsv": "sha256:557ee0d9732d9646b98736b46f2ae55d6ae8964f23ad88adef6754c20b231848",
+    "FALLET2022_MICROBIAL_PRIMING_WGBS_microbial_exposure_vs_uv_d120_f1_annotation_qc.tsv": "sha256:51a51105f91cff8b170dbb200c4d0b785a6bbbd9c071685badf9bac054db5590",
+    "FALLET2022_MICROBIAL_PRIMING_WGBS_microbial_exposure_vs_uv_d120_f1_standardize_qc.tsv": "sha256:911feba963122cad700ba32eff9b574a80c8491512f1fe719e36f43c852cad39"
+  },
+  "software_versions": {
+    "ANNOTATE_REGIONS": {
+      "bioconductor-genomicranges": "1.62.1",
+      "bioconductor-rtracklayer": "1.70.1",
+      "r-base": "4.5.1"
+    },
+    "BISMARK_ALIGN": {
+      "bismark": "0.24.2"
+    },
+    "BISMARK_DEDUPLICATE": {
+      "bismark": "0.24.2"
+    },
+    "BISMARK_GENOME_PREPARATION": {
+      "bismark": "0.24.2"
+    },
+    "BISMARK_METHYLATION_EXTRACTOR": {
+      "bismark": "0.24.2"
+    },
+    "COVERAGE_FILTER": {
+      "awk": "awk version 20200816"
+    },
+    "DMR_POOLED_TILES": {
+      "bioconductor-bsseq": "1.46.0",
+      "bioconductor-dss": "2.58.0",
+      "bioconductor-limma": "3.66.0",
+      "r-base": "4.5.1",
+      "r-data.table": "1.17.8"
+    },
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "STANDARDIZE_OUTPUT": {
+      "python": "3.14.8"
+    },
+    "TRIM_GALORE": {
+      "trim_galore": "0.6.10"
+    },
+    "EMIT_MANIFEST": {
+      "python": "3.14.8"
+    }
+  },
+  "software_versions_not_captured": {
+    "RENDER_REPORT": "renders this manifest, so it runs afterwards; its versions.yml is published to methylation/report/"
+  },
+  "container_engine": null,
+  "qc_metrics": {
+    "n_standardized_regions": 120842,
+    "n_hyper": 59345,
+    "n_hypo": 61497,
+    "mean_coverage": null,
+    "pct_regions_passing_coverage_filter": null
+  },
+  "warnings": [],
+  "output_schema": [
+    "region_id",
+    "chrom",
+    "start",
+    "end",
+    "gene_id",
+    "annotation_context",
+    "meth_diff_percent",
+    "qvalue",
+    "direction"
+  ],
+  "harmonize_command": "aree harmonize --study FALLET2022_MICROBIAL_PRIMING_WGBS --input FALLET2022_MICROBIAL_PRIMING_WGBS_microbial_exposure_vs_uv_d120_f1_dmr_standardized.tsv"
+}
