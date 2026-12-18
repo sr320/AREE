@@ -1,20 +1,35 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# WGBS of adult gill from wild intertidal and wild subtidal Pacific oysters
+# from Laoting (Bohai Sea), and from F1 and F2 offspring of the intertidal
+# oysters bred in a subtidal area, each with and without a laboratory heat
+# shock (Wang et al. 2023, Sci Total Environ 871:162112).
+#
+# Deposit-to-paper link INFERRED: PRJNA807732 does not cite the paper. Same
+# lab (IOCAS Qingdao), same design (F0/F1/F2, intertidal/subtidal,
+# control/heat). Full text not read (not in PMC); heat-shock temperature and
+# duration, pooling, and sampling ages are still to be checked.
+#
+# RELATED TO WANG2020_TIDAL_HEAT_WGBS (same lab, same Laoting intertidal and
+# subtidal sites) but not the same animals: WANG2020 used 10-month-old
+# common-garden F1; this study's F0 are wild oysters (BioSample collection
+# date 2018-03-01).
+#
+# CLAIMED 2026-12-18 on Chlo (PR #187). Comparisons prespecified the same day,
+# before any AREE result: four heat contrasts (one per group) and one
+# habitat-of-origin baseline contrast.
 
 study_id: WANG2023_INTERTIDAL_TRANSGEN_WGBS
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.1016/j.scitotenv.2023.162112"
   bioproject: "PRJNA807732"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR18245583-SRR18245606"
+  ena: "PRJNA807732"
   proteomexchange: null
-  other: null
+  other: "BioSample SAMN26000378 (single BioSample for all 24 libraries); PMID 36764539"
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
+citation: "Wang X, Cong R, Li A, Wang W, Zhang G, Li L (2023). Transgenerational effects of intertidal environment on physiological phenotypes and DNA methylation in Pacific oysters. Science of the Total Environment 871:162112. https://doi.org/10.1016/j.scitotenv.2023.162112"
 species: "Magallana gigas"
 # Required only for species in a hybridizing complex (e.g. the Mytilus edulis
 # complex); see docs/adding_a_species.md. Any basis other than genotyped also
@@ -22,50 +37,144 @@ species: "Magallana gigas"
 # species_identity:
 #   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
 #   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+strain_or_population: "Laoting (Tangshan, Hebei, Bohai Sea, China): wild intertidal F0 and wild subtidal F0, plus F1 and F2 of the intertidal F0 bred in a subtidal area"
+genome_assembly: "GCF_963853765.1"
+annotation_version: "GCF_963853765.1-RS_2024_06"
 
-assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+assay_type: ["methylation"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina HiSeq X Ten, paired-end 150 bp whole-genome bisulfite sequencing; 24 libraries, 65.0-104.9 M read pairs each; 268.5 GB FASTQ reported by ENA"
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
+  raw_data_available: true
+  processed_data_available: false
   status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  access_notes: "Raw paired-end FASTQ for all 24 runs are public in ENA/SRA under PRJNA807732. All runs share one BioSample (SAMN26000378), so the design comes from the run library_name (<generation>-<In|Sub>-<C|H><replicate>). No methylation calls are deposited. Sequence data are not committed."
 
 qc_status: "not_started"
-analysis_status: "not_started"
+analysis_status: "in_progress"
 
 comparisons:
-  - comparison_id: "comp1"
+  - comparison_id: "heat_vs_control_f0_subtidal"
     tissue: "gill"
     life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
+    stressor_original: "laboratory heat shock, wild subtidal F0 oysters (Laoting) (Wang et al. 2023); library_name groups F0-Sub-H vs F0-Sub-C. Temperature and duration not yet read from the full text"
     stressor_standardized: "temperature"
     exposure_intensity: null
     exposure_duration: null
-    exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
+    exposure_timing: "acute laboratory heat shock; control sampled without heat shock"
+    control_condition: "wild subtidal F0 oysters (Laoting), control (F0-Sub-C1..C3); 3 libraries"
+    treatment_condition: "wild subtidal F0 oysters (Laoting), heat shock (F0-Sub-H1..H3); 3 libraries"
     phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
+    phenotype_direction: "not_applicable"
     phenotype_unit: null
-    resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
+    resilience_classification: "stress_response"
     contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
+    sample_size: 6
+    biological_replicates: 3
+    meta_analysis_primary: true
+    results_file: null
+  - comparison_id: "heat_vs_control_f0_intertidal"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "laboratory heat shock, wild intertidal F0 oysters (Laoting) (Wang et al. 2023); library_name groups F0-In-H vs F0-In-C. Temperature and duration not yet read from the full text"
+    stressor_standardized: "temperature"
+    exposure_intensity: null
+    exposure_duration: null
+    exposure_timing: "acute laboratory heat shock; control sampled without heat shock"
+    control_condition: "wild intertidal F0 oysters (Laoting), control (F0-In-C1..C3); 3 libraries"
+    treatment_condition: "wild intertidal F0 oysters (Laoting), heat shock (F0-In-H1..H3); 3 libraries"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "stress_response"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+  - comparison_id: "heat_vs_control_f1_intertidal"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "laboratory heat shock, F1 offspring of the intertidal F0, bred and reared in a subtidal area (Wang et al. 2023); library_name groups F1-In-H vs F1-In-C. Temperature and duration not yet read from the full text"
+    stressor_standardized: "temperature"
+    exposure_intensity: null
+    exposure_duration: null
+    exposure_timing: "acute laboratory heat shock; control sampled without heat shock"
+    control_condition: "F1 offspring of the intertidal F0, bred and reared in a subtidal area, control (F1-In-C1..C3); 3 libraries"
+    treatment_condition: "F1 offspring of the intertidal F0, bred and reared in a subtidal area, heat shock (F1-In-H1..H3); 3 libraries"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "stress_response"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+  - comparison_id: "heat_vs_control_f2_intertidal"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "laboratory heat shock, F2 offspring of the intertidal F0, bred and reared in a subtidal area for two generations (Wang et al. 2023); library_name groups F2-In-H vs F2-In-C. Temperature and duration not yet read from the full text"
+    stressor_standardized: "temperature"
+    exposure_intensity: null
+    exposure_duration: null
+    exposure_timing: "acute laboratory heat shock; control sampled without heat shock"
+    control_condition: "F2 offspring of the intertidal F0, bred and reared in a subtidal area for two generations, control (F2-In-C1..C3); 3 libraries"
+    treatment_condition: "F2 offspring of the intertidal F0, bred and reared in a subtidal area for two generations, heat shock (F2-In-H1..H3); 3 libraries"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "stress_response"
+    contrast_type: "exposure_response"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: null
+  - comparison_id: "intertidal_vs_subtidal_f0_control"
+    tissue: "gill"
+    life_stage: "adult"
+    stressor_original: "No treatment contrast: wild intertidal vs wild subtidal F0 oysters (Laoting), both without heat shock; library_name groups F0-In-C vs F0-Sub-C"
+    stressor_standardized: "temperature"
+    exposure_intensity: null
+    exposure_duration: null
+    exposure_timing: "baseline (no heat shock); habitat of origin is lifelong field exposure, not a controlled treatment"
+    control_condition: "wild subtidal F0 (F0-Sub-C1..C3); 3 libraries, 1 population"
+    treatment_condition: "wild intertidal F0 (F0-In-C1..C3); 3 libraries, 1 population"
+    phenotype: "thermal_tolerance"
+    phenotype_direction: "increase"
+    phenotype_unit: "not measured on these animals; intertidal Laoting oysters are more heat tolerant than subtidal ones in Li et al. 2018 (F1, survival after 42 C)"
+    resilience_classification: "exposure_only"
+    contrast_type: "baseline_phenotype_difference"
+    sample_size: 6
+    biological_replicates: 1
     results_file: null
 
-quality_flags: []
-limitations: null
+quality_flags:
+  - raw_data_available
+  - single_timepoint
+  - low_replication   # habitat contrast: 1 population per habitat
+limitations: >
+  (1) The deposit does not cite the paper; the link is inferred from lab,
+  site and design. (2) All 24 libraries share one BioSample; whether each
+  library is one animal or a pool is not yet confirmed. (3) The habitat
+  contrast compares one wild intertidal with one wild subtidal population
+  (effective n 1 v 1); habitat is confounded with every other difference
+  between them. (4) F1 and F2 were reared in a subtidal area, so their heat
+  contrasts test inherited intertidal effects only indirectly, and generations
+  differ in age and year. (5) No survival or tolerance phenotype was measured
+  on these animals; heat contrasts are stress responses, not resilience.
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-12-18"
-  curation_notes: null
+  curation_notes: >
+    Comparisons prespecified 2026-12-18, before any AREE result. Primary:
+    heat_vs_control_f0_subtidal (wild, no intertidal history), matching the
+    primary chosen for WANG2020_TIDAL_HEAT_WGBS. Heat contrasts are
+    stress_response (thermal_tolerance, direction not_applicable): no
+    tolerance or survival was measured. The habitat contrast is
+    exposure_only rather than resilience: intertidal Laoting oysters are more
+    heat tolerant in Li et al. 2018 (F1 of earlier collections), but tolerance
+    was not measured on these animals, so it is kept as an exposure-history
+    contrast with biological_replicates 1. The paper's F2-In vs F0-Sub
+    comparisons are not run: they confound habitat history with generation,
+    age and year.
   source_links: []
