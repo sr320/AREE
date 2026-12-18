@@ -52,6 +52,53 @@
 #     paper's own letters, so it is a line contrast, not a resilience one.
 # A gene that differs the same way in both comparisons is the pattern
 # expected of a heterosis-associated gene.
+#
+# RESULTS (reanalysed on Pori/ST5 2026-12-17; fastp 1.4.0, Salmon 2.8.0 on
+# RefSeq GCF_963853765.1, DESeq2 ~condition, 3 vs 3, no library excluded).
+# Genes at padj < 0.05 (higher / lower in the hybrid):
+#   hybrid_vs_orange_line_larvae (primary): 108 (92 / 16) of 24,163 with padj.
+#   hybrid_vs_haida_line_larvae: 25 (22 / 3) of 26,283.
+#   The paper reports 512 and 425 (HISAT2 + featureCounts, FDR and
+#   |log2FC| > 1); this reanalysis finds about 5x and 17x fewer. Its own
+#   gene lists are not published, so the two cannot be compared gene by gene.
+#   NO HETEROSIS SIGNATURE: no gene is significant in both comparisons
+#   (genome-wide log2FC r = 0.27). For all 108 primary genes, HH differs
+#   from OO in the same direction as OH, and OH sits close to HH: on a scale
+#   from the OO mean (0) to the HH mean (1), the median OH position is 0.95
+#   (quartiles 0.80-1.11). The primary result is therefore a Haida-versus-
+#   orange line difference that the hybrid inherited from its Haida sire;
+#   HH survived no better than OO, so these genes do not track survival.
+#   The strongest effects are genes silent
+#   in one parental line that the hybrid inherits from the other: 34 of the
+#   108 primary genes and 11 of the 25 OH vs HH genes have under 5
+#   normalized reads in all three libraries of the lower arm (e.g. caspase-
+#   6-like LOC136275218: 0 in every HH library, about 300 in OH, about 500 in
+#   OO). Across the genome, 4 genes are on in OH and HH but off in OO, 7 on
+#   in OH and OO but off in HH, and none on or off in OH alone. This is
+#   additive inheritance of gene presence/absence or null alleles between the
+#   founding parents, a genotype difference between families, not an
+#   expression response linked to survival.
+#   LIBRARY STRUCTURE: PC1 of all 9 libraries (32.7% of variance) does not
+#   separate the crosses; it runs from OO1 (+44) to HH3 (-39) and splits each
+#   family's incubators. Its low end carries shell-matrix and
+#   biomineralization genes (shematrin-like, 41 kDa spicule matrix-like,
+#   carbonic anhydrase 2, collagen IV), consistent with incubators differing
+#   in how far larvae had progressed towards settlement (limitation 6). Most
+#   of the variance is within families, which explains the short gene lists.
+#   LEAVE-ONE-OUT (leave_one_out_qc.tsv): the primary keeps 47-91 of its 108
+#   genes when any library is dropped, every gene keeping its sign (log2FC r
+#   0.83-0.94 with the full fit); dropping OH1 raises it to 592 genes. OH vs
+#   HH keeps 10-22 of 25, all same sign.
+#   REPLICATE DISPERSION: 0.024 (OO), 0.033 (OH), 0.033 (HH), all above the
+#   0.005 floor (replicate_dispersion_qc.tsv). Incubators of one family are
+#   not technical replicates, but they are not independent families either
+#   (limitation 1).
+#   LIBRARY QC (library_composition_qc.tsv): Salmon mapping 81.8-84.9%,
+#   17.5-23.1 M mapped reads; rRNA 0.2-1.1% of mapped reads except OH1 (7.5%);
+#   mitochondrial reads 5.3-7.2%; all nine C. gigas mitochondrial type (22-50x
+#   more C. gigas- than C. angulata-specific k-mers); GC 43.0-44.5%; fastp
+#   duplication 22-65%, highest in HH3, OH2 and HH1, which sit at the low end
+#   of PC1 (Spearman rho -0.70). No library excluded.
 # ---------------------------------------------------------------------------
 
 study_id: YANG2024_HETEROSIS_LARVAE
@@ -84,8 +131,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 9 libraries are public in ENA/SRA under PRJNA900427. The paper gives no gene-level results table. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "not_started"
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
 
 comparisons:
   - comparison_id: "hybrid_vs_orange_line_larvae"
@@ -105,7 +152,7 @@ comparisons:
     contrast_type: "baseline_phenotype_difference"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/YANG2024_HETEROSIS_LARVAE/YANG2024_HETEROSIS_LARVAE_hybrid_vs_orange_line_larvae_dge_standardized.tsv"
     meta_analysis_primary: true
 
   - comparison_id: "hybrid_vs_haida_line_larvae"
@@ -125,7 +172,7 @@ comparisons:
     contrast_type: "baseline_phenotype_difference"
     sample_size: 6
     biological_replicates: 3
-    results_file: null
+    results_file: "data/studies/YANG2024_HETEROSIS_LARVAE/YANG2024_HETEROSIS_LARVAE_hybrid_vs_haida_line_larvae_dge_standardized.tsv"
     meta_analysis_primary: false
 
 quality_flags:
@@ -153,6 +200,18 @@ limitations: >
   age, and stage composition within a pool is not reported.
   (7) Rearing temperature, salinity and density are not stated, and the paper
   and deposit disagree on tissue, location and some DEG totals (see header).
+  (8) The reanalysis finds far fewer genes than the paper (108 vs 512 for
+  OH vs OO, 25 vs 425 for OH vs HH), and no gene differs the same way
+  against both parents, so these data give no heterosis signature.
+  (9) The primary genes are line differences the hybrid inherited from
+  its Haida sire: for all 108, HH differs from OO the same way and OH sits
+  near HH (median 0.95 of the way from OO to HH), yet HH survived no better
+  than OO. A third (34) are genes silent in one parental line, which mark
+  the founding parents' genotypes. None is a candidate survival marker
+  without replication across families.
+  (10) Most expression variance lies between incubators of the same family
+  and tracks shell-matrix genes, consistent with differences in larval
+  stage; this weakens both comparisons.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -174,6 +233,22 @@ provenance:
     downloaded (see header).
     STORAGE (Pori): raw FASTQ, Nextflow work and stage on /Volumes/ST5/aree;
     the GCF_963853765.1 reference bundle and Salmon index there are reused.
+    DOWNLOAD (ST5, 2026-12-16 16:42 to 21:56): 9 paired-end runs (28.9 GB)
+    from NCBI SRA with fastq-dump 3.4.1 in three streams, all in one pass;
+    every read count matches SRA, sha256 in fastq_ncbi_provenance.tsv.
+    REANALYSIS: the run waited for another session's Salmon job on the same
+    machine, then both comparisons ran on ST5 2026-12-17 15:16-16:35 with
+    the shared GCF_963853765.1 Salmon index, no covariates, work directories
+    cleared; manifests have no warnings. QC: replicate dispersion, library
+    composition (mapping, rRNA, mitochondrial species type, GC,
+    duplication, PCA) and leave-one-out refits; results in the header and in
+    replicate_dispersion_qc.tsv, library_composition_qc.tsv and
+    leave_one_out_qc.tsv. No library excluded (curator decision 2026-12-17:
+    every library is C. gigas and maps above 81%; OH1's 7.5% rRNA and the
+    duplication spread do not change the comparisons' sign pattern under
+    leave-one-out). qc_status passed_with_warnings. HARMONIZED:
+    results_file set for both comparisons; `aree harmonize --study
+    YANG2024_HETEROSIS_LARVAE`.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA900427"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA900427"
