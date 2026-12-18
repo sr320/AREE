@@ -1,0 +1,4 @@
+condition	n_samples	samples	n_genes	median_dispersion	passes
+HH	3	HH1,HH2,HH3	7057	0.03309	True
+OH	3	OH1,OH2,OH3	6897	0.03258	True
+OO	3	OO1,OO2,OO3	7097	0.0237	True
