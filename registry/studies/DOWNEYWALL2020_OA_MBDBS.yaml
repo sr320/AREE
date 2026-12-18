@@ -1,0 +1,185 @@
+# MBD-BS (methyl-CpG-binding-domain enrichment, then bisulfite sequencing)
+# of adult eastern oyster (Crassostrea virginica) mantle edge after 9 or 80
+# days at control (~580 uatm) or high (~2,800 uatm) pCO2: the AE17 exposure
+# of Downey-Wall et al. 2020, Frontiers in Marine Science 7:566419
+# (Lotterhos lab, Northeastern University). BioProject PRJNA594029 also holds
+# RNA-seq of the same oysters, registered as DOWNEYWALL2020_OA_RNASEQ (claimed
+# under SRP235205, merged as PR #166); this study is claimed under the
+# BioProject.
+#
+# DESIGN. Each BioSample carries pCO2 (500 or 2600 uatm, nominal),
+# Exposure_Day (9 or 80), isolate (oyster ID) and tissue (Mantle : Edge).
+# Tank, shelf and collection site come from design.tsv, the RNA-seq study's
+# table from the authors' AE17_metadata_ExperimentalExposureSamples_Simple.csv
+# (GitHub epigeneticstoocean/AE17_Cvirginica_MolecularResponse, commit
+# bf3a14e), without oyster 17099 (control day 80), which has an RNA-seq
+# library but no MBD-BS library in the deposit. 23 libraries: control_d80 5,
+# oa_d80 6, control_d9 6, oa_d9 6, one oyster each.
+#
+# EXPOSURE (paper Methods). As DOWNEYWALL2020_OA_RNASEQ: wild adults from
+# three sites in Plum Island Sound, MA; 33 days acclimation; 80 days at
+# ~580 (control) or ~2,800 uatm (high OA; a ~1,000 uatm moderate level was
+# not sequenced) at 17 C, 19.5 C on days 39-51; two blocks of three 42-l
+# aquaria per treatment. The sequenced oysters come one per aquarium except
+# control day 80 (two from tank 5); shelf is nested in treatment.
+#
+# LIBRARIES (paper Methods). DNA from mantle edge (E.Z.N.A. Mollusc Kit),
+# sonicated, enriched for methylated fragments with the MethylMiner kit
+# (MBD2; ENA library_selection "MBD2 protein methyl-CpG binding domain"),
+# then bisulfite-converted, made into libraries and sequenced by Zymo
+# Research (HiSeq 1500, paired end; ENA base counts average 2 x 90 bp; the
+# paper says 100 bp sequencing and "80 bp reads"). The kit is not named, so
+# directionality is settled by the library check before the full run.
+
+study_id: DOWNEYWALL2020_OA_MBDBS
+simulated: false
+
+accessions:
+  doi: "10.3389/fmars.2020.566419"
+  bioproject: "PRJNA594029"
+  geo: null
+  sra: "SRP235205 (Bisulfite-Seq subset: 23 runs, SRR10609399-SRR10609423, interleaved with RNA-Seq runs)"
+  ena: "PRJNA594029"
+  proteomexchange: null
+  other: "bioRxiv 10.1101/2020.06.05.136424; Dryad 10.5061/dryad.8cz8w9gnk. Not indexed in PubMed. BioProject and SRA study shared with DOWNEYWALL2020_OA_RNASEQ (RNA-seq of the same oysters)."
+
+citation: "Downey-Wall AM, Cameron LP, Ford BM, McNally EM, Venkataraman YR, Roberts SB, Ries JB, Lotterhos KE (2020). Ocean Acidification Induces Subtle Shifts in Gene Expression and DNA Methylation in Mantle Tissue of the Eastern Oyster (Crassostrea virginica). Frontiers in Marine Science 7:566419. https://doi.org/10.3389/fmars.2020.566419"
+
+species: "Crassostrea virginica"
+strain_or_population: "Wild adults from three intertidal sites within 8 km in Plum Island Sound, MA, USA (Ipswich, Rowley, Rowley2 in the authors' metadata); shell length 9.70 +/- 2.4 cm. Not a selected line."
+
+# AREE reanalyzes against its current C. virginica reference. The authors
+# aligned with Bismark 0.22.3 to GCA_002022765.4 (C_virginica-3.0), so loci
+# will not match the paper's DML coordinates one to one.
+genome_assembly: "GCF_053477285.1"
+annotation_version: "GCF_053477285.1-RS_2025_12"
+
+assay_type: ["methylation"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina HiSeq 1500, paired end (ENA base counts average 2 x 90 bp); MethylMiner MBD2 enrichment by the authors, then bisulfite conversion, library preparation and sequencing by Zymo Research. 23 libraries, 38-73 M read pairs each; 127.7 GB FASTQ reported by ENA."
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: true
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 23 MBD-BS runs are public in ENA/SRA under PRJNA594029 (first public 2020-05-26). One BioSample per oyster with pCO2, Exposure_Day, isolate and tissue; 17099 has RNA-seq only. Tank, shelf and site come from the authors' GitHub metadata (design.tsv). The authors' methylKit outputs are on GitHub and Dryad; AREE does not use them. Sequence data are not committed."
+
+qc_status: "not_started"
+analysis_status: "in_progress"
+
+# ---------------------------------------------------------------------------
+# Comparisons, prespecified 2026-12-09 before any read was downloaded, and
+# matching DOWNEYWALL2020_OA_RNASEQ so the two layers can be linked per
+# oyster group.
+#
+# condition = pco2group_day. High OA is the treatment arm (methylKit code
+# 1), so a positive effect means higher methylation at high pCO2. Each day
+# is its own contrast, as in the paper's per-day DML models; the primary is
+# day 80, the longer exposure, at which EPF pH and calcification were lower
+# under OA. The two share contrast type and so never pool.
+#
+# Phenotype: exposure only, as for the RNA-seq and VENKATARAMAN2024_OA_WGBS:
+# each comparison contrasts pCO2 levels, not animals that differ in
+# tolerance.
+#
+# REPLICATION. One oyster per library and, except control day 80 (5 oysters,
+# two from tank 5), one per tank, so oysters are near tank-level replicates
+# and no replicate_unit is set.
+# ---------------------------------------------------------------------------
+comparisons:
+  - comparison_id: "oa_vs_control_d80"
+    tissue: "mantle"
+    life_stage: "adult"
+    stressor_original: "80 days at high OA (target 2,800 uatm pCO2; measured 2728.6 +/- 128.0, calcite undersaturated) vs control (target ~580; measured 579.1 +/- 16.5) in flow-through aquaria at 17 C (19.5 C on days 39-51), after 33 days acclimation at control pCO2"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pCO2 2728.6 +/- 128.0 vs 579.1 +/- 16.5 uatm (mean +/- SEM)"
+    exposure_duration: "80 days"
+    exposure_timing: "adult; sampled at day 80 of exposure (August 2017)"
+    control_condition: "Adults at control pCO2, mantle edge at day 80 (sample-sheet level control_d80); 5 oysters from 4 tanks (17099 has no MBD-BS library)"
+    treatment_condition: "Adults at high pCO2, mantle edge at day 80 (sample-sheet level oa_d80); 6 oysters from 6 tanks"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 11
+    biological_replicates: 5
+    meta_analysis_primary: true   # longer exposure; EPF pH and calcification lower under OA
+    results_file: null
+
+  - comparison_id: "oa_vs_control_d9"
+    tissue: "mantle"
+    life_stage: "adult"
+    stressor_original: "9 days at high OA (target 2,800 uatm pCO2) vs control (~580) in flow-through aquaria at 17 C, after 33 days acclimation at control pCO2"
+    stressor_standardized: "ocean_acidification"
+    exposure_intensity: "pCO2 2728.6 +/- 128.0 vs 579.1 +/- 16.5 uatm (mean +/- SEM over the experiment)"
+    exposure_duration: "9 days"
+    exposure_timing: "adult; sampled at day 9 of exposure (June 2017)"
+    control_condition: "Adults at control pCO2, mantle edge at day 9 (sample-sheet level control_d9); 6 oysters from 6 tanks"
+    treatment_condition: "Adults at high pCO2, mantle edge at day 9 (sample-sheet level oa_d9); 6 oysters from 6 tanks"
+    phenotype: "acidification_tolerance"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "exposure_only"
+    contrast_type: "exposure_response"
+    sample_size: 12
+    biological_replicates: 6
+    results_file: null
+
+quality_flags:
+  - raw_data_available
+
+limitations: >
+  (1) No resilience phenotype is contrasted: both comparisons describe the
+  mantle methylation response to high pCO2, not tolerance of it. (2) MBD
+  enrichment. Reads come mostly from fragments the MBD2 protein bound, i.e.
+  methylated, CpG-dense DNA (in oysters, mostly gene bodies), so lowly
+  methylated regions are under-sampled, coverage depends on methylation
+  itself, and per-CpG methylation levels are biased upward compared with
+  WGBS. Differences between groups are interpretable only within the
+  enriched fraction, and AREE's units are those reaching coverage in every
+  oyster. (3) Wild adults from three sites; site is spread over every cell
+  but not fitted. (4) Shelf is nested in treatment and control day 80 has
+  two oysters from one tank, so tank and shelf effects cannot be fully
+  separated from pCO2. (5) Day-80 oysters also went through the 19.5 C
+  period (days 39-51). (6) Control day 80 has 5 oysters (17099 has no
+  MBD-BS library). The paper removed one control day-9 individual for poor
+  depth and high duplication (n = 23 analyzed in its text); AREE runs all 23
+  deposited libraries and decides exclusions from its own QC. (7) The paper
+  tested single CpGs with methylKit (coverage >= 5 in every sample, q < 0.01,
+  >= 50% difference): 2 DMLs by treatment with time as a covariate, then 25
+  (day 9) and 58 (day 80) in per-day models, none shared between days. AREE's
+  registered comparisons test gene units with limma, so they do not test the
+  paper's loci; a per-CpG check is set up (run/klone_cpg_methylkit.config).
+  (8) AREE aligns to GCF_053477285.1, not the authors' GCA_002022765.4.
+  (9) Same oysters as DOWNEYWALL2020_OA_RNASEQ, whose individual-gene hits
+  are mostly presence/absence-like and do not replicate between days.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-12-09"
+  curation_notes: >
+    Claimed for Klone with `aree start-study --accession PRJNA594029
+    --study-id DOWNEYWALL2020_OA_MBDBS --machine Klone` (draft PR #167),
+    set up 2026-12-09 after DOWNEYWALL2020_OA_RNASEQ was merged. design.tsv
+    is the RNA-seq study's (authors' metadata at commit bf3a14e; pCO2 400 ->
+    control, 2800 -> oa; Timepoint -> day; tankID, shelf, pop -> site) less
+    17099. Sample sheet and FASTQ manifest from live ENA metadata with
+    `aree fetch-samplesheet --bioproject PRJNA594029 --study
+    DOWNEYWALL2020_OA_MBDBS --library-strategy Bisulfite-Seq --design-table
+    data/studies/DOWNEYWALL2020_OA_MBDBS/design.tsv --design-join isolate
+    --condition-attribute pco2_group --condition-attribute day --attribute
+    pCO2 --attribute Exposure_Day --attribute tank_id --attribute shelf
+    --attribute site --attribute tissue --attribute collection_date
+    --methylkit-levels control_d80 oa_d80`: 23 runs, every deposited pCO2
+    and Exposure_Day agreeing with the authors' metadata.
+    methylkit_samplesheet.csv codes the day-80 contrast;
+    methylkit_samplesheet_oa_vs_control_d9.csv (written from
+    samplesheet.tsv) codes day 9. Library methods and the paper's DML
+    results from the published PDF (read 2026-12-09). The comparisons and
+    the primary were fixed before any FASTQ was downloaded.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA594029"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA594029"
+    - "https://doi.org/10.3389/fmars.2020.566419"
+    - "https://github.com/epigeneticstoocean/AE17_Cvirginica_MolecularResponse"
