@@ -25,15 +25,31 @@
 # targeted-MRM peak-integration step is added. See data/studies/
 # DECICOMP2025_POMS_AGE/metabolights_provenance.json for the checks.
 #
+# PUBLISHED, contrary to this record's first draft. Valdivieso A, Duperret L,
+# Petton B, ..., Mitta G, Vidal-Dupiol J (2026), "Multiomics reprogramming
+# reverses disease susceptibility in Magallana gigas during aging", BMC Biology
+# 24:253 (open access, 2026-09-04), names MTBLS13463 in its data-availability
+# statement, alongside PRJEB105019 (EM-seq), PRJEB105132 (RNA-seq, AREE study
+# DECICOMP2025_POMS_AGE_RNASEQ) and the umbrella BioProject PRJEB86647. Until
+# 2026-12-24 this file stated that no DOI existed and that the manuscript was
+# in preparation; both were wrong. See curation_notes for the dated correction.
+# The paper's Methods supply facts the deposit omits (1:1 donor biomass at
+# 23 C in 400 L tanks, 3/6/15 tanks per cohort, the metabolomics extraction,
+# PCA outlier removal), but they do NOT say that the metabolomics animals are
+# the EM-seq or RNA-seq animals: for this arm the Methods say only that 20 mg
+# of each powdered sample was used. That question therefore stays open, and
+# this arm still joins its siblings at cohort level, not per animal.
+#
 # The study_id names the project and its deposit year, following
-# CIBNOR2021_HEAT_RRSS. The manuscript is "in preparation" (MetaboLights);
-# rename only if the publication uses a clearly different framing.
+# CIBNOR2021_HEAT_RRSS. The published title frames the work as multiomics
+# reprogramming during aging; the study_id is kept as registered rather than
+# renamed, since other AREE files already refer to it.
 
 study_id: DECICOMP2025_POMS_AGE
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.1186/s12915-026-02722-4"
   bioproject: null
   geo: null
   sra: null
@@ -41,7 +57,7 @@ accessions:
   proteomexchange: null
   other: "MTBLS13463"
 
-citation: "Valdivieso A, Duperret L, Petton B, Courtay G, Romatif O, Pouzadoux J, Henry S, Turtoi A, Toulza E, Lagorce A, Degremont L, Morga B, Cosseau C, Pernet F, Mitta G, Vidal-Dupiol J. Unravelling age-driven molecular transitions underlying Pacific Oyster Mortality Syndrome permissiveness in Magallana gigas. Manuscript in preparation (as of 2026-10-11). Targeted metabolomics dataset: MetaboLights MTBLS13463, public 2025-12-08, CC0 1.0. Same experiment as the EM-seq dataset ENA PRJEB105019 (Ifremer DECICOMP project), registered as AREE study DECICOMP2025_POMS_AGE_EMSEQ."
+citation: "Valdivieso A, Duperret L, Petton B, Courtay G, Romatif O, Pouzadoux J, Henry S, Turtoi A, Toulza E, Lagorce A, Degremont L, Morga B, Vignal E, Cosseau C, Pernet F, Mitta G, Vidal-Dupiol J (2026). Multiomics reprogramming reverses disease susceptibility in Magallana gigas during aging. BMC Biology 24:253. https://doi.org/10.1186/s12915-026-02722-4 (PMC13822075, open access, published 2026-09-04, CC BY-NC-ND). Dataset: MetaboLights MTBLS13463 (targeted metabolomics), public 2025-12-08, CC0 1.0. Same experiment, methylation arm: ENA PRJEB105019 (AREE study DECICOMP2025_POMS_AGE_EMSEQ); RNA-seq arm: ENA PRJEB105132 (AREE study DECICOMP2025_POMS_AGE_RNASEQ); umbrella BioProject PRJEB86647. Authors analysis code: https://github.com/janvalddius/Oyster. The MetaboLights record named this work as a manuscript in preparation under the earlier title: Unravelling age-driven molecular transitions underlying Pacific Oyster Mortality Syndrome permissiveness in Magallana gigas."
 
 species: "Magallana gigas"
 strain_or_population: "Ifremer full-sibling biparental families F14R and H2D (two of four families challenged: H2D, F14R, F11N, F14V), produced at the Ifremer Argenton hatchery in 2020 and reared under biosecured conditions at the Ifremer Bouin nursery. Per the submitters, these two families showed the strongest age-related increase in POMS survival."
@@ -62,7 +78,7 @@ data_availability:
   raw_data_available: true
   processed_data_available: false
   status: "available"
-  access_notes: "MetaboLights MTBLS13463 is public under CC0 1.0. Vendor raw files (Agilent .d, zipped) are under FILES/RAW_FILES/{GM_RAW,NUCs_RAW,TCA_RAW}/, one per sample per platform (108 files). The three MAFs (m_*_v2_maf.tsv) name the metabolites but contain no abundance values; checked 2026-10-11 and re-checked unchanged (same SHA-256) 2026-10-13. They also carry 48 sample columns that are not in this study's sample sheet (families F14R and F11N, labelled like F14R-5-0-1). These look like headers carried over from another DECICOMP deposit and are ignored. The submitters' processed data (internal-standard normalized, IQR filtered, quantile normalized, log transformed in MetaboAnalystR 4.0.0) are not deposited. No metabolite has a database identifier or an MSI reliability level in the MAFs."
+  access_notes: "MetaboLights MTBLS13463 is public under CC0 1.0. Vendor raw files (Agilent .d, zipped) are under FILES/RAW_FILES/{GM_RAW,NUCs_RAW,TCA_RAW}/, one per sample per platform (108 files). The three MAFs (m_*_v2_maf.tsv) name the metabolites but contain no abundance values; checked 2026-10-11 and re-checked unchanged (same SHA-256) 2026-10-13. They also carry 48 sample columns that are not in this study's sample sheet (families F14R and F11N, labelled like F14R-5-0-1). These look like headers carried over from another DECICOMP deposit and are ignored. The submitters' processed data are not deposited. The paper's Methods describe that processing: peak areas normalized to the internal standard for each metabolite, then MetaboAnalystR 4.0.0 filtering on an interquartile-range cutoff of < 25 after which 10 percent of the data were removed, then quantile normalization and log transformation; its results text says 74 of the initial 114 metabolites survived filtering. Whether the resulting matrix appears in the article's additional files was not checked, and nothing from the paper's results has been imported here. No metabolite has a database identifier or an MSI reliability level in the MAFs."
 
 qc_status: "not_started"
 analysis_status: "not_started"
@@ -95,9 +111,13 @@ analysis_status: "not_started"
 #
 # AGE IS CONFOUNDED WITH YEAR. Each age cohort was challenged in a different
 # year (three consecutive years, same facility, same donor stock, with an
-# internal NSI control in every trial). Any age difference here is also a
-# year, season-of-sampling and freezer-storage-time difference. MS batch is
-# NOT confounded: each platform ran all 36 samples in one sequence.
+# internal control oyster batch in every trial; the MetaboLights protocol
+# calls it NSI, the paper calls it 4-month-old SPF recipients). Any age difference here is also a
+# year, season-of-sampling and freezer-storage-time difference. The paper is
+# internally inconsistent about which years: see limitation (2). Tank number
+# tracks age too (3, 6 and 15 tanks for the three cohorts, per the paper's
+# Methods), and tank of origin is not deposited. MS batch is NOT confounded:
+# each platform ran all 36 samples in one sequence.
 #
 # Comparisons are kept separate, not collapsed into an age trend. Family is a
 # blocking factor: both families contribute to both arms, 6 oysters each.
@@ -112,7 +132,7 @@ comparisons:
     life_stage: "adult"
     stressor_original: "Experimental infection by cohabitation with OsHV-1 µVar-injected donor oysters (1:1 biomass, 23 C, water renewal halted for the first 125 hpc), mimicking natural POMS transmission. Each age cohort was challenged in a separate year."
     stressor_standardized: "pathogen_challenge"
-    exposure_intensity: "cohabitation with injected donors at 1:1 biomass ratio (donor injection: 100 µL viral suspension, 2.2 x 10^5 genome copies/µL)"
+    exposure_intensity: "cohabitation with OsHV-1 uVar-injected donor oysters at a 1:1 biomass ratio, 23 C, 400 L tanks, fed ad libitum (donor injection: 100 uL viral suspension, 2.2 x 10^5 genome copies/uL); ratio, temperature and tank volume from the paper Methods"
     exposure_duration: "until 48 h without mortality in any tank"
     exposure_timing: "sampled at 0 hpc (basal, start of cohabitation), inferred from the matching EM-seq design, whose T0 BioSamples are labelled 'No infected (Basal)'; constitutive differences, not infection response"
     control_condition: "4-month-old oysters (cohort C3), families F14R and H2D, n=6 per family, sampled at 0 hpc. The less POMS-resistant reference age; not an unexposed control."
@@ -132,7 +152,7 @@ comparisons:
     life_stage: "adult"
     stressor_original: "Experimental infection by cohabitation with OsHV-1 µVar-injected donor oysters (1:1 biomass, 23 C, water renewal halted for the first 125 hpc), mimicking natural POMS transmission. Each age cohort was challenged in a separate year."
     stressor_standardized: "pathogen_challenge"
-    exposure_intensity: "cohabitation with injected donors at 1:1 biomass ratio (donor injection: 100 µL viral suspension, 2.2 x 10^5 genome copies/µL)"
+    exposure_intensity: "cohabitation with OsHV-1 uVar-injected donor oysters at a 1:1 biomass ratio, 23 C, 400 L tanks, fed ad libitum (donor injection: 100 uL viral suspension, 2.2 x 10^5 genome copies/uL); ratio, temperature and tank volume from the paper Methods"
     exposure_duration: "until 48 h without mortality in any tank"
     exposure_timing: "sampled at 0 hpc (basal, start of cohabitation), inferred from the matching EM-seq design, whose T0 BioSamples are labelled 'No infected (Basal)'; constitutive differences, not infection response"
     control_condition: "4-month-old oysters (cohort C3), families F14R and H2D, n=6 per family, sampled at 0 hpc. Reference age; not an unexposed control."
@@ -159,10 +179,34 @@ limitations: >
   files that no AREE workflow reads. Nothing can be harmonized until the
   submitters complete the MAFs or a targeted-MRM integration step (e.g.
   Skyline on converted files) is added and validated. (2) Age is confounded
-  with challenge year, sampling season, and freezer-storage time, since each
-  cohort was challenged in a different year. MS batch is not confounded.
+  with challenge year, sampling season, freezer-storage time and tank number
+  (three, six and fifteen tanks for the 4-, 16- and 28-month cohorts, per the
+  paper's Methods), since each cohort was challenged in a different year. The
+  paper's own Methods are internally inconsistent about which years: they say
+  both that "Experimental infections were conducted in September 2020" and
+  that the infections were "conducted over three consecutive years, each
+  dedicated to a specific age group", while the caption of its Additional
+  file 1, Fig. S1 assigns 2020, 2021 and 2022 to the 4-, 16- and 28-month
+  experiments. The deposit does not settle it, so the conflict is recorded
+  here rather than resolved. The paper also cautions that, because M. gigas
+  lives for decades, the 28-month group "should not be interpreted as
+  representing biological aging" but as a transition from juvenile to adult,
+  which is the reading these age contrasts should be given. MS batch is not
+  confounded.
   (3) The sampling time (0 hpc basal) is inferred from the matching EM-seq
-  design (deposited there as 'No infected (Basal)'), not deposited here. (4) The resistance phenotype is a cohort-level
+  design (deposited there as 'No infected (Basal)'), not deposited here; the
+  paper confirms that metabolomic analyses were conducted exclusively under
+  basal (0 hpc) conditions, which is consistent with the inference but is not
+  a sample-level statement about this deposit. Whether these are the same
+  individuals as the EM-seq and RNA-seq animals is still unknown. The paper's
+  Methods heading "Extraction of DNA and RNA from the same individual oysters"
+  establishes that only for those two arms; for metabolomics it says only that
+  20 mg of each powdered sample was used, and the MetaboLights sample ids are
+  of a different form (F14R_C3_1), so this arm joins its siblings at cohort
+  level, not per animal. Treat agreement across the three arms as convergence
+  across molecular layers from one experiment, NOT as independent replication,
+  and note that AREE does not enforce that automatically, since k_studies
+  counts distinct study_id. (4) The resistance phenotype is a cohort-level
   survival difference. It was not measured on the sampled individuals, and
   the values are not deposited. (5) Age also changes size, maturity and
   probably reproductive state, so metabolite differences may reflect
@@ -172,7 +216,12 @@ limitations: >
   effects may be inflated relative to the four-family experiment (selection
   on the outcome). (7) This is a targeted panel of about 145 metabolites,
   not untargeted discovery. Metabolites lack database identifiers and MSI
-  levels in the deposit. Targeted dMRM against standards suggests level 1,
+  levels in the deposit. The published analysis of these data is not the one
+  registered here and is not expected to give the same numbers: the authors
+  filtered to 74 of 114 metabolites (MetaboAnalystR IQR cutoff < 25, 10
+  percent of the data removed, quantile normalization, log transformation) and
+  removed PCA outliers lying outside the 95% confidence ellipse, leaving four
+  to six individuals per group against the six per family and age deposited. Targeted dMRM against standards suggests level 1,
   but that is not recorded, so mapping is held at unresolved until confirmed.
   (8) The life_stage field cannot express an age contrast; the reference arm
   is juvenile.
@@ -198,10 +247,60 @@ provenance:
     meta_analysis_primary before any result was computed. The 16-month arm
     is kept separate rather than fitted as a trend. Publication search
     2026-10-11: PubMed and MetaboLights list no DOI; the manuscript is in
-    preparation. Ask the submitters (J. Vidal-Dupiol, IHPE Montpellier) to
-    complete the MAFs, confirm 0 hpc sampling and whether these are the
-    EM-seq animals, and provide the cohort survival values.
+    preparation. SUPERSEDED on 2026-12-24; see the correction below. Ask the
+    submitters (J. Vidal-Dupiol, IHPE Montpellier) to complete the MAFs,
+    confirm 0 hpc sampling and whether these are the EM-seq animals, and
+    provide the cohort survival values.
+    PUBLICATION CORRECTION, 2026-12-24. This record, registered and merged
+    while the data were public but unpublished, asserted in its header
+    comment, `citation` and the 2026-10-11 note above that no DOI existed and
+    that the manuscript was in preparation. That claim went stale when the
+    paper appeared on 2026-09-04 and was never revisited. It was found during
+    work on the sibling RNA-seq arm (DECICOMP2025_POMS_AGE_RNASEQ, PR #188)
+    and is corrected here. Verified independently before editing: Europe PMC
+    returns exactly one hit for "MTBLS13463" and one for "PRJEB105019", both
+    Valdivieso A, Duperret L, Petton B, Courtay G, Romatif O, Pouzadoux J,
+    Henry S, Turtoi A, Toulza E, Lagorce A, Degremont L, Morga B, Vignal E,
+    Cosseau C, Pernet F, Mitta G, Vidal-Dupiol J (2026), "Multiomics
+    reprogramming reverses disease susceptibility in Magallana gigas during
+    aging", BMC Biology 24:253, doi 10.1186/s12915-026-02722-4, PMC13822075,
+    published 2026-09-04, open access (CC BY-NC-ND); PMID 43114325. Its
+    data-availability statement names PRJEB86647 (umbrella), PRJEB105019
+    (EM-seq), PRJEB105132 (RNA-seq) and MTBLS13463 (this deposit), and gives
+    the authors' code as https://github.com/janvalddius/Oyster. PRJEB86647 is
+    deliberately left out of `accessions`, as `aree start-study` checks that
+    block for claim conflicts and all three arms would carry it. The published
+    title differs from the in-preparation title the MetaboLights record
+    carried; both are kept in `citation`. Folded in from the paper's Methods
+    (read at PMC13822075 on 2026-12-24, not taken second-hand): the 1:1
+    donor-to-recipient biomass ratio with OsHV-1 uVar-injected donors at 23 C
+    in 400 L tanks, fed ad libitum, water renewal halted for the first
+    125 hpc; three, six and fifteen tanks for the 4-, 16- and 28-month
+    cohorts; the statement that metabolomic analyses were conducted
+    exclusively under basal (0 hpc) conditions; the sample preparation (20 mg
+    of each powdered sample, methanol/water/formic acid with a MES internal
+    standard, solid-phase extraction, SpeedVac); the MetaboAnalystR 4.0.0
+    processing and the 74 of 114 metabolites that survived it; the removal of
+    PCA outliers outside the 95% confidence ellipse, leaving four to six
+    individuals per group; and the caution that the 28-month group "should not
+    be interpreted as representing biological aging". NOT answered by the
+    paper, and still open: whether these are the EM-seq or RNA-seq animals.
+    The Methods heading "Extraction of DNA and RNA from the same individual
+    oysters" covers those two arms only; for metabolomics the Methods say just
+    that 20 mg of each powdered sample was used, so no per-animal link may be
+    claimed from this record. The paper's Methods are also internally
+    inconsistent about the challenge years (September 2020 vs three
+    consecutive years, with Additional file 1 Fig. S1 assigning 2020, 2021 and
+    2022); that is recorded in limitations (2) as a conflict and is not
+    resolved here. This is a provenance correction only. The study is still
+    not analyzable: the MAFs remain empty, qc_status and analysis_status stay
+    not_started, every results_file is null, and nothing from the paper's
+    results has been imported.
   source_links:
     - "https://www.ebi.ac.uk/metabolights/MTBLS13463"
+    - "https://doi.org/10.1186/s12915-026-02722-4"
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC13822075/"
+    - "https://github.com/janvalddius/Oyster"
     - "https://ftp.ebi.ac.uk/pub/databases/metabolights/studies/public/MTBLS13463/"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJEB105019"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJEB105132"

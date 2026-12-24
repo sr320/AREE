@@ -86,7 +86,10 @@ def test_linked_emseq_project_is_context_not_an_accession(study):
     assert "PRJEB105019" not in accs
     assert study["accessions"]["other"] == "MTBLS13463"
     assert "PRJEB105019" in study["citation"]
-    assert study["accessions"]["doi"] is None
+    # Published 2026-09-04 (Valdivieso et al., BMC Biol 24:253). This file
+    # asserted doi is None while the record still carried the stale
+    # "no publication" claim; corrected together with the record on 2026-12-24.
+    assert study["accessions"]["doi"] == "10.1186/s12915-026-02722-4"
 
 
 def test_age_contrasts_are_separate_against_4_month_reference(study):
