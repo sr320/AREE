@@ -1,71 +1,330 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# RNA-seq (transcriptome) arm of Ifremer's DECICOMP POMS age experiment.
+# Families F14R and H2D were challenged by OsHV-1 cohabitation at 4, 16 and 28
+# months; older oysters survive POMS markedly better. This deposit is a time
+# course over the first 24 h of cohabitation: 0, 3, 6, 12 and 24 hpc, six whole
+# individual oysters per family, age and timepoint (180 libraries).
+#
+# Third arm of the same experiment. The EM-seq arm is
+# DECICOMP2025_POMS_AGE_EMSEQ (PRJEB105019) and the metabolomics arm is
+# DECICOMP2025_POMS_AGE (MetaboLights MTBLS13463); the umbrella BioProject is
+# PRJEB86647. The siblings are cited here but kept out of `accessions`, as
+# they do not list this project either.
+#
+# PUBLISHED. Valdivieso et al. 2026, BMC Biology 24:253, is the paper behind
+# all three arms and names this accession in its data-availability statement.
+# Its Methods supply the facts the deposit omits, including the 1:1 donor
+# biomass ratio, the library chemistry, and the heading "Extraction of DNA and
+# RNA from the same individual oysters", which settles that the 0 hpc animals
+# here are the EM-seq animals. Registered 2026-12-21 against the deposit and
+# revised 2026-12-23 against the paper; where the two disagree, the deposit is
+# recorded as deposited and the conflict noted.
+#
+# Claimed 2026-12-21 and staged on raven 2026-12-21..23: all 360 FASTQ files
+# (501 GB on disk) verified against the ENA MD5s in fastq_manifest.tsv, ledger
+# in data/studies/DECICOMP2025_POMS_AGE_RNASEQ/fastq_staged.tsv. THE WORKFLOW
+# HAS NOT BEEN RUN: qc_status and analysis_status are not_started, every
+# results_file is null, and no evidence from this study is harmonized.
 
 study_id: DECICOMP2025_POMS_AGE_RNASEQ
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.1186/s12915-026-02722-4"
   bioproject: "PRJEB105132"
   geo: null
   sra: null
-  ena: null
+  ena: "PRJEB105132"
   proteomexchange: null
-  other: null
+  other: "PRJEB86647 (DECICOMP umbrella BioProject, named in the paper's data-availability statement)"
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
+citation: "Valdivieso A, Duperret L, Petton B, Courtay G, Romatif O, Pouzadoux J, Henry S, Turtoi A, Toulza E, Lagorce A, Degremont L, Morga B, Vignal E, Cosseau C, Pernet F, Mitta G, Vidal-Dupiol J (2026). Multiomics reprogramming reverses disease susceptibility in Magallana gigas during aging. BMC Biology 24:253. https://doi.org/10.1186/s12915-026-02722-4 (PMC13822075, open access; received 2026-03-05, accepted 2026-08-20). Dataset: ENA PRJEB105132 (RNA-seq), public 2025-12-10; collector J. Vidal-Dupiol, IFREMER. Same experiment, methylation arm: ENA PRJEB105019 (AREE study DECICOMP2025_POMS_AGE_EMSEQ); metabolomics arm: MetaboLights MTBLS13463 (AREE study DECICOMP2025_POMS_AGE); umbrella BioProject PRJEB86647. Authors' analysis code: https://github.com/janvalddius/Oyster."
+
 species: "Magallana gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+strain_or_population: "Ifremer full-sibling biparental families F14R and H2D, produced at the Ifremer Argenton hatchery in 2020 and reared under biosecured conditions. The same two families as DECICOMP2025_POMS_AGE_EMSEQ. The paper states these two were selected from the four challenged families (H2D, F14R, F11N, F14V) \"because of their contrasting age-related increases in survival\", which is selection on the outcome."
+
+# AREE reanalyzes against its current reference, which is also the annotation
+# the identifier crosswalk is built from.
+genome_assembly: "GCF_963853765.1"
+annotation_version: "GCF_963853765.1-RS_2024_06"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq, paired-end 2 x 100 bp; NEBNext Ultra II Directional RNA Library Prep Kit, libraries built and sequenced by IntegraGen SA (Evry, France). The paper does not state whether poly-A selection or rRNA depletion was used, and ENA gives library_selection 'unspecified' for all 180 runs. 17.9-47.0 M read pairs per library (median 29.2 M; ENA read_count counts each mate, so it is twice the pair count). 180 libraries, 537.3 GB of FASTQ across 360 files. ENA records the instrument as NovaSeq 6000 for 162 runs and 'unspecified' for 18; the FASTQ headers show those 18 are not another platform but a later top-up sequencing batch (see limitations (7)). The project description's 'Illumina NextSeq 550' contradicts both the run records and the paper, and is not used."
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 180 runs are public in ENA under PRJEB105132 (first public 2025-12-10). No counts or differential-expression tables are deposited; the authors' own analysis code is at https://github.com/janvalddius/Oyster and the paper (BMC Biology 24:253) is open access. Sample sheet and FASTQ manifest with ENA MD5s were generated from live ENA metadata; sequence data are not committed. All 360 files were staged on raven 2026-12-21..23 and accepted only at the ENA MD5s in fastq_manifest.tsv; the per-file ledger is fastq_staged.tsv. NOTE ON SCOPE: the deposit holds all 180 planned libraries, whereas the authors analysed 4-6 individuals per group after QC and PCA outlier removal (their Tables S1/S2). An AREE reanalysis of all 180 is therefore a larger set than the published analysis, not a reproduction of it."
 
 qc_status: "not_started"
 analysis_status: "not_started"
 
+# ---------------------------------------------------------------------------
+# DESIGN AS DEPOSITED. 180 libraries, one whole individual oyster each, parsed
+# from experiment_title ('... sequencing: F14R_C3_T0_S1' = family F14R, cohort
+# C3, group T0, replicate 1). Cohorts: C3 = 4, C7 = 16, C8 = 28 months
+# (BioSample `age` agrees for all 180). Groups T0, T3, T6, T12, T24 = hours
+# post-cohabitation. Every cell of 2 families x 3 cohorts x 5 timepoints holds
+# exactly 6 libraries: the design is fully balanced.
+#
+# NO TIME-MATCHED UNCHALLENGED CONTROL. The 15 conditions are exactly
+# 3 cohorts x 5 timepoints: the deposit holds no unexposed arm at 3-24 hpc.
+# The T0 animals are the uninfected baseline, which the paper calls
+# "noninfected controls (0 hpc; basal condition)"; in the BioSample text
+# ("exposed to 23C at <N> hours post-cohabitation") the word "exposed"
+# attaches to the 23 C holding temperature. So the two baseline contrasts do
+# compare unstressed animals, while a 24 hpc vs 0 hpc contrast confounds the
+# infection response with 24 h of tank time, handling, feeding and circadian
+# change. See limitations (2).
+#
+# REPLICATION. Libraries are individual oysters, 6 per family in every cell,
+# so individuals are the replicates and family is balanced across all arms.
+# No replicate_unit is set. Family should be modeled as a block
+# (~ family + condition) on the 24 individuals of each comparison, as in the
+# EM-seq arm. Tank of origin is not deposited.
+#
+# PRIMARY COMPARISON. The 28 vs 4 month contrast at 0 hpc is primary, so that
+# it pairs with the primary contrast of both sibling arms on the same design.
+# ---------------------------------------------------------------------------
 comparisons:
-  - comparison_id: "comp1"
-    tissue: "gill"
+  - comparison_id: "age28mo_vs_age4mo_basal"
+    tissue: "whole_animal"
+    # The contrast spans life stages: 4-month oysters are juveniles. Registered
+    # as adult, as in both sibling arms.
     life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
-    stressor_standardized: "temperature"
-    exposure_intensity: null
-    exposure_duration: null
-    exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
-    phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
-    phenotype_unit: null
+    stressor_original: "Experimental infection by cohabitation with OsHV-1 injected donor oysters (23 C, fed ad libitum), mimicking natural POMS transmission; each age cohort challenged in a separate year. Libraries sampled at 0 hpc, before the infection response."
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: "cohabitation with OsHV-1 uVar-injected donor oysters at a 1:1 biomass ratio, 23 C, 400 L tanks, ad libitum feeding (paper Methods and Fig. 1A); not stated in the deposit"
+    exposure_duration: "0 h at sampling (baseline)"
+    exposure_timing: "sampled at 0 hpc; constitutive differences between age cohorts"
+    control_condition: "4-month-old oysters (cohort C3), families F14R and H2D, 6 individuals per family at 0 hpc (12 libraries; condition C3_T0). The least POMS-resistant of the three ages; mortality decreased with age in all four challenged families (paper Fig. 1B-C). Not an unexposed control."
+    treatment_condition: "28-month-old oysters (cohort C8), families F14R and H2D, 6 individuals per family at 0 hpc (12 libraries; condition C8_T0). The most POMS-resistant of the three ages (paper Fig. 1B-C)."
+    phenotype: "disease_resistance"
+    phenotype_direction: "increase"
+    phenotype_unit: "percent_survival_post_challenge (cohort level; values not deposited)"
     resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
-    contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
+    contrast_type: "baseline_phenotype_difference"
+    sample_size: 24
+    biological_replicates: 6
     results_file: null
+    meta_analysis_primary: true
 
-quality_flags: []
-limitations: null
+  - comparison_id: "age16mo_vs_age4mo_basal"
+    tissue: "whole_animal"
+    life_stage: "adult"
+    stressor_original: "Experimental infection by cohabitation with OsHV-1 injected donor oysters (23 C, fed ad libitum); each age cohort challenged in a separate year. Libraries sampled at 0 hpc, before the infection response."
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: "cohabitation with OsHV-1 uVar-injected donor oysters at a 1:1 biomass ratio, 23 C, 400 L tanks, ad libitum feeding (paper Methods and Fig. 1A); not stated in the deposit"
+    exposure_duration: "0 h at sampling (baseline)"
+    exposure_timing: "sampled at 0 hpc; constitutive differences between age cohorts"
+    control_condition: "4-month-old oysters (cohort C3), families F14R and H2D, 6 individuals per family at 0 hpc (12 libraries; condition C3_T0). Reference age; not an unexposed control."
+    treatment_condition: "16-month-old oysters (cohort C7), families F14R and H2D, 6 individuals per family at 0 hpc (12 libraries; condition C7_T0)."
+    phenotype: "disease_resistance"
+    phenotype_direction: "increase"
+    phenotype_unit: "percent_survival_post_challenge (cohort level; values not deposited)"
+    resilience_classification: "resilience"
+    contrast_type: "baseline_phenotype_difference"
+    sample_size: 24
+    biological_replicates: 6
+    results_file: null
+    meta_analysis_primary: false
+
+  - comparison_id: "oshv1_24hpc_vs_0hpc_age4mo"
+    tissue: "whole_animal"
+    life_stage: "adult"
+    stressor_original: "Experimental infection by cohabitation with OsHV-1 injected donor oysters (23 C, fed ad libitum), 4-month cohort. Libraries at 24 hpc contrasted with the 0 hpc baseline of the same cohort."
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: "cohabitation with OsHV-1 uVar-injected donor oysters at a 1:1 biomass ratio, 23 C, 400 L tanks, ad libitum feeding (paper Methods and Fig. 1A); not stated in the deposit"
+    exposure_duration: "24 h post-cohabitation"
+    exposure_timing: "24 hpc against the 0 hpc baseline; no time-matched unchallenged control exists in this deposit"
+    control_condition: "4-month-old oysters (cohort C3) at 0 hpc, families F14R and H2D, 6 individuals per family (12 libraries; condition C3_T0). A pre-infection baseline, not a time-matched control."
+    treatment_condition: "4-month-old oysters (cohort C3) at 24 hpc, families F14R and H2D, 6 individuals per family (12 libraries; condition C3_T24)."
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "no survival or viral-load outcome is measured on these individuals; the cohort-level survival curves are in the paper (Fig. 1B-C) and the values are not deposited"
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 24
+    biological_replicates: 6
+    results_file: null
+    # Primary within the exposure_response pool: the 4-month cohort is the
+    # susceptible reference age that every arm of this experiment contrasts
+    # against. Without exactly one primary per contrast type the three 24 hpc
+    # comparisons collide in one pool once results exist
+    # (src/meta_analysis/run.py). Chosen here, before any result is computed.
+    meta_analysis_primary: true
+
+  - comparison_id: "oshv1_24hpc_vs_0hpc_age16mo"
+    tissue: "whole_animal"
+    life_stage: "adult"
+    stressor_original: "Experimental infection by cohabitation with OsHV-1 injected donor oysters (23 C, fed ad libitum), 16-month cohort. Libraries at 24 hpc contrasted with the 0 hpc baseline of the same cohort."
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: "cohabitation with OsHV-1 uVar-injected donor oysters at a 1:1 biomass ratio, 23 C, 400 L tanks, ad libitum feeding (paper Methods and Fig. 1A); not stated in the deposit"
+    exposure_duration: "24 h post-cohabitation"
+    exposure_timing: "24 hpc against the 0 hpc baseline; no time-matched unchallenged control exists in this deposit"
+    control_condition: "16-month-old oysters (cohort C7) at 0 hpc, families F14R and H2D, 6 individuals per family (12 libraries; condition C7_T0). A pre-infection baseline, not a time-matched control."
+    treatment_condition: "16-month-old oysters (cohort C7) at 24 hpc, families F14R and H2D, 6 individuals per family (12 libraries; condition C7_T24)."
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "no survival or viral-load outcome is measured on these individuals; the cohort-level survival curves are in the paper (Fig. 1B-C) and the values are not deposited"
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 24
+    biological_replicates: 6
+    results_file: null
+    meta_analysis_primary: false
+
+  - comparison_id: "oshv1_24hpc_vs_0hpc_age28mo"
+    tissue: "whole_animal"
+    life_stage: "adult"
+    stressor_original: "Experimental infection by cohabitation with OsHV-1 injected donor oysters (23 C, fed ad libitum), 28-month cohort. Libraries at 24 hpc contrasted with the 0 hpc baseline of the same cohort."
+    stressor_standardized: "pathogen_challenge"
+    exposure_intensity: "cohabitation with OsHV-1 uVar-injected donor oysters at a 1:1 biomass ratio, 23 C, 400 L tanks, ad libitum feeding (paper Methods and Fig. 1A); not stated in the deposit"
+    exposure_duration: "24 h post-cohabitation"
+    exposure_timing: "24 hpc against the 0 hpc baseline; no time-matched unchallenged control exists in this deposit"
+    control_condition: "28-month-old oysters (cohort C8) at 0 hpc, families F14R and H2D, 6 individuals per family (12 libraries; condition C8_T0). A pre-infection baseline, not a time-matched control."
+    treatment_condition: "28-month-old oysters (cohort C8) at 24 hpc, families F14R and H2D, 6 individuals per family (12 libraries; condition C8_T24)."
+    phenotype: "disease_susceptibility"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: "no survival or viral-load outcome is measured on these individuals; the cohort-level survival curves are in the paper (Fig. 1B-C) and the values are not deposited"
+    resilience_classification: "disease"
+    contrast_type: "exposure_response"
+    sample_size: 24
+    biological_replicates: 6
+    results_file: null
+    meta_analysis_primary: false
+
+quality_flags:
+  - raw_data_available
+  - ambiguous_phenotype_definition
+  - batch_confounded
+
+limitations: >
+  (1) NOT YET ANALYZED. All 360 FASTQ files are staged and MD5-verified, but
+  the RNA-seq workflow has not been run: no QC, no counts, no differential
+  expression, no harmonized evidence. Every results_file is null. Nothing in
+  this record is a finding, and nothing here is taken from the paper's
+  results. (2) No time-matched unchallenged control. The deposit holds only
+  3 cohorts x 5 timepoints; T0 is the uninfected baseline, not a parallel
+  unexposed arm. The three exposure_response comparisons (24 hpc vs 0 hpc)
+  therefore confound the OsHV-1 response with 24 h of tank time, handling,
+  feeding and circadian change, and cannot on their own show that a change is
+  caused by the infection. They are registered as disease-associated
+  evidence, not resilience evidence, with phenotype disease_susceptibility
+  and phenotype_direction not_applicable, since no survival or load outcome
+  was measured on these individuals. (3) Age contrasts: age is confounded
+  with the year of challenge, with season, storage time, size, maturity and
+  reproductive state, and with tank number (3, 6 and 15 tanks for the 4-, 16-
+  and 28-month cohorts). The paper's own Methods are internally inconsistent
+  on the years, saying both "Experimental infections were conducted in
+  September 2020" and "over three consecutive years", while its Fig. S1
+  assigns 2020, 2021 and 2022 to the three ages; the deposit gives a
+  placeholder collection date (2020-01-01) for all 180 samples, so AREE
+  cannot settle this. The resistance phenotype is a cohort-level survival
+  difference from the paper's Fig. 1B-C, not measured on these individuals,
+  and the values are not deposited. The paper also states the two families
+  were chosen for their contrasting age-related survival gains, which is
+  selection on the outcome. The paper itself cautions that the 28-month group
+  "should not be interpreted as representing biological aging" but as a
+  juvenile-to-adult transition. (4) Only two families. The authors ran DESeq2
+  separately per family; AREE's config instead blocks on family
+  (~ family + condition) across both, which is a different model from the
+  published one and will not reproduce its numbers. A family-by-age or
+  family-by-timepoint interaction is not modeled either way. (5) Whole-animal
+  libraries mix tissues whose proportions change with age and with infection.
+  (6) Same experiment as DECICOMP2025_POMS_AGE_EMSEQ and
+  DECICOMP2025_POMS_AGE: agreement across these three arms is convergence
+  across molecular layers, NOT independent replication, and any count of
+  supporting studies must treat the three as one. AREE does not enforce this
+  automatically, since k_studies counts distinct study_id. The paper's
+  Methods heading "Extraction of DNA and RNA from the same individual
+  oysters" establishes that the RNA-seq and EM-seq material comes from the
+  same animals, so the 36 shared 0 hpc labels are a true per-animal join;
+  note that the EM-seq record flags a replicate-title swap on F14R_C8_T0_S1,
+  which affects one of those 36. For metabolomics the paper says only that
+  20 mg of each powdered sample was used and does not state that the animals
+  are the same, and its sample ids are of a different form (F14R_C3_1), so
+  that arm joins at cohort level only. Family F14R and the 2020 Ifremer
+  production are also shared with DUPERRET2025_POMS_STARVE and
+  DUPERRET2025_STARVE_RNASEQ. (7) Sequencing batch is partly confounded with
+  the design, which is why batch_confounded is set. FASTQ headers show six
+  flowcells on one NovaSeq instrument, unevenly spread: the primary contrast
+  (C8_T0 vs C3_T0) shares no flowcell at all between its two arms, and within
+  family H2D the 4-month 24 hpc contrast is fully flowcell-confounded. 17 of
+  the 18 runs for which ENA gives no instrument are exactly the contents of
+  two small flowcells, i.e. a top-up sequencing batch rather than another
+  platform. The flag is study-level, so it is stamped on all five
+  comparisons; it is strongest for the primary. Neither the deposit nor the
+  paper mentions batch structure or any batch correction. The sibling EM-seq
+  record explicitly declines this flag because its own batch structure is not
+  deposited; the difference here is that the flowcell ids were read from the
+  reads themselves. (8) Deposit conflicts, recorded as found: the project
+  description says "3-, 16- and 28-month-old" where the BioSamples and the
+  paper say 4 months, and says NextSeq 550 where the run records and the
+  paper say NovaSeq. The run records and the paper are used. Library
+  selection is "unspecified" for all 180 runs and the paper does not say
+  whether poly-A selection or rRNA depletion was used, so rRNA content should
+  be checked in QC before trusting the counts. (9) The deposit holds all 180
+  planned libraries; the authors analysed 4-6 per group after QC and PCA
+  outlier removal. A reanalysis of all 180 is a larger set than the published
+  one, and disagreement with the paper may come from that alone.
 
 provenance:
-  registered_by: "Steven Roberts"
+  registered_by: sr320
   date_registered: "2026-12-21"
-  curation_notes: null
-  source_links: []
+  curation_notes: >
+    Claimed with `aree start-study --accession PRJEB105132 --study-id
+    DECICOMP2025_POMS_AGE_RNASEQ` on raven (branch
+    study/PRJEB105132/DECICOMP2025_POMS_AGE_RNASEQ). raven has no `gh` CLI, so
+    the draft PR (sr320/AREE#188) was opened from another machine.
+    Sample sheet and FASTQ manifest were generated from live ENA metadata with
+    `aree fetch-samplesheet --bioproject PRJEB105132 --study
+    DECICOMP2025_POMS_AGE_RNASEQ --label-field experiment_title --label-pattern
+    '(?P<family>F14R|H2D)_(?P<cohort>C[378])_(?P<group>T[0-9]+)_S(?P<replicate>[1-6])$'
+    --condition-attribute cohort --condition-attribute group --attribute family
+    --attribute replicate --attribute age --attribute isolate --attribute
+    tissue_type --attribute dev_stage --library-strategy RNA-Seq`.
+    The first sample sheet (commit 93282d6) was built from sample_alias and used
+    the full alias as sample_id with condition C3_0; it was rebuilt (8ed4da6) on
+    the EM-seq arm's conventions so that sample_id (F14R_C3_T0_S1) and condition
+    (C3_T0) match, after which 36 0 hpc labels join across the two arms where
+    none did before. Cross-checks on all 180 runs: the parsed cohort matches the
+    BioSample age, the family matches the isolate, and every cell of family x
+    cohort x timepoint holds exactly 6 libraries. ENA listed 180 runs at
+    registration, so none were dropped by the --library-strategy filter.
+    FASTQ staging on raven 2026-12-21..23: 360 files, 501 GB on disk, all
+    verified at the ENA MD5s (fastq_staged.tsv). The fetch loop gave up one
+    file short after 60 passes when ENA repeatedly refused the last resume of
+    ERR16003350_1.fastq.gz at 98.5 percent; it was resumed by hand on
+    2026-12-23 and verified. Five comparisons were registered before any result
+    was computed, with one meta_analysis_primary per contrast type.
+    PUBLICATION FOUND 2026-12-23, after the first draft of this record:
+    Europe PMC returns exactly one hit for "PRJEB105132", Valdivieso et al.
+    2026, BMC Biology 24:253 (open access), whose data-availability statement
+    names this accession, PRJEB105019, MTBLS13463 and the umbrella
+    PRJEB86647. The record was then revised against the paper Methods, which
+    supplied the 1:1 donor biomass ratio, the library chemistry and read
+    length, the per-cohort tank counts, the authors own outlier removal, and
+    the heading "Extraction of DNA and RNA from the same individual oysters".
+    The earlier draft of this file stated that no publication cited the
+    accession and that the manuscript was in preparation; both were wrong.
+    The two sibling records on main (DECICOMP2025_POMS_AGE_EMSEQ and
+    DECICOMP2025_POMS_AGE) still carry the same stale claim and need the same
+    correction in a PR of their own, which this study branch may not touch.
+    Flowcell check 2026-12-23: the first read header of each of the 180 R1
+    files was read on raven, giving six flowcells on instrument A00729 and
+    the confounding described in limitation (7); only the first record of
+    each file was read, so a library spanning flowcells would not show here.
+    Still to confirm with the submitters (J. Vidal-Dupiol, IHPE): the
+    per-cohort survival values behind Fig. 1B-C, whether the metabolomics
+    animals are these animals, which donor stock (Dellec or SPF) was used in
+    each experiment, the RNA library selection method, and why 18 runs carry
+    no instrument in ENA.
+  source_links:
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJEB105132"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJEB105019"
+    - "https://www.ebi.ac.uk/metabolights/MTBLS13463"
+    - "https://doi.org/10.1186/s12915-026-02722-4"
+    - "https://pmc.ncbi.nlm.nih.gov/articles/PMC13822075/"
+    - "https://github.com/janvalddius/Oyster"
