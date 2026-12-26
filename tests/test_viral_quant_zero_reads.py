@@ -14,7 +14,6 @@ different failure still stops the run.
 """
 from __future__ import annotations
 
-import re
 import subprocess
 import textwrap
 
