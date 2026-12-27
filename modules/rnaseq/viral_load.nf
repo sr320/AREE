@@ -12,6 +12,11 @@
 // divergent strain lowers counts in infected animals. It cannot put reads into
 // an uninfected one.
 //
+// A library with too few viral fragments for Salmon to quantify (fewer than
+// --minAssignedFrags) is recorded with its raw mapped-fragment count and a
+// quant_status of insufficient_assigned_fragments, not treated as a failure:
+// an unexposed animal is the expected case in any study with real controls.
+//
 // STATUS: executed natively (-profile local, Homebrew Salmon) on the full-depth
 // CALLA2026_OSHV Midori comparisons; containers not verified.
 
@@ -65,13 +70,34 @@ process VIRAL_QUANT {
     def fq = reads instanceof Collection ? reads as List : [ reads ]
     def input = fq.size() == 1 ? "-r ${fq[0]}" : "-1 ${fq[0]} -2 ${fq[1]}"
     """
+    status=0
     salmon quant -i ${viral_index} -l A \\
         ${input} \\
-        -p ${task.cpus} -o viral_quant
+        -p ${task.cpus} -o viral_quant || status=\$?
+
+    # Salmon exits 1 when fewer fragments map than --minAssignedFrags (10).
+    # For an uninfected animal that is the correct answer, not a failure: on
+    # 2026-12-24 it aborted the whole DECICOMP2025_POMS_AGE_RNASEQ run at the
+    # first of nine clean 0 hpc libraries. Salmon still writes meta_info.json
+    # and quant.sf and names the reason in quant_errors, so that one case is
+    # read back as a count. Any other non-zero exit is still a failure.
+    quant_status=ok
+    if [ \$status != 0 ]; then
+        grep -q insufficient_assigned_fragments viral_quant/aux_info/meta_info.json 2>/dev/null \\
+            || { echo "salmon quant failed for ${sample_id} (exit \$status)" >&2; exit \$status; }
+        quant_status=insufficient_assigned_fragments
+    fi
 
     processed=\$(sed -n 's/.*"num_processed": *\\([0-9]*\\).*/\\1/p' viral_quant/aux_info/meta_info.json)
-    viral=\$(awk -F'\\t' 'NR>1 {s += \$5} END {printf "%.0f", s}' viral_quant/quant.sf)
-    printf 'library_id\\tpairs_processed\\tviral_pairs\\n%s\\t%s\\t%s\\n' "${sample_id}" "\$processed" "\$viral" > ${sample_id}.viral.tsv
+    if [ \$quant_status = ok ]; then
+        viral=\$(awk -F'\\t' 'NR>1 {s += \$5} END {printf "%.0f", s}' viral_quant/quant.sf)
+    else
+        # Quantification stopped, so quant.sf is zero whatever mapped.
+        # num_mapped is the raw count and keeps a 1-9 fragment detection
+        # visible instead of reporting an infected-looking animal as clean.
+        viral=\$(sed -n 's/.*"num_mapped": *\\([0-9]*\\).*/\\1/p' viral_quant/aux_info/meta_info.json)
+    fi
+    printf 'library_id\\tpairs_processed\\tviral_pairs\\tquant_status\\n%s\\t%s\\t%s\\t%s\\n' "${sample_id}" "\$processed" "\$viral" "\$quant_status" > ${sample_id}.viral.tsv
 
     cat <<-END_VERSIONS > versions.yml
     ${task.process}:
@@ -81,7 +107,7 @@ process VIRAL_QUANT {
 
     stub:
     """
-    printf 'library_id\\tpairs_processed\\tviral_pairs\\n%s\\t1000\\t0\\n' "${sample_id}" > ${sample_id}.viral.tsv
+    printf 'library_id\\tpairs_processed\\tviral_pairs\\tquant_status\\n%s\\t1000\\t0\\tok\\n' "${sample_id}" > ${sample_id}.viral.tsv
     echo '${task.process}:' > versions.yml
     """
 }
@@ -141,6 +167,8 @@ process VIRAL_SUMMARY {
             rec = next(csv.DictReader(fh, delimiter="\\t"))
         meta = by_key.get(rec["library_id"], {})
         processed, viral = int(rec["pairs_processed"]), int(rec["viral_pairs"])
+        # Written by VIRAL_QUANT since 2026-12-26; older tables have no column.
+        quant_status = rec.get("quant_status") or "ok"
         per_million = viral / processed * 1e6 if processed else float("nan")
         sample_id = meta.get("sample_id", rec["library_id"])
         condition = meta.get("condition", "")
@@ -162,6 +190,14 @@ process VIRAL_SUMMARY {
                 f"{per_million:,.1f} viral pairs per million, below the {threshold:g} threshold{note}")
         if not condition:
             warnings.append(f"viral_qc_unmatched_library: {rec['library_id']} is not in the sample sheet")
+        if quant_status != "ok":
+            # Too few fragments mapped for salmon to quantify. The count is
+            # then salmon's raw num_mapped, not an EM estimate, so say so
+            # rather than letting it read as a quantified zero.
+            warnings.append(
+                f"viral_quant_not_quantified: {sample_id} ({condition or 'no condition'}) mapped "
+                f"{viral} viral fragment(s), below salmon's --minAssignedFrags minimum "
+                f"({quant_status}); the count is the raw mapped-fragment count{note}")
 
     cols = ["sample_id", "library_id", "condition", "pairs_processed", "viral_pairs",
             "viral_per_million", "virus_detected", "excluded_from_de"]
