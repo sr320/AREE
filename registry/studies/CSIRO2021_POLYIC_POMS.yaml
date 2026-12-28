@@ -1,0 +1,166 @@
+# REGISTERED FROM DEPOSITED METADATA ONLY, AND PARKED: this study cannot be
+# analyzed as deposited, because the arm of each library is unknown.
+#
+# PRJNA1329333 (CSIRO, released 2026-10-02) holds 16 paired-end RNA-seq
+# libraries of pooled whole Magallana gigas spat from a poly(I:C) immune-priming
+# experiment followed by OsHV-1 exposure. The BioProject description states the
+# design in prose, but NO BioSample carries a treatment attribute: every sample
+# record holds only isolate=Spat1..Spat16, tissue, collection date and location.
+# No publication exists as of 2026-12-28 (PubMed finds none; elink from the
+# BioProject returns no PMID; an extended web search returns only the Ifremer
+# poly(I:C) literature, not this deposit), so the group key cannot be recovered
+# from the literature either.
+#
+# WHAT THE RUN ALIASES SHOW, AND WHY IT IS NOT ENOUGH. ENA's run_alias keeps the
+# submitter's own file names, and they are not consecutive:
+#
+#   cg_01..cg_04 -> AB-cg-1,  2,  3,  4
+#   cg_05..cg_08 -> AB-cg-9, 10, 11, 12
+#   cg_09..cg_12 -> AB-cg-25, 26, 27, 28
+#   cg_13..cg_16 -> AB-cg-33, 34, 35, 36
+#
+# Four blocks of four, with gaps (5-8, 13-24, 29-32) where other animals of the
+# same experiment were evidently not sequenced. That is consistent with the four
+# arms the description implies (primed once / primed twice / anaesthetised once /
+# anaesthetised twice), n=4 each. It is NOT a label. Assigning arms from a
+# numbering gap is the guess that got PRJNA694496 rejected in
+# docs/candidate_studies.md, and it is not made here: the sample sheet carries
+# the submitter's number as `submitter_sample` and nothing else, so every group
+# has n=1 and `aree fetch-samplesheet` warns accordingly. The comparison below
+# is the contrast the deposit describes, recorded with sample_size 0 because no
+# library has been assigned to either arm.
+#
+# TO UNPARK IT: obtain the arm of each cg_NN / AB-cg-NN library from the CSIRO
+# submitter (or from the paper, if one appears), commit it under
+# data/studies/CSIRO2021_POLYIC_POMS/design.tsv, and regenerate the sample sheet
+# with `aree fetch-samplesheet --design-table ... --design-join isolate`, so the
+# design is recorded as the authors' claim with its checksum and source. Also
+# ask what the pools are (how many spat per library, and whether each library is
+# a separate tank or basket), because pooled-larvae and one-pool-per-arm designs
+# are how IOCAS2024_OA_TRANSGEN and PRJNA341808 failed, and whether survival was
+# scored for these animals, which decides the phenotype below.
+
+study_id: CSIRO2021_POLYIC_POMS
+simulated: false
+
+accessions:
+  doi: null
+  bioproject: "PRJNA1329333"
+  geo: null
+  sra: "SRR35427303-SRR35427318"
+  ena: "PRJNA1329333"
+  proteomexchange: null
+  other: "BioSamples SAMN51426768-SAMN51426783 (one per library, cg_01-cg_16)"
+
+citation: "Commonwealth Scientific and Industrial Research Organisation (CSIRO) (2026). Enhancing resistance to Pacific Oyster Mortality Syndrome in Magallana gigas through poly(I:C) immune priming [RNA-seq dataset]. NCBI BioProject PRJNA1329333, reads public 2026-10-02. No associated publication identified as of 2026-12-28."
+
+species: "Magallana gigas"
+strain_or_population: "Hatchery-reared spat, Tasmania, Australia (BioSample isolation source: 'Hatchery system'; collection date 2021-03-03). Family, cohort and hatchery of origin are not deposited."
+
+# AREE reanalyzes against its own current reference, matching the identifier
+# crosswalk and every other raw_reanalysis study. The deposit names no
+# reference, so there is no crossing between the authors' assembly and AREE's.
+genome_assembly: "GCF_963853765.1"
+annotation_version: "GCF_963853765.1-RS_2024_06"
+
+assay_type: ["rnaseq"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq 6000, paired-end RNA-seq (16 libraries, 10.0-16.7 M read pairs each; 28.8 GB FASTQ reported by ENA)"
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 16 runs are public in ENA/SRA (first public 2026-10-02/03). No processed table, no supplementary file, and no publication. The data are available; the DESIGN is not, which is what blocks analysis. Sample sheet, FASTQ manifest with ENA MD5s and ena_provenance.json were generated from ENA metadata on 2026-12-28; sequence data are not committed."
+
+qc_status: "not_started"
+analysis_status: "not_started"
+
+# ---------------------------------------------------------------------------
+# One comparison: the contrast the BioProject description implies. It is
+# recorded so the intent is on file, NOT because it can be run. sample_size and
+# biological_replicates are 0 because no library is assigned to an arm; they
+# count assigned samples, not deposited ones (16 libraries exist).
+#
+# PHENOTYPE, CONSERVATIVELY. The project title promises resistance and the
+# description says priming "has been used ... to improve survival", but that is
+# background about the method, not a reported outcome for these animals. The
+# one survival result the description does give is about the CONTROL arms
+# (anaesthetised twice survived better than anaesthetised once), which is a
+# handling effect, not the priming effect. Following the CALLA2026_OSHV lesson
+# in docs/candidate_studies.md, the phenotype is registered as
+# immune_responsiveness / stress_response and flagged
+# ambiguous_phenotype_definition. If the submitter confirms that survival was
+# scored for the sequenced cohorts, this becomes disease_resistance /
+# resilience; do not upgrade it on the strength of the project title.
+#
+# STRESSOR. poly(I:C) is a viral mimic, not a pathogen, and the stressor
+# ontology names this case explicitly under microbial_exposure. Both arms were
+# subsequently exposed to OsHV-1 by water transfer, so the pathogen challenge is
+# common to the contrast rather than part of it, and is recorded in both
+# condition strings. If the sequenced spat turn out to have been sampled before
+# the OsHV-1 transfer, these strings are wrong and must be corrected: the
+# deposit does not say when the animals were sampled.
+comparisons:
+  - comparison_id: "polyic_primed_vs_control"
+    tissue: "whole_animal"
+    life_stage: "spat"
+    stressor_original: "Spat bathed with poly(I:C) once or twice to achieve immune priming; control spat anaesthetised with magnesium chloride but not given poly(I:C). Following the baths, spat were exposed to OsHV-1 via water transfer. Wording condensed from the BioProject description; no publication exists."
+    stressor_standardized: "microbial_exposure"
+    exposure_intensity: null
+    exposure_duration: null
+    exposure_timing: null
+    control_condition: "Anaesthetised with magnesium chloride, no poly(I:C); subsequently exposed to OsHV-1 by water transfer. Number of baths (once or twice) not assignable per library."
+    treatment_condition: "Bathed with poly(I:C); subsequently exposed to OsHV-1 by water transfer. Number of baths (once or twice) not assignable per library."
+    phenotype: "immune_responsiveness"
+    phenotype_direction: "not_applicable"
+    phenotype_unit: null
+    resilience_classification: "stress_response"
+    contrast_type: "exposure_response"
+    sample_size: 0
+    biological_replicates: 0
+    results_file: null
+
+# NO low_replication FLAG, deliberately. Nothing in this deposit says
+# replication is low: the run-alias blocks point at n=4 per arm, and the
+# declared biological_replicates of 0 means "none assigned", not "none exist".
+# While that stays 0, compute_quality_flags (src/harmonize/schema.py) derives
+# low_replication anyway, so writing it here would add nothing now and would
+# outlive its reason: a hand-written flag is unioned in unconditionally, so it
+# would keep penalizing this study's candidate scores after the arms are
+# assigned and the real replication turns out to be adequate.
+quality_flags:
+  - "raw_data_available"
+  - "ambiguous_phenotype_definition"
+
+limitations: >-
+  (1) BLOCKING: no library can be assigned to an experimental arm. No BioSample
+  carries a treatment attribute, and no publication exists, so the four arms the
+  description implies cannot be matched to cg_01-cg_16. Nothing can be
+  quantified, contrasted or harmonized until the submitter supplies the key; the
+  run-alias block structure is suggestive but is not evidence and was not used.
+  (2) Every library is a POOL of whole spat. The number of animals per pool, and
+  whether a pool is a tank, basket or arbitrary grouping, are not deposited. If
+  each arm turns out to be one pool split across libraries, this study fails the
+  same way IOCAS2024_OA_TRANSGEN and PRJNA341808 did, and a genotype check
+  cannot settle it for sibling pools. scripts/prescreen_replicates.py must be
+  run before any download, and scripts/check_replicate_dispersion.py before any
+  harmonization. (3) The phenotype is registered as immune_responsiveness, not
+  disease_resistance: no survival or viral-load measurement is reported for
+  these animals in the deposit (see the comparison note). (4) Sampling time
+  relative to the OsHV-1 water transfer is unknown, so these libraries may
+  describe the primed state before challenge, the response during it, or both.
+  (5) Bath concentration, bath duration and the interval between bath and
+  challenge are all absent from the deposit and are left null rather than
+  guessed. (6) The control arms differ among themselves (anaesthetised once vs
+  twice) and the description reports a survival difference between them, so
+  handling is a real effect in this experiment and the two control arms should
+  not be pooled without checking it.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-12-28"
+  curation_notes: "Claimed from docs/candidate_studies.md (2026-11-27 screen, Pacific oyster table) as the last unclaimed workstation-sized Pacific oyster RNA-seq candidate on that page. All metadata read programmatically on 2026-12-28: ENA filereport (run report and run_alias), NCBI efetch on the 16 BioSamples, NCBI esummary on the BioProject, and elink BioProject->PubMed (no link). The ENA report gives 28.8 GB of FASTQ, not the 66 GB estimated in the screen. The sample sheet was generated with --label-field run_alias and --condition-attribute submitter_sample, which records the submitter's own numbering and deliberately leaves every library in a group of its own; the n=1 warning it prints is the correct description of this deposit. No arm assignment was inferred. The next action is to ask the CSIRO submitter for the group key, not to download reads."
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1329333"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA1329333"
