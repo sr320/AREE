@@ -4,8 +4,9 @@ STATUS: **both modes run end to end in CI.** `processed_results_harmonization`
 runs on the demo table; `raw_reanalysis` runs for real (not stubbed) on a
 simulated spectral-count matrix (`tests/fixtures/proteomics_raw`), and
 `scripts/check_proteomics_raw_smoke.py` checks that the planted effects come
-back and untestable proteins stay out. No container has been pulled; CI and
-local runs use `-profile local`.
+back and untestable proteins stay out. CI runs use `-profile local`; both
+modes have also run under `-profile docker` with the images below
+(December 2026), not yet under Apptainer.
 
 ## What this workflow does
 
@@ -144,5 +145,22 @@ nextflow run workflows/proteomics -profile local \
   including limma and the Quarto report), and on the real quantified NSAF matrix
   of `TIMMINS2014_OA_GILL` (1,896 harmonized evidence records across three
   comparisons).
-- **Not run:** any container image; spectral search from .raw files (out of
-  scope); an intensity-scale (`input_scale log2`) real study.
+- **Run under Docker** (December 2026, colima, amd64 images under
+  emulation): processed mode on the demo table and raw mode on CI's
+  spectral-count fixture, every step with `-profile docker`;
+  `check_proteomics_raw_smoke.py` passes on that output.
+- **Not run:** the images under Apptainer; spectral search from .raw files
+  (out of scope); an intensity-scale (`input_scale log2`) real study.
+
+### Container images
+
+| Step | Image |
+|---|---|
+| Harmonize input / normalize / missingness / ID translation / standardize / manifest (Python, pandas + numpy) | `quay.io/biocontainers/pandas:2.2.1` |
+| Differential abundance (R, limma + jsonlite) | `quay.io/biocontainers/bioconductor-dss:2.58.0--r45h01b2380_0` |
+| Report render (Quarto + R: dplyr, ggplot2, jsonlite, knitr) | `rocker/verse:4.5.2` |
+
+These replaced `python:3.11-slim` (no pandas, numpy or `ps`, which Nextflow
+needs for task metrics), `bioconductor/bioconductor_docker:RELEASE_3_18` and
+the quarto image (no R). The `docker` profile now runs tasks as the calling
+user (`-u $(id -u):$(id -g)`), as the other workflows do.
