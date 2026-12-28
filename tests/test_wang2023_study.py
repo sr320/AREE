@@ -84,9 +84,9 @@ def test_groups_come_from_library_names(samplesheet):
         assert r["condition"] == f"{gen}_{hab}_{trt}"
         groups[r["condition"]] = groups.get(r["condition"], 0) + 1
     # F1 and F2 descend from the intertidal F0 only.
-    assert groups == {g: 3 for g in (
+    assert groups == dict.fromkeys((
         "F0_In_C", "F0_In_H", "F0_Sub_C", "F0_Sub_H",
-        "F1_In_C", "F1_In_H", "F2_In_C", "F2_In_H")}
+        "F1_In_C", "F1_In_H", "F2_In_C", "F2_In_H"), 3)
 
 
 def test_five_prespecified_comparisons(comparisons):
