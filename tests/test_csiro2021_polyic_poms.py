@@ -137,6 +137,11 @@ def test_quality_flags_and_limitations_record_the_blockers(study):
     flags = set(study["quality_flags"])
     assert "ambiguous_phenotype_definition" in flags
     assert "raw_data_available" in flags
+
+    # Not low_replication: nothing says replication is low here, and a
+    # hand-written flag would survive the arms being assigned. While
+    # biological_replicates is 0, compute_quality_flags derives it anyway.
+    assert "low_replication" not in flags
     limitations = study["limitations"]
     assert "BLOCKING" in limitations
     assert "POOL" in limitations

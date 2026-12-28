@@ -121,10 +121,17 @@ comparisons:
     biological_replicates: 0
     results_file: null
 
+# NO low_replication FLAG, deliberately. Nothing in this deposit says
+# replication is low: the run-alias blocks point at n=4 per arm, and the
+# declared biological_replicates of 0 means "none assigned", not "none exist".
+# While that stays 0, compute_quality_flags (src/harmonize/schema.py) derives
+# low_replication anyway, so writing it here would add nothing now and would
+# outlive its reason: a hand-written flag is unioned in unconditionally, so it
+# would keep penalizing this study's candidate scores after the arms are
+# assigned and the real replication turns out to be adequate.
 quality_flags:
   - "raw_data_available"
   - "ambiguous_phenotype_definition"
-  - "low_replication"
 
 limitations: >-
   (1) BLOCKING: no library can be assigned to an experimental arm. No BioSample
