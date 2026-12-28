@@ -1,71 +1,179 @@
-# Copy this file to registry/studies/<STUDY_ID>.yaml and fill in every field.
-# Validate with: aree validate-study registry/studies/<STUDY_ID>.yaml
-# See docs/adding_a_study.md for field-by-field guidance.
+# The basal (pre-exposure) transcriptome arm of the ANR DECIPHER project:
+# three POMS-RESISTANT against three POMS-SUSCEPTIBLE biparental oyster
+# families, unexposed, with mortality measured for every family in four
+# independent infection trials.
+#
+# This is the best-replicated baseline resilience contrast registered in AREE:
+# three independent families per phenotype class, not one pair. See
+# docs/contrast_types.md, "What replication means for a baseline candidate" --
+# a single resistant-vs-susceptible pair cannot separate a resilience marker
+# from a genetic-background difference, and this design is the repo's first
+# RNA-seq contrast that has more than one pair.
+#
+# WHICH ARM OF THE BIOPROJECT THIS IS. PRJNA423079 holds 597 runs: 315 16S
+# amplicon (the project description's own subject) and 282 RNA-seq, released in
+# four batches that belong to at least three separate papers:
+#
+#   42 runs,  public 2018-09-27  AF11/AF21 time course   de Lorgeril 2018 (below)
+#   36 runs,  public 2020-01-08  *-C-T0 basal libraries  THIS STUDY
+#   36 runs,  public 2021-01-20  "-Metatranscripto"      not identified
+#  168 runs,  public 2022-01-10  more family time courses not identified
+#
+# Only the 36 basal libraries are in scope here. The sample sheet carries all
+# 282 RNA-seq runs, because `aree fetch-samplesheet` describes a BioProject and
+# not a subset, so DO NOT run `aree fetch-fastq --study` on this study: it would
+# stage 1,255 GB for a 52 GB arm. Stage the 36 runs of the two comparison arms
+# by hand from fastq_manifest.tsv until fetch-fastq can take a comparison.
+#
+# IDENTIFYING THE ARM. The deposit does not say which runs belong to which
+# paper, and the papers name no accessions. The match is nonetheless exact:
+# de Lorgeril et al. 2020 reports "36 RNA-seq libraries (6 families, 2
+# independent experiments and 3 replicates for each experiment)", SE 75 bp on a
+# NextSeq550, 30.1-39.3 M single reads. These 36 runs are the only NextSeq 550
+# single-end runs in the BioProject, they carry 30.1-39.3 M reads, and their
+# aliases are exactly 6 families x 2 cohorts x 3 replicates, all at T0 with the
+# "-C" (unexposed control) marker.
+#
+# WHAT THE A/M PREFIX MEANS, AND HOW CONFIDENT THAT IS. Each family appears
+# twice, as AF<n> and MF<n>. The 2020 paper's "2 independent experiments" are
+# its Atlantic and Mediterranean mesocosm infections. The deposited BioSample
+# ages decide which is which: every AF* sample is "5 months" old and every MF*
+# sample is "7 months". The Atlantic infection began on 17 July 2015 with
+# 116-day-old oysters and the Mediterranean one on 21 September 2015 with
+# 176-day-old oysters, so A = Atlantic and M = Mediterranean. This is an
+# inference from age and date, not a deposited label; nothing in the analysis
+# depends on it, because cohort enters only as a balanced blocking factor.
 
 study_id: DELORGERIL2020_POMS_BASAL
 simulated: false
 
 accessions:
-  doi: null
+  doi: "10.1186/s12864-020-6471-x"
   bioproject: "PRJNA423079"
   geo: null
-  sra: null
-  ena: null
+  sra: "SRR10799809-SRR10799844 (the 36 basal libraries of a 597-run BioProject)"
+  ena: "PRJNA423079"
   proteomexchange: null
-  other: null
+  other: "BioSamples SAMN13696405-SAMN13696440 (one per basal library)"
 
-citation: "Author A, Author B (YEAR). Title. Journal. https://doi.org/..."
+citation: "de Lorgeril J, Petton B, Lucasson A, Perez V, Stenger P-L, Degremont L, Montagnani C, Escoubas J-M, Haffner P, Allienne J-F, Leroy M, Lagarde F, Vidal-Dupiol J, Gueguen Y, Mitta G (2020). Differential basal expression of immune genes confers Crassostrea gigas resistance to Pacific oyster mortality syndrome. BMC Genomics 21:63. doi:10.1186/s12864-020-6471-x (PMID 31959106, open access). Family production, phenotyping and the infection protocol are shared with de Lorgeril J et al. (2018) Immune-suppression by OsHV-1 viral infection causes fatal bacteraemia in Pacific oysters. Nat Commun 9:4215, doi:10.1038/s41467-018-06659-3 (PMID 30310074), which analyses a different arm of the same BioProject."
+
 species: "Magallana gigas"
-# Required only for species in a hybridizing complex (e.g. the Mytilus edulis
-# complex); see docs/adding_a_species.md. Any basis other than genotyped also
-# needs the quality flag species_assignment_unverified.
-# species_identity:
-#   basis: genotyped  # genotyped | morphology | collection_site | authors_statement | unstated
-#   notes: null
-strain_or_population: null
-genome_assembly: "cgigas_uk_roslin_v1"
-annotation_version: null
+strain_or_population: "Six biparental families produced in 2015 at Ifremer Argenton from four wild broodstock origins and one mass-selection program (de Lorgeril et al. 2020, Fig. 1 and Table 1). Resistant: F21 and F23, from a four-generation mass-selection program for POMS survival (Ifremer La Tremblade); F48, from wild broodstock in a Mediterranean farming area (Thau lagoon). Susceptible: F11, F14 and F15, all from wild broodstock at one non-farming Atlantic site (Dellec). Animals were held pathogen-free at Argenton and sampled before any disease exposure."
+
+# The papers used the C. gigas V9 assembly. AREE reanalyzes against its own
+# current reference, which every other raw_reanalysis study uses and which the
+# identifier crosswalk is built from, so this study crosses assemblies: AREE's
+# gene-level results are not expected to reproduce the published CGI-based
+# tables one to one. See docs/handling_genome_versions.md.
+genome_assembly: "GCF_963853765.1"
+annotation_version: "GCF_963853765.1-RS_2024_06"
 
 assay_type: ["rnaseq"]
-analysis_mode: "processed_results_harmonization"  # or raw_reanalysis
-platform: null
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NextSeq 550, single-end 75 bp, polyA+ (36 libraries, 30.1-39.3 M reads each; 52.0 GB FASTQ reported by ENA). Run the workflow with --single_end."
 
 data_availability:
-  raw_data_available: false
-  processed_data_available: true
-  status: "available"  # available | restricted | embargoed | unavailable
-  access_notes: null
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "All 36 basal FASTQ are public in ENA/SRA under PRJNA423079 (first public 2020-01-08). The paper's processed outputs are DEG lists in Additional files 2-5, which report log2 fold change and p-values per pairwise family comparison but no standard errors, and are keyed to V9 CGI identifiers; they are not harmonized here because the raw reads give AREE its own lfcSE (see docs/candidate_studies.md). Sample sheet, FASTQ manifest with ENA MD5s and ena_provenance.json were generated from ENA metadata on 2026-12-28; sequence data are not committed."
 
 qc_status: "not_started"
 analysis_status: "not_started"
 
+# ---------------------------------------------------------------------------
+# One comparison: resistant vs susceptible families at basal level.
+#
+# THE PHENOTYPE IS MEASURED, AND IT IS THE REASON THIS STUDY IS WORTH RUNNING.
+# All 15 families of the experiment were phenotyped in four independent
+# infection trials (Atlantic and Mediterranean, mesocosm and field). From Table
+# 1 of de Lorgeril et al. 2020, mortality across the four trials was:
+#
+#   susceptible  F11  99 / 100 / 90 / 93 %      resistant  F21   3 /  2 /  1 /  7 %
+#                F14  96 / 100 / 94 / 94 %                 F23  12 / 24 / 12 / 11 %
+#                F15 100 / 100 / 97 / 98 %                 F48  18 / 40 /  7 / 12 %
+#
+# The three S families died at 90-100% in every trial and the three R families
+# at 1-40%. The sequenced animals are not the phenotyped animals -- they are
+# siblings sampled before exposure -- so the phenotype is a family-level
+# property, which is what `family_level_replication` records.
+#
+# REPLICATION. 36 libraries, each a pool of 10 whole oysters, 3 per family per
+# cohort. The libraries are NOT the unit of the contrast: the claim is about
+# families, so run with `--replicate_unit family`, which sums each family's six
+# libraries (both cohorts) into one pseudo-bulk unit and gives 3 units against
+# 3. The lfcSE then comes from family-to-family variation, the right error for a
+# between-family claim. biological_replicates below is 3, the number of units
+# per arm, not 18.
+#
+# This is deliberately more conservative than the authors' own analysis, which
+# compared each resistant family to each susceptible family separately with the
+# pools as replicates and kept genes significant in all three comparisons. That
+# design treats pools of siblings as replicates of a phenotype class; AREE does
+# not, and will therefore report fewer and weaker effects than the paper. The
+# alternative of `--replicate_unit group` (6 units per arm, cohort as a
+# covariate) is NOT prespecified: AF11 and MF11 are the same family, so the six
+# units per arm are three pairs, not six independent draws.
 comparisons:
-  - comparison_id: "comp1"
-    tissue: "gill"
-    life_stage: "adult"
-    stressor_original: "exact wording from the source paper"
-    stressor_standardized: "temperature"
+  - comparison_id: "resistant_vs_susceptible_families_basal"
+    tissue: "whole_animal"
+    life_stage: "juvenile"
+    stressor_original: "None. Animals were held pathogen-free in common hatchery conditions at Ifremer Argenton and sampled before any experimental infection; the resistance phenotype comes from separate infection trials on siblings of the same families."
+    stressor_standardized: "no_applied_stressor"
     exposure_intensity: null
     exposure_duration: null
     exposure_timing: null
-    control_condition: "describe control arm"
-    treatment_condition: "describe treatment arm"
-    phenotype: "thermal_tolerance"
-    phenotype_direction: "decrease"
-    phenotype_unit: null
+    control_condition: "Susceptible families S_F11, S_F14 and S_F15 (90-100% mortality in all four infection trials), unexposed: 18 libraries (3 families x 2 cohorts x 3 pools of 10 oysters), summed to 3 family units with --replicate_unit family. Reference group; not an unexposed control of a treatment."
+    treatment_condition: "Resistant families R_F21, R_F23 and R_F48 (1-40% mortality in all four infection trials), unexposed: 18 libraries (3 families x 2 cohorts x 3 pools of 10 oysters), summed to 3 family units with --replicate_unit family."
+    phenotype: "disease_resistance"
+    phenotype_direction: "increase"
+    phenotype_unit: "percent_mortality_in_four_infection_trials"
     resilience_classification: "resilience"
-    # baseline_phenotype_difference | phenotype_difference_under_exposure |
-    # exposure_response | phenotype_by_exposure_interaction (docs/contrast_types.md)
-    contrast_type: "exposure_response"
-    sample_size: 0
-    biological_replicates: 0
+    contrast_type: "baseline_phenotype_difference"
+    sample_size: 36
+    biological_replicates: 3
     results_file: null
+    meta_analysis_primary: true
 
-quality_flags: []
-limitations: null
+quality_flags:
+  - "raw_data_available"
+  - "family_level_replication"
+  - "single_timepoint"
+
+limitations: >-
+  (1) A baseline contrast between families differs in more than resilience.
+  The three susceptible families come from one non-farming Atlantic site and
+  two of the three resistant families come from one mass-selection program, so
+  phenotype class is partly confounded with broodstock origin and with
+  selection history; the third resistant family (F48, wild Mediterranean
+  farming area) is the only one that breaks that pattern. A gene that differs
+  here may mark ancestry rather than resistance. See docs/contrast_types.md.
+  (2) The sequenced animals were never challenged. The phenotype is a family
+  property measured on siblings, so no sequenced animal has an outcome of its
+  own, and the evidence cannot say whether a gene predicts survival within a
+  family. (3) Every library is a pool of 10 whole oysters, so within-family
+  variance is suppressed by pooling; this is why the contrast is fitted on
+  family units rather than on pools. (4) Whole-animal RNA mixes tissues, and
+  tissue proportion can differ between families; a difference reported here may
+  be compositional rather than regulatory. (5) The two cohorts differ in age (5
+  vs 7 months) and in which infectious environment their siblings later met,
+  but the cohorts are balanced across both arms. (6) The authors' analysis and
+  AREE's differ in replication unit (see the comparison note), so AREE is
+  expected to report fewer significant genes than the paper, and disagreement
+  with the paper's DEG lists is not by itself evidence of an error in either.
+  (7) The papers used the V9 assembly and CGI identifiers; AREE reanalyzes
+  against GCF_963853765.1, so gene-level results cross assemblies
+  (docs/handling_genome_versions.md). (8) Replication must be checked before
+  harmonizing (scripts/prescreen_replicates.py, then
+  scripts/check_replicate_dispersion.py): pools of siblings are exactly the
+  case where distinct sample names do not prove independent material.
 
 provenance:
   registered_by: "Steven Roberts"
   date_registered: "2026-12-28"
-  curation_notes: null
-  source_links: []
+  curation_notes: "Claimed from docs/candidate_studies.md, where PRJNA423079 was listed under 'Other large projects (cluster only)' as found but not screened in detail. Screening it on 2026-12-28 showed the listing was misleading in two ways: the project is 597 runs and 1,255 GB in total, but it is four separate submissions, and the arm registered here is 36 single-end libraries and 52 GB, which runs on a workstation. Metadata read programmatically: ENA filereport (run report, run_alias, sample_alias), NCBI efetch on BioSamples, NCBI esummary on the BioProject. The arm was matched to its publication by library count, instrument, layout and read depth, and the A/M cohort letters were resolved from deposited BioSample ages against the two infection dates in the paper's methods; both chains of reasoning are written out in the header. The design is deposited in the sample aliases, not in sample attributes, so the sample sheet was generated with --label-field sample_alias and a named-group pattern; `assay` is part of the condition so that the 36 metatranscriptomic libraries of another arm can never be mixed into a contrast. Phenotype values were transcribed from Table 1 of the open-access publication."
+  source_links:
+    - "https://doi.org/10.1186/s12864-020-6471-x"
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA423079"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA423079"
