@@ -142,7 +142,10 @@ comparisons:
     phenotype_direction: "increase"
     phenotype_unit: "not measured on these animals; intertidal Laoting oysters are more heat tolerant than subtidal ones in Li et al. 2018 (F1, survival after 42 C)"
     resilience_classification: "exposure_only"
-    contrast_type: "baseline_phenotype_difference"
+    # Not baseline_phenotype_difference: no tolerance phenotype was measured on
+    # these animals, and habitat of origin is a lifelong field exposure, so the
+    # contrast claims only an exposure difference (docs/contrast_types.md).
+    contrast_type: "exposure_response"
     sample_size: 6
     biological_replicates: 1
     results_file: null
