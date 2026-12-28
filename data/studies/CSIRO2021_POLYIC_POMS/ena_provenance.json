@@ -1,0 +1,71 @@
+{
+  "study_id": "CSIRO2021_POLYIC_POMS",
+  "bioproject": "PRJNA1329333",
+  "date_generated": "2026-12-28",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA1329333&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format,run_alias",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "submitter_sample"
+  ],
+  "n_runs": 16,
+  "n_samples": 16,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "1": 1,
+    "10": 1,
+    "11": 1,
+    "12": 1,
+    "2": 1,
+    "25": 1,
+    "26": 1,
+    "27": 1,
+    "28": 1,
+    "3": 1,
+    "33": 1,
+    "34": 1,
+    "35": 1,
+    "36": 1,
+    "4": 1,
+    "9": 1
+  },
+  "min_group_size": 1,
+  "total_fastq_bytes": 28796018375,
+  "fastq_sources": {
+    "fastq_ftp": 16,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/CSIRO2021_POLYIC_POMS/samplesheet.tsv": "691d3ee4a1568caa3bf2ac547c14a28407635c774a1a0e2950707ca39fdfe76b",
+    "data/studies/CSIRO2021_POLYIC_POMS/fastq_manifest.tsv": "4b40ddaf0b253d0be9b74d36e07a3195de973769e34af8d95fc9c15971309ed7"
+  },
+  "run_labels": {
+    "field": "run_alias",
+    "pattern": "AB-cg-(?P<submitter_sample>[0-9]+)_1\\.fastq\\.gz",
+    "labels": {
+      "SRR35427303": "AB-cg-26_1.fastq.gz",
+      "SRR35427304": "AB-cg-25_1.fastq.gz",
+      "SRR35427305": "AB-cg-12_1.fastq.gz",
+      "SRR35427306": "AB-cg-11_1.fastq.gz",
+      "SRR35427307": "AB-cg-10_1.fastq.gz",
+      "SRR35427308": "AB-cg-9_1.fastq.gz",
+      "SRR35427309": "AB-cg-4_1.fastq.gz",
+      "SRR35427310": "AB-cg-3_1.fastq.gz",
+      "SRR35427311": "AB-cg-36_1.fastq.gz",
+      "SRR35427312": "AB-cg-35_1.fastq.gz",
+      "SRR35427313": "AB-cg-34_1.fastq.gz",
+      "SRR35427314": "AB-cg-33_1.fastq.gz",
+      "SRR35427315": "AB-cg-28_1.fastq.gz",
+      "SRR35427316": "AB-cg-27_1.fastq.gz",
+      "SRR35427317": "AB-cg-2_1.fastq.gz",
+      "SRR35427318": "AB-cg-1_1.fastq.gz"
+    }
+  }
+}
