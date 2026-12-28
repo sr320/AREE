@@ -10,7 +10,7 @@
 process RENDER_REPORT {
     tag "${study_id}:${comparison_id}"
     label 'process_low'
-    container 'ghcr.io/quarto-dev/quarto:1.5.57'
+    container 'rocker/verse:4.5.2'
     publishDir "${params.outdir}/metabolomics/report", mode: params.publish_mode
 
     input:
@@ -27,6 +27,10 @@ process RENDER_REPORT {
     script:
     """
     cp ${report_template} report.qmd
+
+    # Docker runs the task as the host user with no home directory, so quarto
+    # would try to create /.cache and fail. Keep its cache and data in the task dir.
+    export XDG_CACHE_HOME="\$PWD/.xdg-cache" XDG_DATA_HOME="\$PWD/.xdg-data"
 
     quarto render report.qmd \\
         --to html \\

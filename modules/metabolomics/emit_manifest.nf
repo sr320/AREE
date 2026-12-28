@@ -22,7 +22,7 @@
 process EMIT_MANIFEST {
     tag "${study_id}:${comparison_id}"
     label 'process_low'
-    container 'python:3.11-slim'
+    container 'quay.io/biocontainers/python:3.12.12'
     publishDir "${params.outdir}/metabolomics/manifest", mode: params.publish_mode
 
     input:
