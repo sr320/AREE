@@ -1,0 +1,25 @@
+sample_id	run_accession	sample_accession	sample_alias	condition	generation	habitat	treatment	library_layout	instrument_model	read_count
+F0-In-H1	SRR18245583	SAMN26000378	intertidal and subtidal oysters with three generations	F0_In_H	F0	In	H	PAIRED	HiSeq X Ten	88140600
+F0-In-C3	SRR18245584	SAMN26000378	intertidal and subtidal oysters with three generations	F0_In_C	F0	In	C	PAIRED	HiSeq X Ten	104914304
+F0-In-C2	SRR18245585	SAMN26000378	intertidal and subtidal oysters with three generations	F0_In_C	F0	In	C	PAIRED	HiSeq X Ten	82055348
+F0-In-C1	SRR18245586	SAMN26000378	intertidal and subtidal oysters with three generations	F0_In_C	F0	In	C	PAIRED	HiSeq X Ten	82712035
+F0-Sub-H3	SRR18245587	SAMN26000378	intertidal and subtidal oysters with three generations	F0_Sub_H	F0	Sub	H	PAIRED	HiSeq X Ten	67423445
+F0-Sub-H2	SRR18245588	SAMN26000378	intertidal and subtidal oysters with three generations	F0_Sub_H	F0	Sub	H	PAIRED	HiSeq X Ten	70788501
+F0-Sub-H1	SRR18245589	SAMN26000378	intertidal and subtidal oysters with three generations	F0_Sub_H	F0	Sub	H	PAIRED	HiSeq X Ten	78694915
+F2-In-H3	SRR18245590	SAMN26000378	intertidal and subtidal oysters with three generations	F2_In_H	F2	In	H	PAIRED	HiSeq X Ten	94292827
+F2-In-H2	SRR18245591	SAMN26000378	intertidal and subtidal oysters with three generations	F2_In_H	F2	In	H	PAIRED	HiSeq X Ten	82128972
+F2-In-H1	SRR18245592	SAMN26000378	intertidal and subtidal oysters with three generations	F2_In_H	F2	In	H	PAIRED	HiSeq X Ten	81636647
+F2-In-C3	SRR18245593	SAMN26000378	intertidal and subtidal oysters with three generations	F2_In_C	F2	In	C	PAIRED	HiSeq X Ten	100971775
+F0-Sub-C3	SRR18245594	SAMN26000378	intertidal and subtidal oysters with three generations	F0_Sub_C	F0	Sub	C	PAIRED	HiSeq X Ten	80383621
+F2-In-C2	SRR18245595	SAMN26000378	intertidal and subtidal oysters with three generations	F2_In_C	F2	In	C	PAIRED	HiSeq X Ten	80869598
+F2-In-C1	SRR18245596	SAMN26000378	intertidal and subtidal oysters with three generations	F2_In_C	F2	In	C	PAIRED	HiSeq X Ten	83312485
+F1-In-H3	SRR18245597	SAMN26000378	intertidal and subtidal oysters with three generations	F1_In_H	F1	In	H	PAIRED	HiSeq X Ten	94070392
+F1-In-H2	SRR18245598	SAMN26000378	intertidal and subtidal oysters with three generations	F1_In_H	F1	In	H	PAIRED	HiSeq X Ten	96717703
+F1-In-H1	SRR18245599	SAMN26000378	intertidal and subtidal oysters with three generations	F1_In_H	F1	In	H	PAIRED	HiSeq X Ten	82727298
+F1-In-C3	SRR18245600	SAMN26000378	intertidal and subtidal oysters with three generations	F1_In_C	F1	In	C	PAIRED	HiSeq X Ten	83583654
+F1-In-C2	SRR18245601	SAMN26000378	intertidal and subtidal oysters with three generations	F1_In_C	F1	In	C	PAIRED	HiSeq X Ten	87384726
+F1-In-C1	SRR18245602	SAMN26000378	intertidal and subtidal oysters with three generations	F1_In_C	F1	In	C	PAIRED	HiSeq X Ten	79365519
+F0-In-H3	SRR18245603	SAMN26000378	intertidal and subtidal oysters with three generations	F0_In_H	F0	In	H	PAIRED	HiSeq X Ten	86130397
+F0-In-H2	SRR18245604	SAMN26000378	intertidal and subtidal oysters with three generations	F0_In_H	F0	In	H	PAIRED	HiSeq X Ten	86188301
+F0-Sub-C2	SRR18245605	SAMN26000378	intertidal and subtidal oysters with three generations	F0_Sub_C	F0	Sub	C	PAIRED	HiSeq X Ten	65019432
+F0-Sub-C1	SRR18245606	SAMN26000378	intertidal and subtidal oysters with three generations	F0_Sub_C	F0	Sub	C	PAIRED	HiSeq X Ten	69547451

@@ -1,0 +1,81 @@
+{
+  "study_id": "WANG2023_INTERTIDAL_TRANSGEN_WGBS",
+  "bioproject": "PRJNA807732",
+  "date_generated": "2026-12-18",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA807732&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format,library_name",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "generation",
+    "habitat",
+    "treatment"
+  ],
+  "n_runs": 24,
+  "n_samples": 1,
+  "library_strategies": [
+    "Bisulfite-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "F0_In_C": 3,
+    "F0_In_H": 3,
+    "F0_Sub_C": 3,
+    "F0_Sub_H": 3,
+    "F1_In_C": 3,
+    "F1_In_H": 3,
+    "F2_In_C": 3,
+    "F2_In_H": 3
+  },
+  "min_group_size": 3,
+  "total_fastq_bytes": 268484229396,
+  "fastq_sources": {
+    "fastq_ftp": 24,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/WANG2023_INTERTIDAL_TRANSGEN_WGBS/samplesheet.tsv": "00184be07cc50bb4a168be8fc15db58f6668b6ff98cc540da2a9ab21aae63d23",
+    "data/studies/WANG2023_INTERTIDAL_TRANSGEN_WGBS/fastq_manifest.tsv": "0bdc87f36c46f57e56878144666ce1bc03a1aed0fd2e93abfe81cab15960fbf4"
+  },
+  "run_labels": {
+    "field": "library_name",
+    "pattern": "^(?P<generation>F[012])-(?P<habitat>In|Sub)-(?P<treatment>[CH])(?P<replicate>[123])$",
+    "labels": {
+      "SRR18245583": "F0-In-H1",
+      "SRR18245584": "F0-In-C3",
+      "SRR18245585": "F0-In-C2",
+      "SRR18245586": "F0-In-C1",
+      "SRR18245587": "F0-Sub-H3",
+      "SRR18245588": "F0-Sub-H2",
+      "SRR18245589": "F0-Sub-H1",
+      "SRR18245590": "F2-In-H3",
+      "SRR18245591": "F2-In-H2",
+      "SRR18245592": "F2-In-H1",
+      "SRR18245593": "F2-In-C3",
+      "SRR18245594": "F0-Sub-C3",
+      "SRR18245595": "F2-In-C2",
+      "SRR18245596": "F2-In-C1",
+      "SRR18245597": "F1-In-H3",
+      "SRR18245598": "F1-In-H2",
+      "SRR18245599": "F1-In-H1",
+      "SRR18245600": "F1-In-C3",
+      "SRR18245601": "F1-In-C2",
+      "SRR18245602": "F1-In-C1",
+      "SRR18245603": "F0-In-H3",
+      "SRR18245604": "F0-In-H2",
+      "SRR18245605": "F0-Sub-C2",
+      "SRR18245606": "F0-Sub-C1"
+    }
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "Bisulfite-Seq"
+    ],
+    "runs_by_strategy_before_filter": {
+      "Bisulfite-Seq": 24
+    }
+  }
+}
