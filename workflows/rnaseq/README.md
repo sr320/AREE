@@ -16,9 +16,11 @@ and stubbed paired-end, single-end, and 3′ Tag-seq raw DAGs on Nextflow 26.04.
 
 Qualification:
 
-* real runs so far executed **natively** via `-profile local` (with
-  `workstation` where applicable). The declared Docker/Apptainer container
-  tags remain unverified against this workflow.
+* real-data runs so far executed **natively** via `-profile local` (with
+  `workstation` where applicable), or on Klone with per-study image
+  overrides. The module images themselves have run under `-profile docker`
+  on the demo, the CI fixtures and simulated reads (see "What has and has
+  not been run"), not yet under Apptainer.
 
 The first pilot run (2026-08-28, subsampled 1M pairs on `CALLA2026_OSHV`) and
 the sixteen defects fixed to get compiling on Nextflow 26.04 are catalogued in
@@ -366,10 +368,20 @@ regenerated from raw data), not the evidence records themselves.
   `midori_oshv1_australia_vs_control` re-run, with `--exclude_samples` and
   `--viral_reference`, is the first full-depth run to finish `OK`; earlier
   ones exited `ERR` at `RENDER_REPORT` on an exFAT work directory.
-- **Not run**: any container from `../../containers/README.md`; the
-  `-profile docker` or `-profile apptainer` paths. The non-stub run on the tiny
-  CI fixtures fails in `SALMON_QUANT` under Salmon 2.6 ("failed to fill whole
-  buffer" reading the trimmed fixture FASTQ); CI only stub-runs them.
+- **Run under Docker** (December 2026, colima, amd64 images under
+  emulation): `-profile docker` with the module images listed under
+  "Container images" below, on the processed-results demo; on CI's three raw
+  fixtures (paired, single-end, Tag-seq) as stub runs; and as a real run of
+  every step, FastQC through the report (32 tasks), on six simulated
+  paired-end libraries of 60 transcripts (about 12,500 pairs each, not in the
+  repository). DESeq2 recovered the simulated four-fold changes
+  (log2FC about +1.9 and -1.9), and the manifest recorded each image's tool
+  versions.
+- **Not run**: the `-profile apptainer` path with these images. The non-stub
+  run on the tiny CI fixtures cannot work: each file holds one 8-bp read,
+  which fastp filters out, and Salmon then refuses the empty file (under
+  Salmon 2.6 natively it failed with "failed to fill whole buffer"); CI only
+  stub-runs them.
 - **Real, inspectable**: every `process` block declares a real upstream
   container tag, a real `label` (`process_low|process_medium|process_high`
   per `../../config/base.config`), typed `input:`/`output:` channels, and a
@@ -397,8 +409,8 @@ regenerated from raw data), not the evidence records themselves.
   has an explicit `stub:` output contract, so current Nextflow can exercise the
   complete raw DAG without a bioinformatics toolchain. This verifies channels,
   parameter validation, and artifact handoffs only; it is not a container test
-  and produces no biologically meaningful result. Image tags in
-  `../../containers/README.md` remain unverified.
+  and produces no biologically meaningful result. CI does not check the
+  images (see "Run under Docker" above for where they have run).
 
 ## Profiles
 
@@ -415,3 +427,25 @@ Defined in `nextflow.config`:
   `-config ../../config/demo.config`.
 
 Combine an execution profile with `demo`, e.g. `-profile docker,demo`.
+
+## Container images
+
+| Step | Image |
+|---|---|
+| FastQC | `quay.io/biocontainers/fastqc:0.12.1--hdfd78af_0` |
+| fastp | `quay.io/biocontainers/fastp:0.23.4--h5f740d0_0` |
+| Salmon (index, quant, viral read QC) | `combinelab/salmon:1.10.3` |
+| MultiQC | `quay.io/biocontainers/multiqc:1.21--pyhdfd78af_0` |
+| DESeq2 (DESeq2 + tximport + jsonlite) | `quay.io/biocontainers/bioconductor-isoformswitchanalyzer:2.12.0--r45hd2fad28_0` |
+| Standardize output (Python, pandas) | `quay.io/biocontainers/pandas:2.2.1` |
+| Manifest / viral summary (Python, stdlib only) | `quay.io/biocontainers/python:3.12.12` |
+| Report render (Quarto + R) | `rocker/verse:4.5.2` |
+
+The DESeq2, Python and report images replaced
+`bioconductor/bioconductor_docker:RELEASE_3_18` (no DESeq2 or tximport),
+`python:3.11-slim` (no pandas, and no `ps`, which Nextflow needs for task
+metrics) and the quarto image (no R), the failures that the Klone study
+overrides in `data/studies/*/run/klone.config` worked around. No biocontainer
+packages DESeq2 and tximport alone; the IsoformSwitchAnalyzeR image carries
+DESeq2 1.50.2, tximport 1.38.2 and jsonlite on R 4.5.3, and is large
+(2.7 GB). See `../../containers/README.md`.

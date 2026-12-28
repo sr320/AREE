@@ -11,7 +11,12 @@
 process DIFFERENTIAL_EXPRESSION_DESEQ2 {
     tag "${study_id}:${comparison_id}"
     label 'process_medium'
-    container 'bioconductor/bioconductor_docker:RELEASE_3_18'
+    // No biocontainer packages DESeq2 + tximport alone. IsoformSwitchAnalyzeR
+    // brings DESeq2 1.50.2 (via DEXSeq), tximport 1.38.2 and jsonlite (via
+    // tximeta; tximport reads Salmon bootstraps with it) on R 4.5.3, the
+    // versions the Klone conda override used. bioconductor_docker had neither
+    // DESeq2 nor tximport. The image is large (2.7 GB).
+    container 'quay.io/biocontainers/bioconductor-isoformswitchanalyzer:2.12.0--r45hd2fad28_0'
     publishDir "${params.outdir}/rnaseq/deseq2", mode: params.publish_mode
 
     input:

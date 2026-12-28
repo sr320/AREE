@@ -1,0 +1,17 @@
+sample_id	run_accession	sample_accession	sample_alias	condition	submitter_sample	tissue	isolate	collection_date	library_layout	instrument_model	read_count
+AB-cg-26_1.fastq.gz	SRR35427303	SAMN51426777	cg_10	26	26	Pooled whole spat	Spat10	2021-03-03	PAIRED	Illumina NovaSeq 6000	16646412
+AB-cg-25_1.fastq.gz	SRR35427304	SAMN51426776	cg_09	25	25	Pooled whole spat	Spat9	2021-03-03	PAIRED	Illumina NovaSeq 6000	15382543
+AB-cg-12_1.fastq.gz	SRR35427305	SAMN51426775	cg_08	12	12	Pooled whole spat	Spat8	2021-03-03	PAIRED	Illumina NovaSeq 6000	10161967
+AB-cg-11_1.fastq.gz	SRR35427306	SAMN51426774	cg_07	11	11	Pooled whole spat	Spat7	2021-03-03	PAIRED	Illumina NovaSeq 6000	10030135
+AB-cg-10_1.fastq.gz	SRR35427307	SAMN51426773	cg_06	10	10	Pooled whole spat	Spat6	2021-03-03	PAIRED	Illumina NovaSeq 6000	16558590
+AB-cg-9_1.fastq.gz	SRR35427308	SAMN51426772	cg_05	9	9	Pooled whole spat	Spat5	2021-03-03	PAIRED	Illumina NovaSeq 6000	15832355
+AB-cg-4_1.fastq.gz	SRR35427309	SAMN51426771	cg_04	4	4	Pooled whole spat	Spat4	2021-03-03	PAIRED	Illumina NovaSeq 6000	13416736
+AB-cg-3_1.fastq.gz	SRR35427310	SAMN51426770	cg_03	3	3	Pooled whole spat	Spat3	2021-03-03	PAIRED	Illumina NovaSeq 6000	16666026
+AB-cg-36_1.fastq.gz	SRR35427311	SAMN51426783	cg_16	36	36	Pooled whole spat	Spat16	2021-03-03	PAIRED	Illumina NovaSeq 6000	10408403
+AB-cg-35_1.fastq.gz	SRR35427312	SAMN51426782	cg_15	35	35	Pooled whole spat	Spat15	2021-03-03	PAIRED	Illumina NovaSeq 6000	11394254
+AB-cg-34_1.fastq.gz	SRR35427313	SAMN51426781	cg_14	34	34	Pooled whole spat	Spat14	2021-03-03	PAIRED	Illumina NovaSeq 6000	10688213
+AB-cg-33_1.fastq.gz	SRR35427314	SAMN51426780	cg_13	33	33	Pooled whole spat	Spat13	2021-03-03	PAIRED	Illumina NovaSeq 6000	10952158
+AB-cg-28_1.fastq.gz	SRR35427315	SAMN51426779	cg_12	28	28	Pooled whole spat	Spat12	2021-03-03	PAIRED	Illumina NovaSeq 6000	16529124
+AB-cg-27_1.fastq.gz	SRR35427316	SAMN51426778	cg_11	27	27	Pooled whole spat	Spat11	2021-03-03	PAIRED	Illumina NovaSeq 6000	15737406
+AB-cg-2_1.fastq.gz	SRR35427317	SAMN51426769	cg_02	2	2	Pooled whole spat	Spat2	2021-03-03	PAIRED	Illumina NovaSeq 6000	16606642
+AB-cg-1_1.fastq.gz	SRR35427318	SAMN51426768	cg_01	1	1	Pooled whole spat	Spat1	2021-03-03	PAIRED	Illumina NovaSeq 6000	12826184

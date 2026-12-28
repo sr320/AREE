@@ -12,7 +12,7 @@
 // feed the resulting feature table in here.
 //
 // STATUS: real, runnable pandas logic (would execute correctly given a real
-// python:3.11-slim container and a real feature table). NOT executed in this
+// pandas container and a real feature table). NOT executed in this
 // build — no compute / no real feature-table fixture exists here; the demo
 // config only exercises processed_results_harmonization mode (see
 // config/demo.config header).
@@ -20,7 +20,7 @@
 process FEATURE_TABLE_INTAKE {
     tag "${study_id}:${comparison_id}"
     label 'process_low'
-    container 'python:3.11-slim'
+    container 'quay.io/biocontainers/pandas:2.2.1'
     publishDir "${params.outdir}/metabolomics/intake", mode: params.publish_mode
 
     input:
