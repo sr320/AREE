@@ -75,7 +75,7 @@ def test_basal_libraries_match_the_publication_platform(basal: list[dict]) -> No
     assert {r["instrument_model"] for r in basal} == {"NextSeq 550"}
     assert {r["library_layout"] for r in basal} == {"SINGLE"}
     depths = [int(r["read_count"]) for r in basal]
-    assert 30_000_000 <= min(depths) and max(depths) <= 40_000_000
+    assert min(depths) >= 30_000_000 and max(depths) <= 40_000_000
 
 
 def test_cohorts_are_distinguished_by_age(basal: list[dict]) -> None:
@@ -100,8 +100,8 @@ def test_arms_put_each_family_on_the_right_side(comparison: dict) -> None:
 
 def test_config_arms_agree_with_the_registration() -> None:
     text = CONFIG_PATH.read_text()
-    control = next(l for l in text.splitlines() if l.strip().startswith("control_level"))
-    treatment = next(l for l in text.splitlines() if l.strip().startswith("treatment_level"))
+    control = next(line for line in text.splitlines() if line.strip().startswith("control_level"))
+    treatment = next(line for line in text.splitlines() if line.strip().startswith("treatment_level"))
     for family in SUSCEPTIBLE:
         for cohort in ("A", "M"):
             assert f"{cohort}F{family}_C_T0_RNAseq" in control
