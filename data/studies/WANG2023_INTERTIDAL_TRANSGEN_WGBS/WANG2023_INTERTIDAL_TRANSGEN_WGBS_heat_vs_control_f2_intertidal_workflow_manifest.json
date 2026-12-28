@@ -1,0 +1,104 @@
+{
+  "workflow_name": "aree-methylation",
+  "workflow_version": "0.1.0-scaffold",
+  "study_id": "WANG2023_INTERTIDAL_TRANSGEN_WGBS",
+  "comparison_id": "heat_vs_control_f2_intertidal",
+  "mode": "raw_reanalysis",
+  "date_generated": "2026-12-28T08:23:07.867470-08:00",
+  "generated_by": "automated:aree-methylation@0.1.0-scaffold",
+  "parameters": {
+    "mode": "raw_reanalysis",
+    "study_id": "WANG2023_INTERTIDAL_TRANSGEN_WGBS",
+    "comparison_id": "heat_vs_control_f2_intertidal",
+    "min_coverage": 1,
+    "qvalue_cutoff": 0.05,
+    "meth_diff_cutoff": 10.0,
+    "dmr_mode": "tile",
+    "tile_size": 1000,
+    "tile_step": 1000,
+    "dmr_engine": "limma",
+    "dmr_features": "genes",
+    "unit_min_coverage": 10,
+    "tile_min_cpgs": 10,
+    "replicate_unit": null,
+    "block_by": null,
+    "design_sheet": null,
+    "trim_galore_args": "",
+    "bismark_align_args": "--score_min L,0,-0.6",
+    "align_chunk_pairs": null,
+    "extractor_args": "--ignore 2 --ignore_r2 14 --ignore_3prime 15 --ignore_3prime_r2 1",
+    "promoter_upstream_bp": 1500,
+    "genome_assembly": "GCF_963853765.1"
+  },
+  "input_checksums": {
+    "WANG2023_INTERTIDAL_TRANSGEN_WGBS_heat_vs_control_f2_intertidal_dmr_standardized.tsv": "sha256:23a630b0452e9e026ead254362e8ad7f5b75efc0c1a82ea087de006d5037be54",
+    "WANG2023_INTERTIDAL_TRANSGEN_WGBS_heat_vs_control_f2_intertidal_methylkit_qc.tsv": "sha256:e70aa97c91e69841497df5c5b0b0c5395e8dc98291b5863835b84121d641663d",
+    "WANG2023_INTERTIDAL_TRANSGEN_WGBS_heat_vs_control_f2_intertidal_annotation_qc.tsv": "sha256:4bb0c265bc6370b5fc49ae3259759fdbc2a1cbc2384189d6303fd77d13ea2b96",
+    "WANG2023_INTERTIDAL_TRANSGEN_WGBS_heat_vs_control_f2_intertidal_standardize_qc.tsv": "sha256:f06decf874ead5148bebc3870223338156e0a6c8305bf1d928ce62e27fd4155a"
+  },
+  "software_versions": {
+    "ANNOTATE_REGIONS": {
+      "bioconductor-genomicranges": "1.62.1",
+      "bioconductor-rtracklayer": "1.70.1",
+      "r-base": "4.5.1"
+    },
+    "BISMARK_ALIGN": {
+      "bismark": "0.24.2"
+    },
+    "BISMARK_DEDUPLICATE": {
+      "bismark": "0.24.2"
+    },
+    "BISMARK_GENOME_PREPARATION": {
+      "bismark": "0.24.2"
+    },
+    "BISMARK_METHYLATION_EXTRACTOR": {
+      "bismark": "0.24.2"
+    },
+    "COVERAGE_FILTER": {
+      "awk": "awk version 20200816"
+    },
+    "DMR_POOLED_TILES": {
+      "bioconductor-bsseq": "1.46.0",
+      "bioconductor-dss": "2.58.0",
+      "bioconductor-limma": "3.66.0",
+      "r-base": "4.5.1",
+      "r-data.table": "1.17.8"
+    },
+    "FASTQC": {
+      "fastqc": "0.12.1"
+    },
+    "STANDARDIZE_OUTPUT": {
+      "python": "3.14.8"
+    },
+    "TRIM_GALORE": {
+      "trim_galore": "0.6.10"
+    },
+    "EMIT_MANIFEST": {
+      "python": "3.14.8"
+    }
+  },
+  "software_versions_not_captured": {
+    "RENDER_REPORT": "renders this manifest, so it runs afterwards; its versions.yml is published to methylation/report/"
+  },
+  "container_engine": null,
+  "qc_metrics": {
+    "n_standardized_regions": 89225,
+    "n_hyper": 44227,
+    "n_hypo": 44998,
+    "mean_coverage": null,
+    "pct_regions_passing_coverage_filter": null
+  },
+  "warnings": [],
+  "output_schema": [
+    "region_id",
+    "chrom",
+    "start",
+    "end",
+    "gene_id",
+    "annotation_context",
+    "meth_diff_percent",
+    "qvalue",
+    "direction"
+  ],
+  "harmonize_command": "aree harmonize --study WANG2023_INTERTIDAL_TRANSGEN_WGBS --input WANG2023_INTERTIDAL_TRANSGEN_WGBS_heat_vs_control_f2_intertidal_dmr_standardized.tsv"
+}
