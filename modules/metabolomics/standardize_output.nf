@@ -22,7 +22,7 @@
 process STANDARDIZE_OUTPUT {
     tag "${study_id}:${comparison_id}"
     label 'process_low'
-    container 'python:3.11-slim'
+    container 'quay.io/biocontainers/pandas:2.2.1'
     publishDir "${params.outdir}/metabolomics/standardized", mode: params.publish_mode
 
     input:

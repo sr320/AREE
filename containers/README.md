@@ -59,11 +59,21 @@ not asserting that we built/tested it here.
 
 ### Metabolomics (`workflows/metabolomics/`, `modules/metabolomics/`)
 
-| Step | Image (illustrative tag) |
+| Step | Image |
 |---|---|
-| Feature table intake / QC / normalization (Python) | `python:3.11-slim` (AREE utility layer, see below) |
-| Differential abundance (R, limma/Wilcoxon) | `bioconductor/bioconductor_docker:RELEASE_3_18` |
-| Report render (Quarto) | `ghcr.io/quarto-dev/quarto:1.5.57` |
+| Feature table intake / annotation confidence / QC / normalization / pathway mapping / standardize (Python, pandas + numpy) | `quay.io/biocontainers/pandas:2.2.1` |
+| Manifest (Python, stdlib only) | `quay.io/biocontainers/python:3.12.12` |
+| Differential abundance (R, limma + jsonlite) | `quay.io/biocontainers/bioconductor-dss:2.58.0--r45h01b2380_0` |
+| Report render (Quarto + R: dplyr, ggplot2, jsonlite, knitr) | `rocker/verse:4.5.2` |
+
+These replaced `python:3.11-slim` (no pandas or numpy, and no `ps`, which
+Nextflow needs to collect task metrics), `bioconductor_docker:RELEASE_3_18`
+and the quarto image (no R). Each image was checked in December 2026 to
+contain the packages its step loads; the same images already run the
+methylation workflow and the RNA-seq study overrides on Klone. The whole
+metabolomics workflow (raw mode, CI's targeted-panel fixture) ran end to end
+with `-profile docker` (colima, amd64 images under emulation) in December
+2026; it has not yet run under Apptainer.
 
 ## AREE utility layer
 
@@ -81,7 +91,8 @@ reuses the same image references (Apptainer can pull Docker Hub / `quay.io`
 images directly via the `docker://` URI scheme), for HPC environments where
 Docker is unavailable. On Klone (UW Hyak), `-profile apptainer,klone` has been
 exercised for the methylation workflow (`docs/running_on_klone.md`); the
-RNA-seq, proteomics, and metabolomics container images remain unverified.
+metabolomics images have run under Docker only, and the RNA-seq and proteomics
+module images remain unverified.
 
 ## What is real vs. unverified here
 
@@ -89,6 +100,9 @@ RNA-seq, proteomics, and metabolomics container images remain unverified.
   deployed to Cloud Run; the methylation workflow's Apptainer containers have
   been exercised on Klone; all process-level `container` directives are
   syntactically valid Nextflow.
-- Unverified: the RNA-seq, proteomics, and metabolomics workflow container
-  images have not yet been pulled or verified in CI or on real runs (which
-  currently execute natively via `-profile local`).
+- Verified under Docker only: the metabolomics workflow, end to end on CI's
+  targeted-panel fixture (December 2026).
+- Unverified: the RNA-seq and proteomics module images (several still name
+  `python:3.11-slim`, `bioconductor_docker:RELEASE_3_18` and the quarto image,
+  which lack pandas, `ps`, needed R packages or R; real RNA-seq runs override
+  them per study). CI runs all three workflows natively (`-profile local`).

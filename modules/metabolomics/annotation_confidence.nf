@@ -18,7 +18,7 @@
 process ANNOTATION_CONFIDENCE {
     tag "${study_id}:${comparison_id}"
     label 'process_low'
-    container 'python:3.11-slim'
+    container 'quay.io/biocontainers/pandas:2.2.1'
     publishDir "${params.outdir}/metabolomics/annotation", mode: params.publish_mode
 
     input:
