@@ -9,7 +9,7 @@
 process RENDER_REPORT {
     tag "${study_id}:${comparison_id}"
     label 'process_low'
-    container 'ghcr.io/quarto-dev/quarto:1.5.57'
+    container 'rocker/verse:4.5.2'
     publishDir "${params.outdir}/rnaseq/reports", mode: params.publish_mode
 
     input:
@@ -27,6 +27,10 @@ process RENDER_REPORT {
     script:
     // Real Quarto CLI invocation with parameter injection. Not executed here.
     """
+    # Docker runs the task as the host user with no home directory, so quarto
+    # would try to create /.cache and fail. Keep its cache and data in the task dir.
+    export XDG_CACHE_HOME="\$PWD/.xdg-cache" XDG_DATA_HOME="\$PWD/.xdg-data"
+
     quarto render ${report_template} \\
         --to html \\
         --output ${study_id}_${comparison_id}_rnaseq_report.html \\

@@ -14,7 +14,7 @@
 process DIFFERENTIAL_ABUNDANCE {
     tag "${study_id}:${comparison_id}"
     label 'process_medium'
-    container 'bioconductor/bioconductor_docker:RELEASE_3_18'
+    container 'quay.io/biocontainers/bioconductor-dss:2.58.0--r45h01b2380_0'
     publishDir "${params.outdir}/proteomics/differential_abundance", mode: params.publish_mode
 
     input:
