@@ -117,8 +117,11 @@ images directly via the `docker://` URI scheme), for HPC environments where
 Docker is unavailable. On Klone (UW Hyak), `-profile apptainer,klone` has been
 exercised for the methylation workflow (`docs/running_on_klone.md`). The
 RNA-seq, proteomics and metabolomics module images have run under Docker only;
-real RNA-seq runs on Klone so far used per-study overrides
-(`data/studies/*/run/klone.config`) that predate these module images.
+the RNA-seq runs committed from Klone so far used per-study software
+overrides that predate these module images. Those overrides have since been
+removed from `data/studies/*/run/klone.config` (each file notes what its runs
+used), so the next Klone RNA-seq run will be the first to use these images
+under Apptainer.
 
 ## What is real vs. unverified here
 
