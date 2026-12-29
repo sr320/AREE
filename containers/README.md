@@ -118,9 +118,29 @@ Docker is unavailable. On Klone (UW Hyak), `-profile apptainer,klone` has been
 exercised for the methylation workflow (`docs/running_on_klone.md`). The
 RNA-seq runs committed from Klone so far used per-study software overrides
 that predate these module images. Those overrides have since been removed
-from `data/studies/*/run/klone.config` (each file notes what its runs used),
-so the next Klone RNA-seq run will be the first to use these images under
-Apptainer on Klone.
+from `data/studies/*/run/klone.config` (each file notes what its runs used).
+
+The RNA-seq module images then ran on Klone itself (2026-12-28, Slurm jobs
+44886275 and 44889400): `-profile apptainer,klone` with no per-study
+overrides, BARRETT2022's `heat_33c_vs_control` on six libraries (the first
+500,000 read pairs of A1-A3 and C1-C3, streamed from ENA). All 24 tasks
+completed in about 18 minutes each time, including the pull and conversion
+of the 2.7 GB DESeq2 image. That is a test of the images, not a result.
+
+The first of those runs found that the containers were not using only their
+own packages. Klone bind-mounts `/mmfs1`, home directories included, into
+every container, and Python inside the images imported
+`~/.local/lib/python3.12/site-packages` ahead of the image's own: the
+standardize step recorded pandas 2.3.1 from the home directory instead of
+the image's 2.2.1, as had every RNA-seq manifest committed from Klone before
+it. The klone profile already pointed `R_ENVIRON_USER`/`R_PROFILE_USER` at
+`/dev/null`, which keeps R off `~/.Renviron` and a home `R_LIBS_USER`; it
+now also sets `PYTHONNOUSERSITE=1`, and every workflow's `apptainer` profile
+sets all three, for other hosts that mount home directories. The second run,
+with that change, recorded the image's pandas 2.2.1, and its DESeq2 results
+matched the first run's (log2 fold changes r = 0.999999; 336 of 337
+padj < 0.05 genes shared; the small differences come from Salmon's
+multithreaded quantification, which was redone).
 
 Before that, the RNA-seq, proteomics and metabolomics module images were run
 with `-profile apptainer` on a workstation (December 2026, Apptainer 1.6.1,
