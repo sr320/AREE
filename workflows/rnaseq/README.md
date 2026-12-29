@@ -20,7 +20,8 @@ Qualification:
   `workstation` where applicable), or on Klone with per-study image
   overrides. The module images themselves have run under `-profile docker`
   on the demo, the CI fixtures and simulated reads (see "What has and has
-  not been run"), not yet under Apptainer.
+  not been run"), and the simulated-read run also under `-profile apptainer`
+  on a workstation, not yet on Klone (see `../../containers/README.md`).
 
 The first pilot run (2026-08-28, subsampled 1M pairs on `CALLA2026_OSHV`) and
 the sixteen defects fixed to get compiling on Nextflow 26.04 are catalogued in
