@@ -230,8 +230,9 @@ notes. This workflow declares:
 The earlier `python:3.11-slim` had no pandas, numpy or `ps` (Nextflow needs
 `ps` for task metrics), and the quarto image had no R. Each image above was
 checked to contain what its step loads, and the whole workflow ran end to end
-with `-profile docker` on CI's targeted-panel fixture (December 2026). It has
-not yet run under Apptainer.
+with `-profile docker` on CI's targeted-panel fixture (December 2026), and
+again with `-profile apptainer` on a workstation (not yet on Klone; see
+`../../containers/README.md`).
 
 ## Files in this workflow
 

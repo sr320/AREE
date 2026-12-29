@@ -6,7 +6,8 @@ simulated spectral-count matrix (`tests/fixtures/proteomics_raw`), and
 `scripts/check_proteomics_raw_smoke.py` checks that the planted effects come
 back and untestable proteins stay out. CI runs use `-profile local`; both
 modes have also run under `-profile docker` with the images below
-(December 2026), not yet under Apptainer.
+(December 2026), and raw mode under `-profile apptainer` on a workstation
+(not yet on Klone; see `../../containers/README.md`).
 
 ## What this workflow does
 
