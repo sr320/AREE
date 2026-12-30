@@ -14,7 +14,7 @@
 process HARMONIZE_INPUT {
     tag "${study_id}:${comparison_id}"
     label 'process_low'
-    container 'python:3.11-slim'
+    container 'quay.io/biocontainers/pandas:2.2.1'
     publishDir "${params.outdir}/proteomics/harmonize_input", mode: params.publish_mode
 
     input:

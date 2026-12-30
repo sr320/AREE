@@ -1,0 +1,29 @@
+# Library composition QC, MEZZELANI2021_OA_CBZ, 2026-12-15 on Pori; all 20 libraries.
+# salmon_*: aux_info/meta_info.json, GCF_965363235.1 RefSeq transcriptome. genes_ge10: genes with >= 10 reads.
+# percent_mitochondrial_200k, percent_mt_rrna_200k: share of the first 200,000 reads with a 25-mer (every 5 bp, either strand) in the maternal (F) M. galloprovincialis mitogenome NC_006886.2 or its two rRNA genes. The F genome only, so M-type reads are partly missed.
+# percent_nuclear_rrna_of_mapped: Salmon reads on genes of biotype rRNA.
+# percent_m_type_mt_200k: reads with a 25-mer found only in the paternal (M) mitogenome AY363687.1 (not in F). m_share_of_typed_mt_pct: M / (M + F) among reads with a genome-specific 25-mer. Mytilus males carry M-type mtDNA, concentrated in testis.
+# testis_panel_log2: mean log2 normalized expression, centred on each gene's median, of 76 genes chosen by RefSeq product name only (testis-specific, testis expressed, sperm-associated, spermatogenesis-associated, axonemal, outer dynein arm, radial spoke, tektin), mean normalized count >= 10. testis_tubulin_cpm: GeneID 143063134, tubulin alpha chain, testis-specific. oocyte_panel_log2: same for 13 vitelline, zona pellucida, zonadhesin or vitellogenin genes.
+# pc1: PC1 (16.7% of variance) of the 2,000 most variable genes, log2 size-factor-normalized counts, all 20 libraries.
+# PH_192 and PH_195 have the highest M-type share and, with CBZ_plusPH_205 (tied with PH_195), the highest testis panel; see YAML limitation (5).
+run_accession	sample_id	condition	salmon_num_processed	salmon_percent_mapped	salmon_mapped_million	genes_ge10	percent_mitochondrial_200k	percent_mt_rrna_200k	percent_nuclear_rrna_of_mapped	percent_m_type_mt_200k	m_share_of_typed_mt_pct	testis_panel_log2	testis_tubulin_cpm	oocyte_panel_log2	pc1
+SRR11285785	CBZ_181	CBZ	36784722	4.56	1.68	9280	93.5	87.3	37.4	6.36	6.38	-0.14	637	1.52	14.0
+SRR11285784	CBZ_182	CBZ	35330474	11.59	4.09	13481	82.8	73.6	24.5	5.29	6.05	0.07	466	-0.11	14.6
+SRR11285773	CBZ_183	CBZ	4887061	29.97	1.46	10834	58.4	51.9	15.0	8.55	12.93	0.14	517	-1.38	-22.8
+SRR11285772	CBZ_184	CBZ	26621012	7.23	1.93	12212	86.9	77.8	5.9	10.35	10.79	0.53	2323	-0.53	-7.7
+SRR11285771	CBZ_185	CBZ	19353940	8.37	1.62	11000	87.1	80.9	6.6	13.29	13.26	-0.08	375	-0.55	27.5
+SRR11285770	CBZ_plusPH_201	CBZ_plusPH	7009608	9.04	0.63	6633	84.6	78.1	6.1	10.71	11.35	0.53	4446	-0.86	-7.4
+SRR11285769	CBZ_plusPH_202	CBZ_plusPH	54484899	18.49	10.07	19650	74.1	66.3	3.8	7.64	9.37	-0.43	420	0.35	29.8
+SRR11285768	CBZ_plusPH_203	CBZ_plusPH	28777872	5.38	1.55	9314	90.3	83.9	23.2	5.04	5.29	0.35	460	1.18	20.2
+SRR11285767	CBZ_plusPH_204	CBZ_plusPH	16415009	16.04	2.63	13280	74.3	69.7	6.2	13.87	16.13	0.45	6224	-0.56	-42.6
+SRR11285766	CBZ_plusPH_205	CBZ_plusPH	39415219	22.25	8.77	19322	66.3	58.6	2.3	11.65	15.21	1.13	7880	-0.67	-43.0
+SRR11285778	CTL_171	CTL	13822261	3.02	0.42	4176	94.5	89.4	23.6	7.0	6.92	-0.21	1151	0.08	15.7
+SRR11285777	CTL_172	CTL	16764128	11.84	1.99	11243	83.0	76.9	10.5	5.34	6.09	0.0	512	0.49	29.1
+SRR11285776	CTL_173	CTL	31588831	5.39	1.7	11098	91.7	84.4	17.1	6.7	6.82	-0.66	551	2.51	0.9
+SRR11285775	CTL_174	CTL	32188722	15.59	5.02	16863	78.3	70.5	7.0	4.8	5.79	-0.6	197	1.53	6.3
+SRR11285774	CTL_175	CTL	16203989	7.81	1.27	8426	89.0	80.1	28.5	7.38	7.66	-0.2	294	2.0	17.9
+SRR11285783	PH_191	PH	11665115	10.98	1.28	3259	87.0	81.9	83.3	15.77	15.38	-0.72	152	0.34	45.3
+SRR11285782	PH_192	PH	34937261	8.93	3.12	12053	74.8	70.6	12.4	25.56	27.62	1.97	26699	-0.84	-75.6
+SRR11285781	PH_193	PH	36756076	3.76	1.38	9622	94.4	88.0	24.9	7.65	7.51	-0.23	605	0.58	14.7
+SRR11285780	PH_194	PH	26534854	6.38	1.69	10325	89.7	81.7	25.4	6.38	6.69	-0.37	1463	0.64	0.5
+SRR11285779	PH_195	PH	39092663	43.85	17.14	19065	43.4	40.0	56.9	14.93	26.25	1.13	1277	-0.27	-37.4

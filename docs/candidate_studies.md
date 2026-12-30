@@ -553,8 +553,8 @@ the paper before registering.
 
 | BioProject | Runs, size | Design (from deposit) | Context | Caveat |
 |---|---|---|---|---|
-| `PRJNA900427` | 9, 65 GB | Intraspecific hybrid (OH1–3) vs maternal (OO1–3) and paternal (HH1–3) lines, selected for nine generations | Survival heterosis (description: hybrid shows higher survival and stress resistance) | No stressor in the sequenced experiment; replicates are labelled as families, so n may be families, not oysters. |
-| `PRJNA1329333` | 16, 66 GB | Poly(I:C) immune priming of spat before OsHV-1 cohabitation; 16 libraries of pooled whole spat (`cg_01`–`cg_16`) | Disease resistance (POMS), Australian industry | Group labels are not deposited; recover them from the paper or submitter. Libraries are pools. |
+| `PRJNA900427` | 9, 65 GB | Intraspecific hybrid (OH1–3) vs maternal (OO1–3) and paternal (HH1–3) lines, selected for nine generations | Survival heterosis (description: hybrid shows higher survival and stress resistance) | No stressor in the sequenced experiment; **Claimed 2026-12-16 as `YANG2024_HETEROSIS_LARVAE`.** The paper (Yang & Li 2024) shows one pair mating per cross, each split over three incubators, so n = 1 family per arm; FASTQ is 28.9 GB. |
+| `PRJNA1329333` | 16, **28.8 GB** (not 66) | Poly(I:C) immune priming of spat before OsHV-1 cohabitation; 16 libraries of pooled whole spat (`cg_01`–`cg_16`) | Immune response to priming (registered conservatively, not disease resistance) | **Claimed 2026-12-28 as `CSIRO2021_POLYIC_POMS` and parked**: the group labels cannot be recovered. No BioSample carries a treatment attribute, and no publication exists (PubMed, BioProject→PubMed `elink`, and a web search all find none), so the study waits on the submitter. See *Design recoverable from the archive, or not at all* below. Libraries are pools. |
 | `PRJNA748527` | 18, 139 GB | *Vibrio parahaemolyticus*, digestive gland and mantle × 0/12/24 h, n = 3 | Pathogen challenge (exposure) | Exposure only. |
 | `PRJNA282703` | 33, 26 GB | OsHV-1 injection vs seawater, 6/12/24/48/120 h plus T0 | Pathogen challenge time course | **33 runs, only 11 BioSamples**: the three runs per sample (`SW1`–`SW3`, `inj1`–`inj3`) may be pools or repeat sequencing. This is the `IOCAS2024_OA_TRANSGEN` failure mode; check replicate dispersion before trusting n = 3. |
 
@@ -582,13 +582,95 @@ tolerance, 61 runs, 818 GB).
 
 ### Other large projects (cluster only)
 
-`PRJNA423079` (ANR DECIPHER, POMS, 246 runs, 899 GB), `PRJEB58194` (PESTO
-pesticide project, 72 runs, 666 GB), `PRJEB106886` (*Vibrio aestuarianus*
-× salinity, 103 runs, 972 GB) and `PRJEB105132` (180 runs, 1 TB, control and
-stress conditions) were found but not screened in detail.
+`PRJEB58194` (PESTO pesticide project, 72 runs, 666 GB), `PRJEB106886`
+(*Vibrio aestuarianus* × salinity, 103 runs, 972 GB) and `PRJEB105132` (180
+runs, 1 TB, control and stress conditions) were found but not screened in
+detail.
+
+`PRJNA423079` (ANR DECIPHER, POMS) was listed here too, at 246 runs and 899 GB.
+Screening it on 2026-12-28 showed that the size was the wrong unit to judge it
+by: the deposit is 597 runs (315 16S amplicon, 282 RNA-seq, 1,255 GB of
+RNA-seq) released in four batches that belong to at least three papers, and one
+of those batches is small. That batch is now registered as
+`DELORGERIL2020_POMS_BASAL`: 36 single-end libraries, 52 GB, the basal
+transcriptomes of three POMS-resistant and three POMS-susceptible families, all
+six phenotyped by mortality in four infection trials
+([de Lorgeril et al. 2020](https://doi.org/10.1186/s12864-020-6471-x)). It runs
+on a workstation and gives AREE its first baseline resilience contrast with
+more than one family per class.
+
+The remaining arms of the same BioProject are still unregistered and are
+cluster-sized: the 42-run `AF11`/`AF21` infection time course of
+[de Lorgeril et al. 2018](https://doi.org/10.1038/s41467-018-06659-3), a 36-run
+metatranscriptomic set, and a 168-run 2022 release of further family time
+courses. The 2018 time course is the obvious next one, but it compares one
+susceptible family against one resistant family, so it carries the confound
+that `DELORGERIL2020_POMS_BASAL` avoids.
+
+**Screening lesson.** A project's total size says nothing about whether it
+holds a tractable study. Four of this one's five release batches are large; the
+fifth is the best-designed baseline contrast found so far. Check the release
+dates and the alias structure of a large deposit before dismissing it as
+cluster-only. Note also that `aree fetch-samplesheet` describes a whole
+BioProject, so for a deposit like this one the sheet covers runs the study does
+not claim, and `aree fetch-fastq --study` would stage all of them.
 
 Mussel and clam candidates from the same pass are in
 [candidate_studies_mussels_clams.md](candidate_studies_mussels_clams.md).
+
+### Design recoverable from the archive, or not at all
+
+`PRJNA1329333` was claimed on 2026-12-28 as `CSIRO2021_POLYIC_POMS` and is
+**registered but parked**. It is worth a note here because it fails in a way
+none of the rejected studies above does: its replication looks fine.
+
+Sixteen paired-end libraries, 10–17 M read pairs each, one BioSample per
+library, 28.8 GB in all. The BioProject description gives a real design in
+prose — spat bathed with poly(I:C) once or twice, MgCl₂-anaesthetised controls
+once or twice, then OsHV-1 by water transfer — and reports that survival was
+measured. What it does not give is which library is which. Every BioSample
+carries only `isolate=Spat1`…`Spat16`, tissue, date and location. No treatment
+attribute anywhere.
+
+The usual fallback, the paper, does not exist: PubMed finds nothing, `elink`
+from the BioProject to PubMed returns no link, and a web search turns up only
+the Ifremer poly(I:C) literature. The deposit is four months old, so a paper may
+appear.
+
+There is a tempting pattern. ENA's `run_alias` preserves the submitter's own
+file names, and they are not consecutive:
+
+| Libraries | Submitter files |
+|---|---|
+| `cg_01`–`cg_04` | `AB-cg-1, 2, 3, 4` |
+| `cg_05`–`cg_08` | `AB-cg-9, 10, 11, 12` |
+| `cg_09`–`cg_12` | `AB-cg-25, 26, 27, 28` |
+| `cg_13`–`cg_16` | `AB-cg-33, 34, 35, 36` |
+
+Four blocks of four, with gaps where other animals were evidently not
+sequenced — exactly the shape of the four arms the description implies, n = 4
+each. **It was not used.** A numbering gap is not a label, and the order of the
+four arms within it is unknowable. This is the `PRJNA694496` rule applied to a
+case where the guess would probably have been right: a design inferred from file
+names cannot be audited by anyone later, and if the inference is wrong the
+evidence is wrong in a direction no QC check downstream would catch.
+
+So the study is registered with the contrast the deposit describes,
+`sample_size: 0`, `analysis_status: not_started`, and
+`data/studies/CSIRO2021_POLYIC_POMS/submitter_query.md` holding the four
+questions for CSIRO: the arm of each library, what is in each pool and what the
+treatment unit was, the sampling times and bath parameters, and whether survival
+was scored for the sequenced animals. The last one decides whether this is
+`immune_responsiveness` (how it stands) or `disease_resistance`.
+
+**The general point for this backlog.** Group labels live in one of three
+places, in descending order of trustworthiness: deposited sample attributes;
+an authors' table that can be committed with its checksum (`--design-table`);
+or nowhere. A screen that counts runs and reads project titles cannot tell the
+third case from the first two — `PRJNA1329333` had no caveat on this page beyond
+"recover them from the paper or submitter", and there is no paper. Checking
+whether the design is *in* the archive is cheap and belongs in the screen, next
+to the replication check.
 
 ## Sourcing notes
 

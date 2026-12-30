@@ -1,0 +1,15 @@
+# Leave-one-out sensitivity, YANG2024_HETEROSIS_LARVAE, 2026-12-17: each comparison refitted (DESeq2 ~condition, results alpha 0.05 as in the workflow) without one library.
+# n_de, n_up: genes at padj < 0.05 without it. retained_of_full: how many of the full result's n_full genes stay significant. same_sign: full-result genes keeping their log2FC sign. log2fc_r_full: Pearson r of all log2FC with the full fit.
+comparison_id	dropped	n_de	n_up	retained_of_full	n_full	same_sign	log2fc_r_full
+hybrid_vs_orange_line_larvae	OO3	86	75	48	108	108	0.937
+hybrid_vs_orange_line_larvae	OO2	73	64	50	108	108	0.936
+hybrid_vs_orange_line_larvae	OO1	66	60	48	108	108	0.931
+hybrid_vs_orange_line_larvae	OH3	88	61	47	108	108	0.868
+hybrid_vs_orange_line_larvae	OH2	133	105	61	108	108	0.83
+hybrid_vs_orange_line_larvae	OH1	592	234	91	108	108	0.889
+hybrid_vs_haida_line_larvae	OH3	34	10	10	25	25	0.909
+hybrid_vs_haida_line_larvae	OH2	34	21	14	25	25	0.886
+hybrid_vs_haida_line_larvae	OH1	31	17	13	25	25	0.916
+hybrid_vs_haida_line_larvae	HH3	113	92	22	25	25	0.823
+hybrid_vs_haida_line_larvae	HH2	42	39	19	25	25	0.864
+hybrid_vs_haida_line_larvae	HH1	53	47	21	25	25	0.849

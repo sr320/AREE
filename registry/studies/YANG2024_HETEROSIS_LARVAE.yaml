@@ -1,0 +1,255 @@
+# Pacific oyster hybrid vigour: eyed pediveligers of one 'Haida No. 1' x
+# orange-shell hybrid family against its two parental-line families. Claimed
+# 2026-12-16 on Pori from docs/candidate_studies.md. First AREE study whose
+# phenotype was measured with no stressor applied.
+#
+# PUBLICATION: Yang H, Li Q (2024). J Ocean Univ China 23(1):199-208,
+# https://doi.org/10.1007/s11802-024-5643-8, which names PRJNA900427 in
+# section 3.2. Read in full on 2026-12-16 (authors' copy on the lab website).
+#   Parents: orange-shell line (O, 10th generation, inbred, poor stress
+#   tolerance and slow growth) and 'Haida No. 1' (H, 13th generation, mass
+#   selected for growth). April 2021, gametes stripped. Three pair matings:
+#     HH = H female x H male;  OH = O female x H male;  OO = O female x O male.
+#   The eggs of ONE O female and the sperm of ONE H male were each split in
+#   two, so OH shares its dam with OO and its sire with HH. Each family was
+#   divided into three incubators, "as three biological repeats".
+#   Survival (Table 2, mean +/- SD, n = 3 incubators) at day 25: OH 27.67 +/-
+#   7.02%, HH 16.36 +/- 3.79%, OO 11.60 +/- 5.91%. OH is higher than both at
+#   every age; the table's letters do not separate HH from OO at any age.
+#   Eyed pediveligers were sampled on day 25, about 50 mg larvae per
+#   library. NovaSeq 2 x 150; HISAT2 + featureCounts + DESeq2, |log2FC| > 1
+#   and FDR < 0.05. DEGs (Table 4): OH vs HH 425 (284 up), OH vs OO 512
+#   (410 up), HH vs OO 1,166 (685 up).
+#   Rearing temperature, salinity and density are not stated (the paper cites
+#   Li et al. 2011).
+#
+# DESIGN AS DEPOSITED (ENA run report and BioSamples, checked 2026-12-16).
+# 9 BioSamples, aliases HH1-3, OH1-3, OO1-3, one paired-end run each
+# (21.4-27.4 M read pairs, 28.9 GB FASTQ). The paper's raw read counts
+# (Table 3) are exactly 2 x the deposited pairs for all 9 libraries, so
+# labels and files agree.
+#
+# DISCREPANCIES, recorded, not resolved:
+#   (a) The abstract swaps the DEG totals (OH vs OO 425, OH vs HH 512)
+#       relative to Table 4 and section 3.3; the discussion gives 368 for
+#       OH vs OO.
+#   (b) The text says survival of all three families differed at day 25; the
+#       letters in Table 2 separate only OH from the other two.
+#   (c) The BioSamples say tissue "eyespots" and location Laizhou; the paper
+#       says whole eyed pediveligers, from broodstock collected in Sanggou
+#       Bay, Rongcheng.
+#
+# COMPARISONS, PRESPECIFIED 2026-12-16, BEFORE ANY DATA WERE DOWNLOADED.
+# DESeq2 ~condition, 3 vs 3 incubators; the better-surviving hybrid is the
+# treatment arm, so positive log2FC means higher in the hybrid.
+#   hybrid_vs_orange_line_larvae (OH vs OO), meta_analysis_primary: the
+#     larger survival difference, and the two families share a dam, so
+#     maternal and mitochondrial effects are held constant.
+#   hybrid_vs_haida_line_larvae (OH vs HH): shares the sire only, so it also
+#     carries the dam and mitochondrial difference. Not primary: it uses the
+#     same OH libraries and is not independent of the first.
+#   HH vs OO is not registered. Survival did not differ between them by the
+#     paper's own letters, so it is a line contrast, not a resilience one.
+# A gene that differs the same way in both comparisons is the pattern
+# expected of a heterosis-associated gene.
+#
+# RESULTS (reanalysed on Pori/ST5 2026-12-17; fastp 1.4.0, Salmon 2.8.0 on
+# RefSeq GCF_963853765.1, DESeq2 ~condition, 3 vs 3, no library excluded).
+# Genes at padj < 0.05 (higher / lower in the hybrid):
+#   hybrid_vs_orange_line_larvae (primary): 108 (92 / 16) of 24,163 with padj.
+#   hybrid_vs_haida_line_larvae: 25 (22 / 3) of 26,283.
+#   The paper reports 512 and 425 (HISAT2 + featureCounts, FDR and
+#   |log2FC| > 1); this reanalysis finds about 5x and 17x fewer. Its own
+#   gene lists are not published, so the two cannot be compared gene by gene.
+#   NO HETEROSIS SIGNATURE: no gene is significant in both comparisons
+#   (genome-wide log2FC r = 0.27). For all 108 primary genes, HH differs
+#   from OO in the same direction as OH, and OH sits close to HH: on a scale
+#   from the OO mean (0) to the HH mean (1), the median OH position is 0.95
+#   (quartiles 0.80-1.11). The primary result is therefore a Haida-versus-
+#   orange line difference that the hybrid inherited from its Haida sire;
+#   HH survived no better than OO, so these genes do not track survival.
+#   The strongest effects are genes silent
+#   in one parental line that the hybrid inherits from the other: 34 of the
+#   108 primary genes and 11 of the 25 OH vs HH genes have under 5
+#   normalized reads in all three libraries of the lower arm (e.g. caspase-
+#   6-like LOC136275218: 0 in every HH library, about 300 in OH, about 500 in
+#   OO). Across the genome, 4 genes are on in OH and HH but off in OO, 7 on
+#   in OH and OO but off in HH, and none on or off in OH alone. This is
+#   additive inheritance of gene presence/absence or null alleles between the
+#   founding parents, a genotype difference between families, not an
+#   expression response linked to survival.
+#   LIBRARY STRUCTURE: PC1 of all 9 libraries (32.7% of variance) does not
+#   separate the crosses; it runs from OO1 (+44) to HH3 (-39) and splits each
+#   family's incubators. Its low end carries shell-matrix and
+#   biomineralization genes (shematrin-like, 41 kDa spicule matrix-like,
+#   carbonic anhydrase 2, collagen IV), consistent with incubators differing
+#   in how far larvae had progressed towards settlement (limitation 6). Most
+#   of the variance is within families, which explains the short gene lists.
+#   LEAVE-ONE-OUT (leave_one_out_qc.tsv): the primary keeps 47-91 of its 108
+#   genes when any library is dropped, every gene keeping its sign (log2FC r
+#   0.83-0.94 with the full fit); dropping OH1 raises it to 592 genes. OH vs
+#   HH keeps 10-22 of 25, all same sign.
+#   REPLICATE DISPERSION: 0.024 (OO), 0.033 (OH), 0.033 (HH), all above the
+#   0.005 floor (replicate_dispersion_qc.tsv). Incubators of one family are
+#   not technical replicates, but they are not independent families either
+#   (limitation 1).
+#   LIBRARY QC (library_composition_qc.tsv): Salmon mapping 81.8-84.9%,
+#   17.5-23.1 M mapped reads; rRNA 0.2-1.1% of mapped reads except OH1 (7.5%);
+#   mitochondrial reads 5.3-7.2%; all nine C. gigas mitochondrial type (22-50x
+#   more C. gigas- than C. angulata-specific k-mers); GC 43.0-44.5%; fastp
+#   duplication 22-65%, highest in HH3, OH2 and HH1, which sit at the low end
+#   of PC1 (Spearman rho -0.70). No library excluded.
+# ---------------------------------------------------------------------------
+
+study_id: YANG2024_HETEROSIS_LARVAE
+simulated: false
+
+accessions:
+  doi: "10.1007/s11802-024-5643-8"
+  bioproject: "PRJNA900427"
+  geo: null
+  sra: "SRR22261907-SRR22261915 (9 RNA-seq runs, one per incubator)"
+  ena: "PRJNA900427"
+  proteomexchange: null
+  other: "BioSamples SAMN31691753-SAMN31691761"
+
+citation: "Yang H, Li Q (2024). Transcriptome Analysis of Heterosis in Survival in the Hybrid Progenies of 'Haida No. 1' and Orange-Shelled Lines of the Pacific Oyster Crassostrea gigas. Journal of Ocean University of China 23(1):199-208. https://doi.org/10.1007/s11802-024-5643-8"
+
+species: "Magallana gigas"
+strain_or_population: "Three pair-mated families from two selected lines: orange-shell (O, 10th generation, inbred) and 'Haida No. 1' (H, 13th generation, mass selected for growth). OH = O female x H male; OO and HH are within-line. One family per cross."
+
+genome_assembly: "GCF_963853765.1"
+annotation_version: "GCF_963853765.1-RS_2024_06"
+
+assay_type: ["rnaseq"]
+analysis_mode: "raw_reanalysis"
+platform: "Illumina NovaSeq 6000, paired-end 2 x 150, poly(A) selected; 28.9 GB FASTQ reported by ENA for the 9 runs, 21.4-27.4 M read pairs per run."
+
+data_availability:
+  raw_data_available: true
+  processed_data_available: false
+  status: "available"
+  access_notes: "Raw paired-end FASTQ for all 9 libraries are public in ENA/SRA under PRJNA900427. The paper gives no gene-level results table. Sample sheet and FASTQ manifest with ENA MD5s were generated from ENA metadata; sequence data are not committed."
+
+qc_status: "passed_with_warnings"
+analysis_status: "harmonized"
+
+comparisons:
+  - comparison_id: "hybrid_vs_orange_line_larvae"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "No treatment. Hybrid (OH) and maternal-line (OO) families reared side by side in routine larval culture (Yang & Li 2024, sections 2.1-2.2)."
+    stressor_standardized: "no_applied_stressor"
+    exposure_intensity: null
+    exposure_duration: null
+    exposure_timing: "No exposure; sampled as eyed pediveligers 25 days after fertilization"
+    control_condition: "OO: orange-shell female x orange-shell male, one family in 3 incubators; ~50 mg pooled larvae per library"
+    treatment_condition: "OH: the same orange-shell female x 'Haida No. 1' male, one family in 3 incubators; ~50 mg pooled larvae per library"
+    phenotype: "larval_viability"
+    phenotype_direction: "increase"
+    phenotype_unit: "percent survival to day 25: OH 27.67 +/- 7.02 vs OO 11.60 +/- 5.91 (mean +/- SD, 3 incubators; paper Table 2)"
+    resilience_classification: "resilience"
+    contrast_type: "baseline_phenotype_difference"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: "data/studies/YANG2024_HETEROSIS_LARVAE/YANG2024_HETEROSIS_LARVAE_hybrid_vs_orange_line_larvae_dge_standardized.tsv"
+    meta_analysis_primary: true
+
+  - comparison_id: "hybrid_vs_haida_line_larvae"
+    tissue: "whole_larva"
+    life_stage: "larva"
+    stressor_original: "No treatment. Hybrid (OH) and paternal-line (HH) families reared side by side in routine larval culture (Yang & Li 2024, sections 2.1-2.2)."
+    stressor_standardized: "no_applied_stressor"
+    exposure_intensity: null
+    exposure_duration: null
+    exposure_timing: "No exposure; sampled as eyed pediveligers 25 days after fertilization"
+    control_condition: "HH: 'Haida No. 1' female x 'Haida No. 1' male, one family in 3 incubators; ~50 mg pooled larvae per library"
+    treatment_condition: "OH: orange-shell female x the same 'Haida No. 1' male, one family in 3 incubators; ~50 mg pooled larvae per library"
+    phenotype: "larval_viability"
+    phenotype_direction: "increase"
+    phenotype_unit: "percent survival to day 25: OH 27.67 +/- 7.02 vs HH 16.36 +/- 3.79 (mean +/- SD, 3 incubators; paper Table 2)"
+    resilience_classification: "resilience"
+    contrast_type: "baseline_phenotype_difference"
+    sample_size: 6
+    biological_replicates: 3
+    results_file: "data/studies/YANG2024_HETEROSIS_LARVAE/YANG2024_HETEROSIS_LARVAE_hybrid_vs_haida_line_larvae_dge_standardized.tsv"
+    meta_analysis_primary: false
+
+quality_flags:
+  - raw_data_available
+  - family_level_replication
+  - low_replication
+  - single_timepoint
+
+limitations: >
+  (1) One family per cross. The three replicates are incubators of the same
+  pair mating, so the effective n is 1 family per arm. P-values describe
+  differences between these particular families, not between hybrids and
+  parental lines in general, and standard errors are too small for that
+  wider claim.
+  (2) The arms differ in genotype throughout: hybrid versus inbred, and in
+  shell colour. Genes that differ are associated with the cross, not shown
+  to cause its higher survival.
+  (3) Survivor sampling. Larvae were sampled on day 25, after 72-88% of each
+  family had died, so differences can reflect selection among larvae during
+  rearing as well as constitutive expression.
+  (4) No stressor was applied. Survival here is hatchery larval survival, not
+  tolerance of heat, pathogens or any named stressor.
+  (5) The two comparisons share the OH libraries and are not independent.
+  (6) Families may differ in developmental rate; all were sampled at the same
+  age, and stage composition within a pool is not reported.
+  (7) Rearing temperature, salinity and density are not stated, and the paper
+  and deposit disagree on tissue, location and some DEG totals (see header).
+  (8) The reanalysis finds far fewer genes than the paper (108 vs 512 for
+  OH vs OO, 25 vs 425 for OH vs HH), and no gene differs the same way
+  against both parents, so these data give no heterosis signature.
+  (9) The primary genes are line differences the hybrid inherited from
+  its Haida sire: for all 108, HH differs from OO the same way and OH sits
+  near HH (median 0.95 of the way from OO to HH), yet HH survived no better
+  than OO. A third (34) are genes silent in one parental line, which mark
+  the founding parents' genotypes. None is a candidate survival marker
+  without replication across families.
+  (10) Most expression variance lies between incubators of the same family
+  and tracks shell-matrix genes, consistent with differences in larval
+  stage; this weakens both comparisons.
+
+provenance:
+  registered_by: "Steven Roberts"
+  date_registered: "2026-12-16"
+  curation_notes: >
+    Claimed on Pori with `aree start-study --accession PRJNA900427 --study-id
+    YANG2024_HETEROSIS_LARVAE` (draft PR #184). Sample sheet and FASTQ
+    manifest generated with `aree fetch-samplesheet`; the command is in
+    config/YANG2024_HETEROSIS_LARVAE.config.
+    LABEL CHECK: 9 distinct BioSamples, 3 per cross; alias, library name and
+    the replication attribute agree, and all 9 read counts match the paper's
+    Table 3.
+    MAPPING: tissue whole_larva (the paper's whole eyed pediveligers, not the
+    deposit's "eyespots"); phenotype larval_viability, whose unit examples
+    include percent survival to settlement; stressor no_applied_stressor,
+    added to the stressor ontology (0.4.0) with this study because no
+    existing term is true of it.
+    PRIMARY COMPARISON prespecified on 2026-12-16 before any data were
+    downloaded (see header).
+    STORAGE (Pori): raw FASTQ, Nextflow work and stage on /Volumes/ST5/aree;
+    the GCF_963853765.1 reference bundle and Salmon index there are reused.
+    DOWNLOAD (ST5, 2026-12-16 16:42 to 21:56): 9 paired-end runs (28.9 GB)
+    from NCBI SRA with fastq-dump 3.4.1 in three streams, all in one pass;
+    every read count matches SRA, sha256 in fastq_ncbi_provenance.tsv.
+    REANALYSIS: the run waited for another session's Salmon job on the same
+    machine, then both comparisons ran on ST5 2026-12-17 15:16-16:35 with
+    the shared GCF_963853765.1 Salmon index, no covariates, work directories
+    cleared; manifests have no warnings. QC: replicate dispersion, library
+    composition (mapping, rRNA, mitochondrial species type, GC,
+    duplication, PCA) and leave-one-out refits; results in the header and in
+    replicate_dispersion_qc.tsv, library_composition_qc.tsv and
+    leave_one_out_qc.tsv. No library excluded (curator decision 2026-12-17:
+    every library is C. gigas and maps above 81%; OH1's 7.5% rRNA and the
+    duplication spread do not change the comparisons' sign pattern under
+    leave-one-out). qc_status passed_with_warnings. HARMONIZED:
+    results_file set for both comparisons; `aree harmonize --study
+    YANG2024_HETEROSIS_LARVAE`.
+  source_links:
+    - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA900427"
+    - "https://www.ebi.ac.uk/ena/browser/view/PRJNA900427"
+    - "https://doi.org/10.1007/s11802-024-5643-8"

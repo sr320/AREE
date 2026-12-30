@@ -36,7 +36,7 @@
 process NORMALIZE_QC {
     tag "${study_id}:${comparison_id}"
     label 'process_medium'
-    container 'python:3.11-slim'
+    container 'quay.io/biocontainers/pandas:2.2.1'
     publishDir "${params.outdir}/metabolomics/normalized", mode: params.publish_mode
 
     input:

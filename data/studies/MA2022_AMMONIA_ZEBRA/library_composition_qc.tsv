@@ -1,0 +1,19 @@
+# Library composition QC, MA2022_AMMONIA_ZEBRA, 2026-12-12 on Pori.
+# salmon_* from aux_info/meta_info.json (GCF_026571515.1 RefSeq transcriptome, which has no mitochondrial or rRNA transcripts).
+# percent_mitochondrial_200k: share of the first 200,000 read-1 sequences sharing a 25-mer (sampled every 5 bp) with the
+# R. philippinarum (NC_031332.1) or R. variegatus (NC_065674.1) mitochondrial genome, either strand.
+# *_specific_mt_kmers: 25-mer hits in those reads unique to one of the two mitogenomes; all twelve libraries are R. philippinarum.
+# Ordinary-clam (P) libraries carry more mitochondrial reads (8.8-12.8%) than Zebra II (B) libraries (7.3-9.2%); see YAML limitation (9).
+run_accession	sample_id	condition	salmon_num_processed	salmon_percent_mapped	salmon_mapped_million	percent_mitochondrial_200k	philippinarum_specific_mt_kmers	variegatus_specific_mt_kmers
+SRR14675931	PC96_1	P_C96	22730907	76.68	17.43	10.7	426341	852
+SRR14675932	PD_3	P_D	23581943	76.10	17.95	11.8	464407	804
+SRR14675933	PD_2	P_D	25496589	78.83	20.10	8.8	352765	624
+SRR14675934	PD_1	P_D	25593071	74.64	19.10	12.8	502117	955
+SRR14675935	BC96_3	B_C96	22978165	77.20	17.74	9.2	359444	855
+SRR14675936	BC96_2	B_C96	23216297	80.08	18.59	7.4	289964	512
+SRR14675937	BC96_1	B_C96	26480161	78.57	20.81	8.1	317068	540
+SRR14675938	BD_3	B_D	23546584	77.61	18.27	8.7	336775	800
+SRR14675939	PC96_3	P_C96	23824998	75.84	18.07	11.0	432180	761
+SRR14675940	PC96_2	P_C96	22900878	75.83	17.37	12.4	489821	916
+SRR14675941	BD_2	B_D	22910008	74.77	17.13	8.1	314710	660
+SRR14675942	BD_1	B_D	22868848	75.82	17.34	7.3	287554	632

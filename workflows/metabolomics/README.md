@@ -222,9 +222,17 @@ notes. This workflow declares:
 
 | Step | Image |
 |---|---|
-| Feature table intake / annotation confidence / normalization+QC / pathway mapping / standardize output / manifest (Python) | `python:3.11-slim` |
-| Differential abundance (R, limma) | `bioconductor/bioconductor_docker:RELEASE_3_18` |
-| Report render (Quarto) | `ghcr.io/quarto-dev/quarto:1.5.57` |
+| Feature table intake / annotation confidence / normalization+QC / pathway mapping / standardize output (Python, pandas + numpy) | `quay.io/biocontainers/pandas:2.2.1` |
+| Manifest (Python, stdlib only) | `quay.io/biocontainers/python:3.12.12` |
+| Differential abundance (R, limma + jsonlite) | `quay.io/biocontainers/bioconductor-dss:2.58.0--r45h01b2380_0` |
+| Report render (Quarto + R) | `rocker/verse:4.5.2` |
+
+The earlier `python:3.11-slim` had no pandas, numpy or `ps` (Nextflow needs
+`ps` for task metrics), and the quarto image had no R. Each image above was
+checked to contain what its step loads, and the whole workflow ran end to end
+with `-profile docker` on CI's targeted-panel fixture (December 2026), and
+again with `-profile apptainer` on a workstation (not yet on Klone; see
+`../../containers/README.md`).
 
 ## Files in this workflow
 

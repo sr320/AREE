@@ -67,8 +67,11 @@ def test_dashboard_carries_species_rows_and_identity(isolated_reports, tmp_path,
     assert study["species_identity_basis"] == "collection_site"
     assert study["species_complex"] == "mytilus_edulis_complex"
     assert study["species_canonical"] == "Mytilus galloprovincialis"
+    # A study reported under a synonym keeps the reported name and resolves to the accepted one.
+    synonym = next(s for s in data["studies"] if s["study_id"] == "GIGAS_HEAT01")
+    assert synonym["species"] == "Crassostrea gigas" and synonym["species_canonical"] == "Magallana gigas"
     hesser = next(s for s in data["studies"] if s["study_id"] == "HESSER2024_VCOR")
-    assert hesser["species"] == "Crassostrea gigas" and hesser["species_canonical"] == "Magallana gigas"
+    assert hesser["species"] == "Magallana gigas" and hesser["species_canonical"] == "Magallana gigas"
 
 
 def test_registry_index_records_species_identity_basis(isolated_registry):

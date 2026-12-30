@@ -25,8 +25,11 @@ Requires pyarrow (the `site` extra): pip install -e ".[site]"
 from __future__ import annotations
 
 import datetime as _dt
+import http.client
 import json
 import shutil
+import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -225,6 +228,35 @@ def _aree_version() -> str:
     return __version__
 
 
+# Waits between download attempts, in seconds.
+FETCH_RETRY_WAITS = (2, 10, 30)
+
+
+def _download(url: str, dest: Path, timeout: int, waits: tuple[float, ...] | None = None) -> None:
+    """Save `url` to `dest`, retrying server errors and dropped connections.
+
+    A request the server rejects outright (404, 403) fails at once.
+    """
+    waits = FETCH_RETRY_WAITS if waits is None else waits
+    partial = dest.with_name(dest.name + ".part")
+    for wait in (*waits, None):
+        try:
+            with urllib.request.urlopen(url, timeout=timeout) as response, partial.open("wb") as out:
+                shutil.copyfileobj(response, out)
+                expected = response.headers.get("Content-Length")
+                if expected is not None and out.tell() != int(expected):
+                    raise ConnectionError(f"{url}: received {out.tell()} of {expected} bytes")
+            break
+        except urllib.error.HTTPError as exc:
+            if wait is None or not (exc.code == 429 or exc.code >= 500):
+                raise
+        except (urllib.error.URLError, ConnectionError, TimeoutError, http.client.HTTPException):
+            if wait is None:
+                raise
+        time.sleep(wait)
+    partial.replace(dest)
+
+
 def fetch_site_data(dest: Path = DEFAULT_OUT_DIR, base_url: str = PUBLISHED_DATA_URL) -> dict:
     """Download the published tables and evidence cards into `dest`; return their meta.
 
@@ -234,17 +266,17 @@ def fetch_site_data(dest: Path = DEFAULT_OUT_DIR, base_url: str = PUBLISHED_DATA
     base_url = base_url.rstrip("/") + "/"
     dest = Path(dest)
     dest.mkdir(parents=True, exist_ok=True)
-    with urllib.request.urlopen(base_url + "meta.json", timeout=60) as response:
-        meta = json.loads(response.read())
+    # Kept aside until every table is in place, so a failed fetch leaves no new meta.json.
+    incoming_meta = dest / "meta.json.new"
+    _download(base_url + "meta.json", incoming_meta, timeout=60)
+    meta = json.loads(incoming_meta.read_text())
+    incoming_meta.unlink()
     files = [table["file"] for table in meta["tables"].values()]
     if "cards" in meta:
         files.append(meta["cards"]["file"])
     for name in files:
         if Path(name).name != name:
             raise ValueError(f"Refusing to write {name!r} outside {dest}")
-        partial = dest / f"{name}.part"
-        with urllib.request.urlopen(base_url + name, timeout=300) as response, partial.open("wb") as out:
-            shutil.copyfileobj(response, out)
-        partial.replace(dest / name)
+        _download(base_url + name, dest / name, timeout=300)
     (dest / "meta.json").write_text(json.dumps(meta, indent=2))
     return meta

@@ -1,0 +1,15 @@
+# Library composition QC, YANG2024_HETEROSIS_LARVAE, 2026-12-17 on Pori; all 9 libraries (OH libraries are in both comparisons; values from the hybrid_vs_orange_line_larvae run).
+# salmon_* from aux_info/meta_info.json (GCF_963853765.1 RefSeq transcriptome). percent_rrna_of_mapped: Salmon reads on the 136 annotated rRNA transcripts.
+# percent_mitochondrial_200k: share of the first 200,000 read-1 sequences sharing a 25-mer (sampled every 5 bp) with the C. gigas (NC_001276.1) or C. angulata (NC_012648.1) mitogenome, either strand;
+# *_specific_mt_kmers: 25-mer hits unique to one of the two; mt_type is the larger. All nine libraries are C. gigas type. Libraries pool many larvae, so no single-animal check is possible.
+# percent_gc, fastp_duplication_percent: fastp, before filtering. pc1_all9: PC1 (32.7% of variance; 2,000 most variable genes, log2 normalized counts) of all 9 libraries; it does not separate the crosses.
+run_accession	sample_id	condition	salmon_num_processed	salmon_percent_mapped	salmon_mapped_million	percent_rrna_of_mapped	percent_mitochondrial_200k	gigas_specific_mt_kmers	angulata_specific_mt_kmers	mt_type	percent_gc	fastp_duplication_percent	pc1_all9
+SRR22261907	OO3	OO	27251576	84.85	23.12	0.78	5.34	113526	3521	gigas	44.5	28.5	4.5
+SRR22261908	OO2	OO	22265732	84.0	18.7	1.11	5.86	124441	3575	gigas	44.3	25.3	8.1
+SRR22261909	OO1	OO	25117083	81.81	20.55	0.5	7.12	124297	5678	gigas	43.0	25.5	44.4
+SRR22261910	OH3	OH	23504215	83.29	19.58	0.99	6.24	135322	3967	gigas	44.3	28.2	-18.8
+SRR22261911	OH2	OH	23862408	82.42	19.67	0.31	5.68	125957	3066	gigas	43.8	64.9	-24.1
+SRR22261912	OH1	OH	23034784	84.01	19.35	7.45	5.68	105926	3392	gigas	44.0	22.2	16.3
+SRR22261913	HH3	HH	23946700	81.9	19.61	0.52	5.39	120157	2651	gigas	44.2	62.2	-39.1
+SRR22261914	HH2	HH	24807211	82.69	20.51	0.98	7.1	137963	5455	gigas	44.1	42.1	-2.6
+SRR22261915	HH1	HH	21221617	82.32	17.47	0.16	7.23	134613	4837	gigas	43.9	56.1	11.3

@@ -15,7 +15,7 @@ fastp 0.23.4 and MultiQC 1.21 from those pins while Salmon 2.3.4, fastp 1.3.6
 and MultiQC 1.9 ran.
 
 Standard library only and Python 3.6+, because it runs inside
-python:3.11-slim and under whatever python3 a native run finds. The parser
+the workflows' Python images and under whatever python3 a native run finds. The parser
 covers the flat two-level shape above only; it is not a general YAML reader.
 
 Usage:

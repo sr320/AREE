@@ -5,7 +5,9 @@ Every test reads a temporary demo run (isolated_reports), never reports/.
 from __future__ import annotations
 
 import asyncio
+import io
 import json
+import urllib.error
 from pathlib import Path
 
 import pandas as pd
@@ -248,6 +250,55 @@ def test_fetch_site_data_copies_every_published_table(site_sources, tmp_path):
         assert (tmp_path / "fetched" / name).read_bytes() == (published / name).read_bytes()
     fetched = query.Sources.from_site_data(tmp_path / "fetched")
     assert query.overview(fetched)["evidence_records"] == query.overview(site_sources)["evidence_records"]
+
+
+class _Response(io.BytesIO):
+    def __init__(self, body, length=None):
+        super().__init__(body)
+        self.headers = {"Content-Length": str(len(body) if length is None else length)}
+
+
+def _fake_urlopen(monkeypatch, outcomes):
+    """Serve each outcome in turn; an exception is raised, anything else returned."""
+    from query import site_export
+
+    calls = []
+
+    def urlopen(url, timeout):
+        calls.append(url)
+        outcome = outcomes[len(calls) - 1]
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+    monkeypatch.setattr(site_export.urllib.request, "urlopen", urlopen)
+    monkeypatch.setattr(site_export.time, "sleep", lambda seconds: None)
+    return calls
+
+
+def _http_error(code):
+    return urllib.error.HTTPError("https://example.org/x", code, "error", {}, None)
+
+
+def test_site_data_download_retries_server_errors_and_short_files(monkeypatch, tmp_path):
+    from query.site_export import _download
+
+    calls = _fake_urlopen(monkeypatch, [_http_error(503), _Response(b"da", length=4), _Response(b"data")])
+    _download("https://example.org/x", tmp_path / "x", timeout=1)
+    assert len(calls) == 3
+    assert (tmp_path / "x").read_bytes() == b"data"
+
+
+@pytest.mark.parametrize("code, attempts", [(404, 1), (503, 4)])
+def test_site_data_download_gives_up_with_the_server_error(monkeypatch, tmp_path, code, attempts):
+    from query.site_export import _download
+
+    calls = _fake_urlopen(monkeypatch, [_http_error(code)] * 5)
+    with pytest.raises(urllib.error.HTTPError) as exc:
+        _download("https://example.org/x", tmp_path / "x", timeout=1)
+    assert exc.value.code == code
+    assert len(calls) == attempts
+    assert not (tmp_path / "x").exists()
 
 
 def test_opposing_methylation_directions_count_as_conflicting():

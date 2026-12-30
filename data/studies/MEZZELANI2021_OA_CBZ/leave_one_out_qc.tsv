@@ -1,0 +1,33 @@
+# Leave-one-out sensitivity, MEZZELANI2021_OA_CBZ, 2026-12-15: each comparison refitted (DESeq2 ~condition) without one library.
+# n_de, n_up: genes at padj < 0.05 without it. retained_of_full: how many of the full result's n_full genes stay significant. same_sign: full-result genes keeping their log2FC sign.
+comparison_id	dropped	n_de	n_up	retained_of_full	n_full	same_sign
+lowph_vs_control_dg	CTL_175	116	92	107	224	224
+lowph_vs_control_dg	CTL_174	103	81	88	224	224
+lowph_vs_control_dg	CTL_173	119	103	105	224	224
+lowph_vs_control_dg	CTL_172	190	106	142	224	224
+lowph_vs_control_dg	CTL_171	283	190	197	224	224
+lowph_vs_control_dg	PH_195	13	6	12	224	224
+lowph_vs_control_dg	PH_194	268	217	191	224	224
+lowph_vs_control_dg	PH_193	399	306	213	224	224
+lowph_vs_control_dg	PH_192	41	26	26	224	224
+lowph_vs_control_dg	PH_191	323	248	208	224	224
+lowph_under_cbz_dg	CBZ_plusPH_205	6	3	4	31	31
+lowph_under_cbz_dg	CBZ_plusPH_204	19	12	10	31	31
+lowph_under_cbz_dg	CBZ_plusPH_203	168	114	31	31	31
+lowph_under_cbz_dg	CBZ_plusPH_202	125	104	26	31	31
+lowph_under_cbz_dg	CBZ_plusPH_201	37	23	22	31	31
+lowph_under_cbz_dg	CBZ_185	3	0	2	31	31
+lowph_under_cbz_dg	CBZ_184	92	72	26	31	31
+lowph_under_cbz_dg	CBZ_183	16	5	11	31	31
+lowph_under_cbz_dg	CBZ_182	3	1	2	31	31
+lowph_under_cbz_dg	CBZ_181	44	30	21	31	31
+cbz_vs_control_dg	CBZ_185	2	1	1	24	24
+cbz_vs_control_dg	CBZ_184	13	4	8	24	24
+cbz_vs_control_dg	CBZ_183	53	14	21	24	24
+cbz_vs_control_dg	CTL_175	21	8	12	24	24
+cbz_vs_control_dg	CTL_174	14	1	10	24	24
+cbz_vs_control_dg	CTL_173	2	0	2	24	24
+cbz_vs_control_dg	CTL_172	117	26	22	24	24
+cbz_vs_control_dg	CTL_171	82	20	24	24	24
+cbz_vs_control_dg	CBZ_182	11	4	11	24	24
+cbz_vs_control_dg	CBZ_181	128	19	23	24	24

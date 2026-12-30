@@ -1,0 +1,9 @@
+run_accession	sample_id	ph_treatment	sex	gonad_stage	read_pairs	unique_mapping_pct	duplicates_removed_pct	cpg_methylation_pct	chg_methylation_pct	chh_methylation_pct	pct_cytosines_passing_coverage
+SRR18052418	zr3616_8	ambient	female	3	159381624	59.4	22.78	11.3	0.5	0.6	76.26
+SRR18052419	zr3616_7	ambient	female	2	147511486	59.6	22.08	11.8	0.5	0.6	76.02
+SRR18052420	zr3616_6	ambient	female	1	191582337	59.2	25.87	11.2	0.5	0.6	76.56
+SRR18052421	zr3616_5	ambient	indeterminate	0	146390604	59.4	22.00	10.8	0.5	0.6	75.08
+SRR18052422	zr3616_4	low	female	1	195402906	59.5	24.50	11.5	0.5	0.6	77.71
+SRR18052423	zr3616_3	low	female	1	184638900	59.6	24.86	11.3	0.5	0.6	76.45
+SRR18052424	zr3616_2	low	indeterminate	0	164729976	59.5	23.99	11.0	0.5	0.6	76.82
+SRR18052425	zr3616_1	low	female	2	158443364	59.8	23.28	11.0	0.5	0.6	76.90

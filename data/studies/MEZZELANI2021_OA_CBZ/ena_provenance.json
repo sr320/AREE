@@ -1,0 +1,71 @@
+{
+  "study_id": "MEZZELANI2021_OA_CBZ",
+  "bioproject": "PRJNA611904",
+  "date_generated": "2026-12-15",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA611904&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "group"
+  ],
+  "n_runs": 20,
+  "n_samples": 20,
+  "library_strategies": [
+    "RNA-Seq"
+  ],
+  "library_layouts": [
+    "SINGLE"
+  ],
+  "group_sizes": {
+    "CBZ": 5,
+    "CBZ_plusPH": 5,
+    "CTL": 5,
+    "PH": 5
+  },
+  "min_group_size": 5,
+  "total_fastq_bytes": 20286582730,
+  "fastq_sources": {
+    "fastq_ftp": 20,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/MEZZELANI2021_OA_CBZ/samplesheet.tsv": "7d1d890770243dcf2e8c480c3227011a421a136674ca80f4bc6e8e75f1a2878f",
+    "data/studies/MEZZELANI2021_OA_CBZ/fastq_manifest.tsv": "3e8f32b4a4d2a043aa0253de2583562a50126ca59592c6da993f5179c4d1f47f"
+  },
+  "run_labels": {
+    "field": "sample_alias",
+    "pattern": "^(?P<group>CTL|PH|CBZ|CBZ_plusPH)_(?P<animal_pool>[0-9]+)$",
+    "labels": {
+      "SRR11285766": "CBZ_plusPH_205",
+      "SRR11285767": "CBZ_plusPH_204",
+      "SRR11285768": "CBZ_plusPH_203",
+      "SRR11285769": "CBZ_plusPH_202",
+      "SRR11285770": "CBZ_plusPH_201",
+      "SRR11285771": "CBZ_185",
+      "SRR11285772": "CBZ_184",
+      "SRR11285773": "CBZ_183",
+      "SRR11285774": "CTL_175",
+      "SRR11285775": "CTL_174",
+      "SRR11285776": "CTL_173",
+      "SRR11285777": "CTL_172",
+      "SRR11285778": "CTL_171",
+      "SRR11285779": "PH_195",
+      "SRR11285780": "PH_194",
+      "SRR11285781": "PH_193",
+      "SRR11285782": "PH_192",
+      "SRR11285783": "PH_191",
+      "SRR11285784": "CBZ_182",
+      "SRR11285785": "CBZ_181"
+    }
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "RNA-Seq"
+    ],
+    "runs_by_strategy_before_filter": {
+      "RNA-Seq": 20
+    }
+  }
+}

@@ -214,7 +214,10 @@ def test_metabolomics_arm_is_context_not_an_accession(study):
     assert "MTBLS13463" not in accs
     assert "MTBLS13463" in study["citation"]
     assert study["accessions"]["bioproject"] == "PRJEB105019"
-    assert study["accessions"]["doi"] is None
+    # Published 2026-09-04 (Valdivieso et al., BMC Biol 24:253). This file
+    # asserted doi is None while the record still carried the stale
+    # "no publication" claim; corrected together with the record on 2026-12-24.
+    assert study["accessions"]["doi"] == "10.1186/s12915-026-02722-4"
 
 
 def test_fastq_manifest_covers_every_run_paired_with_md5s(samplesheet):
