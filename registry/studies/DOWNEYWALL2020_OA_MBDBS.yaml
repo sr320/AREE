@@ -30,6 +30,19 @@
 # Research (HiSeq 1500, paired end; ENA base counts average 2 x 90 bp; the
 # paper says 100 bp sequencing and "80 bp reads"). The kit is not named, so
 # directionality is settled by the library check before the full run.
+#
+# LIBRARY CHECK (Klone job 44956586, 1 M pairs of SRR10609401): the library
+# is non-directional (reads on all four strands), so Bismark runs with
+# --non_directional --score_min L,0,-0.6, and the extractor ignores the
+# first 10 bp of each read and the last base (run/klone.config).
+#
+# RESULT: no gene-level methylation difference between high and control
+# pCO2 at day 80 or day 9 (0 of 8,355 and 0 of 8,125 units at q < 0.05;
+# smallest q 0.42 and 0.77). Day 80 has a mild p-value excess (131 units at
+# p < 0.01 vs 84 expected) and 75% of units read lower under OA, matching a
+# ~3-point lower global CpG methylation in the OA libraries; in MBD data
+# this cannot be separated from a difference in enrichment. These are nulls
+# at 5-6 v 6, not evidence of absence. See library_qc.tsv.
 
 study_id: DOWNEYWALL2020_OA_MBDBS
 simulated: false
@@ -64,8 +77,8 @@ data_availability:
   status: "available"
   access_notes: "Raw paired-end FASTQ for all 23 MBD-BS runs are public in ENA/SRA under PRJNA594029 (first public 2020-05-26). One BioSample per oyster with pCO2, Exposure_Day, isolate and tissue; 17099 has RNA-seq only. Tank, shelf and site come from the authors' GitHub metadata (design.tsv). The authors' methylKit outputs are on GitHub and Dryad; AREE does not use them. Sequence data are not committed."
 
-qc_status: "not_started"
-analysis_status: "in_progress"
+qc_status: "passed"
+analysis_status: "harmonized"
 
 # ---------------------------------------------------------------------------
 # Comparisons, prespecified 2026-12-09 before any read was downloaded, and
@@ -105,7 +118,7 @@ comparisons:
     sample_size: 11
     biological_replicates: 5
     meta_analysis_primary: true   # longer exposure; EPF pH and calcification lower under OA
-    results_file: null
+    results_file: "data/studies/DOWNEYWALL2020_OA_MBDBS/DOWNEYWALL2020_OA_MBDBS_oa_vs_control_d80_dmr_standardized.tsv.gz"
 
   - comparison_id: "oa_vs_control_d9"
     tissue: "mantle"
@@ -124,10 +137,11 @@ comparisons:
     contrast_type: "exposure_response"
     sample_size: 12
     biological_replicates: 6
-    results_file: null
+    results_file: "data/studies/DOWNEYWALL2020_OA_MBDBS/DOWNEYWALL2020_OA_MBDBS_oa_vs_control_d9_dmr_standardized.tsv.gz"
 
 quality_flags:
   - raw_data_available
+  - low_replication   # 5-6 oysters per group
 
 limitations: >
   (1) No resilience phenotype is contrasted: both comparisons describe the
@@ -154,6 +168,15 @@ limitations: >
   (8) AREE aligns to GCF_053477285.1, not the authors' GCA_002022765.4.
   (9) Same oysters as DOWNEYWALL2020_OA_RNASEQ, whose individual-gene hits
   are mostly presence/absence-like and do not replicate between days.
+  (10) OA libraries have lower global CpG methylation than controls (mean
+  72.0 vs 75.2% at day 80, 70.9 vs 73.7% at day 9; range 63.7-80.3%). With
+  MBD enrichment this mixes biology with enrichment efficiency, and it
+  drives the excess of units reading lower under OA. (11) Only 18-38% of
+  cytosines per library have any coverage (mean depth 1.4-3.0x), so the
+  units tested are the CpG-dense, well-enriched gene bodies; 95-96% of units
+  are gene bodies. (12) The per-CpG methylKit check
+  (run/klone_cpg_methylkit.config) has not been run, so the paper's DMLs
+  are not yet tested.
 
 provenance:
   registered_by: "Steven Roberts"
@@ -177,7 +200,37 @@ provenance:
     methylkit_samplesheet_oa_vs_control_d9.csv (written from
     samplesheet.tsv) codes day 9. Library methods and the paper's DML
     results from the published PDF (read 2026-12-09). The comparisons and
-    the primary were fixed before any FASTQ was downloaded.
+    the primary were fixed before any FASTQ was downloaded. FETCH (Klone job
+    44953976, 2026-12-30): 46 of 46 FASTQ verified against ENA MD5 into
+    srlab. LIBRARY CHECK (job 44956586, 2026-12-30; mbias_check.sbatch, 1 M
+    pairs of SRR10609401 read from the verified local FASTQ after two ENA
+    stream 503 failures): 97,903 / 95,904 / 95,550 / 97,395 pairs on the four
+    strands, so non-directional; 38.7% mapping non-directional with
+    --score_min L,0,-0.6, 19.9% directional, 18.4% with the default
+    score_min; CpG 73.9%, CHG 2.0%, CHH 1.9%; M-bias low at positions 1-10
+    of both reads (R1 61.6-70.3%, R2 51.4-68.0% vs a 73-76% plateau), so the
+    extractor ignores 10 bp at the 5' end and 1 bp at the 3' end of each read
+    (run/klone.config). RUN (Klone head job 44957333, 2026-12-30, 5 h 13 m;
+    day 80 then day 9, 278 tasks, no failures; Trim Galore 0.6.10, cutadapt
+    5.2, Bismark 0.24.2 non-directional, samtools 1.18, limma 3.66.0;
+    traces in run/pipeline_info/). No exclusions. 38-72 M read pairs per
+    library, 38.1-44.0% unique mapping, 5.9-22.9% duplicates removed, CHG
+    1.2-1.6% and CHH 1.2-1.6% after deduplication, 17.8-37.8% of cytosines
+    covered (library_qc.tsv). AE17_17122 (oa_d9) is the weakest library: 38
+    M pairs, 22.9% duplicates, 1.35x mean depth; it is kept, as it passes
+    the coverage filter. The registration text above says the paper removed
+    a control day-9 oyster for depth and duplication; this has not been
+    rechecked against the paper. RESULT (limma moderated t on unit
+    M-values, ~ treatment, BH; CpGs at >= 10x in every library of a
+    comparison, grouped into gene bodies and intergenic 1 kb tiles with >=
+    10 CpGs): oa_vs_control_d80 444,720 CpGs, 8,355 units (7,921 gene
+    bodies, 434 tiles), 0 at q < 0.05, smallest q 0.42, 131 at p < 0.01 vs
+    84 expected (12 at p < 0.001), 6,303 lower and 2,052 higher under OA
+    (median -1.2 points), 48 differ by >= 10 points; oa_vs_control_d9
+    429,454 CpGs, 8,125 units (7,818 gene bodies, 307 tiles), 0 at q <
+    0.05, smallest q 0.77, 83 at p < 0.01 vs 81 expected, 5,601 lower and
+    2,524 higher (median -0.8 points), 20 differ by >= 10 points. Recorded
+    as exposure-only nulls.
   source_links:
     - "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA594029"
     - "https://www.ebi.ac.uk/ena/browser/view/PRJNA594029"
