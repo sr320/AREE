@@ -28,8 +28,10 @@
 # (MBD2; ENA library_selection "MBD2 protein methyl-CpG binding domain"),
 # then bisulfite-converted, made into libraries and sequenced by Zymo
 # Research (HiSeq 1500, paired end; ENA base counts average 2 x 90 bp; the
-# paper says 100 bp sequencing and "80 bp reads"). The kit is not named, so
-# directionality is settled by the library check before the full run.
+# paper says 100 bp sequencing and "80 bp reads"). The paper does not name
+# the kit; the authors' 01B_DNAm_processing.md trims 10 bp per end "when the
+# library prep was done with the pico zymo kit" (Pico Methyl-Seq, a
+# non-directional kit), which the library check below confirms.
 #
 # LIBRARY CHECK (Klone job 44956586, 1 M pairs of SRR10609401): the library
 # is non-directional (reads on all four strands), so Bismark runs with
@@ -157,9 +159,13 @@ limitations: >
   two oysters from one tank, so tank and shelf effects cannot be fully
   separated from pCO2. (5) Day-80 oysters also went through the 19.5 C
   period (days 39-51). (6) Control day 80 has 5 oysters (17099 has no
-  MBD-BS library). The paper removed one control day-9 individual for poor
-  depth and high duplication (n = 23 analyzed in its text); AREE runs all 23
-  deposited libraries and decides exclusions from its own QC. (7) The paper
+  MBD-BS library deposited). The paper's text says one control day-9
+  individual was removed for poor depth and duplication (n = 23), but the
+  authors' code removes 17099, a control day-80 oyster, "due to poor
+  sequencing", and 17099 is the library missing from the deposit; the
+  deposit is therefore the authors' 23 analyzed libraries, and the paper's
+  "day 9" appears to be an error. AREE runs all 23 and makes no further
+  exclusions. (7) The paper
   tested single CpGs with methylKit (coverage >= 5 in every sample, q < 0.01,
   >= 50% difference): 2 DMLs by treatment with time as a covariate, then 25
   (day 9) and 58 (day 80) in per-day models, none shared between days. AREE's
@@ -218,9 +224,14 @@ provenance:
     1.2-1.6% and CHH 1.2-1.6% after deduplication, 17.8-37.8% of cytosines
     covered (library_qc.tsv). AE17_17122 (oa_d9) is the weakest library: 38
     M pairs, 22.9% duplicates, 1.35x mean depth; it is kept, as it passes
-    the coverage filter. The registration text above says the paper removed
-    a control day-9 oyster for depth and duplication; this has not been
-    rechecked against the paper. RESULT (limma moderated t on unit
+    the coverage filter. PAPER EXCLUSION (checked 2026-12-30): the Frontiers
+    and bioRxiv Results say a control day-9 individual was removed for poor
+    depth and duplication, without an ID; the authors'
+    src/MBDBS_seq/04_methylationMatrix_diffMethylation_methylKit.R and
+    src/Analyses/AE17_fig3_DNAm.R (GitHub, master) remove 17099, which their
+    metadata places in control day 80 and which has no deposited MBD-BS
+    library. AREE follows the code and the deposit. (The authors' RNA-seq
+    outlier, 17005, is a different oyster and is kept here.) RESULT (limma moderated t on unit
     M-values, ~ treatment, BH; CpGs at >= 10x in every library of a
     comparison, grouped into gene bodies and intergenic 1 kb tiles with >=
     10 CpGs): oa_vs_control_d80 444,720 CpGs, 8,355 units (7,921 gene
