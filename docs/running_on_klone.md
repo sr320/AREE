@@ -118,6 +118,14 @@ use `<dir>/ERR*_{1,2}.fastq.gz`.
 Record the machine, partitions and storage in the study PR body (*Machine and
 storage used*), as for any run. The workflow manifest lists the tool
 versions, which come from the same pinned containers as the workstation runs.
+
+Klone mounts home directories into every container. The klone and apptainer
+profiles set `R_ENVIRON_USER`, `R_PROFILE_USER` (both `/dev/null`) and
+`PYTHONNOUSERSITE=1` so that R and Python in a task use only the image's
+packages, not a home `R_LIBS_USER` library or `~/.local` site-packages. RNA-seq
+runs committed before 2026-12-28 lacked the Python setting, and their
+manifests record pandas 2.3.1 from the home directory for the standardize
+step rather than the image's 2.2.1.
 Report a profile change that alters results in the study YAML.
 
 ## Autopilot

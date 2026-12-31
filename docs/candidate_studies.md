@@ -582,10 +582,38 @@ tolerance, 61 runs, 818 GB).
 
 ### Other large projects (cluster only)
 
-`PRJNA423079` (ANR DECIPHER, POMS, 246 runs, 899 GB), `PRJEB58194` (PESTO
-pesticide project, 72 runs, 666 GB), `PRJEB106886` (*Vibrio aestuarianus*
-× salinity, 103 runs, 972 GB) and `PRJEB105132` (180 runs, 1 TB, control and
-stress conditions) were found but not screened in detail.
+`PRJEB58194` (PESTO pesticide project, 72 runs, 666 GB), `PRJEB106886`
+(*Vibrio aestuarianus* × salinity, 103 runs, 972 GB) and `PRJEB105132` (180
+runs, 1 TB, control and stress conditions) were found but not screened in
+detail.
+
+`PRJNA423079` (ANR DECIPHER, POMS) was listed here too, at 246 runs and 899 GB.
+Screening it on 2026-12-28 showed that the size was the wrong unit to judge it
+by: the deposit is 597 runs (315 16S amplicon, 282 RNA-seq, 1,255 GB of
+RNA-seq) released in four batches that belong to at least three papers, and one
+of those batches is small. That batch is now registered as
+`DELORGERIL2020_POMS_BASAL`: 36 single-end libraries, 52 GB, the basal
+transcriptomes of three POMS-resistant and three POMS-susceptible families, all
+six phenotyped by mortality in four infection trials
+([de Lorgeril et al. 2020](https://doi.org/10.1186/s12864-020-6471-x)). It runs
+on a workstation and gives AREE its first baseline resilience contrast with
+more than one family per class.
+
+The remaining arms of the same BioProject are still unregistered and are
+cluster-sized: the 42-run `AF11`/`AF21` infection time course of
+[de Lorgeril et al. 2018](https://doi.org/10.1038/s41467-018-06659-3), a 36-run
+metatranscriptomic set, and a 168-run 2022 release of further family time
+courses. The 2018 time course is the obvious next one, but it compares one
+susceptible family against one resistant family, so it carries the confound
+that `DELORGERIL2020_POMS_BASAL` avoids.
+
+**Screening lesson.** A project's total size says nothing about whether it
+holds a tractable study. Four of this one's five release batches are large; the
+fifth is the best-designed baseline contrast found so far. Check the release
+dates and the alias structure of a large deposit before dismissing it as
+cluster-only. Note also that `aree fetch-samplesheet` describes a whole
+BioProject, so for a deposit like this one the sheet covers runs the study does
+not claim, and `aree fetch-fastq --study` would stage all of them.
 
 Mussel and clam candidates from the same pass are in
 [candidate_studies_mussels_clams.md](candidate_studies_mussels_clams.md).

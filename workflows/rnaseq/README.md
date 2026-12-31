@@ -20,7 +20,8 @@ Qualification:
   `workstation` where applicable), or on Klone with per-study image
   overrides. The module images themselves have run under `-profile docker`
   on the demo, the CI fixtures and simulated reads (see "What has and has
-  not been run"), not yet under Apptainer.
+  not been run"), and the simulated-read run also under `-profile apptainer`
+  on a workstation, not yet on Klone (see `../../containers/README.md`).
 
 The first pilot run (2026-08-28, subsampled 1M pairs on `CALLA2026_OSHV`) and
 the sixteen defects fixed to get compiling on Nextflow 26.04 are catalogued in
@@ -444,8 +445,9 @@ Combine an execution profile with `demo`, e.g. `-profile docker,demo`.
 The DESeq2, Python and report images replaced
 `bioconductor/bioconductor_docker:RELEASE_3_18` (no DESeq2 or tximport),
 `python:3.11-slim` (no pandas, and no `ps`, which Nextflow needs for task
-metrics) and the quarto image (no R), the failures that the Klone study
-overrides in `data/studies/*/run/klone.config` worked around. No biocontainer
+metrics) and the quarto image (no R), the failures that per-study Klone
+overrides worked around for the committed runs (now removed; each
+`data/studies/*/run/klone.config` notes what its runs used). No biocontainer
 packages DESeq2 and tximport alone; the IsoformSwitchAnalyzeR image carries
 DESeq2 1.50.2, tximport 1.38.2 and jsonlite on R 4.5.3, and is large
 (2.7 GB). See `../../containers/README.md`.

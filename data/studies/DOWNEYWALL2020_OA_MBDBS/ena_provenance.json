@@ -1,0 +1,60 @@
+{
+  "study_id": "DOWNEYWALL2020_OA_MBDBS",
+  "bioproject": "PRJNA594029",
+  "date_generated": "2026-12-09",
+  "generated_by": "src/intake/ena_samplesheet.py",
+  "queries": {
+    "run_report": "https://www.ebi.ac.uk/ena/portal/api/filereport?accession=PRJNA594029&result=read_run&fields=run_accession,sample_accession,sample_alias,experiment_accession,library_strategy,library_layout,library_selection,instrument_model,read_count,base_count,fastq_ftp,fastq_md5,fastq_bytes,submitted_ftp,submitted_md5,submitted_bytes,submitted_format",
+    "sample_xml": "https://www.ebi.ac.uk/ena/browser/api/xml/<sample_accessions>"
+  },
+  "condition_attributes": [
+    "pco2_group",
+    "day"
+  ],
+  "n_runs": 23,
+  "n_samples": 23,
+  "library_strategies": [
+    "Bisulfite-Seq"
+  ],
+  "library_layouts": [
+    "PAIRED"
+  ],
+  "group_sizes": {
+    "control_d80": 5,
+    "control_d9": 6,
+    "oa_d80": 6,
+    "oa_d9": 6
+  },
+  "min_group_size": 5,
+  "total_fastq_bytes": 127699538699,
+  "fastq_sources": {
+    "fastq_ftp": 23,
+    "submitted_ftp": 0
+  },
+  "outputs": {
+    "data/studies/DOWNEYWALL2020_OA_MBDBS/samplesheet.tsv": "074fcdcc1d1c0c327be6ba031e4092d6e6bda94af3fdefacfe9f046803d06cf3",
+    "data/studies/DOWNEYWALL2020_OA_MBDBS/fastq_manifest.tsv": "bd3b8bdb67c3cb74e0c178afd97d8e892776038f0826096c22085c7b6670816d",
+    "data/studies/DOWNEYWALL2020_OA_MBDBS/methylkit_samplesheet.csv": "92c5dff0da7388d756af8dc6156851ae7c9ac3b72dd44485fe0474e43c00f6b7"
+  },
+  "design_table": {
+    "path": "data/studies/DOWNEYWALL2020_OA_MBDBS/design.tsv",
+    "sha256": "2fe854047da9327df48e62465f49ac5512bc3ed5a21f407b1c0e685458eca1a3",
+    "join_attribute": "isolate",
+    "source": null
+  },
+  "methylkit_samplesheet": {
+    "control_level": "control_d80",
+    "treatment_level": "oa_d80",
+    "n_control": 5,
+    "n_treatment": 6
+  },
+  "library_strategy_filter": {
+    "kept": [
+      "Bisulfite-Seq"
+    ],
+    "runs_by_strategy_before_filter": {
+      "Bisulfite-Seq": 23,
+      "RNA-Seq": 24
+    }
+  }
+}
