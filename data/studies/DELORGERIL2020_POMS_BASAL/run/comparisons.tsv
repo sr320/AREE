@@ -1,0 +1,2 @@
+comparison_id	control_level	treatment_level	covariates
+resistant_vs_susceptible_families_basal	AF11_C_T0_RNAseq,AF14_C_T0_RNAseq,AF15_C_T0_RNAseq,MF11_C_T0_RNAseq,MF14_C_T0_RNAseq,MF15_C_T0_RNAseq	AF21_C_T0_RNAseq,AF23_C_T0_RNAseq,AF48_C_T0_RNAseq,MF21_C_T0_RNAseq,MF23_C_T0_RNAseq,MF48_C_T0_RNAseq	
