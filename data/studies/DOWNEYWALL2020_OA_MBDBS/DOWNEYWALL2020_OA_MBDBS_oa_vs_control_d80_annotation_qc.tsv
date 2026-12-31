@@ -1,0 +1,6 @@
+study_id	comparison_id	annotation_context	n_regions
+DOWNEYWALL2020_OA_MBDBS	oa_vs_control_d80	promoter	0
+DOWNEYWALL2020_OA_MBDBS	oa_vs_control_d80	exon	0
+DOWNEYWALL2020_OA_MBDBS	oa_vs_control_d80	intron	0
+DOWNEYWALL2020_OA_MBDBS	oa_vs_control_d80	gene_body	7921
+DOWNEYWALL2020_OA_MBDBS	oa_vs_control_d80	intergenic	434

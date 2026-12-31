@@ -1,0 +1,2 @@
+study_id	comparison_id	source_mode	n_input_rows	n_output_rows	n_dropped_missing_coordinates	n_intergenic_regions_kept	n_hyper	n_hypo
+DOWNEYWALL2020_OA_MBDBS	oa_vs_control_d9	raw_reanalysis	8125	8125	0	307	2524	5601
